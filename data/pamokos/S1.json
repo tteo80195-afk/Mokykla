@@ -1,0 +1,428 @@
+{
+  "kodas": "S1",
+  "pavadinimas": "Praustuvo prijungimas",
+  "tikslas": "Sumontuoti maišytuvą, prijungti lanksčias žarneles ir sifoną prie jau paruoštų vandens ir nuotekų išvadų ir įsitikinti, kad niekur nelaša.",
+  "trukme_min": 40,
+  "irankiai": [
+    "reguliuojamas veržliaraktis",
+    "maišytuvo tvirtinimo raktas (vamzdelinis)",
+    "kibiras ir skuduras",
+    "sausa popierinė servetėlė sandarumui tikrinti",
+    "gulsčiukas",
+    "ruletė",
+    "žibintuvėlis"
+  ],
+  "medziagos": [
+    {
+      "pavadinimas": "praustuvas su tvirtinimu (jau pakabintas)",
+      "matmenys": "pagal gaminį",
+      "kiekis": 1
+    },
+    {
+      "pavadinimas": "praustuvo maišytuvas su tvirtinimo detalėmis ir tarpine",
+      "matmenys": "pagal praustuvo angą",
+      "kiekis": 1
+    },
+    {
+      "pavadinimas": "lanksti pajungimo žarnelė",
+      "matmenys": "sriegiai pagal maišytuvą ir ventilį; ilgis be įtempimo ir be kilpų",
+      "kiekis": 2
+    },
+    {
+      "pavadinimas": "kampinis uždarymo ventilis (jei dar nesumontuotas)",
+      "matmenys": "1/2 col. į sieną",
+      "kiekis": 2
+    },
+    {
+      "pavadinimas": "butelinis arba vamzdinis sifonas su tarpinėmis",
+      "matmenys": "pagal praustuvo išleidimo angą ir nuotako išvadą",
+      "kiekis": 1
+    },
+    {
+      "pavadinimas": "dugno vožtuvas (išleidimo detalė)",
+      "matmenys": "pagal praustuvą (su perpylimo anga arba be jos)",
+      "kiekis": 1
+    }
+  ],
+  "sauga": [
+    "Pirmas žingsnis: užsukti karštą ir šaltą vandenį ir atsukus maišytuvą išleisti slėgį.",
+    "Jei uždarymo ventilis neužsidaro iki galo arba rūdijęs, jo nesukti jėga: užsukti buto ar namo įvadą arba kviesti santechniką.",
+    "Karštas vanduo nudegina: prieš atjungiant palaukti, kol vamzdžiai atvės, kibirą laikyti po jungtimi.",
+    "Keraminį praustuvą veržti saikingai: įskilusi keramika turi aštrius kraštus.",
+    "Netoliese esančių elektros lizdų neaplieti; jei po praustuvu yra elektrinis šildytuvas, jo laidų neliesti.",
+    "Pabaigoje privalomas sandarumo bandymas."
+  ],
+  "zingsniai": [
+    {
+      "nr": 1,
+      "veiksmas": "Užsuk šalto ir karšto vandens ventilius, tada atsuk seną ar laikiną čiaupą, kol vanduo nustos bėgti.",
+      "kodel": "Atjungiant jungtį su slėgiu vanduo trykšta, o karštas gali nudeginti.",
+      "kaip_patikrinti": "Atsuktas čiaupas nebelaša; po jungtimi pakištas kibiras.",
+      "skaiciai": []
+    },
+    {
+      "nr": 2,
+      "veiksmas": "Patikrink, ar praustuvas pakabintas tinkamame aukštyje, horizontaliai ir nejuda.",
+      "kodel": "Kreivame praustuve vanduo lieka vienoje pusėje, o judantis praustuvas laužo sifono ir žarnelių jungtis.",
+      "kaip_patikrinti": "Gulsčiukas viduryje; spaudžiant ranka praustuvas nejuda; ruletė nuo grindų iki praustuvo viršaus.",
+      "skaiciai": [
+        {
+          "reiksme": "0,80",
+          "vienetas": "m (praustuvo viršus nuo grindų, gyvenamosios patalpos)",
+          "saltinis": "STR 2.07.01:2003 „Vandentiekis ir nuotekų šalintuvas“ (aplinkos ministro 2003-07-21 įsak. Nr. 390), suvestinė redakcija",
+          "punktas": "227 p.",
+          "data": "2026-12-28",
+          "patikrinta": "taip"
+        },
+        {
+          "reiksme": "0,20",
+          "vienetas": "m (sieninis čiaupas virš prietaiso, jei maišytuvas ne ant praustuvo)",
+          "saltinis": "STR 2.07.01:2003 „Vandentiekis ir nuotekų šalintuvas“ (aplinkos ministro 2003-07-21 įsak. Nr. 390), suvestinė redakcija",
+          "punktas": "227 p.",
+          "data": "2026-12-28",
+          "patikrinta": "taip"
+        }
+      ]
+    },
+    {
+      "nr": 3,
+      "veiksmas": "Praplauk vamzdžius: ant ventilio užmautą žarną nukreipk į kibirą ir trumpam atsuk kiekvieną ventilį.",
+      "kodel": "Smėlis, drožlės ir rūdys įstringa maišytuvo kasetėje ir purkštuke.",
+      "kaip_patikrinti": "Į kibirą bėga švarus vanduo be trupinių; ventilis vėl užsuktas.",
+      "skaiciai": [
+        {
+          "reiksme": "100",
+          "vienetas": "µm (rekomenduojamo vandens filtro akutės, ne didesnės)",
+          "saltinis": "Aquasanita maišytuvo Eko 2561 montavimo instrukcija",
+          "punktas": "montavimo instrukcijos įžanga",
+          "data": "2026-12-28",
+          "patikrinta": "taip"
+        }
+      ]
+    },
+    {
+      "nr": 4,
+      "veiksmas": "Į maišytuvo pagrindą ranka įsuk abi lanksčias žarneles: pirma trumpesnįjį antgalį, po jo ilgesnįjį.",
+      "kodel": "Antgalio tarpinė sandarina pati; įrankiu persukus ji suplėšoma arba pažeidžiamas sriegis.",
+      "kaip_patikrinti": "Antgalis įsuktas iki atramos, tarpinė nesimato, žarnelės pintinė nesusisukusi.",
+      "skaiciai": [
+        {
+          "reiksme": "ranka, be įrankių",
+          "vienetas": "veržimo būdas",
+          "saltinis": "Aquasanita maišytuvo Eko 2561 montavimo instrukcija",
+          "punktas": "montavimo instrukcija, lankstaus atvedimo įsukimas",
+          "data": "2026-12-28",
+          "patikrinta": "taip"
+        },
+        {
+          "reiksme": "nenurodyta",
+          "vienetas": "Nm (veržimo momentas; bendro nėra, vadovautis gaminio instrukcija)",
+          "saltinis": "gamintojo instrukcija konkrečiam gaminiui",
+          "punktas": "-",
+          "data": "2026-12-28",
+          "patikrinta": "ne"
+        }
+      ]
+    },
+    {
+      "nr": 5,
+      "veiksmas": "Įkišk žarneles per praustuvo angą, padėk maišytuvo tarpinę, iš apačios uždėk tarpiklį, poveržlę ir veržlę, sulygiuok ir priveržk.",
+      "kodel": "Tarpinė neleidžia vandeniui bėgti po maišytuvu, o neprisuktas maišytuvas sukiojasi ir atsuka žarneles.",
+      "kaip_patikrinti": "Maišytuvas stovi tiesiai, snapelis virš dubens vidurio, ranka nepasisuka.",
+      "skaiciai": []
+    },
+    {
+      "nr": 6,
+      "veiksmas": "Prijunk žarneles prie ventilių: karštą kairėje, šaltą dešinėje. Veržlę pirma užsuk ranka, tada šiek tiek priveržk raktu, prilaikydamas ventilį.",
+      "kodel": "Sukeitus puses naudotojas nusiplikys tikėdamasis šalto. Persukta veržlė sutraiško tarpinę.",
+      "kaip_patikrinti": "Raudonai pažymėta pusė eina į kairįjį ventilį; žarnelės be aštrių lenkimų, neįtemptos ir nesusuktos; veržlėse yra tarpinės.",
+      "skaiciai": [
+        {
+          "reiksme": "šaltas dešinėje, karštas kairėje",
+          "vienetas": "pajungimo pusės",
+          "saltinis": "Hansgrohe praustuvo maišytuvo montavimo instrukcija (Mediano S)",
+          "punktas": "techniniai duomenys, jungtys",
+          "data": "2026-12-28",
+          "patikrinta": "taip"
+        },
+        {
+          "reiksme": "G 1/2",
+          "vienetas": "col. (maišytuvo prijungimo sriegis šiame gaminyje)",
+          "saltinis": "Hansgrohe praustuvo maišytuvo montavimo instrukcija (Mediano S)",
+          "punktas": "techniniai duomenys, jungtys",
+          "data": "2026-12-28",
+          "patikrinta": "taip"
+        },
+        {
+          "reiksme": "G 3/8",
+          "vienetas": "col. (dažnas žarnelės galas)",
+          "saltinis": "gaminio pakuotė",
+          "punktas": "-",
+          "data": "2026-12-28",
+          "patikrinta": "ne"
+        },
+        {
+          "reiksme": "pagal gamintoją",
+          "vienetas": "mm (mažiausias žarnelės lenkimo spindulys)",
+          "saltinis": "žarnelės gamintojo instrukcija",
+          "punktas": "-",
+          "data": "2026-12-28",
+          "patikrinta": "ne"
+        }
+      ]
+    },
+    {
+      "nr": 7,
+      "veiksmas": "Įstatyk dugno vožtuvą į praustuvo angą su tarpinėmis iš viršaus ir iš apačios ir priveržk.",
+      "kodel": "Tai dažna slapto lašėjimo vieta: vanduo sunkiasi tarp keramikos ir metalo.",
+      "kaip_patikrinti": "Tarpinės guli lygiai per visą apskritimą; jei praustuvas su perpylimu, vožtuvo šoninės angos sutampa su kanalu.",
+      "skaiciai": []
+    },
+    {
+      "nr": 8,
+      "veiksmas": "Surink sifoną: užmauk veržles ir kūgines tarpines teisinga puse, prisuk prie dugno vožtuvo ir įstatyk išvadą į nuotako movą su sandarinimo žiedu. Veržk ranka.",
+      "kodel": "Sifone likęs vanduo yra hidraulinė užtvara: ji neleidžia nuotekų dujoms patekti į kambarį.",
+      "kaip_patikrinti": "Sifonas stovi be įtempimo, išleidimo vamzdelis leidžiasi nuotako link, į movą įeina iki galo.",
+      "skaiciai": [
+        {
+          "reiksme": "50",
+          "vienetas": "mm (mažiausias hidraulinės užtvaros aukštis)",
+          "saltinis": "Viega „Techninis pritaikymas“, II tomas (sifonai ir hidraulinė užtvara)",
+          "punktas": "skyrius apie hidraulinės užtvaros aukštį",
+          "data": "2026-12-28",
+          "patikrinta": "taip"
+        },
+        {
+          "reiksme": "32 arba 40",
+          "vienetas": "mm (praustuvo nuotako skersmuo)",
+          "saltinis": "gaminio pakuotė ir esamas išvadas",
+          "punktas": "-",
+          "data": "2026-12-28",
+          "patikrinta": "ne"
+        }
+      ]
+    },
+    {
+      "nr": 9,
+      "veiksmas": "Iš lėto atsuk šalto, tada karšto vandens ventilį. Maišytuvą laikyk uždarytą ir apžiūrėk visas jungtis.",
+      "kodel": "Staigus slėgis sukelia smūgį, o uždarytu maišytuvu tikrinamos jungtys veikia visu slėgiu.",
+      "kaip_patikrinti": "Sausa servetėlė, apvyniota apie kiekvieną jungtį, lieka sausa.",
+      "skaiciai": [
+        {
+          "reiksme": "0,1-0,5",
+          "vienetas": "MPa (rekomenduojamas darbinis slėgis šiam maišytuvui)",
+          "saltinis": "Hansgrohe praustuvo maišytuvo montavimo instrukcija (Mediano S)",
+          "punktas": "techniniai duomenys",
+          "data": "2026-12-28",
+          "patikrinta": "taip"
+        },
+        {
+          "reiksme": "1",
+          "vienetas": "MPa (didžiausias leistinas darbinis slėgis šiam maišytuvui)",
+          "saltinis": "Hansgrohe praustuvo maišytuvo montavimo instrukcija (Mediano S)",
+          "punktas": "techniniai duomenys",
+          "data": "2026-12-28",
+          "patikrinta": "taip"
+        }
+      ]
+    },
+    {
+      "nr": 10,
+      "veiksmas": "Nusuk purkštuką, keliolika sekundžių leisk karštą ir šaltą vandenį, tada purkštuką išvalyk ir prisuk.",
+      "kodel": "Po montavimo likę nešvarumai neturi užkimšti purkštuko.",
+      "kaip_patikrinti": "Srovė lygi, be šuolių; kairė rankenos pusė duoda karštą vandenį.",
+      "skaiciai": [
+        {
+          "reiksme": "50",
+          "vienetas": "°C (karšto vandens temperatūra čiaupe, ne žemesnė, matuojant po 1 min.)",
+          "saltinis": "HN 136:2023 „Karšto vandens visuomenės sveikatos saugos reikalavimai“",
+          "punktas": "6.2 p.",
+          "data": "2026-12-28",
+          "patikrinta": "taip"
+        },
+        {
+          "reiksme": "65",
+          "vienetas": "°C (gamintojo rekomenduojama karšto vandens temperatūra; didesnė kaip 80 °C neleidžiama)",
+          "saltinis": "Hansgrohe praustuvo maišytuvo montavimo instrukcija (Mediano S)",
+          "punktas": "techniniai duomenys",
+          "data": "2026-12-28",
+          "patikrinta": "taip"
+        }
+      ]
+    },
+    {
+      "nr": 11,
+      "veiksmas": "Sandarumo bandymas: pripilk pilną praustuvą, atidaryk dugno vožtuvą ir stebėk sifoną bei nuotako jungtį; po 15 minučių patikrink viską dar kartą.",
+      "kodel": "Didelis vandens kiekis apkrauna nuotako jungtis, o lėtas lašėjimas pasimato ne iš karto.",
+      "kaip_patikrinti": "Po sifonu padėtas sausas popierius be nė vienos dėmės.",
+      "skaiciai": [
+        {
+          "reiksme": "15",
+          "vienetas": "min (laukimo trukmė prieš antrą apžiūrą)",
+          "saltinis": "mokyklos praktinė taisyklė",
+          "punktas": "-",
+          "data": "2026-12-28",
+          "patikrinta": "ne"
+        },
+        {
+          "reiksme": "1,5",
+          "vienetas": "karto didesnis už didžiausią darbinį slėgį (naujo vamzdyno hidraulinis bandymas, ne šios pamokos darbas)",
+          "saltinis": "STR 2.07.01:2003 „Vandentiekis ir nuotekų šalintuvas“ (aplinkos ministro 2003-07-21 įsak. Nr. 390), suvestinė redakcija",
+          "punktas": "punkto numeris nenustatytas",
+          "data": "2026-12-28",
+          "patikrinta": "ne"
+        }
+      ]
+    }
+  ],
+  "klaidos": [
+    {
+      "klaida": "Neužsuktas vanduo prieš atjungiant",
+      "pasekme": "Vanduo trykšta, užliejami baldai ir kaimynai, galima nusiplikyti.",
+      "kaip_atpazinti": "Vos atsukus veržlę pasirodo stipri srovė.",
+      "kaip_taisyti": "Užsukti veržlę atgal, užsukti ventilį ar įvadą, išleisti slėgį.",
+      "kritine": true
+    },
+    {
+      "klaida": "Sukeistos karšto ir šalto vandens žarnelės",
+      "pasekme": "Atsukus „šaltą“ bėga karštas: nudegimo pavojus.",
+      "kaip_atpazinti": "Kairė rankenos pusė duoda šaltą vandenį.",
+      "kaip_taisyti": "Užsukti vandenį ir sukeisti žarneles prie ventilių.",
+      "kritine": true
+    },
+    {
+      "klaida": "Žarnelės antgalis maišytuve veržtas replėmis",
+      "pasekme": "Suplėšoma antgalio tarpinė, lašės maišytuvo viduje ir po praustuvu.",
+      "kaip_atpazinti": "Drėgmė prie maišytuvo pagrindo iš apačios, ant antgalio replių žymės.",
+      "kaip_taisyti": "Išsukti, pakeisti tarpinę arba žarnelę, įsukti ranka.",
+      "kritine": false
+    },
+    {
+      "klaida": "Susukta, įtempta ar aštriai sulenkta žarnelė",
+      "pasekme": "Pinta žarnelė laikui bėgant trūksta ir užlieja patalpą.",
+      "kaip_atpazinti": "Pintinės raštas eina spirale, matyti lūžis ar tiesiai įtempta atkarpa.",
+      "kaip_taisyti": "Atsukti, paleisti natūraliu lanku; jei per trumpa ar per ilga, keisti tinkamo ilgio.",
+      "kritine": true
+    },
+    {
+      "klaida": "Neįdėta arba sulenkta tarpinė veržlėje",
+      "pasekme": "Jungtis laša kad ir kaip veržtum, persukus trūksta veržlė ar sriegis.",
+      "kaip_atpazinti": "Lašas ant veržlės apačios iškart atsukus vandenį.",
+      "kaip_taisyti": "Užsukti vandenį, atsukti, įdėti naują tarpinę.",
+      "kritine": false
+    },
+    {
+      "klaida": "Perveržta veržlė",
+      "pasekme": "Sutraiškoma tarpinė, įskyla veržlė; nuotėkis gali atsirasti po kelių savaičių.",
+      "kaip_atpazinti": "Tarpinė išspausta į šonus, ant veržlės įtrūkimas.",
+      "kaip_taisyti": "Pakeisti tarpinę ir pažeistą detalę, veržti saikingai.",
+      "kritine": false
+    },
+    {
+      "klaida": "Neplauti vamzdžiai prieš jungiant",
+      "pasekme": "Smėlis subraižo keraminę kasetę, maišytuvas laša, srovė silpna.",
+      "kaip_atpazinti": "Silpna ar kreiva srovė, rankena braška.",
+      "kaip_taisyti": "Išvalyti purkštuką, praplauti žarneles; pažeistą kasetę keisti.",
+      "kritine": false
+    },
+    {
+      "klaida": "Tiesus vamzdis vietoj sifono arba sifonas be vandens užtvaros",
+      "pasekme": "Į patalpą patenka nuotekų dujos.",
+      "kaip_atpazinti": "Iš praustuvo sklinda kanalizacijos kvapas.",
+      "kaip_taisyti": "Sumontuoti sifoną su hidrauline užtvara.",
+      "kritine": true
+    },
+    {
+      "klaida": "Kūginė tarpinė uždėta atvirkščiai",
+      "pasekme": "Sifono jungtis laša leidžiant daug vandens.",
+      "kaip_atpazinti": "Drėgmė po veržle tik tada, kai vanduo teka į nuotaką.",
+      "kaip_taisyti": "Išardyti, tarpinę apversti siauruoju galu į jungties vidų.",
+      "kritine": false
+    },
+    {
+      "klaida": "Praleistas sandarumo bandymas ir spintelė iškart uždaryta",
+      "pasekme": "Lėtas lašėjimas nepastebimas, išbrinksta baldai, atsiranda pelėsis.",
+      "kaip_atpazinti": "Po kelių dienų drėgnas spintelės dugnas.",
+      "kaip_taisyti": "Išdžiovinti, rasti lašančią jungtį, pakartoti bandymą.",
+      "kritine": false
+    }
+  ],
+  "gedimai": [
+    {
+      "pozymis": "Laša prie ventilio veržlės",
+      "priezastis": "Nėra tarpinės, ji sutraiškyta arba veržlė neprisukta.",
+      "taisymas": "Užsukti vandenį, patikrinti tarpinę, ją pakeisti ir saikingai priveržti."
+    },
+    {
+      "pozymis": "Šlapia po maišytuvu, kai vanduo nebėga",
+      "priezastis": "Pažeista antgalio tarpinė maišytuvo pagrinde arba antgalis neįsuktas iki galo.",
+      "taisymas": "Užsukti vandenį, išsukti maišytuvą, pakeisti tarpinę ar žarnelę."
+    },
+    {
+      "pozymis": "Šlapia tik leidžiant vandenį į nuotaką",
+      "priezastis": "Sifono tarpinė uždėta kreivai arba atvirkščiai, veržlė atsisukusi.",
+      "taisymas": "Išardyti jungtį, nuvalyti, teisingai uždėti tarpinę, priveržti ranka."
+    },
+    {
+      "pozymis": "Silpna srovė iš maišytuvo",
+      "priezastis": "Užsikimšęs purkštukas, ne iki galo atsuktas ventilis arba perlenkta žarnelė.",
+      "taisymas": "Išvalyti purkštuką, iki galo atsukti ventilius, ištiesinti žarnelę."
+    },
+    {
+      "pozymis": "Kvapas iš praustuvo",
+      "priezastis": "Sifone nėra vandens: išdžiūvo, sifonas nuotekia arba vanduo išsiurbiamas dėl nuotakyno vėdinimo.",
+      "taisymas": "Pripilti vandens, patikrinti sandarumą; jei vanduo vis dingsta ir gurguliuoja, kviesti santechniką."
+    },
+    {
+      "pozymis": "Vanduo iš praustuvo nuteka lėtai",
+      "priezastis": "Plaukai ir nuosėdos sifone ar dugno vožtuve.",
+      "taisymas": "Pakišti indą, nusukti sifono dugną, išvalyti, surinkti ir patikrinti sandarumą."
+    }
+  ],
+  "kada_kviesti_meistra": [
+    "Ventilis neužsisuka, užstrigęs ar laša pats.",
+    "Nėra vandens ar nuotekų išvado arba jį reikia perkelti (reikia trasavimo).",
+    "Sriegis sienoje pažeistas, vamzdis juda ar drėgna siena.",
+    "Negali užsukti vandens nei bute, nei name.",
+    "Kvapas ar gurguliavimas lieka ir su pilnu sifonu (nuotakyno vėdinimo gedimas)."
+  ],
+  "kontrolinis_sarasas": [
+    "Vanduo užsuktas, slėgis išleistas, po jungtimis kibiras.",
+    "Praustuvas horizontalus ir tvirtas.",
+    "Vamzdžiai praplauti.",
+    "Žarnelės maišytuve įsuktos ranka, su tarpinėmis.",
+    "Karštas kairėje, šaltas dešinėje.",
+    "Žarnelės nesusuktos, neįtemptos, be lūžių.",
+    "Dugno vožtuvas ir sifonas su visomis tarpinėmis.",
+    "Sifone yra vandens užtvara.",
+    "Visos jungtys sausos su slėgiu ir leidžiant pilną praustuvą.",
+    "Po 15 minučių patikrinta dar kartą."
+  ],
+  "saltiniai": [
+    {
+      "pavadinimas": "STR 2.07.01:2003 „Vandentiekis ir nuotekų šalintuvas“ (aplinkos ministro 2003-07-21 įsak. Nr. 390), suvestinė redakcija",
+      "url": "https://e-seimas.lrs.lt/rs/actualedition/TAIS.216857/RRhjoAPTEP/",
+      "data": "2026-12-28"
+    },
+    {
+      "pavadinimas": "HN 136:2023 „Karšto vandens visuomenės sveikatos saugos reikalavimai“",
+      "url": "https://e-seimas.lrs.lt/rs/legalact/TAD/8be6a0520fa211ee9ac6bb8cb9c06455/format/OO3_ODT/",
+      "data": "2026-12-28"
+    },
+    {
+      "pavadinimas": "Hansgrohe praustuvo maišytuvo montavimo instrukcija (Mediano S)",
+      "url": "https://assets.hansgrohe.com/mam/celum/celum_assets/16__hrgh0422_pdf.pdf",
+      "data": "2026-12-28"
+    },
+    {
+      "pavadinimas": "Aquasanita maišytuvo Eko 2561 montavimo instrukcija",
+      "url": "https://www.aquasanita.com/uploads/Products/product_137/Montavimas_(LT)_Eko2561_NEW.pdf",
+      "data": "2026-12-28"
+    },
+    {
+      "pavadinimas": "Viega „Techninis pritaikymas“, II tomas (sifonai ir hidraulinė užtvara)",
+      "url": "https://www.viega.com/content/dam/viega/aem_online_assets/download_assets/com/643997_awt_band_2_2017_lt_net.pdf",
+      "data": "2026-12-28"
+    }
+  ]
+}

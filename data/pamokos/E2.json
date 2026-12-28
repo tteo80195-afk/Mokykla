@@ -1,0 +1,477 @@
+{
+  "kodas": "E2",
+  "pavadinimas": "Kištukinis lizdas ir jo grandinė",
+  "tikslas": "Atjungus įtampą prijungti įžemintą kištukinį lizdą ir suprasti visą jo grandinę: automatą, nuotėkio relę, kabelį ir apsauginį laidininką.",
+  "trukme_min": 45,
+  "irankiai": [
+    "dviejų polių įtampos indikatorius",
+    "izoliuoti atsuktuvai",
+    "izoliacijos nuėmimo replės",
+    "kabelio apvalkalo nuėmimo peilis",
+    "šoninės kirpimo replės",
+    "gulsčiukas ir ruletė",
+    "kortelė „Neįjungti, dirba žmonės“ ir automato fiksatorius"
+  ],
+  "medziagos": [
+    {
+      "pavadinimas": "kištukinis lizdas su įžeminimo kontaktu",
+      "matmenys": "16 A, 250 V",
+      "kiekis": 1
+    },
+    {
+      "pavadinimas": "montažinė dėžutė",
+      "matmenys": "pagal sienos tipą ir lizdą",
+      "kiekis": 1
+    },
+    {
+      "pavadinimas": "varinis instaliacijos kabelis (ruda, mėlyna, žaliai geltona)",
+      "matmenys": "3 x 2,5 mm²",
+      "kiekis": "pagal trasą"
+    },
+    {
+      "pavadinimas": "jungtys su svirtelėmis (atšakai, jei grandinė tęsiasi)",
+      "matmenys": "0,2-4 mm²",
+      "kiekis": 3
+    },
+    {
+      "pavadinimas": "automatinis jungiklis ir srovės nuotėkio relė skydelyje (tik rodomi, montuoja elektrikas)",
+      "matmenys": "16 A; 30 mA",
+      "kiekis": 1
+    }
+  ],
+  "sauga": [
+    "Simuliatorius nesuteikia teisės dirbti elektriku.",
+    "Savo namų instaliacijos darbą turi atlikti ar patikrinti atestuotas elektrikas. Aiškios teisės nuostatos, leidžiančios neatestuotam žmogui tai daryti savo namuose, neradome.",
+    "Visi darbai rodomi tik atjungus įtampą.",
+    "Privaloma eilė: atjungti, apsaugoti nuo įjungimo, patikrinti indikatorių, patikrinti įtampos nebuvimą, dar kartą patikrinti indikatorių, tik tada dirbti.",
+    "Lizdas gali būti maitinamas ne tuo automatu, kurio tikiesi: tikrinti visada pačioje dėžutėje.",
+    "Įvado, skaitiklio ir plombuotų dalių neliesti; skydelio viduje šioje pamokoje nedirbama."
+  ],
+  "zingsniai": [
+    {
+      "nr": 1,
+      "veiksmas": "Išjunk lizdų grandinės automatą, užfiksuok jį ir pakabink kortelę.",
+      "kodel": "Nutraukiamas maitinimas ir niekas jo netyčia neatkuria.",
+      "kaip_patikrinti": "Automatas „O“ padėtyje, fiksuotas, kortelė matoma.",
+      "skaiciai": [
+        {
+          "reiksme": "atjungti, neleisti įjungti, iškabinti ženklą, patikrinti, ar nėra įtampos",
+          "vienetas": "darbų eiliškumas",
+          "saltinis": "Saugos eksploatuojant elektros įrenginius taisyklės (energetikos ministro 2010-03-30 įsak. Nr. 1-100); skaityta suvestinės nuo 2021-07-20 kopija",
+          "punktas": "80 p.",
+          "data": "2026-12-28",
+          "patikrinta": "taip"
+        }
+      ]
+    },
+    {
+      "nr": 2,
+      "veiksmas": "Patikrink indikatorių žinomame šaltinyje, tada dėžutėje L-N, L-PE ir N-PE, po to vėl indikatorių.",
+      "kodel": "Tik taip žinai, kad įtampos tikrai nėra ir kad indikatorius veikia.",
+      "kaip_patikrinti": "Šaltinyje rodo įtampą, dėžutėje nė vienoje poroje nerodo, šaltinyje vėl rodo.",
+      "skaiciai": [
+        {
+          "reiksme": "išbandytas ir patikrintas indikatorius; veikimas tikrinamas prieš naudojant",
+          "vienetas": "priemonė",
+          "saltinis": "Saugos eksploatuojant elektros įrenginius taisyklės (energetikos ministro 2010-03-30 įsak. Nr. 1-100); skaityta suvestinės nuo 2021-07-20 kopija",
+          "punktas": "82-84 p.",
+          "data": "2026-12-28",
+          "patikrinta": "taip"
+        }
+      ]
+    },
+    {
+      "nr": 3,
+      "veiksmas": "Patikrink vietą: lizdas instaliacijos zonoje, toliau nuo dujų vamzdžių, ne vonios ar dušo 0, 1 ar 2 zonoje.",
+      "kodel": "Šalia dujų kibirkštis pavojinga, o prie vandens smūgis gali būti mirtinas.",
+      "kaip_patikrinti": "Ruletė: atstumai nuo grindų, kampo, dujų vamzdžio, vonios ar dušo krašto.",
+      "skaiciai": [
+        {
+          "reiksme": "0,5",
+          "vienetas": "m (mažiausias atstumas nuo dujų vamzdžių iki lizdo)",
+          "saltinis": "Specialiųjų patalpų ir technologinių procesų elektros įrenginių įrengimo taisyklės (energetikos ministro 2013-03-05 įsak. Nr. 1-52); skaityta temidy.lt kopija",
+          "punktas": "38 p.",
+          "data": "2026-12-28",
+          "patikrinta": "taip"
+        },
+        {
+          "reiksme": "0, 1 ir 2",
+          "vienetas": "vonios ir dušo zonos, kuriose lizdai draudžiami",
+          "saltinis": "Specialiųjų patalpų ir technologinių procesų elektros įrenginių įrengimo taisyklės (energetikos ministro 2013-03-05 įsak. Nr. 1-52); skaityta temidy.lt kopija",
+          "punktas": "128 p.",
+          "data": "2026-12-28",
+          "patikrinta": "taip"
+        },
+        {
+          "reiksme": "15-45",
+          "vienetas": "cm nuo grindų (apatinė horizontali instaliacijos zona: prasideda 15 cm, plotis 30 cm)",
+          "saltinis": "Elektros linijų ir instaliacijos įrengimo taisyklės (energetikos ministro 2011-12-20 įsak. Nr. 1-309); skaityta suvestinės nuo 2022-05-13 kopija",
+          "punktas": "53 p.",
+          "data": "2026-12-28",
+          "patikrinta": "taip"
+        },
+        {
+          "reiksme": "30",
+          "vienetas": "cm (įprastas lizdo aukštis; privalomo aukščio galiojančiose taisyklėse neradome)",
+          "saltinis": "praktika",
+          "punktas": "-",
+          "data": "2026-12-28",
+          "patikrinta": "ne"
+        }
+      ]
+    },
+    {
+      "nr": 4,
+      "veiksmas": "Susipažink su grandine: skydelyje automatas ir srovės nuotėkio relė, iš jų trijų gyslų kabelis į lizdą.",
+      "kodel": "Automatas saugo kabelį nuo perkrovos ir trumpojo jungimo, nuotėkio relė – žmogų nuo srovės į žemę.",
+      "kaip_patikrinti": "Skydelio žymėjime matyti automato dydis ir relės vardinė nuotėkio srovė.",
+      "skaiciai": [
+        {
+          "reiksme": "30",
+          "vienetas": "mA (didžiausia srovės nuotėkio relės suveikimo srovė lizdų grupei)",
+          "saltinis": "Specialiųjų patalpų ir technologinių procesų elektros įrenginių įrengimo taisyklės (energetikos ministro 2013-03-05 įsak. Nr. 1-52); skaityta temidy.lt kopija",
+          "punktas": "57 p.",
+          "data": "2026-12-28",
+          "patikrinta": "taip"
+        },
+        {
+          "reiksme": "16",
+          "vienetas": "A (dažnas lizdų grandinės automatas; dydį parenka elektrikas pagal kabelį ir lizdą)",
+          "saltinis": "praktika",
+          "punktas": "-",
+          "data": "2026-12-28",
+          "patikrinta": "ne"
+        },
+        {
+          "reiksme": "10",
+          "vienetas": "A (mažiausia vardinė lizdo su apsauginiu kontaktu srovė)",
+          "saltinis": "Specialiųjų patalpų ir technologinių procesų elektros įrenginių įrengimo taisyklės (energetikos ministro 2013-03-05 įsak. Nr. 1-52); skaityta temidy.lt kopija",
+          "punktas": "37 p.",
+          "data": "2026-12-28",
+          "patikrinta": "taip"
+        },
+        {
+          "reiksme": "16",
+          "vienetas": "A (virš šios srovės prietaisui reikia atskiros linijos)",
+          "saltinis": "Elektros linijų ir instaliacijos įrengimo taisyklės (energetikos ministro 2011-12-20 įsak. Nr. 1-309); skaityta suvestinės nuo 2022-05-13 kopija",
+          "punktas": "53 p.",
+          "data": "2026-12-28",
+          "patikrinta": "taip"
+        }
+      ]
+    },
+    {
+      "nr": 5,
+      "veiksmas": "Patikrink kabelį: varinis, trijų gyslų, tinkamo skerspjūvio.",
+      "kodel": "Plonesnis kabelis kaista, o be apsauginės gyslos lizdas negali apsaugoti.",
+      "kaip_patikrinti": "Ant apvalkalo perskaitytas gyslų skaičius ir skerspjūvis.",
+      "skaiciai": [
+        {
+          "reiksme": "1,5",
+          "vienetas": "mm² (mažiausias leidžiamas varinių laidininkų skerspjūvis buto grupinei linijai)",
+          "saltinis": "Specialiųjų patalpų ir technologinių procesų elektros įrenginių įrengimo taisyklės (energetikos ministro 2013-03-05 įsak. Nr. 1-52); skaityta temidy.lt kopija",
+          "punktas": "25 p.",
+          "data": "2026-12-28",
+          "patikrinta": "taip"
+        },
+        {
+          "reiksme": "2,5",
+          "vienetas": "mm² (įprastai lizdų grandinėms; tai praktika, ne rasta norma)",
+          "saltinis": "praktika",
+          "punktas": "-",
+          "data": "2026-12-28",
+          "patikrinta": "ne"
+        },
+        {
+          "reiksme": "3",
+          "vienetas": "gyslos ar daugiau (L, N, PE iki lizdo)",
+          "saltinis": "Specialiųjų patalpų ir technologinių procesų elektros įrenginių įrengimo taisyklės (energetikos ministro 2013-03-05 įsak. Nr. 1-52); skaityta temidy.lt kopija",
+          "punktas": "27 p.",
+          "data": "2026-12-28",
+          "patikrinta": "taip"
+        }
+      ]
+    },
+    {
+      "nr": 6,
+      "veiksmas": "Nuimk kabelio apvalkalą dėžutėje ir gyslų galuose tiek izoliacijos, kiek nurodyta ant lizdo.",
+      "kodel": "Netinkamas ilgis reiškia blogą kontaktą arba pliką varį.",
+      "kaip_patikrinti": "Varis be įpjovų; ilgis sutampa su matu ant mechanizmo.",
+      "skaiciai": [
+        {
+          "reiksme": "pagal gamintojo matą ant mechanizmo",
+          "vienetas": "mm (izoliacijos nuėmimo ilgis)",
+          "saltinis": "lizdo instrukcija",
+          "punktas": "-",
+          "data": "2026-12-28",
+          "patikrinta": "ne"
+        },
+        {
+          "reiksme": "10-15",
+          "vienetas": "cm (paliekama laido atsarga; ilgio norma nenurodo)",
+          "saltinis": "praktika",
+          "punktas": "-",
+          "data": "2026-12-28",
+          "patikrinta": "ne"
+        }
+      ]
+    },
+    {
+      "nr": 7,
+      "veiksmas": "Pirmiausia prijunk apsauginę žaliai geltoną gyslą prie įžeminimo gnybto. Palik ją šiek tiek ilgesnę už kitas.",
+      "kodel": "Jei laidas būtų ištrauktas, apsauginis turi nutrūkti paskutinis.",
+      "kaip_patikrinti": "Gysla gnybte, pažymėtame įžeminimo ženklu; patraukus laikosi.",
+      "skaiciai": [
+        {
+          "reiksme": "žalia-geltona",
+          "vienetas": "PE gyslos spalva",
+          "saltinis": "Elektros įrenginių įrengimo bendrosios taisyklės (ankstesnė redakcija, ūkio ministro 2007-01-31 įsak. Nr. 4-40)",
+          "punktas": "spalvų punkto numeris galiojančioje redakcijoje nepatikrintas",
+          "data": "2026-12-28",
+          "patikrinta": "ne"
+        }
+      ]
+    },
+    {
+      "nr": 8,
+      "veiksmas": "Prijunk mėlyną gyslą prie N gnybto ir rudą prie L gnybto.",
+      "kodel": "Vienodas jungimas visuose lizduose leidžia saugiai aptarnauti; sumaišius su PE korpusas gauna įtampą.",
+      "kaip_patikrinti": "Ruda – L, mėlyna – N, žaliai geltona – įžeminimo gnybtas; nė vienas plikas varis nematyti.",
+      "skaiciai": [
+        {
+          "reiksme": "mėlyna – N, ruda – L",
+          "vienetas": "gyslų spalvos",
+          "saltinis": "Elektros įrenginių įrengimo bendrosios taisyklės (ankstesnė redakcija, ūkio ministro 2007-01-31 įsak. Nr. 4-40)",
+          "punktas": "spalvų punkto numeris galiojančioje redakcijoje nepatikrintas",
+          "data": "2026-12-28",
+          "patikrinta": "ne"
+        }
+      ]
+    },
+    {
+      "nr": 9,
+      "veiksmas": "Jei grandinė eina toliau, apsauginę gyslą atšakok jungtimi dėžutėje, ne per lizdo gnybtus iš vieno į kitą.",
+      "kodel": "Išėmus vieną lizdą, tolimesni neturi likti be apsauginio laidininko.",
+      "kaip_patikrinti": "Dėžutėje PE jungtis su trimis laidais: ateinančiu, išeinančiu ir į lizdą.",
+      "skaiciai": [
+        {
+          "reiksme": "PE atšakojamas neišardant pagrindinės linijos",
+          "vienetas": "jungimo taisyklė",
+          "saltinis": "praktika pagal EĮĮBT principą, punktas neperskaitytas",
+          "punktas": "-",
+          "data": "2026-12-28",
+          "patikrinta": "ne"
+        },
+        {
+          "reiksme": "varžtiniai ar spyruokliniai gnybtai, presavimas, virinimas, litavimas",
+          "vienetas": "leidžiami sujungimo būdai",
+          "saltinis": "Elektros linijų ir instaliacijos įrengimo taisyklės (energetikos ministro 2011-12-20 įsak. Nr. 1-309); skaityta suvestinės nuo 2022-05-13 kopija",
+          "punktas": "13 p.",
+          "data": "2026-12-28",
+          "patikrinta": "taip"
+        }
+      ]
+    },
+    {
+      "nr": 10,
+      "veiksmas": "Sulenk gyslas į dėžutę neprispausdamas, įstatyk mechanizmą horizontaliai, priveržk ir uždėk rėmelį.",
+      "kodel": "Prispausta izoliacija ilgainiui pramušama, o klibantis lizdas atlaisvina gnybtus.",
+      "kaip_patikrinti": "Gulsčiukas viduryje, mechanizmas nejuda įkišant kištuką.",
+      "skaiciai": []
+    },
+    {
+      "nr": 11,
+      "veiksmas": "Prieš įjungiant elektrikas patikrina PE vientisumą, izoliacijos varžą ir nuotėkio relės suveikimą.",
+      "kodel": "Lizdas gali veikti ir su nutrūkusiu PE: be matavimo to nepamatysi.",
+      "kaip_patikrinti": "Yra elektriko matavimų rezultatai.",
+      "skaiciai": [
+        {
+          "reiksme": "1",
+          "vienetas": "MΩ (mažiausia izoliacijos varža)",
+          "saltinis": "IEC 60364-6 izoliacijos varžos ribos (antrinis šaltinis, pats standartas neskaitytas)",
+          "punktas": "61.1 lentelė (pagal antrinį šaltinį)",
+          "data": "2026-12-28",
+          "patikrinta": "ne"
+        }
+      ]
+    },
+    {
+      "nr": 12,
+      "veiksmas": "Nuimk kortelę, įjunk automatą ir indikatoriumi patikrink įtampą: tarp L-N ir L-PE yra, tarp N-PE nėra. Nuotėkio relės mygtuku „T“ patikrink, ar ji išjungia.",
+      "kodel": "Patikra parodo sukeistas gyslas ir neveikiančią apsaugą.",
+      "kaip_patikrinti": "Rodmenys atitinka, paspaudus „T“ relė išsijungia ir vėl įsijungia rankena.",
+      "skaiciai": [
+        {
+          "reiksme": "pagal relės gamintoją",
+          "vienetas": "mėnesiai (kaip dažnai spausti bandymo mygtuką)",
+          "saltinis": "relės instrukcija",
+          "punktas": "-",
+          "data": "2026-12-28",
+          "patikrinta": "ne"
+        }
+      ]
+    }
+  ],
+  "klaidos": [
+    {
+      "klaida": "Dirbama neatjungus automato arba atjungus ne tą",
+      "pasekme": "Elektros smūgis.",
+      "kaip_atpazinti": "Indikatorius dėžutėje rodo įtampą.",
+      "kaip_taisyti": "Rasti tikrą automatą, atjungti, užfiksuoti, patikrinti iš naujo.",
+      "kritine": true
+    },
+    {
+      "klaida": "Nepatikrintas indikatorius ar įtampos nebuvimas",
+      "pasekme": "Sugedęs indikatorius suklaidina.",
+      "kaip_atpazinti": "Praleista patikra veikiančiame šaltinyje.",
+      "kaip_taisyti": "Sustoti ir atlikti visą patikros eilę.",
+      "kritine": true
+    },
+    {
+      "klaida": "PE neprijungtas",
+      "pasekme": "Sugedus prietaisui jo korpusas lieka su įtampa.",
+      "kaip_atpazinti": "Laisva žaliai geltona gysla dėžutėje.",
+      "kaip_taisyti": "Prijungti prie įžeminimo gnybto, elektrikas tikrina vientisumą.",
+      "kritine": true
+    },
+    {
+      "klaida": "Sukeisti PE ir fazė",
+      "pasekme": "Prietaiso korpusas gauna pilną tinklo įtampą.",
+      "kaip_atpazinti": "Matuojant įtampa tarp įžeminimo kontakto ir N.",
+      "kaip_taisyti": "Nedelsiant atjungti ir perjungti pagal spalvas.",
+      "kritine": true
+    },
+    {
+      "klaida": "Sujungti N ir PE lizdo viduje (tiltelis)",
+      "pasekme": "Nutrūkus N korpusas gauna įtampą; nuotėkio relė išsijunginėja.",
+      "kaip_atpazinti": "Trumpas laidelis tarp N ir įžeminimo gnybtų.",
+      "kaip_taisyti": "Pašalinti tiltelį, naudoti atskirą PE gyslą.",
+      "kritine": true
+    },
+    {
+      "klaida": "PE pajungtas iš lizdo į lizdą per gnybtus",
+      "pasekme": "Išėmus vieną lizdą kiti lieka be apsaugos.",
+      "kaip_atpazinti": "Du PE laidai viename lizdo gnybte, atšakos dėžutėje nėra.",
+      "kaip_taisyti": "Atšakoti PE jungtimi dėžutėje.",
+      "kritine": false
+    },
+    {
+      "klaida": "Lizdas vonios 0, 1 ar 2 zonoje",
+      "pasekme": "Mirtinas pavojus dėl vandens.",
+      "kaip_atpazinti": "Lizdas pasiekiamas iš vonios ar dušo.",
+      "kaip_taisyti": "Perkelti už leidžiamos zonos ribų; kviesti elektriką.",
+      "kritine": true
+    },
+    {
+      "klaida": "Kabelis per plonas automatui",
+      "pasekme": "Kabelis perkaista anksčiau, nei automatas išsijungia: gaisras.",
+      "kaip_atpazinti": "Šilta rozetė ar kabelis, patamsėjusi izoliacija.",
+      "kaip_taisyti": "Elektrikas parenka mažesnį automatą arba storesnį kabelį.",
+      "kritine": true
+    },
+    {
+      "klaida": "Blogai priveržtas gnybtas",
+      "pasekme": "Kontaktas kaista ir kibirkščiuoja.",
+      "kaip_atpazinti": "Gysla išsitraukia patraukus, lydytas plastikas.",
+      "kaip_taisyti": "Atjungti, pakeisti pažeistas dalis, prijungti iš naujo.",
+      "kritine": true
+    },
+    {
+      "klaida": "Lizdas be nuotėkio relės apsaugos",
+      "pasekme": "Palietus gedimo vietą srovė per kūną neišjungiama.",
+      "kaip_atpazinti": "Skydelyje nėra 30 mA relės šiai grandinei.",
+      "kaip_taisyti": "Elektrikas įrengia 30 mA apsaugą.",
+      "kritine": true
+    },
+    {
+      "klaida": "Prispausta gysla montuojant mechanizmą",
+      "pasekme": "Pramušta izoliacija, trumpasis jungimas.",
+      "kaip_atpazinti": "Automatas išsijungia įjungus.",
+      "kaip_taisyti": "Išimti, pakeisti pažeistą galą, sudėti laidus lankais.",
+      "kritine": false
+    }
+  ],
+  "gedimai": [
+    {
+      "pozymis": "Lizde nėra įtampos",
+      "priezastis": "Išsijungęs automatas ar relė, atsilaisvinusi gysla arba nutrūkusi grandinė prieš šį lizdą.",
+      "taisymas": "Pažiūrėti skydelį; atjungus ir patikrinus įtampos nebuvimą patikrinti jungtis, toliau – elektrikas."
+    },
+    {
+      "pozymis": "Įjungus automatą jis iškart išsijungia",
+      "priezastis": "Trumpasis jungimas tarp L ir N ar PE.",
+      "taisymas": "Nebejungti pakartotinai, atjungti, apžiūrėti gyslas, kviesti elektriką išmatuoti."
+    },
+    {
+      "pozymis": "Nuotėkio relė išsijungia prijungus prietaisą",
+      "priezastis": "Gedęs prietaisas, drėgmė arba N sujungtas su PE.",
+      "taisymas": "Atjungti prietaisą ir bandyti kitą; jei kartojasi, kviesti elektriką."
+    },
+    {
+      "pozymis": "Lizdas šyla, juoduoja ar jaučiamas degėsių kvapas",
+      "priezastis": "Laisvas gnybtas, nusidėvėję kontaktai ar perkrova.",
+      "taisymas": "Nedelsiant išjungti automatą, pakeisti lizdą ir pažeistus galus, patikrinti apkrovą."
+    },
+    {
+      "pozymis": "Kištukas laikosi laisvai",
+      "priezastis": "Nusidėvėję lizdo kontaktai.",
+      "taisymas": "Pakeisti lizdą (atjungus įtampą)."
+    },
+    {
+      "pozymis": "Vienu metu įjungus kelis prietaisus išmuša automatą",
+      "priezastis": "Grandinės perkrova.",
+      "taisymas": "Paskirstyti prietaisus į kitas grandines; didesnio automato nedėti."
+    }
+  ],
+  "kada_kviesti_meistra": [
+    "Savo namų instaliacijos darbą turi atlikti ar patikrinti atestuotas elektrikas.",
+    "Senas dviejų laidų tinklas be apsauginio laidininko.",
+    "Reikia naujo lizdo naujoje vietoje, naujos grandinės ar darbų skydelyje.",
+    "Lizdas vonioje, lauke, garaže ar kitoje drėgnoje vietoje.",
+    "Galinga įranga: viryklė, orkaitė, vandens šildytuvas, elektromobilio įkrovimas.",
+    "Aptirpę, apdegę laidai ar pakartotinai išmušanti apsauga."
+  ],
+  "kontrolinis_sarasas": [
+    "Automatas išjungtas, užfiksuotas, kortelė pakabinta.",
+    "Indikatorius patikrintas prieš ir po, įtampos nėra.",
+    "Vieta tinkama: zona, dujos, vonia.",
+    "Kabelis varinis, trijų gyslų, tinkamo skerspjūvio.",
+    "PE prijungtas ir nenutrūksta grandinėje.",
+    "N prie N, fazė prie L, tiltelio tarp N ir PE nėra.",
+    "Gnybtai tvirti, gyslos neprispaustos.",
+    "Grandinė saugoma 30 mA nuotėkio rele.",
+    "Elektrikas patikrino ir išmatavo."
+  ],
+  "saltiniai": [
+    {
+      "pavadinimas": "Lietuvos Respublikos energetikos įstatymas, 2 ir 22 str. (infolex.lt)",
+      "url": "https://www.infolex.lt/ta/78701:str22",
+      "data": "2026-12-28"
+    },
+    {
+      "pavadinimas": "Saugos eksploatuojant elektros įrenginius taisyklės (energetikos ministro 2010-03-30 įsak. Nr. 1-100); skaityta suvestinės nuo 2021-07-20 kopija",
+      "url": "https://suvirinimopasaulis.lt/wp-content/uploads/2022/04/SAUGOS-EKSPLOATUOJANT-ELEKTROS-IRENGINIUS-TAISYKLES2021-07-20.pdf",
+      "data": "2026-12-28"
+    },
+    {
+      "pavadinimas": "Specialiųjų patalpų ir technologinių procesų elektros įrenginių įrengimo taisyklės (energetikos ministro 2013-03-05 įsak. Nr. 1-52); skaityta temidy.lt kopija",
+      "url": "https://www.temidy.lt/teises-aktas/331801",
+      "data": "2026-12-28"
+    },
+    {
+      "pavadinimas": "Elektros linijų ir instaliacijos įrengimo taisyklės (energetikos ministro 2011-12-20 įsak. Nr. 1-309); skaityta suvestinės nuo 2022-05-13 kopija",
+      "url": "https://suvirinimopasaulis.lt/wp-content/uploads/2022/05/ELEKTROS-LINIJU-IR-INSTALIACIJOS-IRENGIMO-TAISYKLES.pdf",
+      "data": "2026-12-28"
+    },
+    {
+      "pavadinimas": "Elektros įrenginių įrengimo bendrosios taisyklės (ankstesnė redakcija, ūkio ministro 2007-01-31 įsak. Nr. 4-40)",
+      "url": "https://www.statybajums.lt/aplinka/darbo-gaisrine-sauga/elektros-irenginiu-irengimo-bendrosios-taisykles/",
+      "data": "2026-12-28"
+    },
+    {
+      "pavadinimas": "IEC 60364-6 izoliacijos varžos ribos (antrinis šaltinis, pats standartas neskaitytas)",
+      "url": "https://nen.sulerr.com/en/guides/nen-3140/isolatieweerstandsmeting",
+      "data": "2026-12-28"
+    }
+  ]
+}
