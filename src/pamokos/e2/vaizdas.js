@@ -49,6 +49,8 @@ export function kurti(sc) {
   kelias([SKY.x + 30, SKY.y - 40, Z], [SKY.x + 30, 300, Z], [B.x - 34, 300, Z]); kelias([B.x + 34, 300, Z], [KIT.x - 26, 300, Z]); kelias([SKY.x + 48, SKY.y - 40, Z], [SKY.x + 48, 1420, Z], [LIZ.x, 1420, Z]);
   const zona = (x1, x2, h, eil) => { const L = etikete(560, 80 * eil.length + 30, (x) => { x.fillStyle = '#fff'; x.beginPath(); x.roundRect(0, 0, 560, 80 * eil.length + 30, 16); x.fill(); x.fillStyle = '#8f1610'; x.textAlign = 'center'; x.textBaseline = 'middle'; eil.forEach((t, i) => { x.font = `${i ? 600 : 700} 62px Arial`; x.fillText(t, 280, 57 + i * 80); }); }, { px: 1.4 }); L.position.set((x1 + x2) / 2, 1980, 60); kab.add(L); const w = x2 - x1, m = tinkl(new THREE.PlaneGeometry(w, h), std({ color: '#c8231c', transparent: true, opacity: 0.26, depthWrite: false }), { x: (x1 + x2) / 2, y: h / 2, z: 3, seselis: false }); kab.add(m); for (const x of [x1, x2]) kab.add(tinkl(deze(6, h, 2, 0.5), M.raudona, { x, y: h / 2, z: 4, seselis: false })); };
   zona(DUJ - 1000 * SK.dujos, DUJ + 1000 * SK.dujos, LUB, ['Prie dujų', '0,5 m į šonus']); zona(DUS - 1000 * SK.dusas, DUS, 2250, ['Dušo 2 zona', '0,6 m į šoną']); g.add(kab); kab.visible = false;
+  // lipnios juostos žymos ant sienos: iš kur ateina ir kur eina laidų pluoštai
+  const zyma = (t, x) => { const L = etikete(46, 12, (c) => { c.fillStyle = '#efe4bd'; c.fillRect(0, 0, 46, 12); c.fillStyle = '#23282a'; c.font = '600 7px Arial'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(t, 23, 6.4); }); L.position.set(B.x + x, B.y + 42, 1); g.add(L); return L; }, zySk = zyma('Iš skydelio', -84), zyKit = zyma('Į kitą lizdą', 88);
   // laidai: t – ateinantis, o – išeinantis, p ir g – du trumpo laido galai
   const w = {}, naujas = (id, k) => { w[id] = new D.Gysla(k); g.add(w[id].g); w[id].g.visible = false; }; for (const [id, [, k]] of Object.entries(LAIDAI)) naujas(id, k); for (const k of P) naujas('g' + k, k); naujas('tilt', '1');
   const zaizda = grupe(tinkl(cil(1.62, 7, 20), std({ color: '#1d1512', roughness: 0.95 })), tinkl(cil(1.68, 3.2, 20), M.varis)); zaizda.visible = false; g.add(zaizda); // rėmo pramušta izoliacija
@@ -71,7 +73,7 @@ export function kurti(sc) {
     const pA = sk.vietos[s.uzraktas || 'B']; if (s.uzraktas) for (const q in uzrK) uzrK[q].visible = q === s.uzraktas; // kortelėje – tas automatas, kuris užrakintas
     uzr.dek(!!s.uzraktas, [SKY.x + pA.x, SKY.y + pA.y, 0], [0, 0, 0], o);
     const at = !!s.vieta && !s.idetas, kr = s.idetas && !s.lygu ? 0.05 : 0, pr = s.sudeta === 'prispausta' && !s.prisukta ? 1 : 0;
-    dang.dek(!s.vieta, [B.x, B.y, 0.5], [0, 0, 0], o); galO.visible = !!s.kab;
+    dang.dek(!s.vieta, [B.x, B.y, 0.5], [0, 0, 0], o); galO.visible = !!s.kab; { const laisvu = at && s.jungtys.some((q) => q.length === 1); zySk.visible = laisvu; zyKit.visible = laisvu && !!s.kab; } // sujungus gnybtai kabo prie žymų, todėl jos nebereikalingos
     mech.dek(!!s.vieta, s.idetas ? [B.x + pr * 2, B.y, 1.4 + pr * 4] : [B.x + NUL.x, B.y + NUL.y, NUL.z], s.idetas ? [pr * 0.05, pr * 0.05, kr] : [PASUK.x, PASUK.y, PASUK.z], o); mech.o.degesiai.visible = s.mech === 'apdeges'; vz.dek(s.sukta ? 1 : 0, { ...o, ms: 420 });
     rem.dek(s.remelis, [B.x, B.y, 2.6], [0, 0, 0], o); gul.dek(s.lygu && !s.prisukta, [B.x, B.y + 45, 10], [0, 0, 0], o); apv.visible = !!s.kab && !s.apv && at;
     // gnybtai
