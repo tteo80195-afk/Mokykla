@@ -48,7 +48,7 @@
   "sauga": [
     "Pirmas žingsnis: užsukti vandenį ir išleisti slėgį.",
     "Presavimo žiaunos traiško pirštus: rankas laikyti toli nuo presuojamos vietos.",
-    "Slėgio bandymo metu nestovėti priešais aklę ir neveržti jungčių, kol sistemoje slėgis.",
+    "Slėgio bandymo metu nestovėti priešais aklę (laikiną linijos galą uždarantį dangtelį) ir neveržti jungčių, kol sistemoje slėgis.",
     "Dujų vamzdžių šios pamokos būdais nejungti ir neliesti: tai tik atestuoto specialisto darbas.",
     "Elektros laidų šalia vamzdžių nekliudyti; prieš gręžiant laikikliams įsitikinti, kad sienoje nėra laidų ir vamzdžių.",
     "Pabaigoje privalomas sandarumo bandymas."
@@ -351,6 +351,20 @@
     }
   ],
   "klaidos": [
+    {
+      "klaida": "Oro išleidimo varžtas atsukamas, kai linijoje bandymo slėgis",
+      "pasekme": "Vanduo trykšta į veidą, o išsuktas varžtas gali iššokti; bandymą reikia pradėti iš naujo.",
+      "kaip_atpazinti": "Sukant varžtą manometras rodo daugiau nei darbinį slėgį.",
+      "kaip_taisyti": "Pirma nuleisti slėgį žemiausiu čiaupu, išleisti orą ir tik tada pumpuoti.",
+      "kritine": true
+    },
+    {
+      "klaida": "Bandoma per mažu slėgiu",
+      "pasekme": "Silpna jungtis bandymą atlaiko, o prateka vėliau, jau uždengta.",
+      "kaip_atpazinti": "Manometras rodo mažiau nei 1,5 karto darbinio slėgio.",
+      "kaip_taisyti": "Pakelti slėgį iki 1,5 karto darbinio (ne daugiau kaip 15 bar) ir bandymą pradėti iš naujo.",
+      "kritine": false
+    },
     {
       "klaida": "Pjaunama su slėgiu sistemoje",
       "pasekme": "Stipri srovė, užliejimas, karštu vandeniu galima nusiplikyti.",
