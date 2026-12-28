@@ -6,7 +6,7 @@ import { praustuvas, maisytuvas, kibiras, gulsciukas } from '../../trimate/detal
 import { Detale, Reiksme, Lasai } from '../../trimate/judesys.js';
 import { nuotekis } from './logika.js';
 
-const T2 = Math.PI / 2, BX = -1100, SX = 900, Z = 70, YT = 300, WX = 1350, MX = 815, PX = BX + 5, TOP = 1350;
+const T2 = Math.PI / 2, BX = -1100, SX = 900, Z = 70, YT = 300, WX = 1350, MX = 720, PX = BX + 5, TOP = 1350;
 const pilka = () => std({ color: '#9aa0a4', roughness: 0.55 }); // PP vamzdis
 const R = (dn) => (dn || 50) / 2;
 const yS = (s) => YT + (s.nuol || 0) * 10; // praustuvo galo aukštis
@@ -56,17 +56,21 @@ export function kurti(sc) {
   // stovas
   const st = pilka(); g.add(atk(v3(SX, 0, Z), v3(SX, TOP, Z), 55, st));
   for (const y of [30, 700, 1180]) g.add(tinkl(cil(61, 40, 40), st, { x: SX, y, z: Z }));
-  for (const y of [100, 1100]) g.add(padek(apkaba(55, true), SX, y, Z, 0, 0, T2));
+  for (const y of [520, 1100]) g.add(padek(apkaba(55, true), SX, y, Z, 0, 0, T2));
   const wc = padek(klozetas(), WX, 0, 0); g.add(wc);
   // keičiamos dalys: perpiešiamos, kai pasikeičia jų būsena
   const dalis = (raktas, statyk) => { let sen = null, obj = null; return (s) => { const r = JSON.stringify(raktas(s)); if (r === sen) return obj; sen = r; if (obj) g.remove(obj); obj = statyk(s) || new THREE.Group(); g.add(obj); return obj; }; };
   let rent = false;
   const movos = fiz({ color: '#8b9196', roughness: 0.5 });
+  // 87° – stačia atšaka; 45 – alkūnė ir 45° atšaka, srovė įteka žemyn (pasrovui); 45pries – atvirkščiai
   const fit = dalis((s) => [s.tris], (s) => {
-    if (!s.tris) return grupe(tinkl(cil(56, 90, 40), M.juodasPl, { x: SX, y: YT, z: Z, seselis: false }));
-    const a = v3(MX - 10, YT, Z), a2 = v3(SX - 50, YT, Z), o = grupe(movaG(a, v3(MX + 30, YT, Z), 25, movos), tinkl(cil(62, 130, 40), movos, { x: SX, y: YT, z: Z }));
-    const b = s.tris === '87' ? v3(SX, YT, Z) : v3(SX, YT + (s.tris === '45' ? -52 : 52), Z);
-    o.add(lauzte([v3(MX + 30, YT, Z), a2, b], 26, movos)); return o;
+    if (!s.tris) return grupe(tinkl(cil(56, 90, 40), M.juodasPl, { x: SX, y: YT - 90, z: Z, seselis: false }));
+    const kr = s.tris === '87' ? 0 : s.tris === '45' ? -1 : 1, a = v3(MX - 10, YT, Z), e = v3(MX + 45, YT, Z), b = v3(SX, YT + kr * (SX - e.x), Z);
+    const tarp = (k) => e.clone().lerp(b, k);
+    const o = grupe(movaG(a, v3(MX + 30, YT, Z), 25, movos), tinkl(cil(62, 160, 40), movos, { x: SX, y: b.y, z: Z }), lauzte([v3(MX + 30, YT, Z), e, b], 26, movos));
+    if (kr) o.add(movaG(v3(MX + 30, YT, Z), e, 26, movos), movaG(e, tarp(0.18), 26, movos)); // alkūnės movos abipus posūkio
+    o.add(movaG(tarp(0.45), b, 31, movos)); // trišakio atšaka
+    return o;
   });
   const ziedas = dalis((s) => [s.tris && s.ziedas, s.tepta, s.ivest], (s) => s.tris && s.ziedas && tinkl(new THREE.TorusGeometry(28, 4, 12, 48), s.tepta ? std({ color: '#2e3a40', roughness: 0.08, metalness: 0.3 }) : std({ color: '#16181a', roughness: 0.9 }), { x: MX - 12, y: YT, z: Z, ry: T2 }));
   const linija = dalis((s) => [s.dn, s.ivest, s.tarp, s.nuol, s.trasa, s.wcd], (s) => {
@@ -107,7 +111,7 @@ export function kurti(sc) {
   });
   const apd = dalis((s) => [s.apd], (s) => {
     if (!s.apd) return null;
-    const m = std({ color: '#e9e6df', roughness: 0.6 }), o = grupe(tinkl(deze(1980, 330, 14, 3), m, { x: -140, y: 345, z: 150 }), tinkl(deze(1980, 14, 140, 3), m, { x: -140, y: 510, z: 80 }));
+    const m = std({ color: '#e9e6df', roughness: 0.6 }), o = grupe(tinkl(deze(1980, 390, 14, 3), m, { x: -140, y: 315, z: 150 }), tinkl(deze(1980, 14, 140, 3), m, { x: -140, y: 510, z: 80 }));
     if (s.apd === 'dureles') o.add(tinkl(deze(200, 200, 8, 3), M.plastikas, { x: PX + 40, y: 345, z: 160 }), tinkl(cil(9, 12, 20), M.chromas, { x: PX + 115, y: 345, z: 170, rx: T2 }));
     return o;
   });
@@ -125,7 +129,7 @@ export function kurti(sc) {
   function atnaujink(s, { anim = true } = {}) {
     lvR.dek(s.iv ? 1 : 0, { anim, ms: 700 });
     for (const d of [fit, ziedas, linija, pl, prav, sif, apk, virsus, apd]) d(s);
-    skaidrink(); kib.visible = !!s.kib;
+    skaidrink(); kib.visible = !!s.kib && !s.apd; // prieš dengiant kibiras išnešamas
     const u = Math.atan2(yS(s) - YT, MX - PX);
     gl.dek(s.nuol !== null && !s.apd, [-850, yx(s, -850) + R(s.dn) + 20, Z], [0, 0, -u], { anim });
     pask = structuredClone(s); sc.reikia(true);
@@ -187,7 +191,7 @@ export function kurti(sc) {
       visas: { is: [300, 1500, 3300], i: [0, 650, 100], plotis: 3100, aukstis: 1700 },
       praustuvas: { is: [BX + 420, 1000, 1500], i: [BX, 560, 100], plotis: 1000, aukstis: 850 },
       galas: { is: [-100, 700, 1350], i: [-150, 60, 350], plotis: 950, aukstis: 450 },
-      stovas: { is: [MX - 260, 620, 900], i: [MX + 40, 310, Z], plotis: 420, aukstis: 340 },
+      stovas: { is: [MX - 180, 560, 950], i: [MX + 110, 250, Z], plotis: 460, aukstis: 380 },
       wc: { is: [WX - 300, 1100, 1900], i: [WX - 150, 480, 120], plotis: 850, aukstis: 850 },
       virsus: { is: [SX - 420, TOP + 200, 1050], i: [SX - 110, TOP + 60, Z], plotis: 620, aukstis: 420 },
     },
