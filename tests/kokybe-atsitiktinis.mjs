@@ -284,7 +284,7 @@ const TAISYKLES = {
       if (!a.plokste && b.plokste && !(a.band.nul >= 2 && a.band.lauk && a.band.J && a.band.M && a.band.A) && !kl.length) o.push('siena uždaroma be sandarumo bandymo – be klaidos');
       if (skiriasi(a, b, ['per', 'alk', 'vamzd', 'nusk', 'tepta']).length && (b.band.J || b.band.M || b.band.A || b.band.nul)) o.push('perdarius jungtį senas sandarumo bandymas tebegalioja');
       if (!a.vamzd && b.vamzd && (a.iv || !a.isl) && !kl.length) o.push('vandens vamzdis prijungiamas neužsukus ar neišleidus slėgio – be klaidos');
-      if (a.vamzd && !b.vamzd && a.iv && !kl.length) o.push('vandens vamzdis atjungiamas su atsuktu ventiliu – be klaidos');
+      if (a.vamzd && !b.vamzd && (a.iv || !a.isl) && !kl.length) o.push('vandens vamzdis atjungiamas neužsukus ar neišleidus slėgio – be klaidos');
       if (a.puodas && !b.puodas && a.iv && a.kamp > 0 && !kl.length) o.push('puodas nukeliamas neužsukus vandens – be klaidos');
       return o;
     },
@@ -380,6 +380,7 @@ const TAISYKLES = {
       const o = [], atveria = (['kolektorius', 'vamzdis', 'jungtis', 'siurblys'].includes(v.d) && JSON.stringify(a) !== JSON.stringify(b)) || (v.d === 'rankos' && ['linijos', 'sujungimas', 'kolVieta'].includes(v.t));
       if (atveria && a.vanduo && !kl.length) o.push(`linija atveriama ar slegiama (${v.d}→${v.t}) neužsukus buto ventilių – be klaidos`);
       if (!a.vanduo && b.vanduo && a.lin !== null && !a.jung && !kl.length) o.push('vanduo atsuktas į nebaigtą liniją – be klaidos');
+      if (a.vanduo && !b.vanduo && !a.ispeta && !a.deme && !kl.length) o.push('vanduo užsukamas neįspėjus namiškių – be klaidos');
       if (v.d === 'greztuvas' && v.t === 'laikVieta' && !a.iesk && !kl.length) o.push('gręžiama nepatikrinus ieškikliu – be klaidos');
       if ((v.d === 'greztuvas' || v.d === 'pjuklas') && v.t === 'stovas' && !kl.length) o.push('stovas gręžiamas ar pjaunamas – be klaidos');
       if (!a.uzd && b.uzd && a.lin !== null && !(a.slegis === 6 && a.lauk && a.sausa && a.jung === 'presas') && !kl.length) o.push('linijos uždengtos be slėgio bandymo – be klaidos');
