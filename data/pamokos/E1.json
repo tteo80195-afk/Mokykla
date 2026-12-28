@@ -380,16 +380,24 @@
       "kaip_patikrinti": "Yra elektriko išmatuotos reikšmės.",
       "skaiciai": [
         {
-          "reiksme": "1",
-          "vienetas": "MΩ (mažiausia izoliacijos varža 230/400 V grandinei)",
-          "saltinis": "IEC 60364-6 izoliacijos varžos ribos (antrinis šaltinis, pats standartas neskaitytas)",
-          "punktas": "61.1 lentelė (pagal antrinį šaltinį)",
+          "reiksme": "0,5",
+          "vienetas": "MΩ (mažiausia izoliacijos varža instaliacijai Lietuvoje, matuojant 1000 V)",
+          "saltinis": "Elektros įrenginių bandymų normų ir apimties aprašas (energetikos ministro 2016-10-26 įsak. Nr. 1-281), 36 lentelė; skaityta e-tar.lt paieškos ištrauka",
+          "punktas": "36 lentelė",
           "data": "2026-12-28",
-          "patikrinta": "ne"
+          "patikrinta": "taip"
         },
         {
-          "reiksme": "500",
-          "vienetas": "V nuolatinės srovės (bandymo įtampa)",
+          "reiksme": "1000",
+          "vienetas": "V (megommetro įtampa pagal Lietuvos aprašą)",
+          "saltinis": "Elektros įrenginių bandymų normų ir apimties aprašas (energetikos ministro 2016-10-26 įsak. Nr. 1-281), 36 lentelė; skaityta e-tar.lt paieškos ištrauka",
+          "punktas": "36 lentelė",
+          "data": "2026-12-28",
+          "patikrinta": "taip"
+        },
+        {
+          "reiksme": "1",
+          "vienetas": "MΩ (tarptautinis standartas IEC 60364-6, matuojant 500 V; Lietuvoje elektrikas vadovaujasi aprašu)",
           "saltinis": "IEC 60364-6 izoliacijos varžos ribos (antrinis šaltinis, pats standartas neskaitytas)",
           "punktas": "61.1 lentelė (pagal antrinį šaltinį)",
           "data": "2026-12-28",
@@ -480,7 +488,7 @@
       "klaida": "Paliktas neizoliuotas nenaudojamos gyslos galas",
       "pasekme": "Galas gali paliesti gnybtą ar korpusą.",
       "kaip_atpazinti": "Dėžutėje laisva plika gysla.",
-      "kaip_taisyti": "Uždėti jungtį kaip aklę.",
+      "kaip_taisyti": "Uždėti ant galo atskirą jungtį (gnybtą).",
       "kritine": true
     },
     {
@@ -577,6 +585,11 @@
     {
       "pavadinimas": "WAGO 221 serijos jungties su svirtelėmis duomenys (gamintojas)",
       "url": "https://wago.com/lt/installation-terminal-blocks-and-connectors/splicing-connector-with-levers/p/221-423",
+      "data": "2026-12-28"
+    },
+    {
+      "pavadinimas": "Elektros įrenginių bandymų normų ir apimties aprašas (energetikos ministro 2016-10-26 įsak. Nr. 1-281), 36 lentelė; skaityta e-tar.lt paieškos ištrauka",
+      "url": "https://www.e-tar.lt/rs/legalact/3cb22da0a1c811e69ad4c8713b612d0f/",
       "data": "2026-12-28"
     },
     {

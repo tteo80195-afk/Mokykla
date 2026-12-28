@@ -25,7 +25,7 @@ Parduotuvių ir elektrikų svetainės teigia, kad pats gali pakeisti lemputę, l
 
 ## Kas dar nepatikrinta
 
-- Elektrinių matavimų ribos (1 MΩ, 500 V) – iš antrinio IEC 60364-6 aprašo.
+- Izoliacijos varža: Lietuvos riba instaliacijai – **0,5 MΩ, matuojant 1000 V** (1-281 aprašo 36 lentelė; skaityta e-tar.lt paieškos ištrauka, lentelės numerį patvirtina antrinis šaltinis). IEC 60364-6 (1 MΩ, 500 V) – tik iš antrinių aprašų. Pamokose pirma rodoma Lietuvos riba. Ankstesnėje duomenų versijoje buvo tik 1 MΩ.
 - Fazės gyslos spalva (ruda) – pagal LST EN 60445, pats standartas neskaitytas. N ir PE spalvos patvirtintos EĮĮBT 240 p.
 - Apšvietimo automato dydis (10 A yra praktika).
 - Laido atsargos ilgis dėžutėje.
@@ -38,9 +38,9 @@ Parduotuvių ir elektrikų svetainės teigia, kad pats gali pakeisti lemputę, l
 - Vamzdžių jungtys: skaičiai yra konkrečių gamintojų (Uponor, KAN-therm); kitos sistemos gali reikalauti kitų. Užveržiamos jungties veržimo momento neradau.
 - STR 2.07.01, HN ir LST reikalavimų presuojamoms jungtims atskirai neieškojau.
 - STR 2.07.01 nuotakų lentelės skaityta iš paieškos ištraukų: lentelės numeris nežinomas, stulpelių prasmė nustatyta pagal antraštės fragmentą.
-- Kabelių leistinos srovės (EĮĮBT): skaičiai sutampa su e-seimas TAIS.418124 ištrauka, bet stulpelių antraščių joje nėra, todėl pažymėta **ne**.
-- Įtampos kritimo ribos (3 % ir 5 %) – antrinis šaltinis apie LST HD 60364-5-52.
-- Kabelio varžos (IEC 60228) ir apsaugos derinimo sąlygos (IEC 60364-4-43) – standartai neskaityti.
+- Kabelių leistinos srovės: patvirtintos gamintojų lentelėmis (EUPEN – būdas C, Eland Cables / BS 7671 – būdas A), **ne** Lietuvos EĮĮBT 2 priedu: jo PVC lentelės stulpelių perskaityti nepavyko. Elektrikas parenka pagal EĮĮBT.
+- Įtampos kritimo ribos, gyslų varžos ir sąlyga Ib ≤ In ≤ Iz – iš gamintojų vadovų (Schneider Electric, Helukabel); patys IEC standartai neskaityti.
+- Dušo be padėklo zonų atstumai (1-52, 5 priedo paveikslas) neperskaityti.
 - WC puodo viršaus aukštis, vandens temperatūros riba ir pertvaros apkala – nepatvirtinta (400 kg apkrova ir smeigių atstumas – gamintojo medžiaga).
 - S3 atvado ilgio ir alkūnių ribos imtos iš griežtesnės III sistemos (joje praustuvo užtvara ne mažesnė kaip 75 mm, bendras minimumas – 50 mm); kurią sistemą turi konkretus namas, nurodo jo projektas.
 
@@ -102,8 +102,9 @@ Lentelės sudarytos iš `data/pamokos/*.json`.
 | 13 | srieginė lizdo dalis jungiama prie nulinio laidininko | jungimo taisyklė | Apšvietimo elektros įrenginių įrengimo taisyklės | 153 p. | taip |
 | 13 | PE jungiamas prie atskiro korpuso gnybto, jo nejungti su N šviestuvo viduje | jungimo taisyklė | Apšvietimo elektros įrenginių įrengimo taisyklės | 42 p. | taip |
 | 14 | dėžutės uždengiamos dangteliais | reikalavimas | Elektros linijų ir instaliacijos įrengimo taisyklės | 19 p. | taip |
-| 15 | 1 | MΩ (mažiausia izoliacijos varža 230/400 V grandinei) | IEC 60364-6 izoliacijos varžos ribos | 61.1 lentelė (pagal antrinį šaltinį) | ne |
-| 15 | 500 | V nuolatinės srovės (bandymo įtampa) | IEC 60364-6 izoliacijos varžos ribos | 61.1 lentelė (pagal antrinį šaltinį) | ne |
+| 15 | 0,5 | MΩ (mažiausia izoliacijos varža instaliacijai Lietuvoje, matuojant 1000 V) | Elektros įrenginių bandymų normų ir apimties aprašas | 36 lentelė | taip |
+| 15 | 1000 | V (megommetro įtampa pagal Lietuvos aprašą) | Elektros įrenginių bandymų normų ir apimties aprašas | 36 lentelė | taip |
+| 15 | 1 | MΩ (tarptautinis standartas IEC 60364-6, matuojant 500 V; Lietuvoje elektrikas vadovaujasi aprašu) | IEC 60364-6 izoliacijos varžos ribos | 61.1 lentelė (pagal antrinį šaltinį) | ne |
 
 ### S2 Vamzdžių jungtys: PEX, daugiasluoksnis, presavimas ir užveržimas
 
@@ -142,6 +143,10 @@ Lentelės sudarytos iš `data/pamokos/*.json`.
 | 2 | išbandytas ir patikrintas indikatorius; veikimas tikrinamas prieš naudojant | priemonė | Saugos eksploatuojant elektros įrenginius taisyklės | 82-84 p. | taip |
 | 3 | 0,5 | m (mažiausias atstumas nuo dujų vamzdžių iki lizdo) | Specialiųjų patalpų ir technologinių procesų elektros įrenginių įrengimo taisyklės | 38 p. | taip |
 | 3 | 0, 1 ir 2 | vonios ir dušo zonos, kuriose lizdai draudžiami | Specialiųjų patalpų ir technologinių procesų elektros įrenginių įrengimo taisyklės | 128 p. | taip |
+| 3 | 0,6 | m (2 zonos plotis nuo 1 zonos ribos) | Specialiųjų patalpų ir technologinių procesų elektros įrenginių įrengimo taisyklės | 122 p. | taip |
+| 3 | 2,25 | m (1 ir 2 zonų viršutinė riba nuo grindų) | Specialiųjų patalpų ir technologinių procesų elektros įrenginių įrengimo taisyklės | 122 p. | taip |
+| 3 | 30 | mA (3 zonoje, dar 2,4 m už 2 zonos, lizdas leidžiamas su tokia nuotėkio apsauga) | Specialiųjų patalpų ir technologinių procesų elektros įrenginių įrengimo taisyklės | 124.4 p. | taip |
+| 3 | nuo dušo purkštuko centro | matavimo pradžia, kai dušas be padėklo (atstumai – taisyklių 5 priedo paveiksle, kurio neskaitėme) | Specialiųjų patalpų ir technologinių procesų elektros įrenginių įrengimo taisyklės | 131 p. | taip |
 | 3 | 15-45 | cm nuo grindų (apatinė horizontali instaliacijos zona: prasideda 15 cm, plotis 30 cm) | Elektros linijų ir instaliacijos įrengimo taisyklės | 53 p. | taip |
 | 3 | 30 | cm (įprastas lizdo aukštis; privalomo aukščio galiojančiose taisyklėse neradome) | praktika | - | ne |
 | 4 | 30 | mA (didžiausia srovės nuotėkio relės suveikimo srovė lizdų grupei) | Specialiųjų patalpų ir technologinių procesų elektros įrenginių įrengimo taisyklės | 57 p. | taip |
@@ -158,7 +163,8 @@ Lentelės sudarytos iš `data/pamokos/*.json`.
 | 8 | ruda | L gyslos spalva | LST EN 60445 | - | ne |
 | 9 | PE atšakojamas neišardant pagrindinės linijos | jungimo taisyklė | praktika pagal EĮĮBT principą, punktas neperskaitytas | - | ne |
 | 9 | varžtiniai ar spyruokliniai gnybtai, presavimas, virinimas, litavimas | leidžiami sujungimo būdai | Elektros linijų ir instaliacijos įrengimo taisyklės | 13 p. | taip |
-| 11 | 1 | MΩ (mažiausia izoliacijos varža) | IEC 60364-6 izoliacijos varžos ribos | 61.1 lentelė (pagal antrinį šaltinį) | ne |
+| 11 | 0,5 | MΩ (mažiausia izoliacijos varža instaliacijai Lietuvoje, matuojant 1000 V) | Elektros įrenginių bandymų normų ir apimties aprašas | 36 lentelė | taip |
+| 11 | 1 | MΩ (tarptautinis standartas IEC 60364-6, matuojant 500 V; Lietuvoje elektrikas vadovaujasi aprašu) | IEC 60364-6 izoliacijos varžos ribos | 61.1 lentelė (pagal antrinį šaltinį) | ne |
 | 12 | pagal relės gamintoją | mėnesiai (kaip dažnai spausti bandymo mygtuką) | relės instrukcija | - | ne |
 
 ### S3 Nuotekos: nuolydis, trišakiai, alsuoklis
@@ -191,18 +197,18 @@ Lentelės sudarytos iš `data/pamokos/*.json`.
 | Žingsnis | Reikšmė | Kas tai | Šaltinis | Punktas | Patikrinta |
 |---|---|---|---|---|---|
 | 2 | 230 | V (vienfazio tinklo įtampa) | bendra žinia, atskirai netikrinta | - | ne |
-| 3 | Ib ≤ In ≤ Iz | A (apkrova, automatas, kabelio leistina srovė) | IEC 60364-4-43 | - | ne |
-| 4 | 19,5 | A (1,5 mm², būdas C, dvi apkrautos gyslos) | Elektros įrenginių įrengimo bendrosios taisyklės, leistinųjų srovių lentelė | lentelė, PVC izoliacija; stulpelių antraštės ištraukoje nematytos | ne |
-| 4 | 27 | A (2,5 mm², būdas C, dvi apkrautos gyslos) | Elektros įrenginių įrengimo bendrosios taisyklės, leistinųjų srovių lentelė | lentelė, PVC izoliacija; stulpelių antraštės ištraukoje nematytos | ne |
-| 4 | 14 | A (1,5 mm², būdas A2 – kabelis vamzdyje šiltinamoje sienoje) | Elektros įrenginių įrengimo bendrosios taisyklės, leistinųjų srovių lentelė | lentelė, PVC izoliacija; stulpelių antraštės ištraukoje nematytos | ne |
-| 4 | 18,5 | A (2,5 mm², būdas A2) | Elektros įrenginių įrengimo bendrosios taisyklės, leistinųjų srovių lentelė | lentelė, PVC izoliacija; stulpelių antraštės ištraukoje nematytos | ne |
+| 3 | Ib ≤ In ≤ Iz | A (apkrova, automatas, kabelio leistina srovė) | Schneider Electric „Electrical Installation Guide“: apsaugos ir kabelio derinimas | G skyrius, apsaugos parinkimo sąlyga | taip |
+| 4 | 19,5 | A (1,5 mm², būdas C: kabelis ant sienos, PVC, varis, dvi apkrautos gyslos, 30 °C) | EUPEN žemos įtampos kabelių techniniai duomenys | 4.2.2 lentelė, 16 psl. | taip |
+| 4 | 27 | A (2,5 mm², būdas C, tomis pačiomis sąlygomis) | EUPEN žemos įtampos kabelių techniniai duomenys | 4.2.2 lentelė, 16 psl. | taip |
+| 4 | 14 | A (1,5 mm², būdas A – kabelis vamzdyje šiltinamoje sienoje) | Eland Cables, BS 7671 4D2A lentelės atgaminimas | BS 7671 4D2A lentelė, A būdas | taip |
+| 4 | 18,5 | A (2,5 mm², būdas A) | Eland Cables, BS 7671 4D2A lentelės atgaminimas | BS 7671 4D2A lentelė, A būdas | taip |
 | 5 | 1,5 | mm² (mažiausias varinis skerspjūvis buto grupinei linijai) | Specialiųjų patalpų ir technologinių procesų elektros įrenginių įrengimo taisyklės | 25 p. | taip |
 | 5 | 1,5 | mm² (stacionarios instaliacijos jėgos ir apšvietimo grandinės, varis) | Elektros linijų ir instaliacijos įrengimo taisyklės | 5 p. ir 1 priedo 1 lentelė | taip |
 | 5 | 16 | A (virš šios srovės prietaisui – atskira linija iš skydelio) | Elektros linijų ir instaliacijos įrengimo taisyklės | 53 p. | taip |
-| 6 | 12,1 | Ω/km (1,5 mm² vienvielė varinė gysla, 20 °C) | IEC 60228 | - | ne |
-| 6 | 7,41 | Ω/km (2,5 mm² vienvielė varinė gysla, 20 °C) | IEC 60228 | - | ne |
-| 6 | 3 | % (rekomenduojama riba apšvietimui) | Elektrikų puslapis apie įtampos kritimo rekomendacijas pagal LST HD 60364-5-52 | LST HD 60364-5-52 G priedas pagal antrinį šaltinį | ne |
-| 6 | 5 | % (rekomenduojama riba kitiems imtuvams) | Elektrikų puslapis apie įtampos kritimo rekomendacijas pagal LST HD 60364-5-52 | LST HD 60364-5-52 G priedas pagal antrinį šaltinį | ne |
+| 6 | 12,1 | Ω/km (1,5 mm² vienvielė varinė gysla, didžiausia varža 20 °C) | Helukabel techninis priedas: laidininkų varža pagal IEC 60228 | laidininkų varžos lentelė, 1 ir 2 klasė | taip |
+| 6 | 7,41 | Ω/km (2,5 mm² vienvielė varinė gysla, didžiausia varža 20 °C) | Helukabel techninis priedas: laidininkų varža pagal IEC 60228 | laidininkų varžos lentelė, 1 ir 2 klasė | taip |
+| 6 | 3 | % (rekomenduojama riba apšvietimui, maitinant iš viešojo tinklo) | Schneider Electric „Electrical Installation Guide“: didžiausias įtampos kritimas | IEC 60364-5-52 G.52.1 lentelė | taip |
+| 6 | 5 | % (rekomenduojama riba kitiems imtuvams) | Schneider Electric „Electrical Installation Guide“: didžiausias įtampos kritimas | IEC 60364-5-52 G.52.1 lentelė | taip |
 | 7 | 3-5 | kartai In (B charakteristikos momentinis atjungimas) | ETI automatinių jungiklių ir skirtuminės srovės įtaisų katalogas | atjungimo charakteristikų lentelė | taip |
 | 7 | 5-10 | kartų In (C charakteristikos momentinis atjungimas) | ETI automatinių jungiklių ir skirtuminės srovės įtaisų katalogas | atjungimo charakteristikų lentelė | taip |
 | 8 | 1,13 | karto In (neatjungia bent 1 valandą) | ETI automatinių jungiklių ir skirtuminės srovės įtaisų katalogas | atjungimo charakteristikų lentelė | taip |
@@ -249,11 +255,12 @@ Lentelės sudarytos iš `data/pamokos/*.json`.
 - Apšvietimo elektros įrenginių įrengimo taisyklės (energetikos ministro 2011-02-03 įsak. Nr. 1-28); skaityta temidy.lt kopija: <https://www.temidy.lt/teises-aktas/303406>
 - Aquasanita maišytuvo Eko 2561 montavimo instrukcija: <https://www.aquasanita.com/uploads/Products/product_137/Montavimas_(LT)_Eko2561_NEW.pdf>
 - ETI automatinių jungiklių ir skirtuminės srovės įtaisų katalogas (gamintojas, nurodo EN 60898): <https://www.etibaltus.lt/images/userfiles/lt-LT/documents/Catalog/asti.pdf>
-- Elektrikų puslapis apie įtampos kritimo rekomendacijas pagal LST HD 60364-5-52 (antrinis šaltinis): <https://uir.lt/elektros-instaliacija-kabeliai-skerspjuviai-apsauga/>
+- EUPEN žemos įtampos kabelių techniniai duomenys (gamintojas, 2022), 4.2.2 lentelė pagal IEC 60364-5-52: <https://www.eupen.com/cable/wp-content/uploads/sites/2/EUPEN_Technical_Data_for_Low_Voltage_Power_and_Control_cable_06-1kV_Ed_05_2022.pdf>
+- Eland Cables, BS 7671 4D2A lentelės atgaminimas (kabelių tiekėjas): <https://elandcables.com/media/ek1mri4h/table-4d2a-and-4d2b.pdf>
 - Elektros linijų ir instaliacijos įrengimo taisyklės (Nr. 1-309), 1 priedo 1 lentelė: <https://e-seimas.lrs.lt/rs/legalact/TAD/TAIS.416425/>
 - Elektros linijų ir instaliacijos įrengimo taisyklės (energetikos ministro 2011-12-20 įsak. Nr. 1-309); skaityta suvestinės nuo 2022-05-13 kopija: <https://suvirinimopasaulis.lt/wp-content/uploads/2022/05/ELEKTROS-LINIJU-IR-INSTALIACIJOS-IRENGIMO-TAISYKLES.pdf>
+- Elektros įrenginių bandymų normų ir apimties aprašas (energetikos ministro 2016-10-26 įsak. Nr. 1-281), 36 lentelė; skaityta e-tar.lt paieškos ištrauka: <https://www.e-tar.lt/rs/legalact/3cb22da0a1c811e69ad4c8713b612d0f/>
 - Elektros įrenginių įrengimo bendrosios taisyklės (energetikos ministro 2012-02-03 įsak. Nr. 1-22); skaityta temidy.lt kopija, redakcija nuo 2025-12-24: <https://www.temidy.lt/teises-aktas/315996>
-- Elektros įrenginių įrengimo bendrosios taisyklės, leistinųjų srovių lentelė (e-seimas TAIS.418124 paieškos ištrauka): <https://e-seimas.lrs.lt/rs/legalact/TAD/TAIS.418124/>
 - Geberit 111.300.00.5 duomenų lapas (tiekėjo kopija): <https://www.dahlgera.lt/wp-content/uploads/geberit-wc-modulis-111300005-duomenu-l.-1.pdf>
 - Geberit Duofix montavimo instrukcijos brėžiniai (gamintojas, pardavėjo saugoma kopija): <https://media-prod-eu-1.mirakl.net/SOURCE/ab52b9a1fffd4cfbb119f424544cf509>
 - Geberit Duofix montavimo vadovo (anglų k.) kopija su bakelio duomenimis: <https://tooaleta.co.uk/fileuploader/download/download/?d=0&file=custom%2Fupload%2FGeberit_Duofix_Technical_information-1456581960.pdf>
@@ -261,6 +268,7 @@ Lentelės sudarytos iš `data/pamokos/*.json`.
 - Geberit katalogas: Duofix elementas pakabinamam WC, 112 cm, su Sigma 12 cm bakeliu (gamintojas): <https://catalog.geberit.lt/lt-LT/product/PRO_3933392>
 - HN 136:2023 „Karšto vandens visuomenės sveikatos saugos reikalavimai“: <https://e-seimas.lrs.lt/rs/legalact/TAD/8be6a0520fa211ee9ac6bb8cb9c06455/format/OO3_ODT/>
 - Hansgrohe praustuvo maišytuvo montavimo instrukcija (Mediano S): <https://assets.hansgrohe.com/mam/celum/celum_assets/16__hrgh0422_pdf.pdf>
+- Helukabel techninis priedas: laidininkų varža pagal IEC 60228 (gamintojas): <https://www.helu.com/helu/publikationen/allgemeine-dokumente/document-technical-appendix-en.pdf>
 - IEC 60364-6 izoliacijos varžos ribos (antrinis šaltinis, pats standartas neskaitytas): <https://nen.sulerr.com/en/guides/nen-3140/isolatieweerstandsmeting>
 - KAN-therm projektuotojo ir montuotojo vadovas (gamintojas): <https://lt.kan-therm.com/resfile/open/1968/kan-therm-guidebook-designer&contractor-LT-2025-V2.pdf>
 - KAN-therm puslapis „Jungimo technika“ (gamintojas): <https://lt.kan-therm.com/about/technika_laczenia.html>
@@ -269,6 +277,8 @@ Lentelės sudarytos iš `data/pamokos/*.json`.
 - STR 2.07.01:2003 (e-seimas spausdinimo versijos paieškos ištraukos): <https://e-seimas.lrs.lt/portal/legalActPrint/lt?jfwid=32wf948v&documentId=TAIS.216857&category=TAD>
 - STR 2.07.01:2003 „Vandentiekis ir nuotekų šalintuvas“ (aplinkos ministro 2003-07-21 įsak. Nr. 390), suvestinė redakcija: <https://e-seimas.lrs.lt/rs/actualedition/TAIS.216857/RRhjoAPTEP/>
 - Saugos eksploatuojant elektros įrenginius taisyklės (energetikos ministro 2010-03-30 įsak. Nr. 1-100); skaityta suvestinės nuo 2021-07-20 kopija: <https://suvirinimopasaulis.lt/wp-content/uploads/2022/04/SAUGOS-EKSPLOATUOJANT-ELEKTROS-IRENGINIUS-TAISYKLES2021-07-20.pdf>
+- Schneider Electric „Electrical Installation Guide“: apsaugos ir kabelio derinimas: <https://www.electrical-installation.org/enwiki/Practical_values_for_a_protective_scheme>
+- Schneider Electric „Electrical Installation Guide“: didžiausias įtampos kritimas (IEC 60364-5-52 G.52.1 lentelė): <https://www.electrical-installation.org/enwiki/Maximum_voltage_drop_limit>
 - Specialiųjų patalpų ir technologinių procesų elektros įrenginių įrengimo taisyklės (energetikos ministro 2013-03-05 įsak. Nr. 1-52); skaityta temidy.lt kopija: <https://www.temidy.lt/teises-aktas/331801>
 - Straipsnis apie alsuoklius su nuorodomis į STR 2.07.01 punktus (antrinis šaltinis): <https://rasksantechnika.lt/patarimai/kanalizacijos-alsuoklis/>
 - Uponor PEX vamzdynų sistemos techninė informacija (gamintojas): <https://www.uponor.com/getmedia/6616ccf4-03aa-4d20-a9df-242d635ed5c7/uponor-pex-vamzdynu-sistemos-technine-informa?sitename=Lithuania&disposition=attachment>

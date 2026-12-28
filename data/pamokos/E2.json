@@ -82,7 +82,7 @@
     },
     {
       "nr": 3,
-      "veiksmas": "Patikrink vietą: lizdas instaliacijos zonoje, toliau nuo dujų vamzdžių, ne vonios ar dušo 0, 1 ar 2 zonoje.",
+      "veiksmas": "Patikrink vietą: lizdas toliau nuo dujų vamzdžių ir ne vonios ar dušo 0, 1 ar 2 zonoje. 0 zona – vonios ar dušo padėklo vidus; 1 zona – erdvė virš jo iki 2,25 m nuo grindų; 2 zona – dar 0,6 m į šonus nuo 1 zonos, taip pat iki 2,25 m.",
       "kodel": "Šalia dujų kibirkštis pavojinga, o prie vandens smūgis gali būti mirtinas.",
       "kaip_patikrinti": "Ruletė: atstumai nuo grindų, kampo, dujų vamzdžio, vonios ar dušo krašto.",
       "skaiciai": [
@@ -99,6 +99,38 @@
           "vienetas": "vonios ir dušo zonos, kuriose lizdai draudžiami",
           "saltinis": "Specialiųjų patalpų ir technologinių procesų elektros įrenginių įrengimo taisyklės (energetikos ministro 2013-03-05 įsak. Nr. 1-52); skaityta temidy.lt kopija",
           "punktas": "128 p.",
+          "data": "2026-12-28",
+          "patikrinta": "taip"
+        },
+        {
+          "reiksme": "0,6",
+          "vienetas": "m (2 zonos plotis nuo 1 zonos ribos)",
+          "saltinis": "Specialiųjų patalpų ir technologinių procesų elektros įrenginių įrengimo taisyklės (energetikos ministro 2013-03-05 įsak. Nr. 1-52); skaityta temidy.lt kopija",
+          "punktas": "122 p.",
+          "data": "2026-12-28",
+          "patikrinta": "taip"
+        },
+        {
+          "reiksme": "2,25",
+          "vienetas": "m (1 ir 2 zonų viršutinė riba nuo grindų)",
+          "saltinis": "Specialiųjų patalpų ir technologinių procesų elektros įrenginių įrengimo taisyklės (energetikos ministro 2013-03-05 įsak. Nr. 1-52); skaityta temidy.lt kopija",
+          "punktas": "122 p.",
+          "data": "2026-12-28",
+          "patikrinta": "taip"
+        },
+        {
+          "reiksme": "30",
+          "vienetas": "mA (3 zonoje, dar 2,4 m už 2 zonos, lizdas leidžiamas su tokia nuotėkio apsauga)",
+          "saltinis": "Specialiųjų patalpų ir technologinių procesų elektros įrenginių įrengimo taisyklės (energetikos ministro 2013-03-05 įsak. Nr. 1-52); skaityta temidy.lt kopija",
+          "punktas": "124.4 p.",
+          "data": "2026-12-28",
+          "patikrinta": "taip"
+        },
+        {
+          "reiksme": "nuo dušo purkštuko centro",
+          "vienetas": "matavimo pradžia, kai dušas be padėklo (atstumai – taisyklių 5 priedo paveiksle, kurio neskaitėme)",
+          "saltinis": "Specialiųjų patalpų ir technologinių procesų elektros įrenginių įrengimo taisyklės (energetikos ministro 2013-03-05 įsak. Nr. 1-52); skaityta temidy.lt kopija",
+          "punktas": "131 p.",
           "data": "2026-12-28",
           "patikrinta": "taip"
         },
@@ -294,8 +326,16 @@
       "kaip_patikrinti": "Yra elektriko matavimų rezultatai.",
       "skaiciai": [
         {
+          "reiksme": "0,5",
+          "vienetas": "MΩ (mažiausia izoliacijos varža instaliacijai Lietuvoje, matuojant 1000 V)",
+          "saltinis": "Elektros įrenginių bandymų normų ir apimties aprašas (energetikos ministro 2016-10-26 įsak. Nr. 1-281), 36 lentelė; skaityta e-tar.lt paieškos ištrauka",
+          "punktas": "36 lentelė",
+          "data": "2026-12-28",
+          "patikrinta": "taip"
+        },
+        {
           "reiksme": "1",
-          "vienetas": "MΩ (mažiausia izoliacijos varža)",
+          "vienetas": "MΩ (tarptautinis standartas IEC 60364-6, matuojant 500 V; Lietuvoje elektrikas vadovaujasi aprašu)",
           "saltinis": "IEC 60364-6 izoliacijos varžos ribos (antrinis šaltinis, pats standartas neskaitytas)",
           "punktas": "61.1 lentelė (pagal antrinį šaltinį)",
           "data": "2026-12-28",
@@ -474,6 +514,11 @@
     {
       "pavadinimas": "Elektros įrenginių įrengimo bendrosios taisyklės (energetikos ministro 2012-02-03 įsak. Nr. 1-22); skaityta temidy.lt kopija, redakcija nuo 2025-12-24",
       "url": "https://www.temidy.lt/teises-aktas/315996",
+      "data": "2026-12-28"
+    },
+    {
+      "pavadinimas": "Elektros įrenginių bandymų normų ir apimties aprašas (energetikos ministro 2016-10-26 įsak. Nr. 1-281), 36 lentelė; skaityta e-tar.lt paieškos ištrauka",
+      "url": "https://www.e-tar.lt/rs/legalact/3cb22da0a1c811e69ad4c8713b612d0f/",
       "data": "2026-12-28"
     },
     {

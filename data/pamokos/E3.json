@@ -67,10 +67,10 @@
         {
           "reiksme": "Ib ≤ In ≤ Iz",
           "vienetas": "A (apkrova, automatas, kabelio leistina srovė)",
-          "saltinis": "IEC 60364-4-43 (standartas neskaitytas)",
-          "punktas": "-",
+          "saltinis": "Schneider Electric „Electrical Installation Guide“: apsaugos ir kabelio derinimas",
+          "punktas": "G skyrius, apsaugos parinkimo sąlyga",
           "data": "2026-12-28",
-          "patikrinta": "ne"
+          "patikrinta": "taip"
         }
       ]
     },
@@ -82,35 +82,35 @@
       "skaiciai": [
         {
           "reiksme": "19,5",
-          "vienetas": "A (1,5 mm², būdas C, dvi apkrautos gyslos)",
-          "saltinis": "Elektros įrenginių įrengimo bendrosios taisyklės, leistinųjų srovių lentelė (e-seimas TAIS.418124 paieškos ištrauka)",
-          "punktas": "lentelė, PVC izoliacija; stulpelių antraštės ištraukoje nematytos",
+          "vienetas": "A (1,5 mm², būdas C: kabelis ant sienos, PVC, varis, dvi apkrautos gyslos, 30 °C)",
+          "saltinis": "EUPEN žemos įtampos kabelių techniniai duomenys (gamintojas, 2022), 4.2.2 lentelė pagal IEC 60364-5-52",
+          "punktas": "4.2.2 lentelė, 16 psl.",
           "data": "2026-12-28",
-          "patikrinta": "ne"
+          "patikrinta": "taip"
         },
         {
           "reiksme": "27",
-          "vienetas": "A (2,5 mm², būdas C, dvi apkrautos gyslos)",
-          "saltinis": "Elektros įrenginių įrengimo bendrosios taisyklės, leistinųjų srovių lentelė (e-seimas TAIS.418124 paieškos ištrauka)",
-          "punktas": "lentelė, PVC izoliacija; stulpelių antraštės ištraukoje nematytos",
+          "vienetas": "A (2,5 mm², būdas C, tomis pačiomis sąlygomis)",
+          "saltinis": "EUPEN žemos įtampos kabelių techniniai duomenys (gamintojas, 2022), 4.2.2 lentelė pagal IEC 60364-5-52",
+          "punktas": "4.2.2 lentelė, 16 psl.",
           "data": "2026-12-28",
-          "patikrinta": "ne"
+          "patikrinta": "taip"
         },
         {
           "reiksme": "14",
-          "vienetas": "A (1,5 mm², būdas A2 – kabelis vamzdyje šiltinamoje sienoje)",
-          "saltinis": "Elektros įrenginių įrengimo bendrosios taisyklės, leistinųjų srovių lentelė (e-seimas TAIS.418124 paieškos ištrauka)",
-          "punktas": "lentelė, PVC izoliacija; stulpelių antraštės ištraukoje nematytos",
+          "vienetas": "A (1,5 mm², būdas A – kabelis vamzdyje šiltinamoje sienoje)",
+          "saltinis": "Eland Cables, BS 7671 4D2A lentelės atgaminimas (kabelių tiekėjas)",
+          "punktas": "BS 7671 4D2A lentelė, A būdas",
           "data": "2026-12-28",
-          "patikrinta": "ne"
+          "patikrinta": "taip"
         },
         {
           "reiksme": "18,5",
-          "vienetas": "A (2,5 mm², būdas A2)",
-          "saltinis": "Elektros įrenginių įrengimo bendrosios taisyklės, leistinųjų srovių lentelė (e-seimas TAIS.418124 paieškos ištrauka)",
-          "punktas": "lentelė, PVC izoliacija; stulpelių antraštės ištraukoje nematytos",
+          "vienetas": "A (2,5 mm², būdas A)",
+          "saltinis": "Eland Cables, BS 7671 4D2A lentelės atgaminimas (kabelių tiekėjas)",
+          "punktas": "BS 7671 4D2A lentelė, A būdas",
           "data": "2026-12-28",
-          "patikrinta": "ne"
+          "patikrinta": "taip"
         }
       ]
     },
@@ -154,35 +154,35 @@
       "skaiciai": [
         {
           "reiksme": "12,1",
-          "vienetas": "Ω/km (1,5 mm² vienvielė varinė gysla, 20 °C)",
-          "saltinis": "IEC 60228 (standartas neskaitytas)",
-          "punktas": "-",
+          "vienetas": "Ω/km (1,5 mm² vienvielė varinė gysla, didžiausia varža 20 °C)",
+          "saltinis": "Helukabel techninis priedas: laidininkų varža pagal IEC 60228 (gamintojas)",
+          "punktas": "laidininkų varžos lentelė, 1 ir 2 klasė",
           "data": "2026-12-28",
-          "patikrinta": "ne"
+          "patikrinta": "taip"
         },
         {
           "reiksme": "7,41",
-          "vienetas": "Ω/km (2,5 mm² vienvielė varinė gysla, 20 °C)",
-          "saltinis": "IEC 60228 (standartas neskaitytas)",
-          "punktas": "-",
+          "vienetas": "Ω/km (2,5 mm² vienvielė varinė gysla, didžiausia varža 20 °C)",
+          "saltinis": "Helukabel techninis priedas: laidininkų varža pagal IEC 60228 (gamintojas)",
+          "punktas": "laidininkų varžos lentelė, 1 ir 2 klasė",
           "data": "2026-12-28",
-          "patikrinta": "ne"
+          "patikrinta": "taip"
         },
         {
           "reiksme": "3",
-          "vienetas": "% (rekomenduojama riba apšvietimui)",
-          "saltinis": "Elektrikų puslapis apie įtampos kritimo rekomendacijas pagal LST HD 60364-5-52 (antrinis šaltinis)",
-          "punktas": "LST HD 60364-5-52 G priedas pagal antrinį šaltinį",
+          "vienetas": "% (rekomenduojama riba apšvietimui, maitinant iš viešojo tinklo)",
+          "saltinis": "Schneider Electric „Electrical Installation Guide“: didžiausias įtampos kritimas (IEC 60364-5-52 G.52.1 lentelė)",
+          "punktas": "IEC 60364-5-52 G.52.1 lentelė",
           "data": "2026-12-28",
-          "patikrinta": "ne"
+          "patikrinta": "taip"
         },
         {
           "reiksme": "5",
           "vienetas": "% (rekomenduojama riba kitiems imtuvams)",
-          "saltinis": "Elektrikų puslapis apie įtampos kritimo rekomendacijas pagal LST HD 60364-5-52 (antrinis šaltinis)",
-          "punktas": "LST HD 60364-5-52 G priedas pagal antrinį šaltinį",
+          "saltinis": "Schneider Electric „Electrical Installation Guide“: didžiausias įtampos kritimas (IEC 60364-5-52 G.52.1 lentelė)",
+          "punktas": "IEC 60364-5-52 G.52.1 lentelė",
           "data": "2026-12-28",
-          "patikrinta": "ne"
+          "patikrinta": "taip"
         }
       ]
     },
@@ -368,18 +368,33 @@
       "data": "2026-12-28"
     },
     {
-      "pavadinimas": "Elektros įrenginių įrengimo bendrosios taisyklės, leistinųjų srovių lentelė (e-seimas TAIS.418124 paieškos ištrauka)",
-      "url": "https://e-seimas.lrs.lt/rs/legalact/TAD/TAIS.418124/",
+      "pavadinimas": "EUPEN žemos įtampos kabelių techniniai duomenys (gamintojas, 2022), 4.2.2 lentelė pagal IEC 60364-5-52",
+      "url": "https://www.eupen.com/cable/wp-content/uploads/sites/2/EUPEN_Technical_Data_for_Low_Voltage_Power_and_Control_cable_06-1kV_Ed_05_2022.pdf",
+      "data": "2026-12-28"
+    },
+    {
+      "pavadinimas": "Eland Cables, BS 7671 4D2A lentelės atgaminimas (kabelių tiekėjas)",
+      "url": "https://elandcables.com/media/ek1mri4h/table-4d2a-and-4d2b.pdf",
+      "data": "2026-12-28"
+    },
+    {
+      "pavadinimas": "Helukabel techninis priedas: laidininkų varža pagal IEC 60228 (gamintojas)",
+      "url": "https://www.helu.com/helu/publikationen/allgemeine-dokumente/document-technical-appendix-en.pdf",
+      "data": "2026-12-28"
+    },
+    {
+      "pavadinimas": "Schneider Electric „Electrical Installation Guide“: didžiausias įtampos kritimas (IEC 60364-5-52 G.52.1 lentelė)",
+      "url": "https://www.electrical-installation.org/enwiki/Maximum_voltage_drop_limit",
+      "data": "2026-12-28"
+    },
+    {
+      "pavadinimas": "Schneider Electric „Electrical Installation Guide“: apsaugos ir kabelio derinimas",
+      "url": "https://www.electrical-installation.org/enwiki/Practical_values_for_a_protective_scheme",
       "data": "2026-12-28"
     },
     {
       "pavadinimas": "ETI automatinių jungiklių ir skirtuminės srovės įtaisų katalogas (gamintojas, nurodo EN 60898)",
       "url": "https://www.etibaltus.lt/images/userfiles/lt-LT/documents/Catalog/asti.pdf",
-      "data": "2026-12-28"
-    },
-    {
-      "pavadinimas": "Elektrikų puslapis apie įtampos kritimo rekomendacijas pagal LST HD 60364-5-52 (antrinis šaltinis)",
-      "url": "https://uir.lt/elektros-instaliacija-kabeliai-skerspjuviai-apsauga/",
       "data": "2026-12-28"
     }
   ]
