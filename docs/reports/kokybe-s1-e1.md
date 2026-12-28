@@ -1,4 +1,16 @@
-# KOKYBĖ: pamokos S1 ir E1 (kurimas 976235a), 2026-12-28 ~08:50 UTC
+# KOKYBĖ: pakartota po pataisų (kurimas 3cd5cb8), 2026-12-28 ~09:27 UTC
+
+## Verdiktas: **S1 ir E1 galima skelbti** (logikos lygiu). Visi 5 radiniai ištaisyti.
+
+- `node tests/kokybe-radiniai.mjs` – 5/5 (buvo 0/5). `npm test` – 52/52.
+- `node tests/kokybe-atsitiktinis.mjs <S1|E1|S2|E2> 3000 1`: S1, E1, S2 – be pažeidimų; klaidų rūšių pasiekta 23/23, 14/18 (E1; nepasiekta beApsaugos, nematuota, nepatempta, neuzverzta – jas tikrina `klaidos.mjs`), 21/21.
+- E2 (dar nerodoma), smulku: įstačius mechanizmą nepatempus laidų, „su pagalba“ nepasiūlo jo išimti ir patempti – veda pas elektriką, kur įrašoma „nepatempta“. Atitinka „paslėptos klaidos“ taisyklę; spręsti MOKYKLAI.
+- Ankstesni „S2 lūžta / užstringa“ rezultatai buvo mano testo klaida (naudojau `kelias()`, kuris negrįžta į ankstesnį žingsnį); testas pataisytas, programa nekalta.
+- Nepatikrinta šiame paleidime: naršyklė su `3cd5cb8` (tikri mygtukai) – bus po užšaldymo 10:45.
+
+---
+
+# Ankstesnis radinys: pamokos S1 ir E1 (kurimas 976235a), 2026-12-28 ~08:50 UTC
 
 ## Verdiktas: **E1 dar neskelbti** be 1 pataisos (saugos klaida). S1 – 3 vidutiniai radiniai.
 

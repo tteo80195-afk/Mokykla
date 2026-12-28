@@ -49,6 +49,13 @@ const TAISYKLES = {
     keitimas: [], patikra: () => false,
   },
 };
+const TUSCIA = { zingsnis: () => [], pabaiga: () => [], keitimas: [], patikra: () => false }; // S2, E2 – bendros (A)–(D) patikros
+// kaip Eiga.zingsnis(): kaskart imamas pirmas neatliktas žingsnis (kelias() negrįžta atgal, todėl netinka)
+const pagalba = (L, pr, zs) => { let s = structuredClone(pr); const buvo = new Set();
+  for (let i = 0; ; i++) { const z = zs.find((q) => !q.atlikta(s)); if (!z) return;
+    const v = z.kitas(s), r = L.atlikti(s, v), bl = r.ivykiai.find((q) => q.tipas === 'negalima' || q.tipas === 'klaida');
+    if (bl) throw new Error(`Žingsnis ${z.id}: ${JSON.stringify(v)} → ${bl.id || bl.tekstas}`);
+    const raktas = JSON.stringify(r.s); if (buvo.has(raktas) || i > 300) throw new Error('Užstrigta (ratas) žingsnyje ' + z.id); buvo.add(raktas); s = r.s; } };
 let krito = 0;
 for (const kod of kodai) {
   const L = (await import(`../src/pamokos/${kod.toLowerCase()}/logika.js`)).default;
@@ -83,7 +90,7 @@ for (const kod of kodai) {
       const kl = r.ivykiai.filter((q) => q.tipas === 'klaida');
       for (const q of kl) { klaidu.add(q.id); if (!L.klaidos[q.id]) uzrasyk('C', 'neaprašyta klaida ' + q.id, [...ist, v]); }
       try { L.bukle(r.s).forEach((id) => { klaidu.add(id); if (!L.klaidos[id]) uzrasyk('C', 'bukle() neaprašyta ' + id, [...ist, v]); }); } catch (err) { uzrasyk('A', 'bukle() lūžo: ' + err.message, [...ist, v]); break; }
-      const T = TAISYKLES[kod];
+      const T = TAISYKLES[kod] || TUSCIA;
       for (const t of T.zingsnis(s, r.s, v, kl)) uzrasyk('E', t, [...ist, v]);
       if (kl.some((q) => L.klaidos[q.id]?.kritine)) continue; // sąsaja sustabdo – atgal
       if (skiriasi(s, r.s, T.keitimas).length) pakeista = ist.length;
@@ -92,12 +99,12 @@ for (const kod of kodai) {
       const k = rakt(s) + (gd ? gd.id : '');
       if (!matyta.has(k)) {
         matyta.add(k);
-        try { kelias(L, structuredClone(s), zs); } catch (err) { uzrasyk('B', (gd ? `[gedimas ${gd.id}] ` : '') + err.message.replace(/"kiek":[^,}]+/g, ''), [...ist]); if (process.env.DUMP && err.message.includes(process.env.DUMP) && !globalThis.dumped) { globalThis.dumped = 1; let t = structuredClone(s); const log = []; for (let j = 0; j < 40; j++) { const zz = zs.find((q) => !q.atlikta(t)); if (!zz) break; const vv = zz.kitas(t), rr = L.atlikti(t, vv); log.push(`${zz.id}: ${vv.d}→${vv.t}${vv.kiek !== undefined ? '=' + vv.kiek : ''} ${rr.ivykiai.map((q) => q.tipas + ' ' + (q.id || q.tekstas || '')).join('; ').slice(0, 90)}`); t = rr.s; } console.log('BŪSENA', JSON.stringify(s), '\n' + log.join('\n')); } }
+        try { pagalba(L, s, zs); } catch (err) { uzrasyk('B', (gd ? `[gedimas ${gd.id}] ` : '') + err.message.replace(/"kiek":[^,}]+/g, ''), [...ist]); if (process.env.DUMP && err.message.includes(process.env.DUMP) && !globalThis.dumped) { globalThis.dumped = 1; let t = structuredClone(s); const log = []; for (let j = 0; j < 40; j++) { const zz = zs.find((q) => !q.atlikta(t)); if (!zz) break; const vv = zz.kitas(t), rr = L.atlikti(t, vv); log.push(`${zz.id}: ${vv.d}→${vv.t}${vv.kiek !== undefined ? '=' + vv.kiek : ''} ${rr.ivykiai.map((q) => q.tipas + ' ' + (q.id || q.tekstas || '')).join('; ').slice(0, 90)}`); t = rr.s; } console.log('BŪSENA', JSON.stringify(s), '\n' + log.join('\n')); } }
       }
       if (!zs.some((q) => !q.atlikta(s))) {
         const liko = L.bukle(s).filter((id) => !L.ispejimai?.includes(id));
         if (!liko.length) {
-          if (!gd) for (const t of TAISYKLES[kod].pabaiga(s)) uzrasyk('E', t, [...ist]);
+          if (!gd) for (const t of (TAISYKLES[kod] || TUSCIA).pabaiga(s)) uzrasyk('E', t, [...ist]);
           if (kod === 'S1' && !gd && pakeista > patikrinta) uzrasyk('E', 'po paskutinio 15 min patikrinimo sandūros keistos, bet pamoka laikoma baigta', [...ist]);
           break;
         }
