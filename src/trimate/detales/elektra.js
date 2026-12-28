@@ -116,10 +116,10 @@ export function uzraktas() {
 export function lizdas() {
   const g = new THREE.Group(); const p = M.plastikas;
   g.add(tinkl(plokste(82, 82, 9, 7, [{ x: 0, y: 0, r: 27.5 }], 2), p));
-  g.add(tinkl(sukinys([[0.01, -8], [19.7, -8], [19.7, 7], [27.5, 8.4], [27.5, 0]], 72), p, { rx: T2 }));
-  for (const x of [-9.5, 9.5]) g.add(tinkl(cil(2.7, 0.6, 24), M.juoda, { x, z: -7.6, rx: T2, seselis: false }));
-  for (const s of [-1, 1]) g.add(tinkl(deze(5, 2.2, 13, 0.6), M.plienas, { y: s * 19, z: -1.5 }));
-  g.add(varztas(2.6, 0, 0, -8));
+  g.add(tinkl(sukinys([[0.01, -12], [19.7, -12], [19.7, 7], [27.5, 8.4], [27.5, 0], [22, -14], [0.01, -14]], 72), p, { rx: T2 }));
+  for (const x of [-9.5, 9.5]) g.add(tinkl(cil(2.7, 0.6, 24), M.juoda, { x, z: -11.7, rx: T2, seselis: false }));
+  for (const s of [-1, 1]) g.add(tinkl(deze(5, 2.2, 13, 0.6), M.plienas, { y: s * 18.6, z: -2 }));
+  g.add(varztas(2.6, 0, 0, -12));
   return g;
 }
 // Jungiklio mechanizmas: metalinis rėmas, plastikinis korpusas, gale gnybtai L ir 1 (↗)

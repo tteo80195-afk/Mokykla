@@ -90,7 +90,7 @@ export function sukurtiMedziagas() {
     plienas: std({ color: '#b6babd', metalness: 1, roughness: 0.34 }),
     zalvaris: std({ color: '#d1a955', metalness: 1, roughness: 0.27 }),
     varis: std({ color: '#d5804f', metalness: 1, roughness: 0.25 }),
-    keramika: fiz({ color: '#eeedea', roughness: 0.16, clearcoat: 1, clearcoatRoughness: 0.04, side: THREE.DoubleSide }),
+    keramika: std({ color: '#eeedea', roughness: 0.1 }),
     plastikas: fiz({ color: '#f3f3f0', roughness: 0.34, clearcoat: 0.25, clearcoatRoughness: 0.3 }),
     plastikasPilkas: std({ color: '#9aa0a3', roughness: 0.5 }),
     ppPilkas: std({ color: '#8d9194', roughness: 0.55 }),

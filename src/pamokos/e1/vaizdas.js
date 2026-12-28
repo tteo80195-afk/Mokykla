@@ -19,7 +19,7 @@ export function kurti(sc) {
   // siena su angomis
   const sienaM = dazai('#aebab3', 0.006, 0.006); sienaM.side = THREE.FrontSide;
   const sh = new THREE.Shape(); sh.moveTo(-1700, 0); sh.lineTo(1500, 0); sh.lineTo(1500, LUB); sh.lineTo(-1700, LUB); sh.closePath();
-  const skyle = (x, y, r) => { const q = new THREE.Path(); q.absarc(x, y, r, 0, Math.PI * 2, true); sh.holes.push(q); }; skyle(DEZ.x, DEZ.y, 50); skyle(JUN.x, JUN.y, 34);
+  const skyle = (x, y, r) => { const q = new THREE.Path(); q.absarc(x, y, r, 0, Math.PI * 2, true); sh.holes.push(q); }; skyle(DEZ.x, DEZ.y, 50); skyle(JUN.x, JUN.y, 34); skyle(LIZ.x, LIZ.y, 26);
   const st = (x1, y1, x2, y2) => { const q = new THREE.Path(); q.moveTo(x1, y1); q.lineTo(x1, y2); q.lineTo(x2, y2); q.lineTo(x2, y1); q.closePath(); sh.holes.push(q); }; st(SKY.x - 104, SKY.y - 40, SKY.x + 104, SKY.y + 64); st(262, 1, 1092, 2052);
   const siena = new THREE.Mesh(new THREE.ShapeGeometry(sh, 48), sienaM); siena.receiveShadow = true; g.add(siena);
   const lubM = dazai('#e6e5e0', 8, 8); g.add(tinkl(new THREE.PlaneGeometry(3200, 2600), lubM, { x: -100, y: LUB, z: 1300, rx: Math.PI / 2, seselis: false }));
