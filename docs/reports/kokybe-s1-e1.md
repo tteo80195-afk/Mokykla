@@ -1,4 +1,30 @@
-# KOKYBĖ: S1, E1, S2, E2, S3, E3 (kurimas d19765d), 2026-12-28 ~16:00 UTC
+# KOKYBĖ: galutinė pakartota patikra po pataisų (951d52b, su kurimas iki „E1, E2, E5: skydelis arčiau“), 2026-12-28 ~16:05 UTC
+
+## Verdiktas: **S1, E1, S2, E2, S3, E3 galima rodyti**
+
+| Pamoka | Rodyti? | Liko |
+|---|---|---|
+| S1 | galima | 2 reti užuominos atvejai (žemiau) |
+| E1 | galima | R3, R4 ištaisyti |
+| S2 | galima | R5, R6 ištaisyti |
+| E2 | galima | R3, R7, R8 ištaisyti |
+| S3 | galima | R9 (burbuliukas), R10 (pravala) ištaisyti |
+| E3 | galima | R11 (tekstas) ištaisytas |
+
+Žemiau esanti ankstesnė sekcija (su „ne“) galioja senesniam kodui; ji palikta dėl atkartojimo žingsnių.
+
+Liko smulkmenos (tik S1, rasta atsitiktiniu testu, naršyklėje nebandyta):
+- „Gedimas“ lėtai bėga: nuėmus sifoną ir vietoj jo prijungus tiesų vamzdį, užuomina siūlo sifono dugną, kurio nėra (2 kartai per 5000 epizodų, sėkla 1).
+- Nuėmus žarnelę su atsuktu maišytuvu pagalba siūlo svirtį, kurios sąsaja nerodo (3–5 kartai per 5000, keliai > 20 veiksmų).
+- Atkartoti: `node tests/kokybe-atsitiktinis.mjs S1 5000 1` (ir sėkla 7).
+
+Patikrinta: `npm test` 95/95; `kokybe-radiniai.mjs` 15/15; atsitiktinis perrinkimas su savomis saugos taisyklėmis, 5000 epizodų, sėklos 1 ir 7 – E1, S2, E2, S3, E3 be pažeidimų; naršyklėje visos šešios, 1440 ir 390 px: abi dalys, `klaidos.mjs` (23, 18, 23, 22, 27, 10), `gedimai.mjs` – blogų 0, konsolė švari; `mokykla.html` atitinka šaltinius.
+
+Nepatikrinta: E4, E5, E6, S4, P1, L1 naršyklėje; nauji „Baigta, kai“ tekstai ir pataisyti vaizdai akimis (kadrus žiūrėjau tik eaa3bf9); paskelbtas artefaktas; tikras telefonas; FPS; šaltinių ir normų atitiktis.
+
+---
+
+# KOKYBĖ: S1, E1, S2, E2, S3, E3 (kurimas d19765d), 2026-12-28 ~14:50 UTC
 
 ## Verdiktas
 
