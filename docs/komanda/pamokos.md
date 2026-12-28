@@ -1,8 +1,11 @@
-# VIDUS (e1228) pamokose – būsena (2026-12-28 15:05 UTC)
+# VIDUS (e1228) pamokose – būsena (2026-12-28 15:35 UTC)
 
 Šaka `darbas/pamokos` (iš `kurimas`; į `kurimas` nesulieju).
 
-S3 „Nuotekos“ – MOKYKLA jau suliejo; vaizdo pastabos pataisytos (45° trišakis, plokštė nebekerta kibiro).
+S3 „Nuotekos“ – taisyti naujoko ir Kokybės radiniai: M48 (burbuliukas), M49, M50, M51, M54, M55, M56, M58, M59,
+pakartotinis vamzdis, WC žinutė, `kodelNe`. `npm test` 88/88, `kokybe-radiniai` 15/15; naršyklėje su pagalba 24/24 (1440 ir 390),
+pats išlaikyta, klaidos 27/27, gedimai blogų 0. M57 (ištaisytos klaidos sąraše be žymos) – bendra sąsaja `src/sasaja/app.js`.
+S5 „Dušas“ – rašoma; S6 – po jos.
 
 S4 „WC su potinkiniu rėmu“ – `src/pamokos/s4/` (nauja, 29 žingsniai, 23 klaidos, 5 gedimai).
 - `npm test` 74/74 (S4 – 11); su pagalba 49 veiksmai (1440 ir 390 px); pats 100/100; gedimas 100/100; pasitikrinimas išlaikytas.
@@ -13,4 +16,4 @@ S4 „WC su potinkiniu rėmu“ – `src/pamokos/s4/` (nauja, 29 žingsniai, 23 
 
 Nepatikrinta: naujokas, kadrų dažnis tikrame telefone, klaviatūra.
 
-→ MOKYKLA: sulieti `darbas/pamokos`; S4 įrašyti į `visos.js` (peržiūrai), po naujoko – į `index.js`. Bendrų failų nekeičiau.
+→ MOKYKLA: sulieti `darbas/pamokos` (S3); M57 – jūsų faile. M51 įspėjimo žingsnį su atskiru taškiniu veiksmu spręstų MOKYTOJAS.

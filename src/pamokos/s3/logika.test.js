@@ -29,3 +29,17 @@ test('atsitiktinai spaudžiant neužstringama: iš bet kur yra kelias iki galo',
   }
 });
 test('baigta būsena: vanduo įjungtas, uždengta su durelėmis', () => { const s = baigtaBusena(L); assert.ok(s.iv && s.apd === 'dureles' && s.vozt === 'stacias'); });
+test('naujoko radiniai M48–M59: burbuliukas, žiedas, apkaba, pravala, vamzdis, žinutės', async () => {
+  const PZ = await import('./piesiniai.js'), cx = (x) => +/ellipse cx="([\d.]+)"/.exec(PZ.gulsciukas(x))[1];
+  assert.ok(cx(3) < 120 && cx(-2) > 120, 'burbuliukas eina į aukštesnį galą');
+  const t = (s, d, taik, kiek) => L.atlikti(s, { d, t: taik, kiek }), neg = (r) => r.ivykiai.find((i) => i.tipas === 'negalima')?.tekstas, inf = (r) => r.ivykiai.filter((i) => i.tipas === 'info').map((i) => i.tekstas).join(' ');
+  assert.match(neg(t(iki('ziedas'), 'tepalas', 'movaA')), /žiedo nėra/);
+  const b = iki('bandyti'); // surinkta, neišbandyta, vanduo užsuktas
+  assert.match(neg(t(b, 'rankos', 'movaA')), /apkaba/); assert.equal(t(t(b, 'rankos', 'a1').s, 'rankos', 'movaA').s.ivest, false);
+  assert.ok(ids(t({ ...b, iv: true }, 'rankos', 'pradzia')).includes('neuzsukta'));
+  assert.ok(ids(t({ ...b, iv: true, prav: null }, 'rankos', 'ciaupas')).includes('atvira'), 'be pravalos vanduo išbėga');
+  const p = iki('trisakis'); assert.match(neg(t(p, 'vamzdis', 'atvadas', 50)), /jau paruoštas/);
+  const u = t(b, 'apdaila', 'siena', 'dureles').ivykiai.find((i) => i.id === 'uzdengta'); assert.match(u.rodmuo, /trūksta: vandens iš maišytuvo/);
+  const l = t({ ...b, iv: true, nuol: 2 }, 'rankos', 'ciaupas'); assert.ok(ids(l).includes('mazasNuol')); assert.doesNotMatch(inf(l), /Vanduo nubėga/);
+  for (const d of L.daiktai) if (!L.galimi(L.pradine(), d.id).length) assert.ok(L.kodelNe(L.pradine(), d.id), `kodelNe: ${d.id}`);
+});
