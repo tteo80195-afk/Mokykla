@@ -42,7 +42,7 @@ Parduotuvių ir elektrikų svetainės teigia, kad pats gali pakeisti lemputę, l
 - Įtampos kritimo ribos (3 % ir 5 %) – antrinis šaltinis apie LST HD 60364-5-52.
 - Kabelio varžos (IEC 60228) ir apsaugos derinimo sąlygos (IEC 60364-4-43) – standartai neskaityti.
 - WC puodo viršaus aukštis, vandens temperatūros riba ir pertvaros apkala – nepatvirtinta (400 kg apkrova ir smeigių atstumas – gamintojo medžiaga).
-- S3 atvado ilgio ir alkūnių ribos imtos iš griežtesnės III sistemos; kurią sistemą turi konkretus namas, nurodo jo projektas.
+- S3 atvado ilgio ir alkūnių ribos imtos iš griežtesnės III sistemos (joje praustuvo užtvara ne mažesnė kaip 75 mm, bendras minimumas – 50 mm); kurią sistemą turi konkretus namas, nurodo jo projektas.
 
 **Pastaba apie 1-309 taikymą:** 2017 m. pakeitimo tekste (2 p.) rašoma, kad taisyklės privalomos ir elektros vartotojams, įrengiantiems naujus ar rekonstruojantiems įrenginius. Tai pareiga laikytis reikalavimų, ne leidimas dirbti be atestato.
 
@@ -63,8 +63,8 @@ Lentelės sudarytos iš `data/pamokos/*.json`.
 | 6 | G 1/2 | col. (maišytuvo prijungimo sriegis šiame gaminyje) | Hansgrohe praustuvo maišytuvo montavimo instrukcija | techniniai duomenys, jungtys | taip |
 | 6 | G 3/8 | col. (dažnas žarnelės galas) | gaminio pakuotė | - | ne |
 | 6 | pagal gamintoją | mm (mažiausias žarnelės lenkimo spindulys) | žarnelės gamintojo instrukcija | - | ne |
-| 8 | 75 | mm (mažiausia praustuvo hidraulinė užtvara, kai nuotakas nevėdinamas, III sistema) | STR 2.07.01:2003 „Vandentiekis ir nuotekų šalintuvas“ | priedo lentelė „III sistemos nevėdinamų nuotakų įrengimo apribojimai“ | taip |
-| 8 | 50 | mm (bendras gamintojo nurodomas mažiausias užtvaros aukštis; nevėdinamame III sistemos atvade STR reikalauja 75 mm) | Viega „Techninis pritaikymas“, II tomas | skyrius apie hidraulinės užtvaros aukštį | taip |
+| 8 | 50 | mm (bendras mažiausias hidraulinės užtvaros aukštis, gamintojo duomenys) | Viega „Techninis pritaikymas“, II tomas | skyrius apie hidraulinės užtvaros aukštį | taip |
+| 8 | 75 | mm (tik III sistemos nevėdinamam atvadui – tada reikia gilesnės užtvaros) | STR 2.07.01:2003 „Vandentiekis ir nuotekų šalintuvas“ | priedo lentelė „III sistemos nevėdinamų nuotakų įrengimo apribojimai“ | taip |
 | 8 | 32 arba 40 | mm (praustuvo nuotako skersmuo) | gaminio pakuotė ir esamas išvadas | - | ne |
 | 9 | 0,1-0,5 | MPa (rekomenduojamas darbinis slėgis šiam maišytuvui) | Hansgrohe praustuvo maišytuvo montavimo instrukcija | techniniai duomenys | taip |
 | 9 | 1 | MPa (didžiausias leistinas darbinis slėgis šiam maišytuvui) | Hansgrohe praustuvo maišytuvo montavimo instrukcija | techniniai duomenys | taip |
@@ -165,6 +165,7 @@ Lentelės sudarytos iš `data/pamokos/*.json`.
 
 | Žingsnis | Reikšmė | Kas tai | Šaltinis | Punktas | Patikrinta |
 |---|---|---|---|---|---|
+| 2 | 75 | mm (mažiausia sifono užtvara, kuriai taikomos šios III sistemos ribos) | STR 2.07.01:2003 „Vandentiekis ir nuotekų šalintuvas“ | priedo lentelė „III sistemos nevėdinamų nuotakų įrengimo apribojimai“ | taip |
 | 2 | 3,0 | m (didžiausias nevėdinamo praustuvo atvado ilgis, III sistema) | STR 2.07.01:2003 „Vandentiekis ir nuotekų šalintuvas“ | priedo lentelė „III sistemos nevėdinamų nuotakų įrengimo apribojimai“ | taip |
 | 2 | 2 | alkūnės (didžiausias skaičius tame pačiame atvade) | STR 2.07.01:2003 „Vandentiekis ir nuotekų šalintuvas“ | priedo lentelė „III sistemos nevėdinamų nuotakų įrengimo apribojimai“ | taip |
 | 3 | 40 | mm DN (praustuvo atvadas) | STR 2.07.01:2003 „Vandentiekis ir nuotekų šalintuvas“ | priedo lentelė „III sistemos nevėdinamų nuotakų įrengimo apribojimai“ | taip |

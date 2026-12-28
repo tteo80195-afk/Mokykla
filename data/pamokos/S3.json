@@ -73,8 +73,16 @@
       "nr": 2,
       "veiksmas": "Nubraižyk trasą nuo prietaiso iki stovo: trumpiausią, su kuo mažiau posūkių.",
       "kodel": "Ilgas atvadas su daug alkūnių siurbia vandenį iš sifono ir kaupia nuosėdas. STR leidžia kelias nuotakyno sistemas su skirtingomis ribomis; čia imtos griežtesnės III sistemos ribos.",
-      "kaip_patikrinti": "Išmatuotas ilgis ir suskaičiuotos alkūnės neviršija ribų.",
+      "kaip_patikrinti": "Išmatuotas ilgis ir suskaičiuotos alkūnės neviršija ribų. Šios ribos galioja tik su ne seklesne kaip 75 mm užtvara; seklesnio sifono atvadą reikia vėdinti arba tikrinti pagal namo projekto sistemą.",
       "skaiciai": [
+        {
+          "reiksme": "75",
+          "vienetas": "mm (mažiausia sifono užtvara, kuriai taikomos šios III sistemos ribos)",
+          "saltinis": "STR 2.07.01:2003 „Vandentiekis ir nuotekų šalintuvas“ (aplinkos ministro 2003-07-21 įsak. Nr. 390), suvestinė redakcija",
+          "punktas": "priedo lentelė „III sistemos nevėdinamų nuotakų įrengimo apribojimai“",
+          "data": "2026-12-28",
+          "patikrinta": "taip"
+        },
         {
           "reiksme": "3,0",
           "vienetas": "m (didžiausias nevėdinamo praustuvo atvado ilgis, III sistema)",
