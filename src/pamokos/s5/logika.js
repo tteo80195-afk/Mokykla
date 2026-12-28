@@ -549,7 +549,7 @@ function rankos(s, v, { info, klaida, ok, rodmuo, ne, naujasNuotakas, naujasGala
     if (grotBlogos(s)) klaida('groteles', { rodmuo: s.grot > 0 ? 'Aplink groteles telkšo vanduo.' : 'Grotelės įdubusios: į jas sukrenta purvas ir pėda.' }), blogai.push(1);
     if (s.trapas && SK.trapai[s.trapas].u < SK.uztvaraMin) klaida('uztvara', { rodmuo: 'Iš trapo sklinda kvapas: užtvara per maža.' }), blogai.push(1);
     if (s.vamzd !== null && nuotakoProc(s.vamzd) * 10 < SK.nuotMin * 10 - 1e-6) klaida('nuotakas', { rodmuo: 'Vanduo nubėga lėtai ir burbuliuoja.' }), blogai.push(1);
-    if (!blogai.length && !s.plauk) { rodmuo('Vanduo', 'nubėga į trapą, balų nėra', 'maisytuvasT'); info('Vanduo teka tik į trapą. Leisk dešimt minučių (tikslinama) ir tada patikrink jungtis.'); }
+    if (!blogai.length && !s.plauk) { rodmuo('Vanduo', 'nubėga į trapą, balų nėra', 'maisytuvasT'); info('Pažiūrėk vaizde „Dušo dugnas“: vanduo teka tik į trapą. Leisk dešimt minučių (tikslinama) ir tada patikrink jungtis.'); }
     return ok();
   }
   if (t === 'laikiklisV') { s.laik = false; s.hole = false; info('Laikiklis nuimtas: skylės sienoje liko.'); return ok(); }

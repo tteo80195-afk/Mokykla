@@ -111,3 +111,7 @@ test('naujoko radiniai 18–21: žymėjimas nestabdo, rodmenys ir užduotys pasa
   const p = L.atlikti(L.atlikti(s, { d: 'rankos', t: 'atvP' }).s, { d: 'nuotakas', t: 'atvP' }); assert.match(p.ivykiai[0].tekstas, /netelpa į ribas/);
   for (const x of L.gedimai.filter((q) => q.id !== 'deme')) assert.match(x.uzduotis, /maišytuvas paleistas/, x.id); // „deme“ baigiasi meistro iškvietimu
 });
+test('telefono radiniai: „dėmė“ nesako, kad gedimas pašalintas; meistro žinutė dera su vandeniu', () => {
+  const [a, b] = L.gedimai.find((x) => x.id === 'deme').pabaiga; assert.doesNotMatch(a + b, /Gedimas pašalintas/); assert.match(b, /dar nepašalintas/);
+  const s = { ...baigtaBusena(L), deme: true }; assert.ok(s.vanduo); assert.match(L.atlikti(s, { d: 'rankos', t: 'meistras' }).ivykiai[0].tekstas, /užsuk buto ventilius/);
+});
