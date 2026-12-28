@@ -64,9 +64,9 @@
   "zingsniai": [
     {
       "nr": 1,
-      "veiksmas": "Užsuk vandenį į prietaisus ir pasiruošk kibirą likučiui iš sifono.",
+      "veiksmas": "Užsuk vandenį visiems prietaisams, iš kurių bėga į šį vamzdį (praustuvas, WC), įspėk namiškius ir kaimynus, kad nenaudotų, ir pasiruošk kibirą likučiui iš sifono.",
       "kodel": "Kol dirbi, niekas neturi leisti vandens į atvirą vamzdį.",
-      "kaip_patikrinti": "Čiaupai nebeduoda vandens, namiškiai įspėti.",
+      "kaip_patikrinti": "Praustuvo čiaupas nebeduoda vandens, WC bakelis neprisipildo, namiškiai įspėti; jei į tą patį stovą bėga kaimynų nuotekos, jie irgi įspėti.",
       "skaiciai": []
     },
     {
@@ -191,9 +191,9 @@
     },
     {
       "nr": 7,
-      "veiksmas": "Įjunk atvadą į stovą pasvirusiu trišakiu (45°) su alkūne, srovės kryptimi.",
+      "veiksmas": "Prijunk atvadą prie stovo pasvirusiu trišakiu (45°) su alkūne, srovės kryptimi. Jei trišakio stove nėra, stovo pats nepjauk: tai daro specialistas, suderinęs su namo valdytoju.",
       "kodel": "Stačias įjungimas gulsčiame vamzdyje sukelia sūkurį ir nuosėdas, o srovė gali grįžti į atšaką.",
-      "kaip_patikrinti": "Trišakio atšaka nukreipta pasrovui.",
+      "kaip_patikrinti": "Trišakio atšaka nukreipta pasrovui; naujai įstatytas trišakis paremtas apkaba ir apie darbą žino namo valdytojas.",
       "skaiciai": [
         {
           "reiksme": "45",
