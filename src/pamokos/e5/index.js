@@ -11,7 +11,7 @@ export default {
   prielaidos: [
     'Tinklo įtampa – 230 V.',
     'Perjungikliai – dviejų gamintojų, todėl bendrasis gnybtas jų skirtingoje vietoje. Tikras vietas parodo mechanizmo schema ir multimetras.',
-    'Etiketėse B – bendrasis, T1 ir T2 – tarpinės.',
+    'Etiketėse B – bendrasis, T1 ir T2 – tarpinės. Dėžutėje pridėtas perjungiklio numeris: T1·2 – antro perjungiklio pirmoji tarpinė.',
     'Šviestuvas – 10 W, laidų ilgiai mokomieji.',
     'Gyslų galai nuvalomi įtraukiant kabelį: tai jau išmokai pamokoje E1.',
   ],

@@ -135,7 +135,7 @@ export function kurti(sc) {
     const pV = (k) => v3(SKY.x + sk.vietos[k].x, SKY.y + sk.vietos[k].y, 26), m = t.match(/^(k|m|et|pat|klav|rem)([AB])$/), J = m && JP[m[2]];
     if (/^[AB][rjp]$/.test(t)) { const p = tsk[t]; return Object.values(s.gn[t[0]]).includes(t[1]) ? ant(p, 0.45) : p[p.length - 1].clone(); }
     if (/^g[AB]\d$/.test(t)) return gnT(t[1], t[2]).add(v3(0, 0, 4));
-    if (m) return { k: () => v3(J.x, J.y + 16, 4), m: () => (s.idetas[m[2]] ? v3(J.x, J.y, 14) : v3(J.x, J.y - 122, 74)), et: () => v3(J.x + 2, J.y + 34, 60), pat: () => v3(J.x, J.y - 34, 84), klav: () => v3(J.x, J.y + 6, 16), rem: () => v3(J.x + 38, J.y - 38, 12) }[m[1]]();
+    if (m) return { k: () => v3(J.x, J.y + 16, 4), m: () => (s.idetas[m[2]] ? v3(J.x, J.y, 14) : v3(J.x, J.y - 122, 74)), et: () => v3(J.x + 2, J.y + 34, 60), pat: () => v3(J.x, J.y - 34, 84), klav: () => (s.automatas && s.rele ? v3(J.x - 30, J.y + 30, 16) : v3(J.x, J.y + 6, 16)), rem: () => v3(J.x + 38, J.y - 38, 12) }[m[1]]();
     switch (t) {
       case 'autA': return pV('A'); case 'autB': return pV('B'); case 'rele': return pV('rele').add(v3(-7, 0, 0)); case 'uzr': return pV('A').add(v3(0, -48, 20)); case 'lizdas': return LIZ.clone().add(v3(0, 0, 8)); case 'elektr': return EL.clone().add(v3(0, 0, 4));
       case 'planas': return PL.clone().add(v3(0, 0, 6)); case 'dezute': return DEZ.clone().add(v3(0, 0, 6)); case 'patD': return DEZ.clone().add(v3(0, 0, 36)); default: return null;
