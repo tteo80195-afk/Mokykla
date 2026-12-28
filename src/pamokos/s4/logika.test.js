@@ -96,3 +96,53 @@ test('atsitiktinai spaudžiant neužstringama: iš bet kur yra kelias iki galo',
   }
 });
 test('baigta būsena: vanduo įjungtas, puodas pakabintas, anga palikta', () => { const s = baigtaBusena(L); assert.ok(s.iv && s.puodas && s.plokste === 'dvi' && s.plokstele === 'gerai' && s.kamp === 100 && !s.bandJ); });
+
+const daryk = (s, d, t, kiek) => L.atlikti(s, { d, t, ...(kiek !== undefined && { kiek }) });
+test('kojų langelis rodo liniją ten, kur ji pažymėta', () => {
+  const s = daryk(iki('zyma'), 'rulete', 'zymaS', 'juodos').s, p = L.parametras({ ...s, remas: true }, { d: 'rankos', t: 'kojos' });
+  assert.match(p.apie, /ties juodomis grindimis \(0 cm\)/); assert.match(p.rodyti(0), /sutampa su tavo linija/); assert.match(p.rodyti(SK.grindys), /aukščiau/);
+  assert.match(p.piesinys(0), /tavo linija/);
+  assert.match(L.parametras(iki('kojos'), { d: 'rankos', t: 'kojos' }).rodyti(SK.grindys), /sutampa su linija/);
+});
+test('neteisingas rėmo aukštis pasimato paklojus grindis, ne tik „Baigiau“', () => {
+  for (const [kojos, id] of [[0, 'juodos'], [16, 'aukstai']]) assert.deepEqual(ids(daryk({ ...iki('plyteles'), kojos }, 'plyteles', 'siena')), [id]);
+  assert.deepEqual(ids(daryk(iki('plyteles'), 'plyteles', 'siena')), []);
+});
+test('uždengus rėmą pasakoma, ką iš eilės nuimti', () => {
+  const s = { ...baigtaBusena(L), kojos: 0 };
+  for (const zona of ['remas', 'apacia']) for (const d of ['rankos', 'rulete']) assert.match(L.kodelNe(s, d, zona) || '', /plokštelę.*puodą.*plyteles.*plokštes/);
+  assert.equal(L.kodelNe(s, 'rankos', 'bakelis'), null);
+  const z = L.zingsniai.find((q) => q.id === 'kojos'); assert.match(z.dabar(s), /plokštelę.*puodą.*plyteles/);
+  for (const id of ['juodos', 'aukstai', 'kreivas']) assert.match(L.klaidos[id].taisyti, /uždengta.*puodą.*plyteles/);
+});
+test('puodą nukelti neužsukus vandens – klaida; užsukus – ne', () => {
+  const s = { ...baigtaBusena(L), plokstele: null };
+  assert.deepEqual(ids(daryk(s, 'rankos', 'verzles', 'nukelti')), ['suVandeniu']);
+  assert.deepEqual(ids(daryk({ ...s, iv: false }, 'rankos', 'verzles', 'nukelti')), []);
+});
+test('veržlės rankomis neatsukamos be klausimo', () => {
+  assert.equal(L.parametras(baigtaBusena(L), { d: 'rankos', t: 'verzles' })?.tipas, 'pasirinkimas');
+});
+test('jau priveržtos veržlės nerodomos kaip nepasuktos', () => {
+  const p = L.parametras(baigtaBusena(L), { d: 'raktas', t: 'verzles' });
+  assert.match(p.pav + p.apie, /jau pasukta 0,75 aps/); assert.doesNotMatch(p.apie, /Ranka jau užsukta/); assert.match(p.pajuta(1.5), /iš viso 1,5 aps/);
+});
+test('be nuolydžio į stovą: tai pasakoma ir pasimato nuleidus, bandymas neįskaitomas', () => {
+  for (const kr of ['aukstyn', 'gulsciai']) {
+    const a = daryk(iki('perejimas'), 'perejimas', 'atvadasT', kr); assert.match(a.ivykiai[0].tekstas, /kyla|gulsčiai/);
+    const s = iki('bandyti'); Object.assign(s, { iv: true, kamp: 100, bandJ: true }); s.per.kr = kr;
+    const r = daryk(s, 'rankos', 'nuleidimas'); assert.deepEqual(ids(r), ['nuolydis']); assert.equal(r.s.band.nul, 0);
+  }
+});
+test('plokštelės ir ventilio gedimai pašalinami be neatspėjamos servetėlės po puodu', () => {
+  for (const id of ['bega', 'letai', 'mygtukas']) {
+    const e = new Eiga(L, 'gedimas', { gedimas: L.gedimai.find((g) => g.id === id) });
+    while (e.zingsnis() && !(e.zingsnis().v.t === 'poPuodu')) e.daryk(e.zingsnis().v);
+    assert.equal(e.vertinti().iskaityta, true, id);
+  }
+});
+test('po nepavykusio nuleidimo servetėlė nesako, kad vandens nenuleidai', () => {
+  const e = new Eiga(L, 'gedimas', { gedimas: L.gedimai.find((g) => g.id === 'mygtukas') });
+  e.daryk({ d: 'rankos', t: 'nuleidimas' }); const r = e.daryk({ d: 'servetele', t: 'poPuodu' });
+  assert.doesNotMatch(r.ivykiai[0].tekstas, /nenuleidai/);
+});
