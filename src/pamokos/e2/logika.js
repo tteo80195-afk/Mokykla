@@ -85,14 +85,14 @@ export const daiktai = [
 ];
 export const taikiniai = {
   zymos: ['Skydelio užrašai', 'skydelis'], autS: ['Automatas „Rūsys“ B16', 'skydelis'], autA: ['Automatas „Šviesa“ B10', 'skydelis'], autB: ['Automatas „Lizdai“ B16', 'skydelis'], autC: ['Automatas „Virtuvė“ B16', 'skydelis'],
-  rele: ['Nuotėkio relės svirtelė', 'skydelis'], releT: ['Nuotėkio relės mygtukas T', 'skydelis'], uzr: ['Spynelė', 'skydelis'], veikia: ['Veikiantis lizdas (kita grandinė)', 'skydelis'],
+  rele: ['Nuotėkio relės svirtelė', 'skydelis'], releT: ['Nuotėkio relės mygtukas T', 'skydelis'], uzr: ['Spynelė', 'skydelis'], veikia: ['Veikiantis lizdas (kita grandinė)', 'veikia'],
   va: ['Dėžutė prie dujų vamzdžio', 'visas'], vb: ['Vidurinė dėžutė', 'visas'], vc: ['Dėžutė prie dušo', 'visas'],
   ...Object.fromEntries(Object.entries(LAIDAI).map(([k, v]) => [k, [v[0], 'dezute']])), dezute: ['Lizdo dėžutė', 'dezute'],
   gL: ['Laisvas galas – rudas', 'lizdas'], gN: ['Laisvas galas – mėlynas', 'lizdas'], gPE: ['Laisvas galas – geltonai žalias', 'lizdas'],
   lL: ['Lizdo gnybtas L', 'lizdas'], lN: ['Lizdo gnybtas N', 'lizdas'], lPE: ['Lizdo gnybtas ⏚ (PE)', 'lizdas'], varztai: ['Lizdo gnybtų varžtai', 'lizdas'], patL: ['Patempti lizdo laidus', 'lizdas'], tilt: ['Laidelis tarp N ir ⏚', 'lizdas'],
   mech: ['Lizdo mechanizmas', 'lizdas'], priekis: ['Lizdas', 'lizdas'], remN: ['Nuimti rėmelį', 'lizdas'],
 };
-export const zonos = { skydelis: 'Skydelis', dezute: 'Dėžutė', lizdas: 'Lizdas' };
+export const zonos = { skydelis: 'Skydelis', veikia: 'Veikiantis lizdas', dezute: 'Dėžutė', lizdas: 'Naujas lizdas' };
 const lizGalas = (w) => 'p' + w.slice(1);
 
 export function galimi(s, d) {
@@ -120,7 +120,7 @@ export function galimi(s, d) {
 // Kodėl daiktas (tame vaizde) dabar netinka: ko trūksta, o ne vien „netinka“
 export function kodelNe(s, d, zona) {
   if (d === 'uzraktas') return s.uzraktas ? 'Spynelė jau uždėta.' : null;
-  if (['rankos', 'indikatorius'].includes(d) && ['visas', 'skydelis'].includes(zona)) return null;
+  if (['rankos', 'indikatorius'].includes(d) && ['visas', 'skydelis', 'veikia'].includes(zona)) return null;
   const saugu = s.uzraktas ? '' : 'Pirma atjunk ir užrakink automatą. '; // prie laidų nesiunčiama, kol neužrakinta
   if (!s.vieta) return `Dėžutė dar uždaryta. ${saugu}Dangtelį nuimsi rankomis ten, kur bus lizdas.`;
   if (d === 'rulete') return 'Lizdo vieta jau pasirinkta.';

@@ -1,4 +1,4 @@
-# MOKYKLA – būsena (2026-12-28, 15:32 UTC)
+# MOKYKLA – būsena (2026-12-28, 15:50 UTC)
 **Kas ką daro:** E3, E4, E5, E6 – MOKYKLA; S3, S4, S5, S6 – VIDUS.
 **Rodoma:** S1, E1, S2, E2, S3, E3 (S3 ir E3 Naujokas perėjo „Pats“ 100/100, sunkūs radiniai ištaisyti). **Nerodoma** (`npm run visos`, `kadrai/visos.html`): S4, E4, E5, E6.
 Padaryta nuo 15:18:
@@ -6,6 +6,7 @@ Padaryta nuo 15:18:
 - E2 ir S2 „Pats“ perėjo atskiras bandytojas (subagentas, ne NAUJOKO sesija): 100/100, rado 18 vietų. Ištaisyta:
   E2 gedimas „automatas iškart išsijungia“ – pramušta rudo laido izoliacija dabar matoma ir ją būtina nukirpti (anksčiau įskaitydavo netaisius);
   „Pats“ rašo „Baigta, kai …“; „kas liko“ paaiškina, kurį žingsnį reikia kartoti ir kodėl; tekstai apie ne tą automatą, spynelę, elektriką, pompos žarną, slėgį.
+- E1, E2, E5: skydelis rodomas beveik dvigubai arčiau (automatų užrašai įskaitomi), veikiantis lizdas – atskirame vaizde.
 - M45: paėmus rankas vaizdas nebešoka į kitą vietą.
 - Atsitiktiniai bandymai naujomis sėklomis: S1 (pilnas praustuvas be tarpinės) ir E5 („zybcioja“) užuominos ištaisytos.
 Patikrinta: `npm test` 95/95; naršyklėje visos šešios rodomos „Pats“ 100/100, konsolė švari; atsitiktiniai bandymai be klaidų – S1 4×500, E1 ir E2 ≥1000, S2 600, S3 300, E3 4 sėklos, S4 300, E4 600, E5 600, E6 300.
