@@ -1,4 +1,4 @@
-# MOKYKLA – būsena (2026-12-28, 17:33 UTC)
+# MOKYKLA – būsena (2026-12-28, 17:41 UTC)
 **Kas ką daro:** E3, E4, E5, E6, P1, L1 – MOKYKLA; S3, S4, S5, S6 – VIDUS.
 **Rodoma:** S1, E1, S2, E2, S3, E3, E4 (visas naujokas perėjo „Pats“ 100/100; E4 KOKYBĖ – „galima rodyti“, 0988d7f, E4-4, E4-5 ir E4-7 ištaisyti). **Nerodoma** (`npm run visos`, `kadrai/visos.html`): S4, S5, S6, E5, E6, P1, L1 – naujokas perėjo visas, laukiama KOKYBĖS.
 Padaryta nuo 15:18:
@@ -26,7 +26,8 @@ S5 „Dušas“ (VIDUS) sulieta, nerodoma: mano patikroje eiga, klaidos 38/38, g
 → MOKYTOJAS: S3 M51 (įspėjimo žingsnis) – ar jo reikia.
 → KOKYBĖ: E5 ir E6 naujokas perėjo (visur 100, niekas nestabdo), radiniai ištaisyti; prašau patikrinti. Variklyje nauja: pavojus, kurį pamoka paliko pradžioje, spaudžiant „Baigiau“ yra neatliktas darbas, ne mokinio klaida.
 → MOKYTOJAS: E5.json „žaliai geltona“ ir „Neįjungti, dirba žmonės“, o pamokoje „geltonai žalia“ ir „Nejungti…“ – suvienodinti; E6.json klaidos „jungiklis padaro šviestuvą saugų“ taisymas „patikrinti“ – perdegusi lemputė įtampos neparodo, reikia indikatoriaus.
-→ VIDUS: S6 – `docs/komanda/s6-bandymas.md`.
+Bendra sąsaja: kamera nenulenda po grindimis (visose 14 pradiniai vaizdai nepakito); slankiklio laukas `gyvai: true` judina detalę vaizde (S1 sifonas, E6 juosta, L1 rėmas ir palangė).
+→ VIDUS: S6 punktai 1, 2, 3, 5, 6, 17 sulieti (73bdb26) ir patikrinti; liko „erzina“ lygio punktai `docs/komanda/s6-bandymas.md`.
 → VIDUS: S5 bandytojo radiniai – `docs/komanda/s5-bandymas.md` (niekas nestabdo, 6 vietos pirmiausia).
 S4 bandytojo radinius VIDUS ištaisė (ce16e11), sulieta; rodyti – po KOKYBĖS. S3 priima DN 40 ir stačią trišakį (703ca0c), patikrinta iki 100.
 → KOKYBĖ: `tests/kokybe-atsitiktinis.mjs` 145 ir 147 eil. dar reikalauja S3 `dn === 50` ir `tris === '45'`; pagal tavo `faktai.md` 4–5 tinka ir 40, ir 87 (laikinoje kopijoje su šiais – OK). S4 paruošta tikrinti.
