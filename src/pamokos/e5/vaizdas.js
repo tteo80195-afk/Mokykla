@@ -72,6 +72,9 @@ export function kurti(sc) {
   const lem = new THREE.Group(); lem.rotation.x = Math.PI / 2; lem.position.copy(LEM); g.add(lem); const sv = D.sviestuvas(), gau = D.gaubtas(); lem.add(sv, gau);
   const svies = new THREE.PointLight('#ffdfae', 0, 0, 0); svies.position.set(0, 0, 330); lem.add(svies);
   const svR = new Reiksme(sc, (k) => { svies.intensity = 0.55 * k; sv.lemp.emissiveIntensity = 2.6 * k; gau.med.emissiveIntensity = 1.35 * k; });
+  // Perjungiklis su lempute: išjungta LED šviesa kas kelias sekundes trumpai sumirksi (retai ir silpnai; pasirinkus mažiau judesio – nemirksi)
+  let mirks = null;
+  const mirksnis = () => { if (!g.parent) { clearInterval(mirks); mirks = null; return; } sc.judink(280, (k) => svR.f(Math.max(svR.tikslas, 0.45 * Math.sin(Math.PI * k))), { ease: false, sesel: false }).then(() => svR.f(svR.tikslas)); };
   // gyslos, gnybtai, etiketės
   const w = {}, dedu = (id, sp) => { const q = new D.Gysla(sp); w[id] = q; g.add(q.g); };
   for (const [id, [, sp]] of Object.entries(LAIDAI)) dedu(id, sp); for (const k of K2) for (const [x, sp] of [['r', 'L'], ['j', '1'], ['p', 'P'], ['g', 'PE']]) dedu(k + x, sp);
@@ -121,7 +124,9 @@ export function kurti(sc) {
         else { const E = et[id]; E.visible = s.zym[k] && mat; E.position.copy(ant(t, kas ? 0.3 : 0.68)).add(v3(0, 0, 4.5)); }
       });
     }
-    svR.dek(s.automatas && s.rele ? tinklas(s).sviesa : 0, { ...o, ms: 160 }); zond.forEach((q) => { q.visible = false; }); gumulas.visible = false; sc.reikia(true);
+    const sviecia = s.automatas && s.rele ? tinklas(s).sviesa : 0; svR.dek(sviecia, { ...o, ms: 160 });
+    clearInterval(mirks); mirks = !sc.ramu && s.automatas && s.rele && sviecia < 0.05 && Object.keys(s.mech).some((k) => s.mech[k] === 'lempute' && s.kab[k] && s.idetas[k]) ? setInterval(mirksnis, 3600) : null;
+    zond.forEach((q) => { q.visible = false; }); gumulas.visible = false; sc.reikia(true);
   }
   function efektas(i) {
     if (i.id === 'suJuosta') { gumulas.visible = true; sc.reikia(true); } if (i.tipas !== 'rodmuo') return;
