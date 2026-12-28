@@ -276,6 +276,27 @@ const TAISYKLES = {
     },
     keitimas: [], patikra: () => false,
   },
+  S4: {
+    // WC su rėmu: negręžti aklai, neuždengti neišbandytos sienos, perdarius jungtį bandymą kartoti, su slėgiu vamzdžio nejungti
+    zingsnis(a, b, v, kl) {
+      const o = [];
+      for (const k of ['g', 's']) if (!a.gr[k] && b.gr[k] && !a.iesk[k] && !kl.length) o.push('gręžiama nepatikrinus ieškikliu – be klaidos');
+      if (!a.plokste && b.plokste && !(a.band.nul >= 2 && a.band.lauk && a.band.J && a.band.M && a.band.A) && !kl.length) o.push('siena uždaroma be sandarumo bandymo – be klaidos');
+      if (skiriasi(a, b, ['per', 'alk', 'vamzd', 'nusk', 'tepta']).length && (b.band.J || b.band.M || b.band.A || b.band.nul)) o.push('perdarius jungtį senas sandarumo bandymas tebegalioja');
+      if (skiriasi(a, b, ['vamzd']).length && a.iv && !kl.length) o.push('vandens vamzdis jungiamas ar atjungiamas su slėgiu – be klaidos');
+      if (a.puodas && !b.puodas && a.iv && a.kamp > 0 && !kl.length) o.push('puodas nukeliamas neužsukus vandens – be klaidos');
+      return o;
+    },
+    pabaiga(s) {
+      const o = [];
+      if (!(s.zyma === 'gatavos' && s.kojos === 10 && s.iesk.s && s.iesk.g && s.tv.g && s.tv.s === 'muras' && s.verz.g && s.verz.s && s.h === -2 && s.v === 1)) o.push('pamoka baigta su blogai pastatytu ar nepritvirtintu rėmu');
+      if (!(s.per && s.per.kr === 'zemyn' && s.per.ist === 100 && s.nusk && s.tepta && s.alk === 100 && s.lock && s.vamzd === 'instr')) o.push('pamoka baigta su blogomis jungtimis sienoje');
+      if (!(s.plokste === 'dvi' && s.dang && !s.beDang && s.dez && s.plyteles && !s.bandJ)) o.push('pamoka baigta su bloga apdaila');
+      if (!(s.puodas && s.tarp && s.atv === 'gerai' && s.smeiges === 180 && s.sukta >= 0.5 && s.sukta <= 1 && s.plokstele === 'gerai' && s.kamp === 100 && s.galas.nul)) o.push('pamoka baigta su blogai pakabintu ar neišbandytu puodu');
+      return o;
+    },
+    keitimas: [], patikra: () => false,
+  },
 };
 // E6 zonos suskaičiuotos ranka iš taškų koordinačių (virš vonios – 1; 0,18–0,42 m nuo krašto – 2; 1,15–1,7 m – 3; palubė virš 2,25 m ir koridorius – už zonų)
 const E6_ZONA = { A: 1, B: 1, B2: 1, L1: 2, L2: 2, C: 2, H: null, M: 3, D: 3, K1: null, K2: null, K3: null };
