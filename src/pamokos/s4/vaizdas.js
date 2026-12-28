@@ -25,7 +25,7 @@ export function kurti(sc) {
   // čiaupas: trišakis, korpusas į priekį, snapas žemyn
   g.add(tinkl(verzleSesiakampe(36, 34, 0, true), M.zalvaris, { x: VX, y: 453, z: 40 }), D.atk(v3(VX, 470, 40), v3(VX, 470, 92), 14, M.chromas), D.lankstas([v3(VX, 470, 90), v3(VX, 468, 112), v3(VX, 448, 124), v3(VX, 415, 124)], 9, M.chromas, 24), tinkl(cil(11, 14, 24), M.chromas, { x: VX, y: 408, z: 124 }));
   const cr = grupe(tinkl(cil(6, 20, 20), M.chromas), tinkl(deze(54, 10, 10, 3), M.melyna, { y: 14 })); cr.position.set(VX, 494, 88); g.add(cr);
-  const kib = padek(kibiras(), VX, 0, 130); g.add(kib);
+  const kib = padek(kibiras(), VX, 0, 195); g.add(kib);
   const akle = grupe(tinkl(verzleSesiakampe(34, 20, 0, true), M.zalvaris, { rz: -T2 })); padek(akle, -450, 1160, 40); g.add(akle);
   // ---- stovas su atvado mova ----
   const st = m.ppPilkas; g.add(D.atk(v3(SX, 0, SZ), v3(SX, 1500, SZ), 55, st));
@@ -36,7 +36,8 @@ export function kurti(sc) {
   // keičiamos dalys: perpiešiamos, kai pasikeičia jų būsena
   const dalis = (raktas, statyk, tevas = g) => { let sen = null, obj = null; return (s) => { const r = JSON.stringify(raktas(s)); if (r === sen) return obj; sen = r; if (obj) tevas.remove(obj); obj = statyk(s) || new THREE.Group(); tevas.add(obj); return obj; }; };
   // ---- žymos ant sienos ----
-  const zymos = dalis((s) => [s.zyma, s.iesk.s, s.iesk.g], (s) => {
+  const zymos = dalis((s) => [s.zyma, s.iesk.s, s.iesk.g, !!s.plokste], (s) => {
+    if (s.plokste) return null;
     const o = new THREE.Group(), zm = std({ color: '#1f63b5', roughness: 0.7 }), j = std({ color: '#d5662a', roughness: 0.7 }), zl = std({ color: '#2b8a47', roughness: 0.7 });
     if (s.zyma) {
       const y = s.zyma === 'gatavos' ? FG : 4;
@@ -83,9 +84,8 @@ export function kurti(sc) {
   const sj = (s) => Math.min(230, 220 + FY(s) - 40); // alkūnės ir perėjimo sandūra
   const per = dalis((s) => [s.per, s.tepta, s.nusk, sj(s)], (s) => {
     const o = new THREE.Group();
-    // žiedas stovo movoje: sausas matinis, pateptas blizga
-    o.add(tinkl(new THREE.TorusGeometry(53, s.tepta ? 6 : 5, 10, 48), s.tepta ? m.blizgusTepalas : m.sausaGuma, { x: 497, y: 118, z: 95, ry: T2 }));
-    if (!s.per) return o;
+    // žiedas stovo movoje (kol vamzdis neįstumtas): sausas matinis, pateptas blizga
+    if (!s.per) { o.add(tinkl(new THREE.TorusGeometry(57, 7, 12, 48), s.tepta ? m.blizgusTepalas : m.sausaGuma, { x: 486, y: 118, z: 95, ry: T2 })); return o; }
     const ist = s.per.ist ?? 40, galas = 500 + (ist - 70) * 0.9, y0 = sj(s), y1 = { zemyn: 150, gulsciai: 118, aukstyn: 88 }[s.per.kr];
     o.add(D.lankstas([v3(0, y0, 95), v3(6, y0 - 45, 95), v3(45, y1 + 6, 95), v3(120, y1 - (y1 - 118) * 0.14, 95), v3(galas, 118 - (galas < 500 ? (118 - y1) * ((500 - galas) / 440) : 0), 95)], 50, m.ppPilkas, 60, 0.1));
     o.add(tinkl(new THREE.TorusGeometry(52, 8, 12, 48), m.ppPilkas, { x: 0, y: y0, z: 95, rx: T2 }), tinkl(new THREE.TorusGeometry(46, 4, 10, 40), s.tepta ? m.blizgusTepalas : m.sausaGuma, { x: 0, y: y0 + 4, z: 95, rx: T2 }));
@@ -101,7 +101,7 @@ export function kurti(sc) {
   });
   const lieka = dalis((s) => [s.per, s.nusk, s.remas], (s) => {
     if (s.per || !s.remas) return null;
-    const o = grupe(D.atk(v3(150, 52, 420), v3(430, 52, 420), 50, m.ppPilkas), tinkl(new THREE.TorusGeometry(53, 7, 12, 48), m.ppPilkas, { x: 152, y: 52, z: 420, ry: T2 }));
+    const o = grupe(D.lankstas([v3(150, 52, 290), v3(153, 52, 365), v3(178, 52, 402), v3(225, 52, 418), v3(330, 52, 420), v3(430, 52, 420)], 50, m.ppPilkas, 60, 0.1), tinkl(new THREE.TorusGeometry(53, 7, 12, 48), m.ppPilkas, { x: 150, y: 52, z: 292 }));
     if (s.nusk) o.add(tinkl(new THREE.CylinderGeometry(42, 50, 16, 40), std({ color: '#c6cbce', roughness: 0.35 }), { x: 438, y: 52, z: 420, rz: -T2 }), tinkl(new THREE.CircleGeometry(40, 36), M.juoda, { x: 446.4, y: 52, z: 420, ry: T2, seselis: false }));
     else { o.add(tinkl(new THREE.CircleGeometry(44, 36), M.juoda, { x: 430.6, y: 52, z: 420, ry: T2, seselis: false }), tinkl(new THREE.TorusGeometry(49.6, 1.4, 6, 40), M.raudona, { x: 430.6, y: 52, z: 420, ry: T2 })); for (let i = 0; i < 9; i++) { const a = (i / 9) * Math.PI * 2; o.add(tinkl(deze(10, 3, 5, 0.6), m.ppPilkas, { x: 434, y: 52 + Math.sin(a) * 49, z: 420 + Math.cos(a) * 49, rx: a })); } }
     return o;
@@ -145,6 +145,15 @@ export function kurti(sc) {
   // gatavos grindys: išlyginamasis sluoksnis ir plytelės per visą patalpą
   const grind = dalis((s) => [s.plyteles], (s) => s.plyteles && grupe(tinkl(deze(4600, FG - 10, 2200, 2), dazai('#9d988e', 10, 6), { x: 300, y: (FG - 10) / 2, z: 1100 }), plane(4600, 2200, pltG, 300, FG, 1100, -T2)));
   const dez = dalis((s) => [s.dez, !!s.plokstele, FY(s)], (s) => s.dez && !s.plokstele && padek(D.angosDezute(), 0, 1000 + FY(s), 148));
+  // vanduo bakelyje ir jo žyma – matomi pro angą, kol neuždėta plokštelė
+  const bakV = dalis((s) => [s.remas, s.plokstele, !!(s.iv && s.vamzd && s.kamp > 0)], (s) => {
+    if (!s.remas || s.plokstele) return null;
+    const o = grupe(tinkl(deze(150, 4, 1.5, 0.3), M.raudona, { x: -36, y: 975, z: 151, seselis: false }));
+    if (s.iv && s.vamzd && s.kamp > 0) o.add(tinkl(new THREE.PlaneGeometry(220, 44), fiz({ color: '#4f9fd1', roughness: 0.05, transparent: true, opacity: 0.85 }), { y: 953, z: 150.6, seselis: false }));
+    const e = etikete(78, 18, (c, w, h) => { c.fillStyle = '#fff'; c.fillRect(0, 0, w, h); c.fillStyle = '#a3241a'; c.font = '700 11px sans-serif'; c.textBaseline = 'middle'; c.textAlign = 'center'; c.fillText('vandens žyma', w / 2, h / 2 + 1); }, { px: 3 });
+    e.position.set(-69, 955, 152); o.add(e);
+    return o;
+  }, kunas);
   const atv = dalis((s) => [s.atv, s.puodas, FY(s)], (s) => s.atv && !s.puodas && padek(D.atvamzdziai(s.atv === 'sausos'), 0, FY(s), 0));
   const tarp = dalis((s) => [s.tarp, s.puodas, FY(s)], (s) => s.tarp && padek(D.tarpine(), 0, FY(s), 188));
   const kp = D.puodas(); g.add(kp); const puodoD = dalis((s) => [s.puodas, s.sukta, s.tarp], (s) => s.puodas && grupe(D.puodoVerzles(), ...((s.sukta > SK.verzMax || (!s.tarp && s.sukta > 0)) ? [D.itrukimas()] : [])), kp);
@@ -178,14 +187,15 @@ export function kurti(sc) {
     akle.visible = !s.vamzd;
     kojuR.dek(FY(s), { anim, ms: 700 });
     const t = pakreipta(s), tik = s.remas; kunas.rotation.set(tik ? t.x : 0, 0, tik ? t.z : 0);
-    for (const d of [zymos, skyles, varztai, per, alk, lieka, vanduoV, bandJ, apd, grind, dez, atv, tarp]) d(s);
+    for (const d of [zymos, skyles, varztai, per, alk, lieka, vanduoV, bandJ, apd, grind, dez, bakV, atv, tarp]) d(s);
     smeig(s); dang(s); laik(s); puodoD(s);
     deti(s, anim);
+    kp.vanduo.visible = s.puodas;
     plkD.dek(!!s.plokstele, [0, 1000 + FY(s), 192], [0, 0, 0], { anim });
     const atv3 = s.remas && !s.plokste && !s.verz.g && !s.verz.s;
-    gd1.dek(atv3 && s.h !== 0, [0, 1166 + FY(s), 65], [0, 0, t.z], { anim });
-    gd2.dek(atv3 && s.v !== 0, [276, 760 + FY(s), 70], [0, 0, T2 + t.z], { anim });
-    gd3.dek(s.puodas && s.puodL && !s.plokstele, [0, 440 + FY(s), 560], [0, 0, t.z], { anim });
+    gd1.dek(atv3 && s.gulsc && s.h !== 0, [0, 1166 + FY(s), 65], [0, 0, t.z], { anim });
+    gd2.dek(atv3 && s.gulsc && s.v !== 0, [276, 760 + FY(s), 70], [0, 0, T2 + t.z], { anim });
+    gd3.dek(s.puodas && s.gulsc && s.puodL && !s.plokstele, [0, 440 + FY(s), 560], [0, 0, t.z], { anim });
     serv.J.dek(s.band.J && !s.plokste, [-272, 1060 + FY(s), 96], [0, 0, 0], { anim });
     serv.M.dek(s.band.M && !s.plokste, [455, 8, 150], [0, 0.2, 0], { anim });
     serv.A.dek(s.band.A && !s.plokste, [0, 8, 150], [0, -0.2, 0], { anim });
@@ -205,7 +215,7 @@ export function kurti(sc) {
       ventilis: [VX, 720, 90], ciaupas: [VX, 462, 128], deze: [1250, (s.plyteles ? FG : 0) + 150, 1085], skyles: [850, (s.plyteles ? FG : 0) + 222, 762],
       zymaS: [-340, s.zyma === 'juodos' ? 4 : FG, 6], vieta: [0, 620, 100], smeigiuVieta: [0, 320 + y, 210], lygisH: [0, 1135 + y, 90], lygisV: [240, 760 + y, 92], sienaT: [300, 1080 + y, 20], remStum: [-240, 800 + y, 92], siena: [230, 700, 188],
       kojos: [-235, 45, 108], grindysT: [235, 14, 160], galasP: [430, 60, 440], atvadasT: [492, 118, 150], perejimas: [240, 150, 150], alkuneT: [0, Math.max(150, sj(s)), 145], laikiklisA: [-55, 232 + y, 165], nuleidVamzdis: [0, 372 + y, 232],
-      anga: [88, 1046 + y, 188], kampinis: [-78, 1028 + y, 190], jungtisV: [-238, 1060 + y, 115], nuleidimas: [8, 952 + y, 188], bakelis: [160, 870 + y, 155], plokstele: [-104, 950 + y, 200],
+      anga: [88, 1046 + y, 188], kampinis: [-78, 1028 + y, 190], jungtisV: [-238, 1060 + y, 115], nuleidimas: s.plokstele ? [-44, 1000 + y, 202] : [8, 988 + y, 196], bakelis: [160, 870 + y, 155], plokstele: [-104, 950 + y, 200],
       atvamzdziai: [0, 280 + y, 252], verzles: [190, 310 + y, 272], puodasT: [-70, 418 + y, 660], poPuodu: [70, FG + 6, 430],
     }[t];
     return V ? v3(...V) : null;
@@ -230,7 +240,7 @@ export function kurti(sc) {
     plokste: () => ant(grupe(tinkl(plokste(220, 260, 12, 3, [{ x: 0, y: 50, w: 100, h: 70 }], 0.8), m.gkA), tinkl(plokste(220, 260, 12, 3, [{ x: 0, y: 50, w: 100, h: 70 }], 0.8), m.gkB, { x: 22, y: -22, z: 26 })), 0, 0.4, 0),
     plyteles: () => ant(grupe(...[[-52, -52], [52, -52], [-52, 52], [52, 52]].map(([x, y], i) => tinkl(deze(98, 98, 10, 2), std({ color: i % 3 ? '#e4ded2' : '#d6cfc1', roughness: 0.25 }), { x, y }))), 0, 0.4, 0),
     tarpine: () => ant(padek(grupe(D.tarpine()), 0, -280, 0), 0, 0.4, 0),
-    puodas: () => ant(padek(grupe(D.puodas()), 0, -250, -270), 0.35, -0.8, 0),
+    puodas: () => { const q = D.puodas(); q.vanduo.visible = false; return ant(padek(grupe(q), 0, -250, -270), 0.35, -0.8, 0); },
     plokstele: () => ant(D.plokstele(), 0, 0.4, 0),
     kibiras,
   };
