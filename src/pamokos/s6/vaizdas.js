@@ -55,9 +55,9 @@ export function kurti(sc) {
   // ---- matavimai ----
   const matai = dalis((s) => [s.mat.siena, s.mat.stovas, s.aukstis, s.viet.T, s.nuol.T], (s) => {
     const o = new THREE.Group();
-    if (s.mat.siena) { o.add(tinkl(deze(2420, 9, 3, 1), mm.zyma, { x: -80, y: 650, z: 3, seselis: false })); for (const x of [-1290, 1130]) o.add(tinkl(deze(8, 60, 4, 1), M.juodasPl, { x, y: 650, z: 4 })); const e = uzrasas(['2,6 × 1,9 m'], { w: 300 }); e.position.set(-150, 705, 5); o.add(e); }
-    if (s.mat.stovas) { o.add(tinkl(new THREE.TorusGeometry(62, 9, 10, 40), mm.k, { x: ST.x - 105, y: YST, z: ST.z, ry: T2 })); const e = uzrasas([`atšaka: ${SK.atsaka} mm`, 'žemiau grindų'], { w: 250, dydis: 28, spalva: '#8a1d16' }); e.position.set(ST.x + 10, 470, ST.z + 64); o.add(e); }
-    if (s.aukstis && s.viet.T) { const e = uzrasas([`trapui reikia ${SK.trapas + Math.round(10 * VIETOS[s.viet.T].L * s.nuol.T)} mm`, `yra ${SK.atsaka} mm – telpa`], { w: 320, dydis: 28, spalva: '#1d5c2f' }); e.position.set(ST.x + 10, 660, ST.z + 64); o.add(e); }
+    if (s.mat.siena) { o.add(tinkl(deze(2420, 9, 3, 1), mm.zyma, { x: -80, y: 650, z: 3, seselis: false })); for (const x of [-1290, 1130]) o.add(tinkl(deze(8, 60, 4, 1), M.juodasPl, { x, y: 650, z: 4 })); const e = uzrasas(['2,6 × 1,9 m'], { w: 300 }); e.position.set(-420, 705, 5); o.add(e); }
+    if (s.mat.stovas) { o.add(tinkl(new THREE.TorusGeometry(62, 9, 10, 40), mm.k, { x: ST.x - 105, y: YST, z: ST.z, ry: T2 })); const e = uzrasas([`atšaka: ${SK.atsaka} mm`, 'žemiau grindų'], { w: 250, dydis: 28, spalva: '#8a1d16' }); e.position.set(ST.x + 170, 420, ST.z + 40); e.rotation.y = 0.74; o.add(e); }
+    if (s.aukstis && s.viet.T) { const e = uzrasas([`trapui reikia ${SK.trapas + Math.round(10 * VIETOS[s.viet.T].L * s.nuol.T)} mm`, `yra ${SK.atsaka} mm – telpa`], { w: 320, dydis: 28, spalva: '#1d5c2f' }); e.position.set(ST.x + 180, 590, ST.z + 40); e.rotation.y = 0.74; o.add(e); }
     return o;
   });
   // ---- prietaisai ----
@@ -71,6 +71,7 @@ export function kurti(sc) {
     if (W) o.add(padek(wcM(), X[W], FG, Z[W] - (W === 'D' ? 0 : 60), 0, W === 'D' ? Math.PI : 0));
     if (T) o.add(padek(trapM(), X[T], FG, Z[T] + (T === 'D' ? -40 : 0)));
     if (P) o.add(padek(prausM(), X[P], FG, P === 'D' ? 1690 : 215, 0, P === 'D' ? Math.PI : 0));
+    if (P && P !== 'D') { const x = X[P] - 300; o.add(tinkl(deze(7, 800, 3, 1), mm.zyma, { x, y: FG + 400, z: 3, seselis: false })); for (const y of [FG, FG + 800]) o.add(tinkl(deze(50, 7, 3, 1), M.juodasPl, { x, y, z: 4, seselis: false })); const e = uzrasas(['0,80 m'], { w: 170, dydis: 34 }); e.position.set(x + 20, FG + 870, 6); o.add(e); }
     // prie kiekvienos atšakos užrašytas ilgis ir nuolydis
     for (const k of ['W', 'T', 'P']) { const v = s.viet[k]; if (!v || s.nuol[k] === null) continue; const e = uzrasas([`${{ W: 'WC', T: 'trapas', P: 'praustuvas' }[k]} ${sk(VIETOS[v].L)} m`, `${sk(s.nuol[k])} cm/m`], { w: 340 }); e.rotation.x = -T2; e.position.set(X[v] + (k === 'W' ? 40 : 0), 6 + (k === 'P' ? 1 : 0), v === 'D' ? 1200 : k === 'P' ? 960 : 1150); o.add(e); }
     return o;
@@ -106,10 +107,10 @@ export function kurti(sc) {
   const lygisM = (s, k) => {
     const v = s.viet[k], i = s.klota[k], p = k === 'W' ? v3(v === 'A' ? 880 : X[v] + 200, 0, 205) : k === 'T' ? v3(X[v] + 230, 0, 300) : v3(X[v] + 330, 0, 100);
     if (v === 'D') p.set(-1190, 0, k === 'W' ? 800 : k === 'P' ? 650 : 1000);
-    const j = i === 'be' || i === 0 ? 0 : i > 0 ? -1 : 1, o = new THREE.Group(); // prietaisas kairėje, stovas dešinėje
+    const j = i === 'be' ? 0 : -Math.max(-1, Math.min(1, i / 2)), o = new THREE.Group(); // prietaisas kairėje, stovas dešinėje
     o.add(tinkl(deze(250, 40, 44, 6), M.geltona), tinkl(deze(96, 6, 26, 2), std({ color: '#dff08a', roughness: 0.2 }), { y: 22 }), tinkl(new THREE.SphereGeometry(12, 16, 10), mm.keram, { x: j * 30, y: 28 }));
     for (const x of [-15, 15]) o.add(tinkl(deze(3, 4, 30, 0.5), M.juodasPl, { x, y: 27 }));
-    o.position.set(p.x, (k === 'W' ? 180 : 165), p.z); if (v === 'D') o.rotation.y = -T2;
+    o.position.set(p.x, (k === 'W' ? 180 : 165), p.z); if (v === 'D') o.rotation.y = T2;
     return o;
   };
   const lygiai = dalis((s) => [s.lyg, s.klota, s.viet, s.uzd], (s) => !s.uzd && grupe(...['W', 'T', 'P'].filter((k) => s.lyg[k] && s.klota[k] !== null).map((k) => lygisM(s, k))));
