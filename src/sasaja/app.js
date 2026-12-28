@@ -129,7 +129,7 @@ function pieskLenta() {
   const yraDet = L.daiktai.some((d) => d.detale);
   dek(el, h('div.zing', {}, virs), h('div.irank.zing', {}, h('h3', {}, yraDet ? 'Įrankiai ir detalės' : 'Įrankiai'), h('div.daiktai', {}, gr(false), gr(true))),
     h('div.eilut', {}, h('button', { type: 'button', id: 'atgal', disabled: !eiga.galimaAtgal(), onclick: atgal }, 'Atgal'), h('button', { type: 'button', id: 'isnaujo', onclick: isNaujo }, 'Iš naujo'), etapas !== 'pagalba' && h('button', { type: 'button', id: 'uzuomina', onclick: uzuomina }, `Užuomina (−${BALAI.uzuomina})`), etapas !== 'pagalba' && h('button.pag', { type: 'button', id: 'baigiau', onclick: baigiau }, 'Baigiau')),
-    etapas === 'pagalba' && zg && skaiciai(zg.z), pam.atsargiai && h('p.meist', {}, 'Tikrą darbą turi atlikti ar patikrinti atestuotas elektrikas.'));
+    etapas === 'pagalba' && zg && skaiciai(zg.z), pam.sritis === 'Elektra' && h('p.meist', {}, 'Tikrą darbą turi atlikti ar patikrinti atestuotas elektrikas.'));
   const dj = el.querySelector('.daiktai'); if (dj) { dj.scrollLeft = slink; const sek = dj.querySelector('.sek'); if (sek && !ranka) { const a = sek.offsetLeft - dj.offsetLeft; if (a < dj.scrollLeft || a + sek.offsetWidth > dj.scrollLeft + dj.clientWidth) dj.scrollLeft = a - 40; } }
   const zz = zg?.z.id + etapas + !!uzuom; if (pieskLenta.z !== zz) { pieskLenta.z = zz; el.scrollTop = 0; }
   if (aktyvus) document.getElementById(aktyvus)?.focus({ preventScroll: true });
@@ -175,8 +175,9 @@ function iZona(z, ms = 850) { clearTimeout(veluok); zona = z; sc.krastas = 140; 
 function zonuMygtukai() {
   const L = pam.logika, yra = eiga && ranka ? new Set((pirmas ? L.antri(eiga.s, ranka, pirmas) : L.galimi(eiga.s, ranka)).map((t) => L.taikiniai[t][1])) : new Set();
   $('#zonos').replaceChildren(...[['visas', 'Visas vaizdas'], ...Object.entries(L.zonos)].map(([id, pav]) => h('button' + (yra.has(id) ? '.cia' : ''), { type: 'button', 'data-zona': id, 'aria-pressed': String(zona === id), onclick: () => { iZona(id); if (eiga) taikiniai(); } }, pav)), h('button.des', { type: 'button', id: 'rentgenas', 'aria-pressed': String(rent), onclick: () => { rent = !rent; vaizdas.rentgenas.f(rent); zonuMygtukai(); } }, vaizdas.rentgenas.pav));
-  const j = $('#zonos'), a = j.querySelector('[aria-pressed=true]'); if (j.scrollWidth > j.clientWidth) j.scrollLeft = a.offsetLeft - (j.clientWidth - a.offsetWidth) / 2;
+  const j = $('#zonos'), a = j.querySelector('[aria-pressed=true]'); zinutesVieta(); if (j.scrollWidth > j.clientWidth) j.scrollLeft = a.offsetLeft - (j.clientWidth - a.offsetWidth) / 2;
 }
+function zinutesVieta() { const j = $('#zonos'); if (j.offsetHeight) $('#zinia').style.top = `${j.offsetTop + j.offsetHeight + 10}px`; }
 function taikiniai() {
   const L = pam.logika, d = $('#taikiniai'); if (!ranka || laukia || eiga.stabdo) { d.replaceChildren(); return; }
   const k = kitas(), sar = pirmas ? [pirmas, ...L.antri(eiga.s, ranka, pirmas)] : L.galimi(eiga.s, ranka), nor = k && k.v.d === ranka ? (pirmas ? (k.v.t === pirmas ? k.v.t2 : k.v.t2 === pirmas ? k.v.t : null) : k.v.t) : null;

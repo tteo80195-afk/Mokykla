@@ -4,7 +4,8 @@
   "type": "module",
   "scripts": {
     "test": "node --test 'src/**/*.test.js'",
-    "surinkti": "node scripts/surinkti.mjs"
+    "surinkti": "node scripts/surinkti.mjs",
+    "visos": "node scripts/surinkti.mjs --visos"
   },
   "dependencies": { "three": "0.180.0" },
   "devDependencies": { "esbuild": "0.25.9" }
