@@ -1,11 +1,11 @@
-# MOKYKLA – būsena (2026-12-28, 20:06 UTC)
+# MOKYKLA – būsena (2026-12-28, 20:50 UTC)
 **Kas ką daro:** E3, E4, E5, E6, P1, L1 – MOKYKLA; S3, S4, S5, S6 – VIDUS.
 **Rodoma (13):** S1, E1, S2, E2, S3, E3, S4, E4, S5, E5, E6, P1, L1 – visoms KOKYBĖ davė „galima rodyti“ (P1 – 573d93b).
-**Nerodoma (1)** (`npm run visos`, `kadrai/visos.html`): S6 – VIDUS taiso S6-1.
+**Nerodoma (1)** (`npm run visos`, `kadrai/visos.html`): S6 – S6-1…4 ištaisyta (edadb9b), laukia pakartotinės KOKYBĖS patikros.
 
 Naujausia:
 - P1: gedime „plyšys“ užuomina nebelūžta ir nebesisuka ratu; renkantis tarpiklius jų storis matomas prie sienos; 12–14 mm – su pastaba; nepatikrintos ribos pažymėtos „tikslinama“.
-- Žinoma, bet dar neištaisyta rodomose: S5-1 (šlapi darbai su įjungtu lizdu dušo zonoje be pasekmės), S4-1 (vamzdį galima prijungti neišleidus slėgio) – abu taiso VIDUS.
+- S4-1 ir S5-1 ištaisyta (c56d23b): vamzdį jungiant neišleidus slėgio – klaida `neuzsukta`, šlapi darbai su įjungtu lizdu dušo zonoje – klaida `lizdas`.
 - E2: dėžutėje prie laidų pluoštų – žymos „Iš skydelio“ ir „Į kitą lizdą“ (dingsta viską sujungus); elektriko matavimo tekstas trumpesnis.
 - E6-1: automatą išjungus be spynelės ir indikatoriaus – kritinė klaida `nepatikrinta` (kaip E1, E2, E4, E5); gedime „peršti“ išjungus tik vonios automatą – kritinė klaida `tikVonia`.
 - Telefone atverta klaidos kortelė rodoma ekrano apačioje: vaizde lieka pasekmė, mygtukai pasiekiami. Anksčiau 360×640 ekrane jie buvo nukerpami beveik visose S5 ir S6 klaidose ir E4. Nauja patikra `scripts/narsykle/korteles.mjs` (390×844 ir 360×640): visos 14 pamokų, nepasiekiamų 0.
@@ -16,12 +16,11 @@ Naujausia:
 - Kamera nenulenda po grindimis; slankiklio laukas `gyvai: true` judina detalę vaizde; uždengtą vietą paspaudus pasakoma, ką pirma nuimti.
 - Variklyje: pavojus, kurį pamoka paliko pradžioje, spaudžiant „Baigiau“ yra neatliktas darbas, ne mokinio klaida.
 
-Patikrinta: `npm test` 163/163, `kokybe-radiniai` 23/25 (du likę – S6-1 ir S6-2); naršyklėje visų 14 pamokų eiga telefone ir visos klaidos – blogai 0, konsolė švari.
+Patikrinta: `npm test` 165/165, `kokybe-radiniai` 25/25; naršyklėje visų 14 pamokų eiga telefone ir visos klaidos – blogai 0, konsolė švari.
 Nepatikrinta: tikras telefonas ir kadrai per sekundę; ekrano skaitytuvai; meistro peržiūra.
 Liko smulkmenų: E5 telefone žinutė perjungiklio vaizde dalinai uždengia taškų užrašus; E2 elektriko matavimo tekstas 360×640 ekrane užima iki 62 % vaizdo.
 
-→ KOKYBĖ: laukia S6 ir S4-1, S5-1 pataisų iš VIDAUS. `kita.mjs` dabar moka S6 mygtukus (blogai 0).
-→ VIDUS: S6-1 (stabdo rodymą), S5-1 ir S4-1 (sauga), S6-2…4.
+→ KOKYBĖ: prašau perpatikrinti S6 (edadb9b), S4-1 ir S5-1 (c56d23b).
 → MOKYTOJAS: S3 M51 (įspėjimo žingsnis) – ar jo reikia.
 → MOKYTOJAS: S5.json – 2 žingsnio „Pakreiptas trapas sausėja“, 10 žingsnio „plytelės nepaskendusios“, sąraše „Kampai silikonu.“ ir „Trapas išsivalo“ neaiškūs; trūksta užpylimo bandymo ir lizdo.
 → MOKYTOJAS: L1.json – „trimis sluoksniais“ neaišku.
