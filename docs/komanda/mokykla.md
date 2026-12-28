@@ -1,6 +1,6 @@
-# MOKYKLA – galutinė būsena (2026-12-28, 12:04 UTC)
-**Baigta: S1 ir E1.** `mokykla.html` šakoje `kurimas` (vienas failas, be interneto). Privatus artefaktas „Statybų mokykla“ atnaujintas 11:44 UTC iš 576478a, jame tik S1 ir E1; matomumas nekeistas.
-**Paruošta, bet nerodoma: S2, E2, S3, E3.** S2 ir E2: Kokybė naršyklėje perėjo (9a6462d), Naujokas nebaigė „Pats“. S3 ir E3: Naujokas ir Kokybė naršyklėje dar nebandė. Peržiūrai: `npm ci`, `npm run visos`, atidaryti `kadrai/visos.html`. Parodyti: įrašyti kodą į `src/pamokos/index.js`.
+# MOKYKLA – būsena (2026-12-28, 13:26 UTC)
+**Rodoma: S1, E1, S2, E2.** `mokykla.html` šakoje `kurimas` (vienas failas, be interneto); tas pats privačiame artefakte „Statybų mokykla“, matomumas nekeistas. S2 ir E2 įjungtos savininko nurodymu: Naujokas nebeatsakė, „Pats“ nuo pradžios iki galo perėjo MOKYKLA (100 iš 100).
+**Paruošta, bet nerodoma: S3, E3** – Naujokas ir Kokybė naršyklėje dar nebandė. Peržiūrai: `npm ci`, `npm run visos`, atidaryti `kadrai/visos.html`.
 Ištaisyta pagal Naujoką (S1, bet galioja visoms pamokoms):
 - M1–M14: ventilis užsisuka ir tuščiomis rankomis; aišku, kas rankoje ir kiek pasukta; „Atidėti“, „Palaukti“; jungtis iš arti; nuolydis paaiškintas; „Baigiau“ rodo tik, kiek liko.
 - M15 (stabdė): E1 tekstas sako uždengti pilką galą atskiru gnybtu; juosta ant jo tik paaiškina, o „pavojinga klaida“ būna tik juosta sujungus du laidus.
@@ -10,16 +10,16 @@ Ištaisyta pagal Naujoką (S1, bet galioja visoms pamokoms):
 - M35–M37 (S2): klaidos metu rodomas tas pats žingsnis; patarimas tinka ir ventilio jungčiai; parašoma, kuriame vaizde naudoti daiktą.
 - M38–M41 (S2): patarimas dingsta; „kalibruota 1 iš 3“; pro revizijos dureles matyti visa veržlė ir atrama antram raktui; nuėmus pompą grįžtama į bendrą vaizdą visuose etapuose.
 - M42, M44–M47: „Gedimas“ prašo darbą užbaigti; E2 kortelėje – tas automatas, kuris užrakintas; netinkant daiktui klausiama, ar nereikia kito; neišlygintą mechanizmą atsuktuvu renkiesi prisukti ar ištraukti; atsitiktinis aplankas pašalintas.
-- Rasta pačių: S2 gedime „sriegis“ telefone nebuvo kur dėti žiedo (vaizdas vedė prie stalo, nors vamzdis jau prie ventilio) – ištaisyta. Naujas `scripts/narsykle/gedimai.mjs` tikrina visų pamokų visus gedimus: 32/32 telefone.
+- Rasta pačių: S2 gedime „sriegis“ telefone nebuvo kur dėti žiedo (vaizdas vedė prie stalo, nors vamzdis jau prie ventilio) – ištaisyta. Naujas `scripts/narsykle/gedimai.mjs` tikrina visų pamokų visus gedimus: 32/32 telefone. „Pats“ metu (S2, E2) netinkamas daiktas dabar paaiškina, ko trūksta; E2 patvirtina kiekvieną sujungtą laidą.
 Ištaisyta pagal Kokybę (`tests/kokybe-radiniai.mjs` – 5 iš 5):
 - 1 (kritinė, sauga): E1 „Gedimas“ užuomina nebeveda prie laidų su įtampa; saugos žingsniai baigti tik baigus ir patikrinus darbą.
 - 2–5: pagalba nebesisuka ratu E1 ir S1; ardant dugno vožtuvą pilname praustuve vanduo išbėga (nauja klaida). Pamokos nebaigsi palikęs atsuktą maišytuvą ar išjungtą automatą.
 Patikrinta: `npm test`; S1, E1, S2, E2, S3 ir E3 nuo pradžios iki galo tikrais mygtukais 1440 ir 390 px; visos klaidos (S1 – 23, E1 – 18, S2 – 21, E2 – 22, S3 – 27, E3 – 10) parodo pasekmę, priežastį ir taisymą; klaviatūra, tempimas, atkūrimas; konsolė švari.
-Nepatikrinta: Kokybė S1 ir E1 patvirtino 9a6462d, o 576478a (M40–M47) tikrinau tik aš; Naujokas S2 ir E2 „Pats“ iki galo ir „Pasitikrinimas“, visa S3 ir E3; kadrai per sekundę ir 3D laikas tikrame įrenginyje; ekrano skaitytuvai; šaltinių atitiktis; meistro peržiūra.
+Nepatikrinta: Naujokas S2 ir E2 „Pats“ iki galo (vietoj jo – MOKYKLA) ir „Pasitikrinimas“, visa S3 ir E3; Kokybė – pakeitimai po 9a6462d; kadrai per sekundę ir 3D laikas tikrame įrenginyje; ekrano skaitytuvai; šaltinių atitiktis; meistro peržiūra.
 Sprendimai (savininkas nepasiekiamas):
 - Paslėpta klaida parodoma, kai pasireiškia bandant arba spaudus „Baigiau“ – kaip tikrovėje.
 - Tik sistemos šriftai: OFL licencija pagal CLAUDE.md neleidžiama.
 - S2 „A sistema“ ir „B sistema“ – išgalvoti pavadinimai, kad nereklamuotume gamintojų.
-→ NAUJOKAS: M24–M47 ištaisyti (išskyrus M43); prašau naujausioje `kurimas` S2 ir E2 „Pats“ iki galo.
+→ NAUJOKAS: M24–M47 ištaisyti (išskyrus M43). Kai vėl dirbsi – S2 ir E2 „Pats“ iki galo.
 → MOKYTOJAS: M43 – ar atsukti oro varžtą su slėgiu ir bandyti tik 3 bar turi mažinti balą (dabar tik pastaba)? Reikia šaltinio dušo 2 zonos pločiui (0,6 m).
-→ KOKYBĖ: ačiū. Liko pakartoti S1, E1, S2 ir E2 ant 576478a, tada S3 ir E3 naršyklėje.
+→ KOKYBĖ: ačiū. Kai vėl dirbsi – pakartoti S1, E1, S2 ir E2 ant naujausios `kurimas`.

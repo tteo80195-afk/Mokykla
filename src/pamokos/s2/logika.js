@@ -108,6 +108,23 @@ export function galimi(s, d) {
   return t;
 }
 export const antri = () => null;
+// Kodėl daiktas (tame vaizde) dabar netinka: ko trūksta, o ne vien „netinka“
+export function kodelNe(s, d) {
+  const n = s.n;
+  if (d === 'rankos') return null;
+  if (s.apd) return 'Jungtys uždengtos. Kad prie jų prieitum, rankomis nuimk plokštę.';
+  if (d === 'rulete' || d === 'vamzdis') return antStalo(s) ? (d === 'vamzdis' ? 'Naujas vamzdis jau guli ant stalo.' : null) : 'Naujas vamzdis jau prijungtas prie movos.';
+  if (d === 'spyruokle') return n.pj === null ? 'Pirma išmatuok ir nupjauk naują vamzdį.' : n.R !== null ? 'Vamzdis jau sulenktas.' : null;
+  if (d === 'kalibratorius') return s.sen.pj === null && n.pj === null ? 'Dar nėra ko kalibruoti: pirma nupjauk vamzdžius.' : !antStalo(s) ? 'Vamzdžių galai jau jungtyse.' : null;
+  if (d === 'presas') return !s.jung?.K ? 'Nėra ko presuoti: mova dar neužmauta ant vamzdžio.' : null;
+  if (d === 'raktas' || d === 'raktai') return !s.B ? 'Veržti dar nėra ko: vamzdis neužmautas ant ventilio.' : null;
+  if (d === 'pompa' || d === 'apdaila') return !surinkta(s) ? 'Linija dar nesurinkta: vamzdis turi būti sujungtas su mova ir su ventiliu.' : null;
+  if (d === 'jungtis') return s.jung?.K ? 'Mova jau užmauta ant vamzdžio.' : null;
+  if (d === 'verzle' || d === 'ziedas') return n.pj === null ? `${d === 'verzle' ? 'Ji maunama' : 'Jis maunamas'} ant nupjauto naujo vamzdžio galo, o vamzdis dar nenupjautas.` : d === 'verzle' && n.verz ? 'Veržlė jau užmauta.' : d === 'ziedas' && n.zied !== null ? 'Žiedas jau užmautas.' : null;
+  if (d === 'laikiklis') return !s.jung?.D ? 'Vamzdis dar neprijungtas, segti nėra ko.' : s.laik.l1 && s.laik.l2 ? 'Abu laikikliai jau prisegti.' : null;
+  if (d === 'sandariklis') return s.srieg ? 'Sandariklis jau užvyniotas.' : null;
+  return null;
+}
 
 const angaR = (x) => (x >= 90 ? 'kontrolinėje angoje matyti vamzdis' : 'kontrolinė anga dar tuščia');
 export function parametras(s, v) {
@@ -302,4 +319,4 @@ export const gedimai = [
   g('ilusis', 'Iš naujo ventilio bėga silpna srovė, nors linijos ventilis atsuktas iki galo.', 'Posūkyje vamzdis įlūžęs: sulenktas per aštriai.', 'Atkarpą pakeisti, lenkti su spyruokle ne siauriau kaip 64 mm spinduliu.', 'visas', (s) => { s.n.R = 40; s.n.luzes = true; }),
   g('braska', 'Leidžiant karštą vandenį vamzdis braška.', 'Laikikliai vamzdį prispaudė kietai, šildamas jis neturi kur ilgėti.', 'Laikiklius atsegti ir prisegti taip, kad vamzdis galėtų slysti.', 'visas', (s) => { s.laik = { l1: 'kietai', l2: 'kietai' }; }),
 ];
-export default { kodas: 'S2', pradine, daiktai, taikiniai, zonos, zona, galimi, antri, parametras, atlikti, bukle, ispejimai, klaidos, zingsniai, gedimai };
+export default { kodas: 'S2', pradine, daiktai, taikiniai, zonos, zona, galimi, kodelNe, antri, parametras, atlikti, bukle, ispejimai, klaidos, zingsniai, gedimai };

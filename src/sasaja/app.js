@@ -166,9 +166,9 @@ function vilkti(e, id, b) {
 function kurZona(t) { return pam.logika.zona?.(t, demo ? demo.bus[demo.i] : eiga?.s) || pam.logika.taikiniai[t][1]; }
 function kurSpausti() {
   const L = pam.logika, v = `„${L.daiktai.find((d) => d.id === ranka).pav}“`, sar = (pirmas ? L.antri(eiga.s, ranka, pirmas) : L.galimi(eiga.s, ranka)).filter((t) => vaizdas.taskas(t, eiga.s));
-  if (!sar.length) return `${v} dabar niekur netinka. Pasirink kitą daiktą.`;
+  const del = L.kodelNe?.(eiga.s, ranka, zona); if (!sar.length) return `${v} dabar niekur netinka. ${del || 'Pasirink kitą daiktą.'}`;
   if (zona === 'visas' || sar.some((t) => kurZona(t) === zona)) return `Rankoje – ${v}. Spausk vieną iš pažymėtų taškų arba pasirink kitą daiktą.`;
-  const z = [...new Set(sar.map((t) => kurZona(t)))].map((q) => `„${L.zonos[q] || 'Visas vaizdas'}“`); return `Čia ${v} dabar nepanaudosi: gal reikia kito daikto? ${v} dabar tinka tik vaizde ${z.join(' arba ')}.`;
+  const z = [...new Set(sar.map((t) => kurZona(t)))].map((q) => `„${L.zonos[q] || 'Visas vaizdas'}“`); return `Čia ${v} dabar nepanaudosi. ${del || 'Gal reikia kito daikto?'} ${v} dabar tinka tik vaizde ${z.join(' arba ')}.`;
 }
 // Spaudžiama tiesiai į vaizdą: tuščios rankos ima tai, ką pasiekia; kitu atveju pasakoma, ko trūksta
 function spaustaScena(x, y) {

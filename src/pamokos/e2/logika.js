@@ -117,6 +117,26 @@ export function galimi(s, d) {
   if (d === 'elektrikas' && s.remelis) t.push('priekis');
   return [...new Set(t)];
 }
+// Kodėl daiktas (tame vaizde) dabar netinka: ko trūksta, o ne vien „netinka“
+export function kodelNe(s, d, zona) {
+  if (d === 'uzraktas') return s.uzraktas ? 'Spynelė jau uždėta.' : null;
+  if (['rankos', 'indikatorius'].includes(d) && ['visas', 'skydelis'].includes(zona)) return null;
+  const saugu = s.uzraktas ? '' : 'Pirma atjunk ir užrakink automatą. '; // prie laidų nesiunčiama, kol neužrakinta
+  if (!s.vieta) return `Dėžutė dar uždaryta. ${saugu}Dangtelį nuimsi rankomis ten, kur bus lizdas.`;
+  if (d === 'rulete') return 'Lizdo vieta jau pasirinkta.';
+  if (d === 'rankos') return s.idetas && !s.remelis ? 'Mechanizmas jau dėžutėje: jį prisuka ir ištraukia atsuktuvas.' : null;
+  if (d === 'elektrikas') return 'Elektrikas matuoja uždarytą lizdą: pirma įstatyk ir prisuk mechanizmą, uždėk rėmelį.';
+  if (s.remelis) return d === 'remelis' ? 'Rėmelis jau uždėtas.' : `Lizdas uždarytas. ${saugu}Kad prieitum prie laidų, rankomis nuimk rėmelį, tada atsuktuvu ištrauk mechanizmą.`;
+  if (d === 'gulsciukas' || d === 'remelis') return 'Mechanizmas dar neįstatytas į dėžutę.';
+  if (s.idetas) return `Mechanizmas jau dėžutėje. ${saugu}Kad prieitum prie laidų, ištrauk jį atsuktuvu.`;
+  if (d === 'kabelis') return s.kab ? 'Kabelis jau įtrauktas.' : null;
+  if (d === 'peilis') return s.apv ? 'Apvalkalas jau nuimtas.' : 'Pirma įtrauk į dėžutę kabelį į kitą lizdą.';
+  if (d === 'zniples') return 'Ant laidų dar apvalkalas: pirma jį nuimk peiliu.';
+  if (d === 'gnybtas') return 'Laidų galai dar neparuošti: nuimk apvalkalą ir nuvalyk izoliaciją.';
+  if (d === 'atsuktuvas') return 'Lizdo gnybtuose dar nėra laidų, veržti nėra ko.';
+  if (d === 'lizdas') return 'Prie lizdo jau prijungti laidai. Pirma juos ištrauk.';
+  return null;
+}
 export function antri(s, d, t) {
   if (d === 'gnybtas') return Object.keys(LAIDAI).filter((w) => w !== t && s.liz.PE !== w && !grupeSu(s, t)?.includes(w));
   if (d === 'indikatorius' && TIEK.includes(t)) return TIEK.filter((w) => w !== t);
@@ -155,7 +175,7 @@ export function atlikti(sena, v) {
       s.grand = 'B'; info('Grandinė „Lizdai“: automatas B16 saugo kabelį, 30 mA nuotėkio relė – žmogų.'); return ok();
     }
     if (t.startsWith('aut')) {
-      const k = t[3]; if (s[t]) { s[t] = false; info(`Automatas „${AUT[k]}“ išjungtas.${k === 'B' ? '' : ' Bet lizdas bus maitinamas iš automato „Lizdai“.'}`); return ok(); }
+      const k = t[3]; if (s[t]) { s[t] = false; info(`Automatas „${AUT[k]}“ išjungtas.${k === 'B' ? (s.grand ? '' : ' Skydelio užrašuose dar pasirink, iš kurios grandinės maitinsi lizdą.') : ' Bet lizdas bus maitinamas iš automato „Lizdai“.'}`); return ok(); }
       if (s.uzraktas === k) return ne('Automatas užrakintas – svirtelės pakelti negalima. Pirma nuimk spynelę.');
       if (k === 'B') return ijungti(); s[t] = true; info(`Automatas „${AUT[k]}“ įjungtas.`); return ok();
     }
@@ -183,7 +203,7 @@ export function atlikti(sena, v) {
       if (kur) { s.liz[kur] = null; s.sukta = false; isirutula(); info('Laidas ištrauktas iš lizdo gnybto.'); return ok(); }
       if (!t2) return ne('Pasirink lizdo gnybtą.'); const k = t2.slice(1); if (s.liz[k]) return ne('Šiame gnybte laidas jau yra.');
       if (k !== 'PE' && !s.liz.PE && !s.z.palikta) return ne('Pirmas jungiamas geltonai žalias laidas – prie gnybto ⏚. Taip apsauga atsiranda anksčiau už visa kita.');
-      s.liz[k] = w; s.sukta = false; isirutula(); return ok();
+      s.liz[k] = w; s.sukta = false; isirutula(); info(`${{ oL: 'Rudas', pL: 'Rudas', oN: 'Mėlynas', pN: 'Mėlynas' }[w] || 'Geltonai žalias'} laidas įkištas į lizdo gnybtą ${k === 'PE' ? '⏚' : k}. Varžtas dar nepriveržtas.`); return ok();
     }
     if (LAIDAI[t]) { if (sargas()) return ok(); if (!(grupeSu(s, t)?.length > 1)) return ne('Šis laidas niekur neprijungtas.'); s.jungtys = s.jungtys.map((g) => g.filter((w) => w !== t)).filter((g) => g.length > 1 || TIEK.includes(g[0])); if (TIEK.includes(t)) s.jungtys.push([t]); isirutula(); info('Svirtelė pakelta, laidas ištrauktas.'); return ok(); }
   }
@@ -209,7 +229,7 @@ export function atlikti(sena, v) {
   if (d === 'gnybtas') {
     if (sargas()) return ok(); if (!t2) return ne('Pasirink antrą laidą, su kuriuo jungti.'); if ([t, t2].includes(s.liz.PE) && s.liz.PE === 'oPE') return ne('Šis laidas įkištas į lizdo gnybtą. Pirma jį ištrauk.');
     const a = grupeSu(s, t) || [t], b = grupeSu(s, t2) || [t2]; if (a === b) return ne('Šie laidai jau viename gnybte.'); if (a.length + b.length > 3) return ne('Šis gnybtas turi tik tris vietas.');
-    s.jungtys = s.jungtys.filter((g) => g !== a && g !== b); s.jungtys.push([...a, ...b]); isirutula(); return ok();
+    s.jungtys = s.jungtys.filter((g) => g !== a && g !== b); s.jungtys.push([...a, ...b]); isirutula(); info(`Viename gnybte dabar ${a.length + b.length} laidai: ${[...a, ...b].map((w) => LAIDAI[w][0].toLowerCase()).join('; ')}.`); return ok();
   }
   if (d === 'laidelis') { if (sargas()) return ok(); s.tilt = true; keista(); klaida('tiltelis'); return ok(); }
   if (d === 'atsuktuvas') {
@@ -334,4 +354,4 @@ export const gedimai = [
   g('syla', 'Lizdas šyla, plastikas paruduoja, jaučiamas degėsių kvapas.', 'Atsilaisvinę gnybtų varžtai: blogas kontaktas kaista ir jau sugadino mechanizmą.', 'Nedelsiant išjungti automatą, pakeisti lizdo mechanizmą, varžtus priveržti.', (s) => { s.mech = 'apdeges'; s.sukta = false; }),
   g('laisvas', 'Kištukas lizde nesilaiko, iškrenta.', 'Nusidėvėjo lizdo kontaktų spyruoklės.', 'Atjungus įtampą pakeisti lizdo mechanizmą.', (s) => { s.mech = 'laisvas'; }),
 ];
-export default { kodas: 'E2', pradine, daiktai, taikiniai, zonos, galimi, antri, parametras, atlikti, bukle, ispejimai, klaidos, zingsniai, gedimai, tinklas };
+export default { kodas: 'E2', pradine, daiktai, taikiniai, zonos, galimi, kodelNe, antri, parametras, atlikti, bukle, ispejimai, klaidos, zingsniai, gedimai, tinklas };
