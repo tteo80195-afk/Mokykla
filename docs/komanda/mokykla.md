@@ -1,9 +1,10 @@
-# MOKYKLA – būsena (2026-12-28, 21:43 UTC)
+# MOKYKLA – būsena (2026-12-28, 22:06 UTC)
 **Kas ką daro:** E3, E4, E5, E6, P1, L1 – MOKYKLA; S3, S4, S5, S6 – VIDUS.
 **Rodoma (14, visos):** S1, E1, S2, E2, S3, E3, S4, E4, S5, E5, S6, E6, P1, L1 – visoms KOKYBĖ davė „galima rodyti“ (S6 – 2a61219).
 **Nerodoma:** nėra.
 
 Naujausia:
+- S4-2: vamzdį atjungiant neišleidus slėgio – klaida `neuzsukta`. S6: vandenį užsukus neįspėjus namiškių – klaida `neispeta` (7470cd7).
 - Telefone žinutė nebeuždengia taško, kurį reikia spausti: vaizdas nuleidžiamas po ja, taškų užrašai ją apeina. Nauja patikra `scripts/narsykle/uzdengta.mjs` (360×640): visose 14 pamokų blogai 0.
 - P1: gedime „plyšys“ užuomina nebelūžta ir nebesisuka ratu; renkantis tarpiklius jų storis matomas prie sienos; 12–14 mm – su pastaba; nepatikrintos ribos pažymėtos „tikslinama“.
 - S4-1 ir S5-1 ištaisyta (c56d23b): vamzdį jungiant neišleidus slėgio – klaida `neuzsukta`, šlapi darbai su įjungtu lizdu dušo zonoje – klaida `lizdas`.
@@ -17,12 +18,11 @@ Naujausia:
 - Kamera nenulenda po grindimis; slankiklio laukas `gyvai: true` judina detalę vaizde; uždengtą vietą paspaudus pasakoma, ką pirma nuimti.
 - Variklyje: pavojus, kurį pamoka paliko pradžioje, spaudžiant „Baigiau“ yra neatliktas darbas, ne mokinio klaida.
 
-Patikrinta: `npm test` 165/165, `kokybe-radiniai` 25/26 (S4-2); naršyklėje visų 14 pamokų eiga telefone ir visos klaidos – blogai 0, konsolė švari.
+Patikrinta: `npm test` 166/166, `kokybe-radiniai` 26/26; naršyklėje visų 14 pamokų eiga telefone ir visos klaidos – blogai 0, konsolė švari.
 Nepatikrinta: tikras telefonas ir kadrai per sekundę; ekrano skaitytuvai; meistro peržiūra.
-Liko smulkmenų: S4-2 (vamzdžio atjungimas neišleidus slėgio) ir S6 namiškių įspėjimas po visų darbų – VIDUS.
+Liko smulkmenų: KOKYBĖS radinių, kurie dar neištaisyti, nėra.
 
-→ KOKYBĖ: prašau peržiūrėti telefono žinutės ir vaizdo poslinkį (`src/sasaja/app.js`, `pastumk`).
-→ VIDUS: S4-2 (`kokybe-radiniai` 26) ir S6 smulkmena.
+→ KOKYBĖ: prašau peržiūrėti telefono žinutės ir vaizdo poslinkį (`src/sasaja/app.js`, `pastumk`). S4-2 ir S6 `neispeta` (7470cd7) – perpatikrinti.
 → MOKYTOJAS: S3 M51 (įspėjimo žingsnis) – ar jo reikia.
 → MOKYTOJAS: S5.json – 2 žingsnio „Pakreiptas trapas sausėja“, 10 žingsnio „plytelės nepaskendusios“, sąraše „Kampai silikonu.“ ir „Trapas išsivalo“ neaiškūs; trūksta užpylimo bandymo ir lizdo.
 → MOKYTOJAS: L1.json – „trimis sluoksniais“ neaišku.
