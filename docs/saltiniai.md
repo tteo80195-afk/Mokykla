@@ -146,7 +146,7 @@ Lentelės sudarytos iš `data/pamokos/*.json`.
 | 3 | 0,6 | m (2 zonos plotis nuo 1 zonos ribos) | Specialiųjų patalpų ir technologinių procesų elektros įrenginių įrengimo taisyklės | 122 p. | taip |
 | 3 | 2,25 | m (1 ir 2 zonų viršutinė riba nuo grindų) | Specialiųjų patalpų ir technologinių procesų elektros įrenginių įrengimo taisyklės | 122 p. | taip |
 | 3 | 30 | mA (3 zonoje, dar 2,4 m už 2 zonos, lizdas leidžiamas su tokia nuotėkio apsauga) | Specialiųjų patalpų ir technologinių procesų elektros įrenginių įrengimo taisyklės | 124.4 p. | taip |
-| 3 | nuo dušo purkštuko centro | matavimo pradžia, kai dušas be padėklo (atstumai – taisyklių 5 priedo paveiksle, kurio neskaitėme) | Specialiųjų patalpų ir technologinių procesų elektros įrenginių įrengimo taisyklės | 131 p. | taip |
+| 3 | Be padėklo | dušas (zonos matuojamos nuo purkštuko centro; atstumai – taisyklių 5 priedo paveiksle, kurio neskaitėme) | Specialiųjų patalpų ir technologinių procesų elektros įrenginių įrengimo taisyklės | 131 p. | taip |
 | 3 | 15-45 | cm nuo grindų (apatinė horizontali instaliacijos zona: prasideda 15 cm, plotis 30 cm) | Elektros linijų ir instaliacijos įrengimo taisyklės | 53 p. | taip |
 | 3 | 30 | cm (įprastas lizdo aukštis; privalomo aukščio galiojančiose taisyklėse neradome) | praktika | - | ne |
 | 4 | 30 | mA (didžiausia srovės nuotėkio relės suveikimo srovė lizdų grupei) | Specialiųjų patalpų ir technologinių procesų elektros įrenginių įrengimo taisyklės | 57 p. | taip |

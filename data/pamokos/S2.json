@@ -352,9 +352,9 @@
   ],
   "klaidos": [
     {
-      "klaida": "Oro išleidimo varžtas atsukamas, kai linijoje slėgis",
+      "klaida": "Oro išleidimo varžtas atsukamas, kai linijoje bandymo slėgis",
       "pasekme": "Vanduo trykšta į veidą, o išsuktas varžtas gali iššokti; bandymą reikia pradėti iš naujo.",
-      "kaip_atpazinti": "Sukant varžtą manometras rodo slėgį.",
+      "kaip_atpazinti": "Sukant varžtą manometras rodo daugiau nei darbinį slėgį.",
       "kaip_taisyti": "Pirma nuleisti slėgį žemiausiu čiaupu, išleisti orą ir tik tada pumpuoti.",
       "kritine": true
     },
