@@ -179,6 +179,7 @@ function spaustaScena(x, y) {
   const k = kitas(), r = $('#scena').getBoundingClientRect(), o = {}; sc.kamera.updateMatrixWorld(); let art = null, m = 45;
   for (const t of pam.logika.galimi(eiga.s, 'rankos')) { const p = vaizdas.taskas(t, eiga.s); if (!p) continue; sc.ekrane(p, o); const s = Math.hypot(o.x - (x - r.left), o.y - (y - r.top)); if (o.matosi && s < m) { m = s; art = t; } }
   if (art && (!k || k.v.d === 'rankos')) { const z = zona; imti('rankos'); if (z !== zona) { clearTimeout(veluok); iZona(z, 0); } return spausk(art); }
+  const del = zona !== 'visas' && pam.logika.kodelNe?.(eiga.s, 'rankos', zona); if (del && !pam.logika.galimi(eiga.s, 'rankos').some((t) => kurZona(t) === zona)) return sakyk(del); // uždengta vieta: pasakoma, ką pirma nuimti
   sakyk(k ? `Rankoje nieko nėra. Pirma paimk daiktą „${pav(k.v.d)}“.` : 'Rankoje nieko nėra. Pirma pasirink rankas, įrankį arba detalę.');
 }
 
@@ -266,12 +267,12 @@ function apaciosTurinys() {
   const L = pam.logika, a = $('#apacia'); if (eiga.stabdo || !ranka) { a.replaceChildren(); return; }
   if (laukia) { const { v, p } = laukia, k = kitas(), siul = k && k.v.d === v.d && k.v.t === v.t ? k.v.kiek : null, uz = () => { laukia = null; pirmas = null; vaizdas.atnaujink(eiga.s, { anim: false }); atitrauk(); piesk(); }, ok = (x) => daryk({ ...v, kiek: x }),
     // sukant detalė juda kartu: vaizdas rodo, kas būtų dabar palikus
-    ziurek = (x) => { const r = L.atlikti(eiga.s, { ...v, kiek: x }); if (!r.ivykiai.some((i) => i.tipas === 'negalima')) vaizdas.atnaujink(r.s, { anim: false }); }; dek(a, p.tipas === 'sukti' ? skale(h, p, siul, ok, uz, ziurek) : p.tipas === 'slankiklis' ? slankiklis(p, siul, ok, uz) : pasirinkimas(p, ok, uz)); return; }
+    ziurek = (x) => { const r = L.atlikti(eiga.s, { ...v, kiek: x }); if (!r.ivykiai.some((i) => i.tipas === 'negalima')) vaizdas.atnaujink(r.s, { anim: false }); }; dek(a, p.tipas === 'sukti' ? skale(h, p, siul, ok, uz, ziurek) : p.tipas === 'slankiklis' ? slankiklis(p, siul, ok, uz, p.gyvai && ziurek) : pasirinkimas(p, ok, uz)); return; }
   const r = rankoje(ranka), t = (pirmas ? L.antri(eiga.s, ranka, pirmas) : L.galimi(eiga.s, ranka)).length;
   r.append(h('span.meist', {}, !t ? 'dabar nėra kur panaudoti' : pirmas ? (ranka === 'gnybtas' ? 'pasirink, su kuo jungti' : L.antriVisi ? `${L.taikiniai[pirmas][0].toLowerCase()} – kur kabinsi?` : 'pasirink antrą tašką') : 'pasirink vietą'), h('button', { type: 'button', id: 'padeti', onclick: () => imti(null) }, 'Atidėti')); a.replaceChildren(r);
 }
-function slankiklis(p, siul, ok, uz) {
-  let x = p.pradzia; const dyd = h('span.dyd'), ap = h('small'), pies = h('div'), inp = h('input', { type: 'range', id: 'slank', min: String(p.min), max: String(p.max), step: String(p.zingsnis), 'aria-label': p.pav, oninput: () => { x = +inp.value; rod(); } }); inp.value = x;
+function slankiklis(p, siul, ok, uz, ziurek) { // ziurek – detalė vaizde juda kartu su slankikliu (laukas gyvai: true)
+  let x = p.pradzia; const dyd = h('span.dyd'), ap = h('small'), pies = h('div'), inp = h('input', { type: 'range', id: 'slank', min: String(p.min), max: String(p.max), step: String(p.zingsnis), 'aria-label': p.pav, oninput: () => { x = +inp.value; rod(); if (ziurek) ziurek(x); } }); inp.value = x;
   const rod = () => { dyd.textContent = p.beSkaiciaus ? '' : `${String(x).replace('.', ',')} ${p.vnt}`; ap.textContent = p.rodyti ? p.rodyti(x) : ''; if (p.piesinys) pies.innerHTML = p.piesinys(x); else if (!p.rodyti) pies.innerHTML = laidoPiesinys(x, p.max); inp.setAttribute('aria-valuetext', `${x} ${p.vnt} ${ap.textContent}`); }; rod();
   return h('div.par', {}, h('h3', {}, p.pav), p.apie && h('small', {}, p.apie), pies, inp, siul !== null && siul !== undefined && h('small', {}, `Šiam žingsniui: ${String(siul).replace('.', ',')} ${p.vnt}`), h('div.eil', {}, dyd, ap, h('button', { type: 'button', onclick: uz }, 'Atšaukti'), h('button.pag', { type: 'button', id: 'gerai', onclick: () => ok(x) }, p.mygtukas)));
 }

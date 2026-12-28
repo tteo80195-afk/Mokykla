@@ -75,7 +75,7 @@ export const kodelNe = () => null;
 const pas = (pav, variantai, apie) => ({ tipas: 'pasirinkimas', pav, variantai: variantai.map(([v, p, a = '']) => ({ v, pav: p, apie: a })), apie });
 const PRIEZ = { persti: ['suvienodinimas', 'Ant vamzdžių gali būti įtampa'], rele: ['dregme', 'Šviestuve drėgmė'], gaubte: ['tarpine', 'Pažeista gaubto tarpinė'], lizdas: ['kaista', 'Lizde drėgmė, kontaktai kaista'], vent: ['variklis', 'Ventiliatoriuje kondensatas'] };
 export function parametras(s, v) {
-  const { d, t } = v, m = (pav, apie, min, max, zingsnis, pradzia) => ({ tipas: 'slankiklis', pav, apie, min, max, zingsnis, pradzia, vnt: 'm', piesinys: () => '', mygtukas: 'Klijuoti juostą' });
+  const { d, t } = v, m = (pav, apie, min, max, zingsnis, pradzia) => ({ tipas: 'slankiklis', pav, apie, min, max, zingsnis, pradzia, vnt: 'm', piesinys: () => '', gyvai: true, mygtukas: 'Klijuoti juostą' });
   if (d === 'juosta') {
     if (t === 'z0') return pas('Kur yra 0 zona?', [['vidus', 'Tik vonios vidus', 'ten, kur telkšo vanduo'], ['visa', 'Visa vonia ir siena virš jos', '']]);
     if (t === 'z1') return m('Iki kokio aukščio klijuosi 1 zonos ribą?', 'Matuojama nuo grindų.', 1.8, 2.6, 0.05, 1.8); if (t === 'z2') return m('Kiek nuo vonios krašto tęsiasi 2 zona?', 'Matuojama į šoną nuo 1 zonos ribos.', 0.2, 1.2, 0.1, 0.2);

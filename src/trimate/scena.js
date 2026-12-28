@@ -78,6 +78,7 @@ export class Scena {
       if (k >= 1) { this.kamJud = null; j.ok?.(); } else gyva = true;
     }
     for (const f of this.nuolatiniai) { f(dt, t / 1000); gyva = true; }
+    this.valdymas.maxPolarAngle = this.kamJud ? Math.PI : this.zemiausiai();
     if (this.valdymas.update()) gyva = true;
     this.r.render(this.scena, this.kamera);
     for (const f of this.klausytojai) f();
@@ -101,7 +102,9 @@ export class Scena {
   }
   // Vaizdas pakeliamas, kad apatinis langelis neuždengtų darbo vietos
   poslink(px) { this._posl = px; if (px) this.kamera.setViewOffset(this.plotis, this.aukstis, 0, px, this.plotis, this.aukstis); else this.kamera.clearViewOffset(); this.kamera.updateProjectionMatrix(); this.reikia(); }
-  pasuk(a, b) { const o = this.kamera.position.clone().sub(this.valdymas.target), s = new THREE.Spherical().setFromVector3(o); s.theta += a; s.phi = Math.min(Math.PI - 0.05, Math.max(0.05, s.phi + b)); this.kamJud = null; this.kamera.position.setFromSpherical(s).add(this.valdymas.target); this.reikia(); }
+  // Didžiausias posvyris, kad kamera nenulįstų po grindimis (y = 0), nebent pats pamokos vaizdas žiūri iš apačios
+  zemiausiai() { const t = this.valdymas.target, d = this.kamera.position.distanceTo(t) || 1, riba = Math.min(40, this.zona?.is[1] ?? 40); return Math.acos(Math.max(-0.999, Math.min(0.999, (riba - t.y) / d))); }
+  pasuk(a, b) { const o = this.kamera.position.clone().sub(this.valdymas.target), s = new THREE.Spherical().setFromVector3(o); s.theta += a; s.phi = Math.min(this.zemiausiai(), Math.max(0.05, s.phi + b)); this.kamJud = null; this.kamera.position.setFromSpherical(s).add(this.valdymas.target); this.reikia(); }
   artink(k) { const o = this.kamera.position.clone().sub(this.valdymas.target); o.setLength(Math.min(this.valdymas.maxDistance, Math.max(this.valdymas.minDistance, o.length() * k))); this.kamJud = null; this.kamera.position.copy(this.valdymas.target).add(o); this.reikia(); }
   ekrane(p, out = {}) {
     const v = (this._v ||= new THREE.Vector3()); v.copy(p).project(this.kamera);
