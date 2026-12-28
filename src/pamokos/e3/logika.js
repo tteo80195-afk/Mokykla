@@ -4,7 +4,7 @@ import * as F from '../../fizika/elektra.js';
 export const PRIET = { v: ['Virdulys', 2000], s: ['Šildytuvas', 1000], k: ['Skrudintuvas', 500], p: ['Kaitlentė', 1500] };
 export const AUTAI = { B10: [10, 'B'], B16: [16, 'B'], C16: [16, 'C'], B20: [20, 'B'] };
 export const KAB = { '1.5': ['3 × 1,5 mm²', 1.5], '2.5': ['3 × 2,5 mm²', 2.5], al: ['3 × 2,5 mm², šviesios gyslos', 2.5] };
-// Leistina srovė, A: C – po tinku, A2 – vamzdyje šiltinamoje sienoje (reikšmės iš E3.json, tikslinama)
+// Leistina srovė, A: C – po tinku, A2 – vamzdyje šiltinamoje sienoje (reikšmės iš E3.json)
 export const IZ = { C: { 1.5: 19.5, 2.5: 27 }, A2: { 1.5: 14, 2.5: 18.5 } };
 export const SK = { ilgis: 40, riba: 5, T0: 30, Tr: 70, Al: 1.6 };
 const kl = (o) => structuredClone(o), sk = (x, n = 1) => x.toFixed(n).replace('.', ',');

@@ -195,11 +195,11 @@ export function atlikti(sena, v) {
     }
     if (t === 'verzleB') { if (sargas()) return ok(); s.B = null; n.zied = null; keista(); info('Veržlė atsukta, vamzdis nuimtas nuo atvamzdžio. Suspausto žiedo antrą kartą nedėk – jis nuimtas.'); return ok(); }
     if (t === 'l1' || t === 'l2') { s.laik[t] = null; info('Laikiklis atsegtas.'); return ok(); }
-    if (t === 'orlaidis') { if (s.bar > 1) return ne('Orą išleisk prieš keldamas slėgį. Dabar pirma nuleisk slėgį žemiausiu čiaupu.'); s.oras = false; info('Pro varžtą išėjo oras, paskui tolygi vandens srovelė. Varžtas užsuktas.'); return ok(); }
+    if (t === 'orlaidis') { if (s.bar > SK.darbinis) { klaida('orlaidis', { rodmuo: `Manometras rodo ${sk(s.bar)} bar, o darbinis slėgis – ${SK.darbinis} bar.` }); return ok(); } if (s.bar > 1) return ne('Orą išleisk prieš keldamas slėgį. Dabar pirma nuleisk slėgį žemiausiu čiaupu.'); s.oras = false; info('Pro varžtą išėjo oras, paskui tolygi vandens srovelė. Varžtas užsuktas.'); return ok(); }
     if (t === 'pompaZ') { s.pomp = false; s.bar = 0; info('Slėgis nuleistas, pompa nuimta.'); return ok(); }
     if (t === 'manometras') {
       if (s.bar < 0.5) return ne('Manometras rodo nulį. Pirma pakelk slėgį pompa.');
-      if (s.bar0 < SK.bandymo) return ne(`Bandymo slėgis per mažas. Reikia 1,5 karto darbinio – ${SK.bandymo} bar.`);
+      if (s.bar0 < SK.bandymo) { klaida('mazas', { rodmuo: `Bandai ${sk(s.bar0)} bar slėgiu, o reikia 1,5 karto darbinio – ${SK.bandymo} bar.` }); return ok(); }
       const nuo = s.band.s30 ? 30 : 0, min = nuo ? 120 : 30, p0 = s.bar, p1 = W.bandymoSlegis({ bar: p0, minutes: min, nuo, plysys: plysys(s), oras: s.oras }), kr = p0 - p1, rib = nuo ? SK.kr120 : SK.kr30;
       if (plysys(s) > 0) teka(); s.bar = p1; iv.push({ tipas: 'rodmuo', prietaisas: `Po ${nuo ? '2 valandų' : '30 minučių'}`, tekstas: `${sk(p1)} bar`, taskai: ['manometras'] });
       if (plysys(s) > 0) return ok();
@@ -276,6 +276,8 @@ export const klaidos = {
   neuzverzta: { pav: 'Veržlė neužveržta', pasekme: 'Ties veržle rasoja, vėliau laša.', kodel: 'Kol žiedas nesuspaustas, vamzdis prie atvamzdžio neprigludęs.', taisyti: 'Nuleisk slėgį ir priveržk dviem raktais.' },
   perverzta: { pav: 'Veržlė perveržta', pasekme: 'Įskyla veržlė, suplojamas vamzdžio galas.', kodel: 'Žiedas jau suspaustas, o tolesnė jėga gniuždo vamzdį ir plėšo sriegį.', taisyti: 'Atsuk, uždėk naują žiedą ir veržk saikingai, pagal jungties gamintojo nurodymą.' },
   kietai: { pav: 'Vamzdis prispaustas be vietos plėstis', pasekme: 'Leidžiant karštą vandenį vamzdis braška ir tampo jungtis.', kodel: 'Šildamas plastikinis vamzdis ilgėja. Jei slysti negali, jis linksta arba tempia jungtis.', taisyti: 'Atsek ir prisek taip, kad vamzdis laikiklyje galėtų slysti.' },
+  orlaidis: { pav: 'Oro varžtas atsuktas, kai linijoje bandymo slėgis', kritine: true, pasekme: 'Vanduo trykšta į veidą, o išsuktas varžtas gali iššokti.', kodel: 'Bandymo slėgis didesnis už darbinį, ir jį laiko tas pats mažas varžtas.', taisyti: 'Pirma nuleisk slėgį žemiausiu čiaupu, tada išleisk orą ir pumpuok iš naujo.' },
+  mazas: { pav: 'Bandoma per mažu slėgiu', pasekme: 'Silpna jungtis bandymą atlaiko, o prateka vėliau, jau uždengta.', kodel: 'Bandymas turi apkrauti jungtis labiau nei kasdienis slėgis, kitaip jis nieko neįrodo.', taisyti: 'Pakelk slėgį iki 1,5 karto darbinio, bet ne daugiau kaip 15 bar, ir bandymą pradėk iš naujo.' },
   oras: { pav: 'Iš linijos neišleistas oras', pasekme: 'Slėgis krinta, nors jungtys sausos: neaišku, ar linija sandari.', kodel: 'Oras spaudžiasi ir tirpsta vandenyje, todėl manometras rodo kritimą ir be nuotėkio.', taisyti: 'Nuleisk slėgį, pro varžtą išleisk orą ir bandymą kartok.' },
   perDidelis: { pav: 'Bandymo slėgis per didelis', pasekme: 'Galima sugadinti sveiką vamzdį ar jungtį.', kodel: 'Bandoma 1,5 karto darbiniu slėgiu, bet ne daugiau kaip 15 bar.', taisyti: `Šiai linijai pakanka ${SK.bandymo} bar.` },
   beBandymo: { pav: 'Vanduo atsuktas be slėgio bandymo', pasekme: 'Silpna jungtis pratekės vėliau, kai būsi išėjęs.', kodel: 'Įprastas slėgis mažas nuotėkį parodo tik po ilgo laiko. Bandymas – per pustrečios valandos.', taisyti: 'Užsuk ventilį ir išbandyk liniją pompa.' },

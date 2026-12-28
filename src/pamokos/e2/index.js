@@ -12,9 +12,9 @@ export default {
     `Kabelis – ${SK.tiek} m iki skydelio ir ${SK.toliau} m iki kito lizdo, 2,5 mm² varis (varža pagal IEC 60228).`,
     'Automatas – B16, pagal IEC 60898-1 srovei pasiekus 5 × 16 A atjungia per 0,1 s. Nuotėkio relė – 30 mA.',
     `Nuvalymo ilgis ${SK.galas} mm galioja tik šiam lizdo modeliui: tikrą ilgį nurodo gamintojas.`,
-    `Mažiausia izoliacijos varža – ${SK.izolRiba} MΩ (tikslinama). Šiame modelyje ji neskaičiuojama: elektrikas ją išmatuoja savo prietaisu.`,
+    `Mažiausia izoliacijos varža – ${String(SK.izolRiba).replace('.', ',')} MΩ, matuojant 1000 V (Lietuvos bandymų normos). Šiame modelyje ji neskaičiuojama: elektrikas ją išmatuoja savo prietaisu.`,
     'Laisvo gnybto varža – 0,5 Ω, žmogaus kūno – 1000 Ω (supaprastinta).',
-    'Dušo 2 zonos plotis – 0,6 m (tikslinama).',
+    'Dušo 2 zonos plotis – 0,6 m, abi zonos – iki 2,25 m nuo grindų. Dušui be padėklo atstumas matuojamas nuo purkštuko.',
     'Leistinus atstumus ir zonas tikrame bute patikrina elektrikas pagal galiojančias taisykles.',
   ],
 };
