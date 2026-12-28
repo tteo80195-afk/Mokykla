@@ -21,4 +21,5 @@ export default [
   ['beNuoteku', 'nuotBandymas', [['apdaila', 'danga']]],
   ['beGofros', 'uzdengti', [['apdaila', 'danga']], { gofra: false }],
   ['bePravalos', 'nuotekos', [['nuotakas', 'atvP'], ['apdaila', 'danga']]],
+  ['ardymas', 'uzdengti', [['rankos', 'danga']], { deme: true, uzd: true }],
 ];
