@@ -253,7 +253,7 @@ export function atlikti(sena, v) {
   if (d === 'popierius') {
     const x = { jK: 'ventK', jS: 'ventS', skyleAp: 'vozt', sifVerzle: 'sifonas' }[t];
     if (x === 'ventK' || x === 'ventS' || t === 'mlAp') if (!s.vent.K || !s.vent.S) return ne('Jungtyse nėra slėgio, todėl jos sausos bet kuriuo atveju. Pirma iš lėto atsuk abu ventilius.');
-    if ((x === 'vozt' || x === 'sifonas') && !s.bandyta.pilnas) return ne('Nuotako jungtis tikrinama tik išleidus pilną praustuvą: plona srovelė jų neapkrauna.');
+    if ((x === 'vozt' || x === 'sifonas') && !s.bandyta.pilnas) return ne('Nuotako jungtys tikrinamos tik išleidus pilną praustuvą: plona srovelė jų neapkrauna.');
     const n = nuotekiai(s, true), sar = t === 'mlAp' ? ['mlK', 'mlS'] : [x], bl = sar.filter((q) => n[q] > 0);
     if (bl.length) { lasa(priezastis(bl[0]), bl[0], n[bl[0]]); return ok(); }
     s.sausa[t] = true; iv.push({ tipas: 'pasekme', efektas: 'sausa', vieta: t, tekstas: 'Popierius sausas.' }); return ok();
@@ -292,7 +292,7 @@ export const klaidos = {
   beVoztTarpines: { pav: 'Dugno vožtuvas be tarpinės', pasekme: 'Vanduo sunkiasi tarp keramikos ir metalo.', kodel: 'Reikia dviejų tarpinių: iš viršaus ir iš apačios. Tai dažna slapto lašėjimo vieta.', taisyti: 'Išardyk ir uždėk abi tarpines.' },
   beKugines: { pav: 'Sifono jungtis be kūginės tarpinės', pasekme: 'Leidžiant vandenį varva pro veržlę.', kodel: 'Sifono vamzdžius sandarina kūginė tarpinė, veržlė ją tik prispaudžia.', taisyti: 'Nusuk sifoną ir užmauk tarpinę.' },
   kugineAtvirksciai: { pav: 'Kūginė tarpinė uždėta atvirkščiai', pasekme: 'Laša, kai nuteka daug vandens.', kodel: 'Siaurasis galas turi įlįsti į jungtį kaip kamštis, o platus – atsiremti į veržlę.', taisyti: 'Nusuk veržlę ir apversk tarpinę.' },
-  beSifono: { pav: 'Tiesus vamzdis vietoj sifono', kritine: true, pasekme: 'Į kambarį eina nuotekų dujos.', kodel: 'Sifone lieka vanduo – bent 50 mm užtvara, pro kurią oras iš nuotakyno nepraeina. Tiesiame vamzdyje vandens nelieka.', taisyti: 'Nuimk vamzdį ir prisuk sifoną.' },
+  beSifono: { pav: 'Tiesus vamzdis vietoj sifono', kritine: true, pasekme: 'Į kambarį eina nuotekų dujos.', kodel: 'Sifone lieka vanduo – užtvara, pro kurią oras iš nuotakyno nepraeina. Ji turi būti bent 50 mm aukščio, o kai kuriems nevėdinamiems atvadams ir didesnė. Tiesiame vamzdyje vandens nelieka.', taisyti: 'Nuimk vamzdį ir prisuk sifoną.' },
   priesnuolydis: { pav: 'Išvadas be nuolydžio', pasekme: 'Vanduo vamzdyje stovi, kaupiasi nuosėdos ir kvapas.', kodel: 'Nuotekos teka tik savo svoriu, todėl vamzdis turi leistis nuotako link.', taisyti: 'Nusuk sifoną ir įstatyk taip, kad galas prie sienos būtų žemiau.' },
   beNuotekos: { pav: 'Vanduo paleistas, kai nuotakas neprijungtas', pasekme: 'Vanduo pro dugno angą bėga ant grindų.', kodel: 'Prieš atsukant vandenį visas kelias iki nuotako turi būti surinktas.', taisyti: 'Surink dugno vožtuvą ir sifoną.' },
   staigiai: { pav: 'Ventilis atsuktas staigiai', pasekme: 'Hidraulinis smūgis trenkia per visas naujas jungtis, o nuotėkį pamatai per vėlai.', kodel: 'Lėtai atsukdamas spėji užsukti, jei kur nors ima bėgti.', taisyti: 'Suk po truputį ir žiūrėk į jungtis.' },
