@@ -2,9 +2,10 @@
 import { atidaryk } from './atidaryk.mjs'; const kod = process.argv[2]; let blogai = 0; const tik = (x, t) => { if (!x) { blogai++; console.log('BLOGAI', t); } };
 const { b, p } = await atidaryk({ greitai: true }); p.setDefaultTimeout(5000); const akt = () => p.evaluate(() => { const e = document.activeElement; return e.id || e.dataset.t || e.tagName; });
 // tik klaviatūra: pamoka pasirenkama Tab ir Enter
-for (let i = 0; i < 6 && (await akt()) !== 'pam-' + kod; i++) await p.keyboard.press('Tab'); tik((await akt()) === 'pam-' + kod, 'Tab nepasiekia pamokos'); await p.keyboard.press('Enter');
+const kiekPam = await p.$$eval('[id^=pam-]', (e) => e.length); for (let i = 0; i < kiekPam + 4 && (await akt()) !== 'pam-' + kod; i++) await p.keyboard.press('Tab'); tik((await akt()) === 'pam-' + kod, 'Tab nepasiekia pamokos'); await p.keyboard.press('Enter');
 await p.focus('[data-etapas=pagalba]'); await p.keyboard.press('Enter'); await p.waitForTimeout(200);
 for (let n = 0; n < 16; n++) {
+  if ((await p.evaluate(() => mokykla.eiga.zingsnis().z.id)) === (await p.evaluate(() => mokykla.pam.logika.zingsniai.at(-1).id))) break; // trumpoje pamokoje paskutinis žingsnis lieka tempimui
   const v = await p.evaluate(() => mokykla.eiga.zingsnis().v), nr = await p.evaluate(() => mokykla.eiga.veiksmu);
   if (await p.evaluate(() => mokykla.ranka) === v.d) { await p.focus('#padeti'); await p.keyboard.press('Enter'); } await p.focus('#d-' + v.d); await p.keyboard.press('Enter'); tik((await akt()) === v.t, `fokusas po paėmimo: ${await akt()}, reikia ${v.t}`); await p.keyboard.press('Enter');
   if (v.t2) { tik((await akt()) === v.t2, `antras taškas: ${await akt()}, reikia ${v.t2}`); await p.keyboard.press('Enter'); }
