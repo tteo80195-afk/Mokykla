@@ -250,12 +250,14 @@ function susigrude(t, riba) { const v = [...$('#taikiniai').children].filter((e)
 function paspausta(t, klav) {
   const L = pam.logika; if (pirmas === t) { pirmas = null; piesk(); return; }
   if (pirmas) return ruosk({ d: ranka, t: pirmas, t2: t }, klav);
-  const a = L.antri(eiga.s, ranka, t); if (a) { atitrauk(); pirmas = t; zinute = []; const kk = kitas(), t2 = kk && kk.v.d === ranka && kk.v.t === t && kk.v.t2, z2 = t2 ? kurZona(t2) : L.antriVisi ? 'visas' : a.length && !a.some((x) => kurZona(x) === zona) ? kurZona(a[0]) : zona; if (z2 !== zona && !(t2 && zona === 'visas')) iZona(z2, klav ? 0 : undefined); piesk(); if (klav) ($('.tk.sek') || [...document.querySelectorAll('.tk')].find((e) => e.dataset.t !== t))?.focus(); return; }
+  const a = L.antri(eiga.s, ranka, t); if (a) { if (!telpaArti(a)) atitrauk(); pirmas = t; zinute = []; const kk = kitas(), t2 = kk && kk.v.d === ranka && kk.v.t === t && kk.v.t2, z2 = t2 ? kurZona(t2) : L.antriVisi ? 'visas' : a.length && !a.some((x) => kurZona(x) === zona) ? kurZona(a[0]) : zona; if (z2 !== zona && !(t2 && zona === 'visas')) iZona(z2, klav ? 0 : undefined); piesk(); if (klav) ($('.tk.sek') || [...document.querySelectorAll('.tk')].find((e) => e.dataset.t !== t))?.focus(); return; }
   ruosk({ d: ranka, t }, klav);
 }
 // Veržiant vaizdas priartinamas prie jungties, kad matytųsi, kaip ji susispaudžia
 let arti = false;
 function priartink(t) { const a = vaizdas.taskas(t, eiga.s), z = vaizdas.zonos[zona]; if (!a || !z || zona === 'visas') return; arti = true; sc.iZona({ i: a.toArray(), is: (vaizdas.arti?.[t] || z.is.map((x, i) => x - z.i[i])).map((x, i) => a.getComponent(i) + x), plotis: z.plotis * 0.4, aukstis: z.aukstis * 0.4 }, 600); }
+// Priartinus lieka arti, jei ir antro taško galima spausti neatitolus – telefone nereikia artinti iš naujo
+function telpaArti(a) { if (!arti) return false; const o = {}; sc.kamera.updateMatrixWorld(); return a.every((x) => { const p = kurZona(x) === zona && vaizdas.taskas(x, eiga.s); if (!p) return false; sc.ekrane(p, o); return o.matosi && o.x > 16 && o.x < sc.plotis - 16 && o.y > 70 && o.y < sc.aukstis - 80; }); }
 function atitrauk() { if (arti) { arti = false; sc.iZona(vaizdas.zonos[zona], 600); } }
 function ruosk(v, klav) { const p = pam.logika.parametras(eiga.s, v); if (!p) return daryk(v); laukia = { v, p }; piesk(); if (p.tipas === 'sukti') priartink(v.t); if (klav) ($('#skale') || $('#slank') || $('#apacia button:not(:disabled)'))?.focus(); }
 
