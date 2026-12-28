@@ -28,9 +28,18 @@ export function kaitlente() {
 }
 // Kištukas: priekis (kontaktai) į −Z, laidas žemyn
 export function kistukas() {
-  const p = M.juodasPl; return grupe(tinkl(lenktas([[0, 0], [18.6, 0], [18.6, 20, 2], [14, 34, 6], [9, 40, 3], [0, 40]], 48), p, { rx: T2 }), tinkl(deze(14, 30, 14, 5), p, { y: -20, z: 30 }));
+  const p = M.juodasPl; return grupe(tinkl(lenktas([[0, 0], [18.6, 0], [18.6, 20, 2], [14, 34, 6], [9, 40, 3], [0, 40]], 48), p, { rx: T2 }), tinkl(deze(14, 30, 14, 5), p, { y: -20, z: 30 }), ...[-9.5, 9.5].map((x) => tinkl(cil(2.4, 19, 16), M.chromasM, { x, z: -9.5, rx: T2 })));
 }
 export function skaiciuotuvas() {
   const g = grupe(tinkl(deze(92, 150, 15, 7), std({ color: '#2b3236', roughness: 0.5 }))); g.add(padek(etikete(74, 28, (x) => { x.fillStyle = '#c6d2c4'; x.fillRect(0, 0, 74, 28); x.fillStyle = '#17191a'; x.font = '700 19px monospace'; x.textAlign = 'right'; x.textBaseline = 'middle'; x.fillText('15.2', 70, 15); }, { px: 6 }), 0, 48, 7.7));
   for (let r = 0; r < 5; r++) for (let c = 0; c < 4; c++) g.add(tinkl(deze(14.5, 12, 5, 2.4), c === 3 ? M.oranzine : M.plastikas, { x: -28 + c * 18.7, y: 18 - r * 17.5, z: 8 })); return g;
+}
+
+// Įmontuojama orkaitė: 0 – apačia, priekis į +Z, stiklas šviečia veikdama
+export function orkaite() {
+  const g = grupe(tinkl(deze(594, 590, 22, 4), M.juodasPl, { y: 297, z: 11 }), tinkl(deze(588, 92, 4, 3), M.chromasM, { y: 542, z: 23 })); g.stiklas = std({ color: '#16130f', roughness: 0.12, metalness: 0.2, emissive: '#ff8a2a', emissiveIntensity: 0 });
+  g.add(tinkl(deze(430, 270, 3, 12), g.stiklas, { y: 240, z: 23 }), tinkl(cil(9, 460, 28), M.chromasM, { y: 446, z: 58, rz: T2 }));
+  for (const x of [-205, 205]) g.add(tinkl(cil(6, 36, 20), M.chromasM, { x, y: 446, z: 40, rx: T2 }));
+  for (const x of [-210, 210]) g.add(tinkl(lenktas([[22, 0], [21, 20, 3], [0, 21]], 48), M.juodasPl, { x, y: 542, z: 25, rx: T2 }), tinkl(deze(3, 17, 2, 0.6), M.plastikas, { x, y: 549, z: 46.4 }));
+  g.add(tinkl(deze(120, 34, 1.5, 2), M.juoda, { y: 542, z: 25.4 })); return g;
 }

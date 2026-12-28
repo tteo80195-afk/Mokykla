@@ -5,21 +5,21 @@ import * as D from '../../trimate/detales/santechnika.js';
 import { Detale, Reiksme, Lasai } from '../../trimate/judesys.js';
 import L, { nuotekiai } from './logika.js';
 
-const VX = { K: -75, S: 75 }, VY = 520, NZ = D.P.nz, MZ = D.P.mz, ST = { x: 640, y: 640, z: 330 }, IY = 552;
+const VX = { K: -75, S: 75 }, VY = 520, NZ = D.P.nz, MZ = D.P.mz, ST = { x: 640, y: 640, z: 330 }, IY = 552, GR = 50; // GR – grindų lygis: praustuvo viršus (850) nuo jų 0,80 m
 const UP = v3(0, 1, 0);
 export function kurti(sc) {
   const g = new THREE.Group();
   // patalpa
   const plyt = plyteles(3600, 2400, 600, 300, { spalva: '#c3cac7', siule: '#e4e5e1' });
   g.add(tinkl(new THREE.PlaneGeometry(3600, 2400), plyt, { y: 1200, seselis: false }));
-  g.add(tinkl(new THREE.PlaneGeometry(3600, 2600), plyteles(3600, 2600, 600, 600, { spalva: '#a9a49b', siule: '#8f8b83', blizgus: 0.45 }), { z: 1300, rx: -Math.PI / 2, seselis: false }));
+  g.add(tinkl(new THREE.PlaneGeometry(3600, 2600), plyteles(3600, 2600, 600, 600, { spalva: '#a9a49b', siule: '#8f8b83', blizgus: 0.45 }), { y: GR, z: 1300, rx: -Math.PI / 2, seselis: false }));
   g.add(D.praustuvas(), D.skyleMaisytuvui());
   const juoda = tinkl(cil(23, 0.6, 40), M.juoda, { y: 709, z: NZ, seselis: false }); g.add(juoda);
   for (const x of [-190, 190]) g.add(tinkl(deze(30, 60, 24, 5), M.keramika, { x, y: 800, z: 12 }));
   // stalas
   const lenta = mediena(1, 1), koja = std({ color: '#8c8f91', roughness: 0.4, metalness: 0.6 });
   g.add(tinkl(deze(520, 24, 420, 4), lenta, { x: ST.x + 20, y: ST.y - 12, z: ST.z }));
-  for (const a of [-1, 1]) for (const b of [-1, 1]) g.add(tinkl(cil(11, ST.y - 24, 16), koja, { x: ST.x + 20 + a * 230, y: (ST.y - 24) / 2, z: ST.z + b * 180 }));
+  for (const a of [-1, 1]) for (const b of [-1, 1]) g.add(tinkl(cil(11, ST.y - 24 - GR, 16), koja, { x: ST.x + 20 + a * 230, y: (ST.y - 24 + GR) / 2, z: ST.z + b * 180 }));
   g.add(tinkl(deze(230, 3, 300, 1.4), std({ color: '#6f8791', roughness: 0.95 }), { x: ST.x - 60, y: ST.y + 1.5, z: ST.z }));
   // ventiliai
   const vent = {}, ran = {}, akl = {};
@@ -51,7 +51,7 @@ export function kurti(sc) {
   const dubR = new Reiksme(sc, (k) => { dub.visible = k > 0.02; const y = 722 + 70 * k; dub.position.set(0, y, 217 + 26 * k); dub.scale.set(70 + 150 * k ** 0.6, 55 + 92 * k ** 0.6, 1); });
   const bala = new THREE.Mesh(new THREE.CircleGeometry(1, 64), new THREE.MeshPhysicalMaterial({ color: '#7f8f96', roughness: 0.02, transparent: true, opacity: 0.45, clearcoat: 1, depthWrite: false })); bala.rotation.x = -Math.PI / 2; bala.position.set(0, 1.2, 260); bala.visible = false; g.add(bala);
   const balaR = new Reiksme(sc, (k) => { bala.visible = k > 0.01; bala.scale.set(420 * k, 300 * k, 1); });
-  const lasai = new Lasai(sc, g);
+  const lasai = new Lasai(sc, g, GR);
   const popM = std({ color: '#fdfcf8', roughness: 0.95, side: THREE.DoubleSide }), pop = grupe(tinkl(new THREE.PlaneGeometry(46, 30, 12, 1), popM)), dem = tinkl(new THREE.CircleGeometry(8, 24), std({ color: '#8fb4c2', roughness: 0.6 }), { z: 0.6, y: -4, seselis: false }); pop.add(dem); pop.visible = false; g.add(pop);
   let rent = false, pask = null;
 
@@ -77,7 +77,7 @@ export function kurti(sc) {
     const y1 = 654 + dy + D.SIF.isejimas, z1 = NZ - 44; isv.dek(!!f, [0, y1, z1], [-Math.atan2(y1 - IY, z1), 0, 0], o); roz.dek(!!f, [0, IY, 14.5], [0, 0, 0], o);
     ties.dek(!!s.sif?.tiesus, [0, 0, 0], [0, 0, 0], o); puod.dek(s.puodas ? 0 : 1, o); nuos.visible = s.uzkimsta;
     sif.o.lygis(s.uztvara ? D.UZTVARA : 0); sif.o.skaidrus(rent);
-    kib.dek(s.kibiras, [0, 0, 190], [0, 0.5, 0], o); kib.o.vanduo.visible = !s.akle.K || !s.akle.S;
+    kib.dek(s.kibiras, [0, GR, 190], [0, 0.5, 0], o); kib.o.vanduo.visible = !s.akle.K || !s.akle.S;
     gul.dek(false, [], [], o); sv.dek(s.svirtis ? 1 : 0, o); aerR.dek(s.purk === 'yra' ? 0 : 1, { ...o, ms: 700 });
     for (const p of ['K', 'S']) {
       const yra = !!s.ml[p]; z[p].tarp.visible = !!s.gt[p]; const t = yra && zTaskai(s, p), r = JSON.stringify(t); if (!yra) { z[p].g.visible = false; zd[p] = null; continue; }
@@ -91,7 +91,7 @@ export function kurti(sc) {
     // nuotėkiai – tiek, kiek suskaičiavo fizika
     const n = nuotekiai(s, teka), VT = { ventK: [VX.K, VY + 17, D.VENT.z + 11], ventS: [VX.S, VY + 17, D.VENT.z + 11], vozt: [0, 681, NZ + 31], sifonas: [0, 640 + dy, NZ + 27] };
     for (const p of ['K', 'S']) if (s.zv[p]) VT['ml' + p] = [VX[s.zv[p].kur], VY + 30, D.VENT.z + 9];
-    lasai.saltiniai.clear(); for (const [k, q] of Object.entries(n)) if (q > 0 && VT[k]) lasai.saltinis(k, v3(...VT[k]), Math.min(40, 1.2 + q * 18), { r: 2.6, dugnas: s.kibiras ? 24 : 1, sklaida: q > 0.35 ? 260 : 10 }); lasai.ijunk();
+    lasai.saltiniai.clear(); for (const [k, q] of Object.entries(n)) if (q > 0 && VT[k]) lasai.saltinis(k, v3(...VT[k]), Math.min(40, 1.2 + q * 18), { r: 2.6, dugnas: GR + (s.kibiras ? 24 : 1), sklaida: q > 0.35 ? 260 : 10 }); lasai.ijunk();
     pop.visible = false; pask = s; sc.reikia(true);
   }
   // Trumpi vaizdai po veiksmo
@@ -112,7 +112,7 @@ export function kurti(sc) {
       case 'mlK': case 'mlS': { const m = mPoza(s); return v3(D.MLIZDAS[p].x * 2.6, D.MLIZDAS[p].y, D.MLIZDAS[p].z).applyQuaternion(m.q).add(m.p); }
       case 'mpad': { const m = mPoza(s); return v3(0, 2, 34).applyQuaternion(m.q).add(m.p); }
       case 'sifGalas': return v3(ST.x + 170, ST.y + 184, ST.z + 40);
-      case 'grindys': return v3(0, 170, 200);
+      case 'grindys': return v3(0, GR + 120, 200);
       case 'praustuvas': return v3(-150, 852, 425);
       case 'anga': return v3(0, 855, MZ);
       case 'smeige': return v3(0, 812, MZ - 4);

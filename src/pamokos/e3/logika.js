@@ -4,7 +4,7 @@ import * as F from '../../fizika/elektra.js';
 export const PRIET = { v: ['Virdulys', 2000], s: ['Šildytuvas', 1000], k: ['Skrudintuvas', 500], p: ['Kaitlentė', 1500] };
 export const AUTAI = { B10: [10, 'B'], B16: [16, 'B'], C16: [16, 'C'], B20: [20, 'B'] };
 export const KAB = { '1.5': ['3 × 1,5 mm²', 1.5], '2.5': ['3 × 2,5 mm²', 2.5], al: ['3 × 2,5 mm², šviesios gyslos', 2.5] };
-// Leistina srovė, A: C – po tinku, A2 – vamzdyje šiltinamoje sienoje (reikšmės iš E3.json, tikslinama)
+// Leistina srovė, A: C – po tinku, A2 – vamzdyje šiltinamoje sienoje (reikšmės iš E3.json)
 export const IZ = { C: { 1.5: 19.5, 2.5: 27 }, A2: { 1.5: 14, 2.5: 18.5 } };
 export const SK = { ilgis: 40, riba: 5, T0: 30, Tr: 70, Al: 1.6 };
 const kl = (o) => structuredClone(o), sk = (x, n = 1) => x.toFixed(n).replace('.', ',');
@@ -63,6 +63,7 @@ export function galimi(s, d) {
   return t;
 }
 export const antri = () => null;
+export const kodelNe = (s, d) => (d === 'rele' && s.rele ? 'Relė jau uždėta.' : null);
 const pas = (pav, variantai, apie) => ({ tipas: 'pasirinkimas', pav, variantai: variantai.map(([v, p, a = '']) => ({ v, pav: p, apie: a })), apie });
 export function parametras(s, v) {
   const { d, t } = v, W = galia(s), I = s.srove;
@@ -119,12 +120,12 @@ export function atlikti(sena, v) {
   }
   if (d === 'rulete') { s.ilg = true; iv.push({ tipas: 'rodmuo', prietaisas: 'Ruletė', tekstas: `${SK.ilgis} m`, taskai: ['trasa'] }); info(`Trasa nuo skydelio iki lizdų su visais posūkiais – ${SK.ilgis} m.`); return ok(); }
   if (d === 'automatas') {
-    const buvo = s.aut; s.aut = kiek; s.autIj = false; s.band = { ilgai: false, iskart: false }; keista();
+    const buvo = s.aut; if (buvo === kiek) return ne(`Automatas ${kiek} jau uždėtas.`); s.aut = kiek; s.autIj = false; s.band = { ilgai: false, iskart: false }; keista();
     if (buvo && kiek === 'B20' && buvo !== 'B20' && s.kab && s.kab !== 'al' && AUTAI[kiek][0] > iz(s)) { s.z.didinta = true; klaida('padidintas', { rodmuo: `Automatas ${kiek} praleidžia ${AUTAI[kiek][0]} A, o kabelis šioje sienoje – tik ${sk(iz(s))} A.` }); return ok(); }
-    if (!(AUTAI[kiek][0] > iz(s))) s.z.didinta = false; info(`Automatas ${kiek} uždėtas ant bėgelio.`); return ok();
+    if (!(AUTAI[kiek][0] > iz(s))) s.z.didinta = false; info(`Automatas ${kiek} uždėtas ant bėgelio.${kiek === 'B20' ? ' Jis leis tekėti 20 A. Rinkis mažiausią automatą, kuris didesnis už apkrovos srovę: tada kabelis turi daugiau atsargos.' : ''}`); return ok();
   }
   if (d === 'rele') { s.rele = true; keista(); info('30 mA nuotėkio relė uždėta prieš automatą.'); return ok(); }
-  if (d === 'kabelis') { s.kab = kiek; s.krit = null; keista(); info(`Į vamzdelį įtrauktas kabelis ${KAB[kiek][0]}.`); return ok(); }
+  if (d === 'kabelis') { if (s.kab === kiek) return ne('Šis kabelis jau įtrauktas.'); s.kab = kiek; s.krit = null; keista(); info(`Į vamzdelį įtrauktas kabelis ${KAB[kiek][0]}.`); return ok(); }
   if (d === 'elektrikas') {
     if (!s.srove || !s.aut || !s.kab || !s.kloj) return ne('Lapas dar tuščias. Elektrikui reikia apkrovos, automato, klojimo būdo ir kabelio.');
     const b = bukle(s); if (b.length) { rodyk(b); return ok(); }
@@ -183,4 +184,4 @@ export const gedimai = [
   g('prigesta', 'Įjungus virdulį ir šildytuvą, lemputės prigęsta.', 'Ilga linija nutiesta per plonu 1,5 mm² kabeliu: per didelis įtampos kritimas.', 'Elektrikas išmatuoja kritimą ir liniją pakeičia 2,5 mm² kabeliu.', 'siena', [mazinti], (s) => { s.kab = '1.5'; s.autIj = true; }),
   g('siltas', 'Siena ties kabeliu šilta, skydelyje kvepia degėsiais, o automatas neišsijungia.', 'Kažkas įdėjo B20, nors kabelis tiek neatlaiko, ir įjungė per daug prietaisų.', 'Išjungti automatą, sumažinti apkrovą, grąžinti B16 ir kviesti elektriką.', 'skydelis', [mazinti], (s) => { s.aut = 'B20'; s.z.didinta = true; s.ij.p = true; s.ij.k = false; s.autIj = true; }),
 ];
-export default { kodas: 'E3', pradine, daiktai, taikiniai, zonos, galimi, antri, parametras, atlikti, bukle, ispejimai, klaidos, zingsniai, gedimai };
+export default { kodas: 'E3', pradine, daiktai, taikiniai, zonos, galimi, kodelNe, antri, parametras, atlikti, bukle, ispejimai, klaidos, zingsniai, gedimai };

@@ -1,0 +1,576 @@
+{
+  "kodas": "P1",
+  "pavadinimas": "Laminato klojimas plaukiojančiu būdu",
+  "tikslas": "Patikrinti pagrindą, paruošti patalpą ir pakloti spraustinį laminatą taip, kad jis neišsipūstų, negirgždėtų ir neprasivertų siūlės.",
+  "trukme_min": 45,
+  "irankiai": [
+    "2 m tiesinė liniuotė (ir trumpa 20 cm)",
+    "drėgmės matuoklis pagrindui (karbidinis CM)",
+    "termometras ir drėgmėmatis",
+    "ruletė, kampainis, pieštukas",
+    "laminato pjaustytuvas arba siaurapjūklis",
+    "pjūklas staktoms patrumpinti",
+    "tarpikliai, smūginė trinkelė, traukimo kablys, guminis plaktukas",
+    "peilis paklotui ir lipni juosta plėvelei",
+    "paslėptų laidų ir vamzdžių ieškiklis (prieš tvirtinant grindjuostes)",
+    "antkeliai, apsauginiai akiniai, ausinės, respiratorius"
+  ],
+  "medziagos": [
+    {
+      "pavadinimas": "laminato lentos",
+      "matmenys": "klasė pagal patalpą",
+      "kiekis": "plotas su atsarga atliekoms"
+    },
+    {
+      "pavadinimas": "drėgmės izoliacijos plėvelė (ant mineralinio pagrindo)",
+      "matmenys": "SD ≥ 75 m",
+      "kiekis": "plotas su užlaidomis"
+    },
+    {
+      "pavadinimas": "paklotas (jei lentos jo neturi)",
+      "matmenys": "pagal grindų gamintoją",
+      "kiekis": "pagal plotą"
+    },
+    {
+      "pavadinimas": "grindjuostės ir jų laikikliai",
+      "matmenys": "dengia kompensacinį tarpą",
+      "kiekis": "pagal perimetrą"
+    },
+    {
+      "pavadinimas": "slenkstiniai ir perėjimo profiliai",
+      "matmenys": "pagal duris",
+      "kiekis": "pagal angas"
+    }
+  ],
+  "sauga": [
+    "Pjaunant dėvėti akinius, ausines ir respiratorių; pjūklą leisti į medžiagą tik visiškai įsibėgėjusį, rankas laikyti toli nuo geležtės.",
+    "Elektrinį pjūklą prieš keičiant geležtę ar valant ištraukti iš lizdo.",
+    "Negręžti ir nekalti į grindis ar sieną, kol neaišku, kur eina laidai ir vamzdžiai; su šildomomis grindimis į pagrindą negręžti visai.",
+    "Ilgai klūpant naudoti antkelius; lentų pakus kelti pritūpus, sunkius nešti dviese.",
+    "Šildomų grindų elektrinius kabelius ar kilimėlius jungia ir tikrina atestuotas elektrikas."
+  ],
+  "zingsniai": [
+    {
+      "nr": 1,
+      "veiksmas": "Perskaityk konkrečių lentų gamintojo instrukciją ir išmatuok patalpą.",
+      "kodel": "Skirtingų gamintojų ribos nesutampa, o garantija galioja tik laikantis savo instrukcijos.",
+      "kaip_patikrinti": "Žinai drėgmės, tarpų ir didžiausio ploto ribas; suskaičiavai, kiek pakų reikia.",
+      "skaiciai": []
+    },
+    {
+      "nr": 2,
+      "veiksmas": "Patikrink, ar baigti šlapi darbai, ir pamatuok oro temperatūrą bei drėgmę.",
+      "kodel": "Drėgname ar šaltame kambaryje paklotos lentos vėliau pakeičia matmenis.",
+      "kaip_patikrinti": "Termometras ir drėgmėmatis rodo ribose; langai ir šildymas veikia įprastai.",
+      "skaiciai": [
+        {
+          "reiksme": "18–22",
+          "vienetas": "°C (gyvenamųjų patalpų temperatūra šaltuoju metų laiku)",
+          "saltinis": "HN 42:2009 „Gyvenamųjų ir visuomeninių pastatų patalpų mikroklimatas“ (sveikatos apsaugos ministro 2009-12-29 įsak. V-1081); skaityta paieškos ištrauka",
+          "punktas": "mikroklimato ribų lentelė",
+          "data": "2026-12-28",
+          "patikrinta": "ne"
+        },
+        {
+          "reiksme": "15–25",
+          "vienetas": "°C (patalpos temperatūra aklimatizuojant ir klojant; Quick-Step)",
+          "saltinis": "Quick-Step laminato klojimo vadovas, 07.2026 redakcija (gamintojas); skaityta paieškos ištraukomis",
+          "punktas": "sąlygų lentelė",
+          "data": "2026-12-28",
+          "patikrinta": "taip"
+        },
+        {
+          "reiksme": "30–85",
+          "vienetas": "% santykinė oro drėgmė (Quick-Step)",
+          "saltinis": "Quick-Step laminato klojimo vadovas, 07.2026 redakcija (gamintojas); skaityta paieškos ištraukomis",
+          "punktas": "sąlygų lentelė",
+          "data": "2026-12-28",
+          "patikrinta": "taip"
+        },
+        {
+          "reiksme": "40–70",
+          "vienetas": "% santykinė oro drėgmė (EGGER, griežtesnė riba)",
+          "saltinis": "EGGER grindų klojimo instrukcija, „Flooring Collection 25+“ (gamintojas); skaityta paieškos ištraukomis",
+          "punktas": "lentų laikymas prieš klojimą",
+          "data": "2026-12-28",
+          "patikrinta": "ne"
+        }
+      ]
+    },
+    {
+      "nr": 3,
+      "veiksmas": "Neatidarytus pakus paguldyk toje patalpoje ir palauk.",
+      "kodel": "Lentos prisitaiko prie kambario prieš užsifiksuodamos, o ne po to.",
+      "kaip_patikrinti": "Pakai guli plokšti, atitraukti nuo sienų; praėjo visas laikas.",
+      "skaiciai": [
+        {
+          "reiksme": "48",
+          "vienetas": "h prieš klojant (aklimatizacija)",
+          "saltinis": "Quick-Step laminato klojimo vadovas, 07.2026 redakcija (gamintojas); skaityta paieškos ištraukomis",
+          "punktas": "sąlygų lentelė",
+          "data": "2026-12-28",
+          "patikrinta": "taip"
+        },
+        {
+          "reiksme": "50",
+          "vienetas": "cm (pakų atstumas nuo sienų)",
+          "saltinis": "EGGER grindų klojimo instrukcija, „Flooring Collection 25+“ (gamintojas); skaityta paieškos ištraukomis",
+          "punktas": "lentų laikymas prieš klojimą",
+          "data": "2026-12-28",
+          "patikrinta": "ne"
+        }
+      ]
+    },
+    {
+      "nr": 4,
+      "veiksmas": "Pamatuok pagrindo drėgmę karbidiniu (CM) metodu.",
+      "kodel": "Drėgmė iš pagrindo išpučia lentas; iš akies jos nematyti.",
+      "kaip_patikrinti": "Kiekvieno matavimo rezultatas užrašytas ir neviršija ribos.",
+      "skaiciai": [
+        {
+          "reiksme": "2,0",
+          "vienetas": "% CM (didžiausia cementinio pagrindo drėgmė; griežtesnė gamintojo riba, kitas leidžia 2,5 %)",
+          "saltinis": "EGGER grindų klojimo instrukcija, „Flooring Collection 25+“ (gamintojas); skaityta paieškos ištraukomis",
+          "punktas": "pagrindo drėgmės tikrinimas",
+          "data": "2026-12-28",
+          "patikrinta": "taip"
+        },
+        {
+          "reiksme": "1,5",
+          "vienetas": "% CM (cementinis pagrindas su šildymu; Quick-Step)",
+          "saltinis": "Quick-Step laminato klojimo instrukcija „LMP Hydroseal“, V07.2025 (gamintojas); skaityta paieškos ištraukomis",
+          "punktas": "pagrindo drėgmė",
+          "data": "2026-12-28",
+          "patikrinta": "taip"
+        },
+        {
+          "reiksme": "0,5",
+          "vienetas": "% CM (anhidritinis pagrindas be šildymo)",
+          "saltinis": "EGGER grindų klojimo instrukcija, „Flooring Collection 25+“ (gamintojas); skaityta paieškos ištraukomis",
+          "punktas": "pagrindo drėgmės tikrinimas",
+          "data": "2026-12-28",
+          "patikrinta": "taip"
+        },
+        {
+          "reiksme": "0,3",
+          "vienetas": "% CM (anhidritinis pagrindas su šildymu)",
+          "saltinis": "EGGER grindų klojimo instrukcija, „Flooring Collection 25+“ (gamintojas); skaityta paieškos ištraukomis",
+          "punktas": "pagrindo drėgmės tikrinimas",
+          "data": "2026-12-28",
+          "patikrinta": "taip"
+        }
+      ]
+    },
+    {
+      "nr": 5,
+      "veiksmas": "Patikrink pagrindo lygumą liniuote įvairiomis kryptimis ir pažymėk nelygumus.",
+      "kodel": "Ant kauburių ir duobių spynos linksta, girgžda ir lūžta.",
+      "kaip_patikrinti": "Po liniuote nėra didesnio tarpo nei leidžiama; kauburiai nušlifuoti, duobės išlygintos ir išdžiūvusios.",
+      "skaiciai": [
+        {
+          "reiksme": "2",
+          "vienetas": "mm po 2 m liniuote (pagrindas po parketu ir kitomis dangomis; griežčiausia rasta riba)",
+          "saltinis": "STR 2.05.13:2004 „Statinių konstrukcijos. Grindys“ – reikalavimas skaitytas tik iš projektų dokumentų, kurie jį cituoja",
+          "punktas": "lentelė apie pagrindų nuokrypius, punktas nenustatytas",
+          "data": "2026-12-28",
+          "patikrinta": "ne"
+        },
+        {
+          "reiksme": "4",
+          "vienetas": "mm 2 m ilgyje (gamintojo riba)",
+          "saltinis": "Quick-Step laminato klojimo vadovas, 07.2026 redakcija (gamintojas); skaityta paieškos ištraukomis",
+          "punktas": "pagrindo lygumas",
+          "data": "2026-12-28",
+          "patikrinta": "taip"
+        },
+        {
+          "reiksme": "1",
+          "vienetas": "mm 20 cm ilgyje (vietinis nelygumas)",
+          "saltinis": "Quick-Step laminato klojimo vadovas, 07.2026 redakcija (gamintojas); skaityta paieškos ištraukomis",
+          "punktas": "pagrindo lygumas",
+          "data": "2026-12-28",
+          "patikrinta": "taip"
+        }
+      ]
+    },
+    {
+      "nr": 6,
+      "veiksmas": "Išsiurbk pagrindą ir ant mineralinio pagrindo ištiesk drėgmės plėvelę „lovio“ forma.",
+      "kodel": "Plėvelė sulaiko iš betono kylančius garus; trupiniai po paklotu girgžda.",
+      "kaip_patikrinti": "Plėvelė dengia visą plotą, užlenkta ant sienų, siūlės suklijuotos; ant medinio pagrindo plėvelės nėra.",
+      "skaiciai": [
+        {
+          "reiksme": "75",
+          "vienetas": "m (mažiausia plėvelės garų varžos SD reikšmė)",
+          "saltinis": "EGGER grindų klojimo instrukcija, „Flooring Collection 25+“ (gamintojas); skaityta paieškos ištraukomis",
+          "punktas": "mineraliniai pagrindai",
+          "data": "2026-12-28",
+          "patikrinta": "taip"
+        }
+      ]
+    },
+    {
+      "nr": 7,
+      "veiksmas": "Patiesk paklotą (jei lentos jo neturi) ir suplanuok eiles: paskutinės eilės plotį ir siūlių perstūmimą.",
+      "kodel": "Siaura paskutinė juosta laikosi blogai; antras paklotas po lentomis su paklotu per daug sminga.",
+      "kaip_patikrinti": "Paskaičiavai paskutinės eilės plotį; jei per siaura, pirmą eilę siaurinsi.",
+      "skaiciai": [
+        {
+          "reiksme": "50",
+          "vienetas": "mm (mažiausias paskutinės eilės plotis; siauresnei – siaurinti pirmą eilę)",
+          "saltinis": "EGGER grindų klojimo instrukcija, „Flooring Collection 25+“ (gamintojas); skaityta paieškos ištraukomis",
+          "punktas": "eilių planavimas",
+          "data": "2026-12-28",
+          "patikrinta": "ne"
+        }
+      ]
+    },
+    {
+      "nr": 8,
+      "veiksmas": "Klok pirmą eilę su tarpikliais prie sienos.",
+      "kodel": "Grindys plaukioja: visur, kur jos atsiremia, ima pūstis.",
+      "kaip_patikrinti": "Eilė tiesi (patikrinta virve ar liniuote), tarpas vienodas prie sienų, vamzdžių ir staktų.",
+      "skaiciai": [
+        {
+          "reiksme": "10",
+          "vienetas": "mm (kompensacinis tarpas; gamintojai nurodo 8–10 mm)",
+          "saltinis": "EGGER grindų klojimo instrukcija, „Flooring Collection 25+“ (gamintojas); skaityta paieškos ištraukomis",
+          "punktas": "atstumas iki sienų ir plėtimosi tarpai",
+          "data": "2026-12-28",
+          "patikrinta": "taip"
+        },
+        {
+          "reiksme": "1,5",
+          "vienetas": "mm vienam grindų pločio ar ilgio metrui (dideliame kambaryje tarpas didesnis, pvz., 10 m – 15 mm)",
+          "saltinis": "EGGER grindų klojimo instrukcija, „Flooring Collection 25+“ (gamintojas); skaityta paieškos ištraukomis",
+          "punktas": "atstumas iki sienų ir plėtimosi tarpai",
+          "data": "2026-12-28",
+          "patikrinta": "ne"
+        }
+      ]
+    },
+    {
+      "nr": 9,
+      "veiksmas": "Kitas eiles junk kampu, spynas suspausk iki galo ir išlaikyk skersinių siūlių perstūmimą.",
+      "kodel": "Perstūmimas paskirsto apkrovą; neužsifiksavusi spyna vėliau prasiveria.",
+      "kaip_patikrinti": "Tarp lentų nėra plyšio ar laiptelio; gretimų eilių galų siūlės nesutampa.",
+      "skaiciai": [
+        {
+          "reiksme": "30",
+          "vienetas": "cm (mažiausias galinių siūlių perstūmimas)",
+          "saltinis": "Quick-Step laminato klojimo instrukcija „LMP Hydroseal“, V07.2025 (gamintojas); skaityta paieškos ištraukomis",
+          "punktas": "klojimas",
+          "data": "2026-12-28",
+          "patikrinta": "taip"
+        },
+        {
+          "reiksme": "30",
+          "vienetas": "cm (mažiausias lentos gabalo ilgis)",
+          "saltinis": "Quick-Step laminato klojimo instrukcija „LMP Hydroseal“, V07.2025 (gamintojas); skaityta paieškos ištraukomis",
+          "punktas": "bendrosios klojimo taisyklės",
+          "data": "2026-12-28",
+          "patikrinta": "ne"
+        },
+        {
+          "reiksme": "20–30",
+          "vienetas": "° (lentos kampas jungiant)",
+          "saltinis": "Quick-Step laminato klojimo instrukcija „LMP Hydroseal“, V07.2025 (gamintojas); skaityta paieškos ištraukomis",
+          "punktas": "klojimas",
+          "data": "2026-12-28",
+          "patikrinta": "ne"
+        }
+      ]
+    },
+    {
+      "nr": 10,
+      "veiksmas": "Apeik vamzdžius, staktas ir slenksčius: pragręžk ir išpjauk su tarpu, staktas patrumpink.",
+      "kodel": "Aplink kiekvieną kietą daiktą grindys turi turėti vietos judėti.",
+      "kaip_patikrinti": "Po stakta lenta pasistumia; aplink vamzdį matyti tarpas, kurį uždengs rozetė.",
+      "skaiciai": [
+        {
+          "reiksme": "8–10",
+          "vienetas": "mm (tarpas aplink vamzdžius, staktas, kolonas)",
+          "saltinis": "EGGER grindų klojimo instrukcija, „Flooring Collection 25+“ (gamintojas); skaityta paieškos ištraukomis",
+          "punktas": "atstumas iki sienų ir plėtimosi tarpai",
+          "data": "2026-12-28",
+          "patikrinta": "taip"
+        }
+      ]
+    },
+    {
+      "nr": 11,
+      "veiksmas": "Ilguose ar sudėtingos formos plotuose ir duryse įrenk skiriamąsias siūles su profiliu.",
+      "kodel": "Didelis ar susiaurėjantis plotas juda nevienodai ir plyšta arba kyla.",
+      "kaip_patikrinti": "Durų angose ir ties per dideliais matmenimis yra siūlė, uždengta profiliu.",
+      "skaiciai": [
+        {
+          "reiksme": "10",
+          "vienetas": "m (didžiausias ilgis ar plotis be skiriamosios siūlės; EGGER)",
+          "saltinis": "EGGER grindų klojimo instrukcija, „Flooring Collection 25+“ (gamintojas); skaityta paieškos ištraukomis",
+          "punktas": "judėjimo siūlės",
+          "data": "2026-12-28",
+          "patikrinta": "taip"
+        },
+        {
+          "reiksme": "13 × 13",
+          "vienetas": "m (didžiausias plaukiojančių grindų plotas be siūlės; Quick-Step)",
+          "saltinis": "Quick-Step laminato klojimo vadovas, 07.2026 redakcija (gamintojas); skaityta paieškos ištraukomis",
+          "punktas": "bendrosios klojimo taisyklės",
+          "data": "2026-12-28",
+          "patikrinta": "taip"
+        }
+      ]
+    },
+    {
+      "nr": 12,
+      "veiksmas": "Išimk tarpiklius ir pritvirtink grindjuostes prie sienos, ne prie grindų.",
+      "kodel": "Prikalta prie grindų juosta sustabdo jų judėjimą.",
+      "kaip_patikrinti": "Ieškikliu patikrintos gręžimo vietos; grindjuostė dengia visą tarpą ir nespaudžia lentų į pagrindą.",
+      "skaiciai": [
+        {
+          "reiksme": "24",
+          "vienetas": "h (per tiek laiko išimami visi tarpikliai)",
+          "saltinis": "Quick-Step laminato klojimo vadovas, 07.2026 redakcija (gamintojas); skaityta paieškos ištraukomis",
+          "punktas": "bendrosios klojimo taisyklės",
+          "data": "2026-12-28",
+          "patikrinta": "taip"
+        }
+      ]
+    },
+    {
+      "nr": 13,
+      "veiksmas": "Jei grindys šildomos, šildymą įjunk pagal gamintojo tvarką ir riboti paviršiaus temperatūrą.",
+      "kodel": "Per karštas paviršius džiovina lentas ir atveria siūles.",
+      "kaip_patikrinti": "Termostatas su grindų jutikliu nustatytas neviršyti ribos.",
+      "skaiciai": [
+        {
+          "reiksme": "27",
+          "vienetas": "°C (didžiausia leistina grindų paviršiaus temperatūra)",
+          "saltinis": "Quick-Step laminato klojimo instrukcija, V07.2025, bendra laida (gamintojas); skaityta paieškos ištraukomis",
+          "punktas": "šildomos grindys",
+          "data": "2026-12-28",
+          "patikrinta": "taip"
+        }
+      ]
+    }
+  ],
+  "klaidos": [
+    {
+      "klaida": "Lentos paklotos tą pačią dieną, be aklimatizacijos",
+      "pasekme": "Po kurio laiko siūlės prasiveria arba lentos pakyla",
+      "kaip_atpazinti": "Plyšiai ar kauburiai per pirmas savaites",
+      "kaip_taisyti": "Pažeistas vietas išrinkti; prieš perklojant palaikyti patalpoje nurodytą laiką",
+      "kritine": false
+    },
+    {
+      "klaida": "Nepamatuota betono drėgmė",
+      "pasekme": "Lentų kraštai išbrinksta, atsiranda pelėsis",
+      "kaip_atpazinti": "Pakilę briaunų kraštai, drėgmės kvapas",
+      "kaip_taisyti": "Išardyti, išdžiovinti pagrindą iki ribos, pakeisti sugadintas lentas",
+      "kritine": true
+    },
+    {
+      "klaida": "Ant betono nepatiesta drėgmės plėvelė arba ji su plyšiais",
+      "pasekme": "Garai iš pagrindo patenka į lentas",
+      "kaip_atpazinti": "Brinkimas ties siūlėmis, ypač pirmame aukšte",
+      "kaip_taisyti": "Išardyti ir pakloti plėvelę su suklijuotomis siūlėmis ir užlaidomis",
+      "kritine": true
+    },
+    {
+      "klaida": "Nelygus pagrindas neišlygintas",
+      "pasekme": "Spynos lūžta, grindys įlinksta ir girgžda",
+      "kaip_atpazinti": "Einant jaučiamas pasiūbavimas, matyti plyšiai",
+      "kaip_taisyti": "Išardyti, šlifuoti kauburius ar lieti išlyginamąjį mišinį ir palaukti, kol išdžius",
+      "kritine": false
+    },
+    {
+      "klaida": "Ant pagrindo palikti trupiniai ir akmenukai",
+      "pasekme": "Girgždesys ir įspaudimai",
+      "kaip_atpazinti": "Traškesys vienoje vietoje",
+      "kaip_taisyti": "Pakelti lentas, išsiurbti, pakeisti pradurtą plėvelę",
+      "kritine": false
+    },
+    {
+      "klaida": "Du paklotai arba per minkštas paklotas",
+      "pasekme": "Spynos per daug juda ir nulūžta",
+      "kaip_atpazinti": "Grindys spyruokliuoja, siūlės atsiveria",
+      "kaip_taisyti": "Palikti vieną gamintojo leidžiamą paklotą",
+      "kritine": false
+    },
+    {
+      "klaida": "Nepaliktas tarpas prie sienų",
+      "pasekme": "Besiplečiančios grindys atsiremia ir išsipučia",
+      "kaip_atpazinti": "Kauburys viduryje ar prie sienos",
+      "kaip_taisyti": "Nuimti grindjuostes ir nupjauti kraštines lentas iki reikiamo tarpo",
+      "kritine": false
+    },
+    {
+      "klaida": "Tarpikliai palikti po klojimo",
+      "pasekme": "Grindys neturi kur plėstis",
+      "kaip_atpazinti": "Nuėmus grindjuostę matyti likę kaiščiai",
+      "kaip_taisyti": "Išimti visus tarpiklius",
+      "kritine": false
+    },
+    {
+      "klaida": "Lenta atremta į vamzdį, staktą ar slenkstį",
+      "pasekme": "Vienas taškas sulaiko visą plotą – plyšta spynos, kyla lentos",
+      "kaip_atpazinti": "Siūlės atsiveria toliau nuo tos vietos",
+      "kaip_taisyti": "Padidinti išpjovą, patrumpinti staktą",
+      "kritine": false
+    },
+    {
+      "klaida": "Galinės siūlės vienoje linijoje arba per arti",
+      "pasekme": "Grindys praranda tvirtumą, siūlės išsiskiria",
+      "kaip_atpazinti": "Matyti „laiptai“ ar tiesi siūlių linija",
+      "kaip_taisyti": "Perkloti su didesniu perstūmimu",
+      "kritine": false
+    },
+    {
+      "klaida": "Per trumpi lentų gabalai ar per siaura paskutinė eilė",
+      "pasekme": "Gabalai atsilaisvina ir juda",
+      "kaip_atpazinti": "Juda ar brazda kraštinė eilė",
+      "kaip_taisyti": "Perplanuoti eiles, pirmą eilę susiaurinti",
+      "kritine": false
+    },
+    {
+      "klaida": "Spynos nesuspaustos arba kalta tiesiai plaktuku į kraštą",
+      "pasekme": "Lieka plyšys arba suskyla briauna",
+      "kaip_atpazinti": "Matyti tarpas, aplūžusi dekoro briauna",
+      "kaip_taisyti": "Išardyti iki vietos, pažeistą lentą pakeisti; kalti tik per trinkelę",
+      "kritine": false
+    },
+    {
+      "klaida": "Vienas ištisas plotas per kelis kambarius be siūlių duryse",
+      "pasekme": "Kambariai juda skirtingai ir grindys plyšta duryse",
+      "kaip_atpazinti": "Plyšiai ar kauburiai ties durimis",
+      "kaip_taisyti": "Įpjauti siūlę ir uždėti perėjimo profilį",
+      "kritine": false
+    },
+    {
+      "klaida": "Sunkios virtuvės spintos pastatytos ant plaukiojančių grindų ir prisuktos",
+      "pasekme": "Grindys suspaudžiamos vienoje vietoje ir kitur atsiveria",
+      "kaip_atpazinti": "Siūlės skiriasi priešingoje kambario pusėje",
+      "kaip_taisyti": "Spintas statyti prieš klojant ar ant atskirų kojelių, grindų prie pagrindo netvirtinti",
+      "kritine": false
+    },
+    {
+      "klaida": "Grindjuostė prisukta ar priklijuota prie laminato",
+      "pasekme": "Grindys nebegali judėti",
+      "kaip_atpazinti": "Juosta kyla ar plyšta kartu su grindimis",
+      "kaip_taisyti": "Tvirtinti tik prie sienos",
+      "kritine": false
+    },
+    {
+      "klaida": "Gręžta grindjuostei nepatikrinus, kur eina laidai ar vamzdžiai",
+      "pasekme": "Elektros smūgis, gaisras arba užpilti kambariai",
+      "kaip_atpazinti": "Suveikia automatas, teka vanduo, kibirkštis",
+      "kaip_taisyti": "Atjungti srovę ar vandenį ir kviesti elektriką ar santechniką",
+      "kritine": true
+    },
+    {
+      "klaida": "Pjauta be akinių, respiratoriaus ar laikant lentą rankoje",
+      "pasekme": "Akių, plaučių ar rankų sužalojimas",
+      "kaip_atpazinti": "Dulkės akyse, nestabilus ruošinys",
+      "kaip_taisyti": "Ruošinį pritvirtinti, dėvėti apsaugas, pjauti stabiliai",
+      "kritine": true
+    },
+    {
+      "klaida": "Šildomų grindų paviršius kaitinamas per stipriai arba uždėtas storas kilimas",
+      "pasekme": "Lentos išdžiūsta, atsiveria plyšiai",
+      "kaip_atpazinti": "Siūlės plečiasi šildymo sezonu",
+      "kaip_taisyti": "Sumažinti temperatūrą, įrengti grindų jutiklį, kilimą patraukti",
+      "kritine": false
+    },
+    {
+      "klaida": "Grindys plautos gausiu vandeniu",
+      "pasekme": "Vanduo įsigeria į spynas ir išpučia kraštus",
+      "kaip_atpazinti": "Pakilusios briaunos",
+      "kaip_taisyti": "Valyti tik gerai nugręžta šluoste; išbrinkusias lentas keisti",
+      "kritine": false
+    }
+  ],
+  "gedimai": [
+    {
+      "pozymis": "Grindys išsipūtė kauburiu",
+      "priezastis": "Nėra kompensacinio tarpo arba kažkur atsiremta",
+      "taisymas": "Rasti atramą (siena, vamzdis, stakta, tarpiklis) ir nupjauti iki tarpo"
+    },
+    {
+      "pozymis": "Siūlės tarp lentų atsivėrė",
+      "priezastis": "Nesuspausta spyna, nelygus pagrindas arba labai sausas oras",
+      "taisymas": "Patikrinti lygumą ir drėgmę; lentas suglausti ar perkloti, atkurti mikroklimatą"
+    },
+    {
+      "pozymis": "Grindys girgžda einant",
+      "priezastis": "Nelygus pagrindas, trupiniai ar atremtas kraštas",
+      "taisymas": "Rasti vietą, pakelti eiles iki jos, išlyginti ir išvalyti"
+    },
+    {
+      "pozymis": "Lentų briaunos pakilo",
+      "priezastis": "Drėgmė iš apačios arba iš viršaus",
+      "taisymas": "Pašalinti drėgmės šaltinį, išdžiovinti, pakeisti lentas ir plėvelę"
+    },
+    {
+      "pozymis": "Lenta „bumbsi“ tuščiaviduriu garsu vienoje vietoje",
+      "priezastis": "Duobė pagrinde",
+      "taisymas": "Išardyti iki vietos ir išlyginti"
+    },
+    {
+      "pozymis": "Kraštinė lenta išlenda iš po grindjuostės",
+      "priezastis": "Per didelis tarpas arba grindys susitraukė",
+      "taisymas": "Pakeisti kraštinę eilę platesne ar dėti platesnę grindjuostę"
+    }
+  ],
+  "kada_kviesti_meistra": [
+    "Pagrindas drėgnas po nurodyto džiūvimo laiko arba matyti pelėsis ar įtrūkimai.",
+    "Reikia lieti išlyginamąjį sluoksnį dideliame plote ar taisyti medines perdangos sijas.",
+    "Grindys su elektriniu šildymu: kabelius ir termostatą jungia atestuotas elektrikas.",
+    "Vandeninių šildomų grindų paleidimą ar nuotėkį tvarko santechnikas.",
+    "Pragręžtas laidas ar vamzdis: atjungti srovę ar vandenį ir iškart kviesti specialistą."
+  ],
+  "kontrolinis_sarasas": [
+    "Perskaičiau savo lentų instrukciją.",
+    "Pakai išgulėjo patalpoje nurodytą laiką.",
+    "Temperatūra ir oro drėgmė ribose.",
+    "Pagrindo CM drėgmė išmatuota ir užrašyta.",
+    "Lygumas patikrintas liniuote, nelygumai sutvarkyti.",
+    "Ant mineralinio pagrindo yra plėvelė, siūlės suklijuotos.",
+    "Aplink visą perimetrą, vamzdžius ir staktas yra tarpas.",
+    "Galinės siūlės perstumtos, gabalai ne per trumpi.",
+    "Duryse ir dideliuose plotuose yra skiriamosios siūlės.",
+    "Tarpikliai išimti, grindjuostės pritvirtintos tik prie sienos.",
+    "Prieš gręžiant patikrinta, kur laidai ir vamzdžiai."
+  ],
+  "saltiniai": [
+    {
+      "pavadinimas": "Quick-Step laminato klojimo vadovas, 07.2026 redakcija (gamintojas); skaityta paieškos ištraukomis",
+      "url": "https://cdn3.quick-step.com/-/media/imported%20assets/flooring/8/c/5/qsinstallationlmpenpdf293099.ashx?rev=b489506658d84875b6b7429d8b7efee3&hash=CBE0680EBE0756EEBC555EC4A8188349",
+      "data": "2026-12-28"
+    },
+    {
+      "pavadinimas": "Quick-Step laminato klojimo instrukcija „LMP Hydroseal“, V07.2025 (gamintojas); skaityta paieškos ištraukomis",
+      "url": "https://int.quick-step.com/-/media/imported%20assets/flooring/0/6/2/qsinstallationlmphydrosealenpdf222056.ashx?rev=f92918c183cd458caa53c6d1dabd2978&type=original&filename=Installation+instructions+Quick-Step+Laminate+-+LMP+Hydroseal.pdf",
+      "data": "2026-12-28"
+    },
+    {
+      "pavadinimas": "Quick-Step laminato klojimo instrukcija, V07.2025, bendra laida (gamintojas); skaityta paieškos ištraukomis",
+      "url": "https://files.plytix.com/api/v1.1/file/public_files/pim/assets/8b/bd/6d/64/646dbd8bd4b79d00019ed843/texts/25/e9/1e/69/691ee925c736736a0261c4c2/Installation%20instructions%20Quick-Step%20Laminate.pdf",
+      "data": "2026-12-28"
+    },
+    {
+      "pavadinimas": "EGGER grindų klojimo instrukcija, „Flooring Collection 25+“ (gamintojas); skaityta paieškos ištraukomis",
+      "url": "https://downloads.egger-cdn.com/c1b26f5a-6813-486b-9d16-617dd00aaad0/ea8276c2-134c-4fc4-8876-c19864e95443",
+      "data": "2026-12-28"
+    },
+    {
+      "pavadinimas": "STR 2.05.13:2004 „Statinių konstrukcijos. Grindys“ – reikalavimas skaitytas tik iš projektų dokumentų, kurie jį cituoja",
+      "url": "https://pertvarka.lt/wp-content/uploads/2021/11/2_architekturos-dalis-compressed.pdf",
+      "data": "2026-12-28"
+    },
+    {
+      "pavadinimas": "HN 42:2009 „Gyvenamųjų ir visuomeninių pastatų patalpų mikroklimatas“ (sveikatos apsaugos ministro 2009-12-29 įsak. V-1081); skaityta paieškos ištrauka",
+      "url": "https://www.infolex.lt/ta/128106",
+      "data": "2026-12-28"
+    }
+  ]
+}

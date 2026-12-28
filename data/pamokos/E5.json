@@ -1,0 +1,410 @@
+{
+  "kodas": "E5",
+  "pavadinimas": "Perjungikliai: du jungikliai vienam šviestuvui",
+  "tikslas": "Atjungus įtampą sujungti du perjungiklius taip, kad vieną šviestuvą būtų galima įjungti ir išjungti iš dviejų vietų.",
+  "trukme_min": 50,
+  "irankiai": [
+    "dviejų polių įtampos indikatorius",
+    "izoliuoti atsuktuvai",
+    "izoliacijos nuėmimo replės",
+    "kabelio apvalkalo nuėmimo peilis",
+    "šoninės kirpimo replės",
+    "multimetras gyslų vientisumui (tik atjungus įtampą)",
+    "lipnios etiketės gysloms žymėti",
+    "kortelė „Neįjungti, dirba žmonės“ ir spynelė ar lipni juosta automatui"
+  ],
+  "medziagos": [
+    {
+      "pavadinimas": "perjungiklis (vieno klavišo, trys gnybtai)",
+      "matmenys": "pagal dėžutę",
+      "kiekis": 2
+    },
+    {
+      "pavadinimas": "montažinė dėžutė perjungikliui",
+      "matmenys": "pagal sienos tipą",
+      "kiekis": 2
+    },
+    {
+      "pavadinimas": "šviestuvas",
+      "matmenys": "pagal lubas",
+      "kiekis": 1
+    },
+    {
+      "pavadinimas": "paskirstymo dėžutė su dangteliu",
+      "matmenys": "pagal jungčių skaičių",
+      "kiekis": 1
+    },
+    {
+      "pavadinimas": "varinis kabelis (maitinimas ir šviestuvas)",
+      "matmenys": "3 x 1,5 mm²",
+      "kiekis": "pagal trasą"
+    },
+    {
+      "pavadinimas": "varinis kabelis į kiekvieną perjungiklį (ruda, juoda, pilka, žaliai geltona)",
+      "matmenys": "4 x 1,5 mm²",
+      "kiekis": "pagal trasą"
+    },
+    {
+      "pavadinimas": "jungtys su svirtelėmis",
+      "matmenys": "0,2-4 mm²",
+      "kiekis": 8
+    }
+  ],
+  "sauga": [
+    "Simuliatorius nesuteikia teisės dirbti elektriku.",
+    "Savo namų instaliacijos darbą turi atlikti ar patikrinti atestuotas elektrikas.",
+    "Visi darbai rodomi tik atjungus įtampą.",
+    "Atjungti, apsaugoti nuo įjungimo, patikrinti indikatorių, patikrinti įtampos nebuvimą, dar kartą patikrinti indikatorių.",
+    "Su perjungikliais įtampa bet kurioje iš trijų gyslų gali būti net kai šviesa nedega: atjungiamas automatas, ne klavišai.",
+    "Įvado, skaitiklio ir plombuotų dalių neliesti."
+  ],
+  "zingsniai": [
+    {
+      "nr": 1,
+      "veiksmas": "Skydelyje išjunk apšvietimo automatą, užfiksuok jį ir pakabink kortelę.",
+      "kodel": "Klavišų padėtis neparodo, ar dėžutėje yra įtampa.",
+      "kaip_patikrinti": "Automatas „O“ padėtyje, kortelė kabo.",
+      "skaiciai": [
+        {
+          "reiksme": "atjungti, neleisti įjungti, iškabinti ženklą, patikrinti, ar nėra įtampos",
+          "vienetas": "darbų eiliškumas",
+          "saltinis": "Saugos eksploatuojant elektros įrenginius taisyklės (energetikos ministro 2010-03-30 įsak. Nr. 1-100); skaityta suvestinės nuo 2021-07-20 kopija",
+          "punktas": "80 p.",
+          "data": "2026-12-28",
+          "patikrinta": "taip"
+        }
+      ]
+    },
+    {
+      "nr": 2,
+      "veiksmas": "Patikrink indikatorių veikiančiame šaltinyje, tada visose dėžutėse tarp visų gyslų, tada indikatorių dar kartą.",
+      "kodel": "Vienoje dėžutėje gali būti ir kitos grandinės laidų.",
+      "kaip_patikrinti": "Visose porose įtampos nėra, o indikatorius prieš ir po veikia.",
+      "skaiciai": [
+        {
+          "reiksme": "prieš tikrinant įtampos nebuvimą",
+          "vienetas": "indikatoriaus patikros laikas",
+          "saltinis": "Saugos eksploatuojant elektros įrenginius taisyklės (energetikos ministro 2010-03-30 įsak. Nr. 1-100); skaityta suvestinės nuo 2021-07-20 kopija",
+          "punktas": "84 p.",
+          "data": "2026-12-28",
+          "patikrinta": "taip"
+        }
+      ]
+    },
+    {
+      "nr": 3,
+      "veiksmas": "Susiplanuok: kuri gysla bus maitinimo fazė, kurios dvi – tarpinės, kuri eis į šviestuvą.",
+      "kodel": "Daugiausia klaidų atsiranda sumaišius bendrąjį gnybtą su tarpiniais.",
+      "kaip_patikrinti": "Nubraižyta schema: fazė → pirmo perjungiklio bendrasis gnybtas → dvi tarpinės gyslos → antro perjungiklio bendrasis gnybtas → šviestuvas; nulis tiesiai į šviestuvą.",
+      "skaiciai": [
+        {
+          "reiksme": "fazinio laidininko grandinėje",
+          "vienetas": "vienpoliai jungikliai",
+          "saltinis": "Apšvietimo elektros įrenginių įrengimo taisyklės (energetikos ministro 2011-02-03 įsak. Nr. 1-28); skaityta temidy.lt kopija",
+          "punktas": "164 p.",
+          "data": "2026-12-28",
+          "patikrinta": "taip"
+        }
+      ]
+    },
+    {
+      "nr": 4,
+      "veiksmas": "Patikrink perjungiklio gnybtus multimetru: rask bendrąjį.",
+      "kodel": "Gamintojai bendrąjį gnybtą žymi ir išdėsto skirtingai.",
+      "kaip_patikrinti": "Perjungiant klavišą bendrasis gnybtas paeiliui susijungia su vienu ir kitu tarpiniu.",
+      "skaiciai": [
+        {
+          "reiksme": "3",
+          "vienetas": "gnybtai (bendrasis ir du tarpiniai)",
+          "saltinis": "praktika; gamintojo schema ant mechanizmo",
+          "punktas": "-",
+          "data": "2026-12-28",
+          "patikrinta": "ne"
+        }
+      ]
+    },
+    {
+      "nr": 5,
+      "veiksmas": "Pažymėk gyslas etiketėmis abiejuose galuose.",
+      "kodel": "Trys panašios gyslos dviejose dėžutėse lengvai susimaišo.",
+      "kaip_patikrinti": "Kiekvienos gyslos abu galai turi tą pačią žymą.",
+      "skaiciai": [
+        {
+          "reiksme": "mėlyna",
+          "vienetas": "tik nuliui; fazei ir tarpinėms nenaudojama",
+          "saltinis": "Elektros įrenginių įrengimo bendrosios taisyklės (energetikos ministro 2012-02-03 įsak. Nr. 1-22); skaityta temidy.lt kopija, redakcija nuo 2025-12-24",
+          "punktas": "240 p.",
+          "data": "2026-12-28",
+          "patikrinta": "taip"
+        },
+        {
+          "reiksme": "žalia-geltona",
+          "vienetas": "tik apsauginiam laidininkui",
+          "saltinis": "Elektros įrenginių įrengimo bendrosios taisyklės (energetikos ministro 2012-02-03 įsak. Nr. 1-22); skaityta temidy.lt kopija, redakcija nuo 2025-12-24",
+          "punktas": "240 p.",
+          "data": "2026-12-28",
+          "patikrinta": "taip"
+        }
+      ]
+    },
+    {
+      "nr": 6,
+      "veiksmas": "Paskirstymo dėžutėje sujunk nulį ir PE tiesiai į šviestuvą.",
+      "kodel": "Nulis per jungiklius neina; PE nenutraukiamas.",
+      "kaip_patikrinti": "Mėlynos gyslos vienoje jungtyje, žaliai geltonos – kitoje.",
+      "skaiciai": [
+        {
+          "reiksme": "varžtiniai ar spyruokliniai gnybtai, presavimas, virinimas, litavimas",
+          "vienetas": "leidžiami sujungimo būdai",
+          "saltinis": "Elektros linijų ir instaliacijos įrengimo taisyklės (energetikos ministro 2011-12-20 įsak. Nr. 1-309); skaityta suvestinės nuo 2022-05-13 kopija",
+          "punktas": "13 p.",
+          "data": "2026-12-28",
+          "patikrinta": "taip"
+        }
+      ]
+    },
+    {
+      "nr": 7,
+      "veiksmas": "Maitinimo fazę sujunk su gysla į pirmo perjungiklio bendrąjį gnybtą.",
+      "kodel": "Fazė turi eiti per perjungiklius, kad išjungus šviestuve jos neliktų.",
+      "kaip_patikrinti": "Pirmame perjungiklyje fazės gysla prisukta prie bendrojo gnybto.",
+      "skaiciai": []
+    },
+    {
+      "nr": 8,
+      "veiksmas": "Dvi tarpines gyslas sujunk tarp perjungiklių: tarpinį su tarpiniu.",
+      "kodel": "Šios dvi gyslos perduoda fazę nuo vieno perjungiklio kitam.",
+      "kaip_patikrinti": "Dėžutėje dvi atskiros jungtys, kiekvienoje po dvi gyslas; bendrieji gnybtai čia nedalyvauja.",
+      "skaiciai": []
+    },
+    {
+      "nr": 9,
+      "veiksmas": "Antro perjungiklio bendrojo gnybto gyslą sujunk su šviestuvo fazės gysla.",
+      "kodel": "Tai valdoma fazė: ji turi įtampą tik tada, kai abu klavišai sudaro grandinę.",
+      "kaip_patikrinti": "Schema atitinka planą, nenaudojamos gyslos izoliuotos atskiromis jungtimis.",
+      "skaiciai": [
+        {
+          "reiksme": "tik dėžutėse, gnybtų korpusuose, nišose ar aparatų korpusuose",
+          "vienetas": "sujungimų vieta",
+          "saltinis": "Elektros linijų ir instaliacijos įrengimo taisyklės (energetikos ministro 2011-12-20 įsak. Nr. 1-309); skaityta suvestinės nuo 2022-05-13 kopija",
+          "punktas": "18 p.",
+          "data": "2026-12-28",
+          "patikrinta": "taip"
+        }
+      ]
+    },
+    {
+      "nr": 10,
+      "veiksmas": "Įstatyk perjungiklius reikiamame aukštyje, uždėk dangtelius ir rėmelius.",
+      "kodel": "Atvira dėžutė ar įtempta gysla – būsimas gedimas.",
+      "kaip_patikrinti": "Niekur nesimato laidų; klavišai juda laisvai.",
+      "skaiciai": [
+        {
+          "reiksme": "0,8-1,7",
+          "vienetas": "m (bendrojo apšvietimo jungiklio aukštis nuo grindų)",
+          "saltinis": "Apšvietimo elektros įrenginių įrengimo taisyklės (energetikos ministro 2011-02-03 įsak. Nr. 1-28); skaityta temidy.lt kopija",
+          "punktas": "165 p.",
+          "data": "2026-12-28",
+          "patikrinta": "taip"
+        },
+        {
+          "reiksme": "dėžutės uždengiamos dangteliais",
+          "vienetas": "reikalavimas",
+          "saltinis": "Elektros linijų ir instaliacijos įrengimo taisyklės (energetikos ministro 2011-12-20 įsak. Nr. 1-309); skaityta suvestinės nuo 2022-05-13 kopija",
+          "punktas": "19 p.",
+          "data": "2026-12-28",
+          "patikrinta": "taip"
+        }
+      ]
+    },
+    {
+      "nr": 11,
+      "veiksmas": "Prieš įjungiant elektrikas patikrina ir išmatuoja, tada įjunk ir išbandyk visas keturias klavišų padėtis.",
+      "kodel": "Šviesa turi keistis nuo bet kurio klavišo, kad ir kaip stovėtų kitas.",
+      "kaip_patikrinti": "Kiekvienas klavišo paspaudimas abiejose vietose pakeičia šviesos būseną.",
+      "skaiciai": [
+        {
+          "reiksme": "4",
+          "vienetas": "klavišų padėčių deriniai, kuriuos reikia išbandyti",
+          "saltinis": "schemos logika (2 × 2)",
+          "punktas": "-",
+          "data": "2026-12-28",
+          "patikrinta": "ne"
+        },
+        {
+          "reiksme": "0,5",
+          "vienetas": "MΩ (mažiausia izoliacijos varža instaliacijai, matuojant 1000 V)",
+          "saltinis": "Elektros įrenginių bandymų normų ir apimties aprašas (energetikos ministro 2016-10-26 įsak. Nr. 1-281), 36 lentelė; skaityta e-tar.lt paieškos ištrauka",
+          "punktas": "36 lentelė",
+          "data": "2026-12-28",
+          "patikrinta": "taip"
+        }
+      ]
+    }
+  ],
+  "klaidos": [
+    {
+      "klaida": "Dirbama išjungus tik klavišus",
+      "pasekme": "Tarpinėse gyslose lieka fazė: elektros smūgis",
+      "kaip_atpazinti": "Indikatorius rodo įtampą vienoje iš gyslų",
+      "kaip_taisyti": "Išjungti automatą, užfiksuoti, patikrinti",
+      "kritine": true
+    },
+    {
+      "klaida": "Nepatikrintas įtampos nebuvimas",
+      "pasekme": "Galima paliesti laidą su įtampa, jei išjungtas ne tas automatas",
+      "kaip_atpazinti": "Praleistas žingsnis su indikatoriumi",
+      "kaip_taisyti": "Sustoti ir patikrinti visas gyslas",
+      "kritine": true
+    },
+    {
+      "klaida": "Automatas neapsaugotas nuo įjungimo",
+      "pasekme": "Kas nors įjungia įtampą darbo metu",
+      "kaip_atpazinti": "Skydelyje nėra kortelės",
+      "kaip_taisyti": "Užfiksuoti, pakabinti kortelę, vėl patikrinti",
+      "kritine": true
+    },
+    {
+      "klaida": "Maitinimo fazė prijungta prie tarpinio gnybto",
+      "pasekme": "Šviesa valdoma tik kai kuriose padėtyse",
+      "kaip_atpazinti": "Vienas klavišas „neveikia“ priklausomai nuo kito",
+      "kaip_taisyti": "Fazę perkelti į bendrąjį gnybtą",
+      "kritine": false
+    },
+    {
+      "klaida": "Šviestuvo gysla prijungta prie tarpinio gnybto",
+      "pasekme": "Šviesa užsidega ne iš visų padėčių",
+      "kaip_atpazinti": "Iš keturių padėčių dalis nieko nekeičia",
+      "kaip_taisyti": "Perkelti į bendrąjį gnybtą",
+      "kritine": false
+    },
+    {
+      "klaida": "Nulis nutrauktas per perjungiklį vietoj fazės",
+      "pasekme": "Išjungus šviestuve lieka įtampa",
+      "kaip_atpazinti": "Elektrikas randa fazę šviestuve, kai šviesa nedega",
+      "kaip_taisyti": "Perjungti: fazė per perjungiklius, nulis tiesiai",
+      "kritine": true
+    },
+    {
+      "klaida": "Į vieną perjungiklį atvesta fazė, į kitą – nulis, o šviestuvas tarp bendrųjų gnybtų",
+      "pasekme": "Šviestuvo abu galai gali likti fazėje, o klaida apgaulingai „veikia“",
+      "kaip_atpazinti": "Šviestuvas be šviesos, bet abiejuose gnybtuose fazė",
+      "kaip_taisyti": "Sujungti pagal teisingą schemą",
+      "kritine": true
+    },
+    {
+      "klaida": "Mėlyna gysla panaudota kaip tarpinė",
+      "pasekme": "Kitas meistras laikys ją nuliu ir gali gauti smūgį",
+      "kaip_atpazinti": "Mėlyna gysla perjungiklio gnybte",
+      "kaip_taisyti": "Naudoti kabelį su tinkamų spalvų gyslomis",
+      "kritine": true
+    },
+    {
+      "klaida": "Žaliai geltona gysla panaudota kaip tarpinė, nes trūko gyslų",
+      "pasekme": "Apsaugos nėra, korpusai gali gauti įtampą",
+      "kaip_atpazinti": "Žaliai geltona perjungiklio gnybte",
+      "kaip_taisyti": "Kloti kabelį su pakankamai gyslų",
+      "kritine": true
+    },
+    {
+      "klaida": "Tarpinės gyslos sujungtos su nuliu ar PE",
+      "pasekme": "Perjungus įvyksta trumpasis jungimas",
+      "kaip_atpazinti": "Išmuša automatą vienoje iš padėčių",
+      "kaip_taisyti": "Atjungti ir sujungti iš naujo, apdegusį perjungiklį keisti",
+      "kritine": true
+    },
+    {
+      "klaida": "Gyslos susuktos ir apvyniotos juosta",
+      "pasekme": "Blogas kontaktas, kaitimas, gaisras",
+      "kaip_atpazinti": "Juostos gumulas dėžutėje",
+      "kaip_taisyti": "Sujungti gnybtais",
+      "kritine": true
+    },
+    {
+      "klaida": "Sumontuotas paprastas jungiklis vietoj perjungiklio",
+      "pasekme": "Iš vienos vietos valdyti neišeina",
+      "kaip_atpazinti": "Ant mechanizmo tik du gnybtai",
+      "kaip_taisyti": "Pakeisti perjungikliu",
+      "kritine": false
+    },
+    {
+      "klaida": "Perjungikliai su indikacine lempute prie silpnos LED apkrovos",
+      "pasekme": "Šviesa žybčioja išjungta",
+      "kaip_atpazinti": "Mirksėjimas tamsoje",
+      "kaip_taisyti": "Elektrikas parenka tinkamą mechanizmą ar lemputę",
+      "kritine": false
+    }
+  ],
+  "gedimai": [
+    {
+      "pozymis": "Šviesa valdoma tik iš vienos vietos",
+      "priezastis": "Sumaišytas bendrasis ir tarpinis gnybtas viename perjungiklyje",
+      "taisymas": "Atjungus įtampą rasti bendrąjį gnybtą ir perjungti gyslas"
+    },
+    {
+      "pozymis": "Šviesa neįsijungia nė vienoje padėtyje",
+      "priezastis": "Nutrūkusi tarpinė gysla, nulis neprijungtas ar perdegusi lemputė",
+      "taisymas": "Patikrinti lemputę, tada be įtampos – gyslų vientisumą"
+    },
+    {
+      "pozymis": "Šviesa dega tik kai kuriose padėtyse",
+      "priezastis": "Viena tarpinė gysla neprispausta",
+      "taisymas": "Patikrinti abiejų tarpinių gyslų jungtis"
+    },
+    {
+      "pozymis": "Vienoje padėtyje išmuša automatą",
+      "priezastis": "Tarpinė gysla paliečia PE ar N",
+      "taisymas": "Atjungti, apžiūrėti izoliaciją ir nuėmimo ilgį; kviesti elektriką"
+    },
+    {
+      "pozymis": "Šviesa žybčioja, kai išjungta",
+      "priezastis": "Indikacinė lemputė klaviše ar indukuota įtampa ilgose gyslose",
+      "taisymas": "Elektrikas patikrina fazę ir parenka sprendimą"
+    }
+  ],
+  "kada_kviesti_meistra": [
+    "Savo namų instaliacijos darbą turi atlikti ar patikrinti atestuotas elektrikas.",
+    "Reikia kloti naują kabelį ar pjauti griovelius.",
+    "Gyslų trūksta arba spalvos neatitinka paskirties.",
+    "Valdyti reikia iš trijų ar daugiau vietų (kryžminiai jungikliai).",
+    "Automatas išmuša ar jaučiamas karščio kvapas."
+  ],
+  "kontrolinis_sarasas": [
+    "Automatas išjungtas, užfiksuotas, pakabinta kortelė.",
+    "Įtampos nėra, indikatorius patikrintas prieš ir po.",
+    "Fazė – į pirmo perjungiklio bendrąjį gnybtą.",
+    "Dvi tarpinės gyslos jungia tarpinius gnybtus.",
+    "Antro perjungiklio bendrasis – į šviestuvą.",
+    "Nulis ir PE tiesiai į šviestuvą.",
+    "Mėlyna ir žaliai geltona gyslos nenaudotos kitai paskirčiai.",
+    "Dėžutės uždengtos, elektrikas patikrino.",
+    "Visos keturios klavišų padėtys veikia."
+  ],
+  "saltiniai": [
+    {
+      "pavadinimas": "Saugos eksploatuojant elektros įrenginius taisyklės (energetikos ministro 2010-03-30 įsak. Nr. 1-100); skaityta suvestinės nuo 2021-07-20 kopija",
+      "url": "https://suvirinimopasaulis.lt/wp-content/uploads/2022/04/SAUGOS-EKSPLOATUOJANT-ELEKTROS-IRENGINIUS-TAISYKLES2021-07-20.pdf",
+      "data": "2026-12-28"
+    },
+    {
+      "pavadinimas": "Elektros linijų ir instaliacijos įrengimo taisyklės (energetikos ministro 2011-12-20 įsak. Nr. 1-309); skaityta suvestinės nuo 2022-05-13 kopija",
+      "url": "https://suvirinimopasaulis.lt/wp-content/uploads/2022/05/ELEKTROS-LINIJU-IR-INSTALIACIJOS-IRENGIMO-TAISYKLES.pdf",
+      "data": "2026-12-28"
+    },
+    {
+      "pavadinimas": "Apšvietimo elektros įrenginių įrengimo taisyklės (energetikos ministro 2011-02-03 įsak. Nr. 1-28); skaityta temidy.lt kopija",
+      "url": "https://www.temidy.lt/teises-aktas/303406",
+      "data": "2026-12-28"
+    },
+    {
+      "pavadinimas": "Elektros įrenginių įrengimo bendrosios taisyklės (energetikos ministro 2012-02-03 įsak. Nr. 1-22); skaityta temidy.lt kopija, redakcija nuo 2025-12-24",
+      "url": "https://www.temidy.lt/teises-aktas/315996",
+      "data": "2026-12-28"
+    },
+    {
+      "pavadinimas": "Elektros įrenginių bandymų normų ir apimties aprašas (energetikos ministro 2016-10-26 įsak. Nr. 1-281), 36 lentelė; skaityta e-tar.lt paieškos ištrauka",
+      "url": "https://www.e-tar.lt/rs/legalact/3cb22da0a1c811e69ad4c8713b612d0f/",
+      "data": "2026-12-28"
+    }
+  ]
+}

@@ -125,6 +125,16 @@ export function galimi(s, d) {
   if (d === 'gaubtas' && !s.gaubtas) t.push('sviestuvas');
   return t;
 }
+// Kodėl daiktas dabar niekur netinka. Prie laidų nesiunčiama, kol automatas neatjungtas ir neužrakintas.
+export function kodelNe(s, d) {
+  if (d === 'uzraktas') return 'Spynelė jau uždėta.';
+  if (d === 'dangtis') return 'Dėžutė jau uždengta.'; if (d === 'remelis') return 'Rėmelis su klavišu jau uždėtas.'; if (d === 'gaubtas') return 'Gaubtas jau uždėtas.';
+  const saugu = s.uzraktas && !s.automatas ? '' : 'Pirma atjunk ir užrakink automatą. ';
+  if (d === 'juosta') return !s.dangtis && !s.galai.dezute ? 'Laidų galai dar nenuvalyti, juos dengia sava izoliacija. Juostos čia nereikia.' : `Dėžutė uždaryta, prie laidų neprieisi. ${saugu}Dangtelį atsuka atsuktuvas.`;
+  if (d === 'gnybtas') return `Dėžutė ir jungiklis uždaryti, prie laidų neprieisi. ${saugu}Dangtelį atsuka atsuktuvas.`;
+  if (d === 'zniples' || d === 'multimetras') return `Viskas uždaryta, prie laidų neprieisi. ${saugu}Dangtelį atsuka atsuktuvas, gaubtą nuima rankos.`;
+  return null;
+}
 export function antri(s, d, t) {
   if (d === 'juosta' && t !== 'jP') return Object.keys(LAIDAI).filter((w) => w !== t && w !== 'jP' && !s.izol[w] && !grupeSu(s, t)?.includes(w));
   if (d === 'gnybtas' && LAIDAI[t]) return [...Object.keys(LAIDAI).filter((w) => w !== t && !s.izol[w] && !grupeSu(s, t)?.includes(w)), ...(t === 'jP' && !grupeSu(s, t) ? ['akle'] : [])];
@@ -255,7 +265,7 @@ export function atlikti(sena, v) {
     if (t2 === 'akle') { s.izol.jP = true; poPakeitimo(); info('Atsarginio laido galas užizoliuotas atskiru gnybtu.'); return ok(); }
     const a = grupeSu(s, t) || [t], b = grupeSu(s, t2) || [t2]; if (a === b) return ne('Šie laidai jau viename gnybte.');
     if (a.length + b.length > 3) return ne('Šis gnybtas turi tik tris vietas.');
-    s.jungtys = s.jungtys.filter((g) => g !== a && g !== b); s.jungtys.push([...a, ...b]); s.patempta.dezute = false; poPakeitimo(); return ok();
+    s.jungtys = s.jungtys.filter((g) => g !== a && g !== b); s.jungtys.push([...a, ...b]); s.patempta.dezute = false; poPakeitimo(); info(`Viename gnybte dabar ${a.length + b.length} laidai: ${[...a, ...b].map((w) => LAIDAI[w][0][0].toLowerCase() + LAIDAI[w][0].slice(1)).join('; ')}.`); return ok();
   }
   if (d === 'atsuktuvas') {
     if (t === 'svVarztai') { if (sargas()) return ok(); if (!s.svies.L && !s.svies.N && !s.svies.PE) return ne('Gnybtyne laidų dar nėra.'); s.sukta = !s.sukta; info(s.sukta ? 'Varžtai priveržti: spaudžia varį, ne izoliaciją.' : 'Varžtai atsukti.'); return ok(); }
@@ -267,8 +277,8 @@ export function atlikti(sena, v) {
     }
   }
   if (d === 'dangtis') { if (sargas()) return ok(); if (!s.jungtys.some((g) => g.length > 1)) return ne('Dėžutėje dar niekas nesujungta.'); s.dangtis = true; info('Laidai sulankstyti, dangtelis prisuktas.'); return ok(); }
-  if (d === 'remelis') { if (!s.idetas) return ne('Pirma įdėk jungiklį į dėžutę ir prisuk.'); if (sargas()) return ok(); s.remelis = true; return ok(); }
-  if (d === 'gaubtas') { if (sargas()) return ok(); if (!s.svies.L && !s.svies.N) return ne('Šviestuvas dar neprijungtas.'); s.gaubtas = true; return ok(); }
+  if (d === 'remelis') { if (!s.idetas) return ne('Pirma įdėk jungiklį į dėžutę ir prisuk.'); if (sargas()) return ok(); s.remelis = true; info('Rėmelis ir klavišas uždėti.'); return ok(); }
+  if (d === 'gaubtas') { if (sargas()) return ok(); if (!s.svies.L && !s.svies.N) return ne('Šviestuvas dar neprijungtas.'); s.gaubtas = true; info('Gaubtas uždėtas, laidų nebematyti.'); return ok(); }
   return ne('Su šiuo daiktu čia nieko nepadarysi.');
 
   function ijungti() {
@@ -378,4 +388,4 @@ export const gedimai = [
   g('visadaSviecia', 'Šviesa dega nuolat, klavišas nieko nekeičia.', 'Fazė dėžutėje nuvesta tiesiai į šviestuvą, aplenkiant jungiklį.', 'Rudą į šviestuvą perkelti iš tiekimo L gnybto prie juodo laido iš jungiklio.', (s) => { s.jungtys = [['tN', 'sN'], ['tPE', 'sPE', 'jPE'], ['tL', 'jL', 'sL']]; }),
   g('beApsaugos', 'Šviesa veikia, bet tikrinant multimetras tarp šviestuvo korpuso ir PE rodo „OL“ – ryšio nėra.', 'Dėžutėje atsilaisvinęs geltonai žalias laidas į šviestuvą.', 'Geltonai žalią sujungti su tiekimo PE ir vėl išmatuoti.', (s) => { s.jungtys = [['tL', 'jL'], ['tN', 'sN'], ['tPE', 'jPE'], ['j1', 'sL']]; }),
 ];
-export default { kodas: 'E1', pradine, daiktai, taikiniai, zonos, galimi, antri, parametras, veiksmazodis, atlikti, bukle, ispejimai, klaidos, zingsniai, gedimai, tinklas };
+export default { kodas: 'E1', pradine, daiktai, taikiniai, zonos, galimi, kodelNe, antri, parametras, veiksmazodis, atlikti, bukle, ispejimai, klaidos, zingsniai, gedimai, tinklas };

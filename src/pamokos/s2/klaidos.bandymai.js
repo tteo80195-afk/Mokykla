@@ -17,6 +17,8 @@ export default [
   ['neuzverzta', 'bandyti', bandymas, { B: { ist: 100, sukta: 0.25, zal: false } }],
   ['perverzta', 'bandyti', [['raktai', 'verzleB', 1], ...bandymas]],
   ['kietai', 'laikikliai', [['laikiklis', 'l1', 'kietai']]],
+  ['orlaidis', 'bandyti', [['rankos', 'ciaupas'], ['pompa', 'ventN'], ['pompa', 'pompaS', 9], ['rankos', 'orlaidis']]],
+  ['mazas', 'bandyti', [['rankos', 'ciaupas'], ['pompa', 'ventN'], ['rankos', 'orlaidis'], ['pompa', 'pompaS', 3], ['rankos', 'manometras']]],
   ['oras', 'bandyti', [['rankos', 'ciaupas'], ['pompa', 'ventN'], ['pompa', 'pompaS', 9], ['rankos', 'manometras']]],
   ['perDidelis', 'bandyti', [['rankos', 'ciaupas'], ['pompa', 'ventN'], ['rankos', 'orlaidis'], ['pompa', 'pompaS', 18]]],
   ['verztaSuSlegiu', 'bandyti', [...bandymas, ['raktai', 'verzleB', 0.125]]],

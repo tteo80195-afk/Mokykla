@@ -9,7 +9,7 @@ export default {
   atsargiai: 'Simuliatorius nesuteikia teisės dirbti elektriku. Savo namų instaliacijos darbą turi atlikti ar patikrinti atestuotas elektrikas.',
   prielaidos: [
     'Tinklo įtampa – 230 V. Prietaisai šildo, todėl srovė gaunama galią dalijant iš įtampos.',
-    'Kabelio leistinos srovės ir gyslų varža tikslinamos: tikrą eilutę lentelėje parenka elektrikas.',
+    'Kabelio leistinos srovės ir gyslų varža – iš gamintojų lentelių. Tikrą eilutę parenka elektrikas pagal Lietuvos taisykles.',
     `Gyslos temperatūra: ${SK.T0} °C sienoje ir ${SK.Tr} °C esant leistinai srovei, tarp jų – pagal srovės kvadratą (supaprastinta).`,
     `Įtampos kritimo riba ${SK.riba} % – rekomendacija. Kritimas skaičiuojamas 20 °C gyslai.`,
     `Aliuminio varža – ${String(SK.Al).replace('.', ',')} karto didesnė už vario (supaprastinta).`,

@@ -122,6 +122,28 @@ export function galimi(s, d) {
   if ((d === 'sifonas' || d === 'tiesus') && s.vozt && !s.sif) t.push('voztGalas');
   return t;
 }
+// Kodėl daiktas dabar niekur netinka
+export function kodelNe(s, d) {
+  const yra = 'Tai jau padaryta: ';
+  switch (d) {
+    case 'kibiras': return yra + 'kibiras stovi po jungtimis.';
+    case 'raktas': return 'Raktui dar nėra veržlės: žarneles prie ventilių pirma prisuk ranka.';
+    case 'vraktas': return 'Vamzdinis raktas veržia maišytuvo veržlę iš apačios, o jos dar nėra. Pirma įstatyk maišytuvą ir užsuk veržlę.';
+    case 'plovimo': return 'Prie ventilių jau prijungtos žarnelės. Vamzdžius plauna prieš jas prijungiant.';
+    case 'popierius': return 'Tikrinti dar nėra ko: pirma prijunk žarneles prie ventilių.';
+    case 'zarnele': return s.ideta && !(s.ml.K && s.ml.S) ? 'Maišytuvas jau įstatytas, o žarneles į jį suka ant stalo.' : 'Abi žarnelės jau įsuktos į maišytuvą. Laisvus jų galus prie ventilių junk rankomis.';
+    case 'padas': return s.pad ? 'Tarpinė jau uždėta ant maišytuvo pagrindo.' : 'Maišytuvas jau įstatytas. Tarpinę po juo deda prieš įstatant.';
+    case 'maisytuvas': return 'Maišytuvas jau įstatytas į praustuvą.';
+    case 'tvirtinimas': return s.ideta ? 'Maišytuvo veržlė jau užsukta.' : 'Šita veržlė laiko maišytuvą iš apačios. Pirma įstatyk maišytuvą į praustuvo angą.';
+    case 'tarpine': return s.ideta ? 'Žarnelių veržlėse tarpinės jau yra.' : 'Tarpinės eina į žarnelių veržles prie ventilių. Pirma įstatyk maišytuvą su žarnelėmis į praustuvą.';
+    case 'vtarpine': return 'Dugno vožtuvo tarpinės jau vietoje. Pakeisti jas galima tik išardžius vožtuvą.';
+    case 'voztuvas': return 'Dugno vožtuvas jau įstatytas.';
+    case 'vverzle': return s.vozt ? 'Dugno vožtuvo veržlė jau užsukta.' : 'Ši veržlė laiko dugno vožtuvą iš apačios. Pirma įstatyk vožtuvą į praustuvo angą.';
+    case 'kugine': return s.sif ? 'Sifonas jau prisuktas. Kūginę tarpinę deda prieš prisukant.' : 'Kūginė tarpinė jau uždėta.';
+    case 'sifonas': case 'tiesus': return s.sif ? 'Prie dugno vožtuvo jau prijungta nuoteka.' : 'Nėra prie ko prisukti: pirma į praustuvą įstatyk dugno vožtuvą.';
+    default: return null;
+  }
+}
 export function antri(s, d, t) { return d === 'rankos' && (t === 'galasK' || t === 'galasS') ? ['ventK', 'ventS'].filter((v) => !kasVentilyje(s, v.slice(4))) : null; }
 const sukti = (o) => ({ tipas: 'sukti', zingsnis: 0.125, min: 0, max: 1.25, pradzia: 0, ...o });
 export function parametras(s, v) {
@@ -169,6 +191,7 @@ export function atlikti(sena, v) {
       const n = nuotekiai(s); const z = kasVentilyje(s, p);
       for (const x of ['vent' + p, z && 'ml' + z]) if (x && n[x] > 0.35) lasa(priezastis(x), x, n[x]);
       if (z && !iv.some((i) => i.tipas === 'klaida')) info(`${p === 'K' ? 'Karšto' : 'Šalto'} vandens ventilis atsuktas, jungtyse ${SK.bar} bar. Dabar apžiūrėk jungtis sausu popieriumi.`);
+      if (!z) info(`${p === 'K' ? 'Karšto' : 'Šalto'} vandens ventilis vėl atsuktas. Vandenį laiko tik aklė, už jos – ${SK.bar} bar.`);
       return ok();
     }
     if (t === 'jK' || t === 'jS') { const z = kasVentilyje(s, p); if (poSlegiu(p)) return ok(); s.zv[z] = null; s.gt[z] = null; keista(); info('Veržlė atsukta, sena tarpinė išimta.'); return ok(); }
@@ -219,7 +242,7 @@ export function atlikti(sena, v) {
     if (t === 'sifVerzle') {
       if (!s.sif.tiesus && !s.sif.sukta && kiek !== undefined) { s.sif.sukta = kiek; keista(); info(kiek >= SK.rankaMin ? 'Sifono veržlė priveržta ranka.' : 'Veržlė tik užsukta.'); return ok(); }
       if (s.svirtis) return ne('Pirma uždaryk maišytuvą.'); if (s.uztvara > 0 && !s.kibiras) klaida('beKibiro'); else if (s.uztvara) info('Sifone buvęs vanduo išpiltas į kibirą.');
-      s.sif = null; s.uztvara = 0; keista(); return ok();
+      s.sif = null; s.uztvara = 0; keista(); info('Sifonas nusuktas.'); return ok();
     }
     if (t === 'puodas') {
       if (s.svirtis) return ne('Pirma uždaryk maišytuvą.');
@@ -234,7 +257,8 @@ export function atlikti(sena, v) {
     }
   }
   if (d === 'kibiras') { s.kibiras = true; return ok(); }
-  if (d === 'gulsciukas') { s.gulsc = true; iv.push({ tipas: 'rodmuo', prietaisas: 'Ruletė', tekstas: '0,85 m', taskai: ['praustuvas'] }); info('Burbuliukas viduryje, praustuvas nejuda. Viršus 0,85 m nuo grindų.'); return ok(); }
+  if (d === 'gulsciukas') { s.gulsc = true; iv.push({ tipas: 'rodmuo', prietaisas: 'Ruletė', tekstas: '0,80 m', taskai: ['praustuvas'] }); info('Burbuliukas viduryje, praustuvas nejuda. Viršus 0,80 m nuo grindų.'); return ok(); }
+  if ((d === 'raktas' || d === 'vraktas') && kiek === 0) return ne('Raktas nepasuktas: veržlė liko kaip buvusi.');
   if (d === 'raktas') {
     if (t === 'ventK' || t === 'ventS') { if (poSlegiu(p)) return ok(); s.akle[p] = false; info(`Aklė nuo ${PUSE[p]} vandens ventilio nusukta.`); return ok(); }
     if (t === 'jK' || t === 'jS') {
@@ -242,7 +266,7 @@ export function atlikti(sena, v) {
       s.zv[z].sukta += kiek; keista(); if (s.zv[z].sukta > SK.ventMax) { if (s.gt[z]) s.gt[z] = 'sutraiskyta'; } info(s.zv[z].sukta >= SK.ventMin ? 'Veržlė priveržta raktu.' : 'Veržlė beveik nepajudinta.'); return ok();
     }
     if (t === 'mlK' || t === 'mlS') { s.ml[p] = { sukta: 0.5, sveika: false }; info('Antgalis pasuktas raktu. Kažkas trakštelėjo.'); return ok(); }
-    if (t === 'sifVerzle') { s.sif.sukta += kiek; keista(); if (s.sif.sukta > 0.6) klaida('perverzta', { rodmuo: 'Plastikinė veržlė įskilo.' }); return ok(); }
+    if (t === 'sifVerzle') { s.sif.sukta += kiek; keista(); if (s.sif.sukta > 0.6) klaida('perverzta', { rodmuo: 'Plastikinė veržlė įskilo.' }); else info(s.sif.sukta >= SK.rankaMin ? 'Sifono veržlė priveržta.' : 'Veržlė pasukta nedaug.'); return ok(); }
   }
   if (d === 'vraktas') { s.tvirt += kiek; keista(); if (s.tvirt > SK.smMax) { s.tvirt = SK.smMax; klaida('keramika'); } else info(s.tvirt >= SK.smMin ? 'Maišytuvas nebesisuka.' : 'Maišytuvą dar galima pasukti ranka.'); return ok(); }
   if (d === 'plovimo') {
@@ -324,7 +348,7 @@ export const zingsniai = [
   { id: 'sifonas', nr: [8], pav: 'Prijunk sifoną', zona: 'sifonas', ka: 'Užmauk kūginę tarpinę siauruoju galu į jungtį, prisuk sifoną ir įstatyk išvadą su nuolydžiu į sieną. Veržk ranka.', kodel: `Sifone liekantis vanduo užtveria kelią nuotekų dujoms. Šio sifono užtvara – ${SK.uztvara} mm.`, tikrinti: 'Išvado galas prie sienos žemiau, įkištas iki galo.', atlikta: (s) => s.sif && !s.sif.tiesus && s.sif.nuleista > 0 && s.kug === 'gerai' && sandaru(s, 'sifonas') && s.puodas,
     kitas: (s) => { if (s.sif && (s.sif.tiesus || s.sif.nuleista <= 0 || s.kug !== 'gerai' || s.sif.sukta > 0.6)) return s.sif.tiesus || s.sif.sukta ? nuimtiSifona(s) : V('rankos', 'sifVerzle', 0.25); if (s.sif && !s.puodas) return V('rankos', 'puodas'); if (s.sif) return s.sif.sukta ? V('raktas', 'sifVerzle', 0.125) : V('rankos', 'sifVerzle', 0.25); if (s.kug === 'atvirksciai') return V('rankos', 'sifGalas'); if (!s.kug) return V('kugine', 'sifGalas', 'gerai'); return V('sifonas', 'voztGalas', 4); } },
   { id: 'slegisBand', nr: [9], pav: 'Patikrink jungtis, kai vanduo atsuktas', zona: 'ventiliai', ka: 'Maišytuvą palik uždarytą. Iš lėto atsuk abu ventilius ir apžiūrėk jungtis sausu popieriumi.', kodel: 'Uždarytas maišytuvas laiko jungtis visu slėgiu. Ant popieriaus matyti net vienas lašas, kurio akis nepastebi.', tikrinti: 'Popierius sausas prie abiejų ventilių ir po maišytuvu.', atlikta: (s) => s.sausa.jK && s.sausa.jS && s.sausa.mlAp, kitas: (s) => (s.svirtis ? V('rankos', 'svirtis') : !s.vent.S ? V('rankos', 'ventS', 'letai') : !s.vent.K ? V('rankos', 'ventK', 'letai') : V('popierius', !s.sausa.jK ? 'jK' : !s.sausa.jS ? 'jS' : 'mlAp')) },
-  { id: 'purkstukas', nr: [10], pav: 'Praplauk maišytuvą', zona: 'virsus', ka: 'Nusuk purkštuką, paleisk vandenį, uždaryk, prisuk purkštuką ir paleisk dar kartą.', kodel: 'Paskutiniai nešvarumai turi išbėgti laisvai, o ne įstrigti purkštuko sietelyje.', tikrinti: 'Srovė lygi, be trupinių ir purslų.', atlikta: (s) => s.z.nuplauta && s.purk === 'yra' && !s.nesvaru && (s.bandyta.srove || s.bandyta.pilnas), kitas: (s) => (!s.puodas ? V('rankos', 'puodas') : s.kamstis ? V('rankos', 'kamstis') : s.svirtis ? V('rankos', 'svirtis') : (!s.z.nuplauta || s.nesvaru) && s.purk === 'yra' ? V('rankos', 'purk') : !s.z.nuplauta ? V('rankos', 'svirtis') : s.purk !== 'yra' ? V('rankos', 'purk') : V('rankos', 'svirtis')) },
+  { id: 'purkstukas', nr: [10], pav: 'Praplauk maišytuvą', zona: 'virsus', ka: 'Nusuk purkštuką, paleisk vandenį, uždaryk, prisuk purkštuką ir paleisk dar kartą.', kodel: 'Paskutiniai nešvarumai turi išbėgti laisvai, o ne įstrigti purkštuko sietelyje.', tikrinti: 'Srovė lygi, be trupinių ir purslų. Tikrame darbe dar pasuk svirtį: kairėje – karštas, dešinėje – šaltas.', atlikta: (s) => s.z.nuplauta && s.purk === 'yra' && !s.nesvaru && (s.bandyta.srove || s.bandyta.pilnas), kitas: (s) => (!s.puodas ? V('rankos', 'puodas') : s.kamstis ? V('rankos', 'kamstis') : s.svirtis ? V('rankos', 'svirtis') : (!s.z.nuplauta || s.nesvaru) && s.purk === 'yra' ? V('rankos', 'purk') : !s.z.nuplauta ? V('rankos', 'svirtis') : s.purk !== 'yra' ? V('rankos', 'purk') : V('rankos', 'svirtis')) },
   { id: 'pilnas', nr: [11], pav: 'Išbandyk pilnu praustuvu', zona: 'sifonas', ka: 'Uždaryk dugno vožtuvą, pripilk praustuvą, išleisk ir popieriumi patikrink dugno vožtuvą bei sifoną.', kodel: 'Plona srovelė sifono neapkrauna. Tik pilnas praustuvas parodo, ar jungtys laiko.', tikrinti: 'Popierius sausas, vanduo nubėga greitai.', atlikta: (s) => s.bandyta.pilnas && s.sausa.skyleAp && s.sausa.sifVerzle, kitas: (s) => (s.svirtis ? V('rankos', 'svirtis') : !s.puodas ? V('rankos', 'puodas') : !s.bandyta.pilnas ? (s.kamstis ? (s.dubuo ? V('rankos', 'kamstis') : V('rankos', 'svirtis')) : V('rankos', 'kamstis')) : V('popierius', !s.sausa.skyleAp ? 'skyleAp' : 'sifVerzle')) },
   { id: 'laukti', nr: [11], pav: 'Palauk ir patikrink dar kartą', zona: 'sifonas', ka: 'Palauk 15 minučių ir vėl apžiūrėk visas jungtis.', kodel: 'Lėtas lašėjimas pasimato ne iš karto. Uždaręs spintelę jį pastebėtum tik pagal pelėsį.', tikrinti: 'Popierius po sifonu be nė vienos dėmės.', atlikta: (s) => !!s.z.laukta && !s.svirtis && !s.dubuo && !!s.vent.K && !!s.vent.S, kitas: (s) => (s.svirtis ? V('rankos', 'svirtis') : s.dubuo ? V('rankos', 'kamstis') : !s.vent.S ? V('rankos', 'ventS', 'letai') : !s.vent.K ? V('rankos', 'ventK', 'letai') : uztektinaiSausa(s) ? V('rankos', 'palauk') : V('popierius', ['jK', 'jS', 'mlAp', 'skyleAp', 'sifVerzle'].find((x) => !s.sausa[x]))) },
 ];
@@ -343,4 +367,4 @@ export const gedimai = [
 ];
 // Veiksmai be vietos vaizde: rodomi mygtuku šone
 export const mygtukai = { palauk: 'Palaukti 15 minučių' };
-export default { kodas: 'S1', mygtukai, pradine, daiktai, taikiniai, zonos, galimi, antri, parametras, atlikti, bukle, ispejimai, klaidos, zingsniai, gedimai };
+export default { kodas: 'S1', mygtukai, pradine, daiktai, taikiniai, zonos, galimi, kodelNe, antri, parametras, atlikti, bukle, ispejimai, klaidos, zingsniai, gedimai };

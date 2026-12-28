@@ -83,6 +83,22 @@ export function rele() {
   g.svirtis = sv; g.padetis = (k) => { sv.rotation.x = -0.72 + 1.44 * (1 - k); }; g.padetis(1);
   return g;
 }
+export function jungtuvas() {
+  const g = modulis(35.6), sv = grupe(tinkl(cil(4.6, 27, 28), M.juodasPl, { rz: T2 }), tinkl(deze(26, 4.6, 12, 1.2), M.juodasPl, { z: 7 }));
+  g.add(tinkl(deze(28.6, 17, 1, 0.4), std({ color: '#d7d9d6', roughness: 0.5 }), { y: 1, z: 16.9 }), padek(sv, 0, 1, 15.5));
+  const e = rasyk(34, 12, [['40 A', 17, 3.8, 5, '#17191a', '700'], ['240 V~   I – O', 17, 9, 2.4]], { px: 20 }); e.position.set(0, 15.4, 17.15); g.add(e);
+  const p = rasyk(34, 6, [['Įvadinis', 17, 3, 3.2, '#555']], { px: 20 }); p.position.set(0, -13.5, 17.15); g.add(p);
+  g.svirtis = sv; g.padetis = (k) => { sv.rotation.x = -0.72 + 1.44 * (1 - k); }; g.padetis(1);
+  return g;
+}
+// Aklė tuščiai modulio vietai
+export const akle = () => tinkl(deze(17.4, 45, 14, 1), std({ color: '#e4e5e1', roughness: 0.5 }), { z: 6 });
+// Šyna su n varžtinių gnybtų, žingsnis 13 mm; spalva – izoliacinis laikiklis
+export function syna(n = 5, spalva = '#2f74b5') {
+  const w = n * 13 + 4, g = grupe(tinkl(deze(w + 6, 12, 14, 1.5), std({ color: spalva, roughness: 0.45 }), { z: 7 }), tinkl(deze(w, 16, 13, 1), M.zalvaris, { z: 20 }));
+  g.gn = (i) => v3((i - (n - 1) / 2) * 13, 0, 20); for (let i = 0; i < n; i++) { const p = g.gn(i); g.add(varztas(3.6, p.x, 0, 26.4)); for (const y of [-8.1, 8.1]) g.add(tinkl(cil(2.8, 0.3, 18), M.juoda, { x: p.x, y, z: 20, seselis: false })); }
+  return g;
+}
 // Potinkinis skydelis su langu; x išdėstymas – x0 kairysis kraštas
 export function skydelis(eile) {
   const W = 250, H = 240, g = new THREE.Group(), m = std({ color: '#f0f0ec', roughness: 0.4 });
@@ -124,13 +140,14 @@ export function juostosGumulas() {
   const t = []; for (let i = 0; i <= 60; i++) { const y = -24 + i * 0.8, g = Math.sin((i / 60) * Math.PI) ** 0.35; t.push([Math.max(0.6, (7.4 + (i % 7 === 0 ? 1.1 : 0) + 1.4 * Math.sin(i * 0.8)) * g), y]); }
   return grupe(tinkl(sukinys(t, 40), std({ color: '#1d1e20', roughness: 0.42 }), { rz: 1.2 }));
 }
-export function lizdas() {
+export function lizdas({ sekli = false } = {}) { // sekli – kai už lizdo siena be skylės
   const g = new THREE.Group(); const p = M.plastikas;
   g.add(tinkl(plokste(82, 82, 9, 7, [{ x: 0, y: 0, r: 27.5 }], 2), p));
   g.add(tinkl(sukinys([[0.01, -12], [19.7, -12], [19.7, 7], [27.5, 8.4], [27.5, 0], [22, -14], [0.01, -14]], 72), p, { rx: T2 }));
   for (const x of [-9.5, 9.5]) g.add(tinkl(cil(2.7, 0.6, 24), M.juoda, { x, z: -11.7, rx: T2, seselis: false }));
   for (const s of [-1, 1]) g.add(tinkl(deze(5, 2.2, 13, 0.6), M.plienas, { y: s * 18.6, z: -2 }));
   g.add(varztas(2.6, 0, 0, -12));
+  if (sekli) { g.add(tinkl(new THREE.CircleGeometry(27, 56), std({ color: '#d9d9d5', roughness: 0.6 }), { z: 0.7 }), tinkl(new THREE.CircleGeometry(19.7, 56), std({ color: '#c3c4c0', roughness: 0.7 }), { z: 0.9 }), varztas(2.6, 0, 0, 0.9)); for (const x of [-9.5, 9.5]) g.add(tinkl(cil(2.7, 0.6, 24), M.juoda, { x, z: 1, rx: T2, seselis: false })); }
   return g;
 }
 // Jungiklio mechanizmas: metalinis rėmas, plastikinis korpusas, gale gnybtai L ir 1 (↗)
