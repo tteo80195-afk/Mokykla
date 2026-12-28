@@ -1,0 +1,27 @@
+// Kaip padaryti kiekvieną klaidą: [klaida, iki kurio žingsnio atlikta, veiksmai [daiktas, taikinys, kiek], būsenos pataisa]
+const per = [['perejimas', 'atvadasT', 'zemyn'], ['rankos', 'perejimas', 100]];
+export default [
+  ['neuzsukta', 'vanduo', [['rankos', 'ventilis'], ['vamzdis', 'jungtisV', 'instr']]],
+  ['atvira', 'bandyti', [['rankos', 'ventilis'], ['rankos', 'kampinis', 100], ['rankos', 'nuleidimas']]],
+  ['smeiges', 'smeiges', [['smeiges', 'smeigiuVieta', 230]]],
+  ['juodos', 'zyma', [['rulete', 'zymaS', 'juodos']]],
+  ['aukstai', 'kojos', [['rankos', 'kojos', 16]]],
+  ['kreivas', 'lygis', [['greztuvas', 'grindysT'], ['tvirtinimai', 'grindysT'], ['raktas', 'grindysT']]],
+  ['gipsas', 'tvirtinti', [['tvirtinimai', 'grindysT'], ['tvirtinimai', 'sienaT', 'gipsas']]],
+  ['grezta', 'ieskoti', [['remas', 'vieta'], ['greztuvas', 'grindysT']]],
+  ['nenusklembta', 'nusklembti', [['tepalas', 'atvadasT'], ...per]],
+  ['netepta', 'tepti', per],
+  ['neistumta', 'perejimas', [['perejimas', 'atvadasT', 'zemyn'], ['rankos', 'perejimas', 70]]],
+  ['nuolydis', 'perejimas', [['perejimas', 'atvadasT', 'aukstyn']]],
+  ['silpnai', 'vanduo', [['vamzdis', 'jungtisV', 'ranka']]],
+  ['jegaJ', 'vanduo', [['vamzdis', 'jungtisV', 'jega']]],
+  ['pusiau', 'bandyti', [['rankos', 'ventilis'], ['rankos', 'kampinis', 50], ['bandymoJ', 'nuleidVamzdis'], ['rankos', 'nuleidimas']]],
+  ['uzdengta', 'bandyti', [['plokste', 'siena', 'dvi']]],
+  ['anga', 'plokste', [['plokste', 'siena', 'maza']]],
+  ['dangteliai', 'dangteliai', [['dezute', 'anga'], ['plokste', 'siena', 'dvi']]],
+  ['beTarpines', 'tarpine', [['puodas', 'smeigiuVieta'], ['raktas', 'verzles', 0.75]]],
+  ['perverzta', 'priverzti', [['raktas', 'verzles', 1.5]]],
+  ['laisvas', 'priverzti', [['raktas', 'verzles', 0.25], ['rankos', 'puodasT']]],
+  ['atvamzdziai', 'atvamzdziai', [['rankos', 'atvamzdziai', 'sausos']]],
+  ['strypeliai', 'plokstele', [['plokstele', 'anga', 'ilgi'], ['rankos', 'nuleidimas']]],
+];
