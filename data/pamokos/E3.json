@@ -148,9 +148,9 @@
     },
     {
       "nr": 6,
-      "veiksmas": "Išmatuok linijos ilgį ir apskaičiuok įtampos kritimą: 2 × srovė × gyslos varža × ilgis.",
+      "veiksmas": "Išmatuok linijos ilgį ir apskaičiuok įtampos kritimą: 2 × srovė × gyslos varža (Ω/km) × ilgis (km).",
       "kodel": "Ilgoje linijoje prietaisas gauna mažesnę įtampą, o kabelis bereikalingai šyla.",
-      "kaip_patikrinti": "Kritimas procentais neviršija rekomendacijos; jei viršija, imamas storesnis kabelis.",
+      "kaip_patikrinti": "Pvz., 10 A, 2,5 mm², 20 m: 2 × 10 × 7,41 × 0,02 ≈ 3 V, tai apie 1,3 %. Jei rekomendacija viršijama, imamas storesnis kabelis.",
       "skaiciai": [
         {
           "reiksme": "12,1",
@@ -286,14 +286,14 @@
       "kritine": false
     },
     {
-      "klaida": "Automatas parinktas žmogaus apsaugai vietoj nuotėkio relės",
+      "klaida": "Manoma, kad automatas apsaugos žmogų, todėl nuotėkio relės nėra",
       "pasekme": "Žmogų nutrenkus automatas neišsijungia.",
       "kaip_atpazinti": "Skydelyje nėra 30 mA relės.",
       "kaip_taisyti": "Elektrikas įrengia srovės nuotėkio apsaugą.",
       "kritine": true
     },
     {
-      "klaida": "Naudota aliuminio gysla kaip varinė",
+      "klaida": "Aliuminio gysla palaikyta varine",
       "pasekme": "Mažesnis laidumas, kontaktai atsilaisvina, kaista.",
       "kaip_atpazinti": "Šviesi gyslos spalva pjūvyje.",
       "kaip_taisyti": "Aliuminį jungti tik tam skirtais gnybtais; kviesti elektriką.",

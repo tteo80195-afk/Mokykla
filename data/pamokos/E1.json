@@ -152,7 +152,7 @@
     {
       "nr": 6,
       "veiksmas": "Patikrink, kad jungiklio dėžutė ir laidų trasa yra instaliacijos zonose, o jungiklis prie durų rankenos pusės pasiekiamame aukštyje.",
-      "kodel": "Zonose laidų ieškoma ir negręžiama aklai; jungiklį turi būti lengva rasti įeinant.",
+      "kodel": "Laidai klojami zonose, todėl jose aklai negręžiama; jungiklį turi būti lengva rasti įeinant.",
       "kaip_patikrinti": "Ruletė: atstumai nuo grindų, lubų, durų angos ir kampų.",
       "skaiciai": [
         {

@@ -207,7 +207,7 @@
     },
     {
       "nr": 10,
-      "veiksmas": "Namuose, gaubtui uždarytam, kas mėnesį paspausk relės bandymo mygtuką ir vėl ją įjunk.",
+      "veiksmas": "Namuose, neatidarydamas gaubto, reguliariai (dažnai patariama kas mėnesį) paspausk relės bandymo mygtuką ir vėl ją įjunk.",
       "kodel": "Taip sužinai, ar mechanizmas dar atjungia.",
       "kaip_patikrinti": "Paspaudus relė iškart atsijungia; jei ne – kviesti elektriką.",
       "skaiciai": [

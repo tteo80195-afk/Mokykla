@@ -192,7 +192,7 @@ Lentelės sudarytos iš `data/pamokos/*.json`.
 | 6 | G 3/8 | col. (dažnas žarnelės galas) | gaminio pakuotė | - | ne |
 | 6 | pagal gamintoją | mm (mažiausias žarnelės lenkimo spindulys) | žarnelės gamintojo instrukcija | - | ne |
 | 8 | 75 | mm (mažiausia praustuvo hidraulinė užtvara, kai nuotakas nevėdinamas, III sistema) | STR 2.07.01:2003 „Vandentiekis ir nuotekų šalintuvas“ | priedo lentelė „III sistemos nevėdinamų nuotakų įrengimo apribojimai“ | taip |
-| 8 | 50 | mm (bendras gamintojo nurodomas mažiausias užtvaros aukštis; praustuvui taikyti STR 75 mm) | Viega „Techninis pritaikymas“, II tomas | skyrius apie hidraulinės užtvaros aukštį | taip |
+| 8 | 50 | mm (bendras gamintojo nurodomas mažiausias užtvaros aukštis; nevėdinamame III sistemos atvade STR reikalauja 75 mm) | Viega „Techninis pritaikymas“, II tomas | skyrius apie hidraulinės užtvaros aukštį | taip |
 | 8 | 32 arba 40 | mm (praustuvo nuotako skersmuo) | gaminio pakuotė ir esamas išvadas | - | ne |
 | 9 | 0,1-0,5 | MPa (rekomenduojamas darbinis slėgis šiam maišytuvui) | Hansgrohe praustuvo maišytuvo montavimo instrukcija | techniniai duomenys | taip |
 | 9 | 1 | MPa (didžiausias leistinas darbinis slėgis šiam maišytuvui) | Hansgrohe praustuvo maišytuvo montavimo instrukcija | techniniai duomenys | taip |

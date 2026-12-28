@@ -305,7 +305,7 @@
     },
     {
       "nr": 12,
-      "veiksmas": "Nuimk kortelę, įjunk automatą ir indikatoriumi patikrink įtampą: tarp L-N ir L-PE yra, tarp N-PE nėra. Nuotėkio relės mygtuku „T“ patikrink, ar ji išjungia.",
+      "veiksmas": "Uždengus lizdą, nuimk kortelę ir įjunk automatą. Įtampą lizde indikatoriumi patikrina elektrikas (tarp L-N ir L-PE yra, tarp N-PE nėra). Tu paspausk relės mygtuką „T“ ir patikrink, ar ji išjungia.",
       "kodel": "Patikra parodo sukeistas gyslas ir neveikiančią apsaugą.",
       "kaip_patikrinti": "Rodmenys atitinka, paspaudus „T“ relė išsijungia ir vėl įsijungia rankena.",
       "skaiciai": [
@@ -345,7 +345,7 @@
     {
       "klaida": "Sukeisti PE ir fazė",
       "pasekme": "Prietaiso korpusas gauna pilną tinklo įtampą.",
-      "kaip_atpazinti": "Matuojant įtampa tarp įžeminimo kontakto ir N.",
+      "kaip_atpazinti": "Elektrikui matuojant, tarp įžeminimo kontakto ir N yra įtampa.",
       "kaip_taisyti": "Nedelsiant atjungti ir perjungti pagal spalvas.",
       "kritine": true
     },
@@ -373,7 +373,7 @@
     {
       "klaida": "Kabelis per plonas automatui",
       "pasekme": "Kabelis perkaista anksčiau, nei automatas išsijungia: gaisras.",
-      "kaip_atpazinti": "Šilta rozetė ar kabelis, patamsėjusi izoliacija.",
+      "kaip_atpazinti": "Šiltas lizdas ar kabelis, patamsėjusi izoliacija.",
       "kaip_taisyti": "Elektrikas parenka mažesnį automatą arba storesnį kabelį.",
       "kritine": true
     },
