@@ -46,10 +46,11 @@ export function groteles() {
   for (let i = -2; i <= 2; i++) sk.push({ x: 0, y: i * 24, w: 108, h: 8 });
   return grupe(tinkl(plokste(150, 150, 6, 3, [{ x: 0, y: 0, w: 132, h: 132 }], 0.6), m.inoxT, { y: 0, rx: T2 }), tinkl(plokste(128, 128, 5, 4, sk, 0.6), m.inox, { y: -0.5, rx: T2 }));
 }
-// Sifono įdėklas: puodelis su rankena, apačia y = 0; plaukai – kai užsikimšęs
+// Sifono įdėklas: puodelis su rankena, apačia y = 0; plaukai – kiek sruogų (0 – išplautas), su jomis ir apnašos
 export function idklas(plaukai) {
   const m = mat(), g = grupe(tinkl(lenktas([[0, 0], [44, 0, 6], [50, 56], [54, 58], [54, 63], [46, 63], [42, 8], [0, 8]], 40), m.idklas), tinkl(new THREE.TorusGeometry(30, 3.5, 8, 28, Math.PI), m.inoxT, { y: 62 }));
-  if (plaukai) for (let i = 0; i < 9; i++) { const a = (i / 9) * TAU, r = 16 + (i % 3) * 9; g.add(lankstas([v3(r * Math.cos(a), 56 + (i % 2) * 8, r * Math.sin(a)), v3(Math.cos(a + 1) * 30, 74, Math.sin(a + 1) * 30), v3(Math.cos(a + 2.6) * 22, 62, Math.sin(a + 2.6) * 22), v3(Math.cos(a + 3.8) * 44, 66, Math.sin(a + 3.8) * 44)], 2, m.plaukai, 24)); }
+  if (plaukai) g.add(tinkl(new THREE.TorusGeometry(48, 6, 8, 32), m.plaukai, { y: 54, rx: T2 }));
+  if (plaukai) for (let i = 0; i < plaukai; i++) { const a = (i / 9) * TAU, r = 16 + (i % 3) * 9; g.add(lankstas([v3(r * Math.cos(a), 56 + (i % 2) * 8, r * Math.sin(a)), v3(Math.cos(a + 1) * 30, 74, Math.sin(a + 1) * 30), v3(Math.cos(a + 2.6) * 22, 62, Math.sin(a + 2.6) * 22), v3(Math.cos(a + 3.8) * 44, 66, Math.sin(a + 3.8) * 44)], 2, m.plaukai, 24)); }
   return g;
 }
 export const akle = () => grupe(tinkl(cil(56, 20, 40), mat().akle), tinkl(new THREE.TorusGeometry(56, 4, 10, 40), M.guma, { y: -6, rx: T2 }), tinkl(deze(70, 14, 14, 5), mat().akle, { y: 16 }));
