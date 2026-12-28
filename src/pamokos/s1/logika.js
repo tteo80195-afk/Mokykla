@@ -191,6 +191,7 @@ export function atlikti(sena, v) {
       const n = nuotekiai(s); const z = kasVentilyje(s, p);
       for (const x of ['vent' + p, z && 'ml' + z]) if (x && n[x] > 0.35) lasa(priezastis(x), x, n[x]);
       if (z && !iv.some((i) => i.tipas === 'klaida')) info(`${p === 'K' ? 'Karšto' : 'Šalto'} vandens ventilis atsuktas, jungtyse ${SK.bar} bar. Dabar apžiūrėk jungtis sausu popieriumi.`);
+      if (!z) info(`${p === 'K' ? 'Karšto' : 'Šalto'} vandens ventilis vėl atsuktas. Vandenį laiko tik aklė, už jos – ${SK.bar} bar.`);
       return ok();
     }
     if (t === 'jK' || t === 'jS') { const z = kasVentilyje(s, p); if (poSlegiu(p)) return ok(); s.zv[z] = null; s.gt[z] = null; keista(); info('Veržlė atsukta, sena tarpinė išimta.'); return ok(); }
@@ -241,7 +242,7 @@ export function atlikti(sena, v) {
     if (t === 'sifVerzle') {
       if (!s.sif.tiesus && !s.sif.sukta && kiek !== undefined) { s.sif.sukta = kiek; keista(); info(kiek >= SK.rankaMin ? 'Sifono veržlė priveržta ranka.' : 'Veržlė tik užsukta.'); return ok(); }
       if (s.svirtis) return ne('Pirma uždaryk maišytuvą.'); if (s.uztvara > 0 && !s.kibiras) klaida('beKibiro'); else if (s.uztvara) info('Sifone buvęs vanduo išpiltas į kibirą.');
-      s.sif = null; s.uztvara = 0; keista(); return ok();
+      s.sif = null; s.uztvara = 0; keista(); info('Sifonas nusuktas.'); return ok();
     }
     if (t === 'puodas') {
       if (s.svirtis) return ne('Pirma uždaryk maišytuvą.');
@@ -257,6 +258,7 @@ export function atlikti(sena, v) {
   }
   if (d === 'kibiras') { s.kibiras = true; return ok(); }
   if (d === 'gulsciukas') { s.gulsc = true; iv.push({ tipas: 'rodmuo', prietaisas: 'Ruletė', tekstas: '0,80 m', taskai: ['praustuvas'] }); info('Burbuliukas viduryje, praustuvas nejuda. Viršus 0,80 m nuo grindų.'); return ok(); }
+  if ((d === 'raktas' || d === 'vraktas') && kiek === 0) return ne('Raktas nepasuktas: veržlė liko kaip buvusi.');
   if (d === 'raktas') {
     if (t === 'ventK' || t === 'ventS') { if (poSlegiu(p)) return ok(); s.akle[p] = false; info(`Aklė nuo ${PUSE[p]} vandens ventilio nusukta.`); return ok(); }
     if (t === 'jK' || t === 'jS') {
@@ -264,7 +266,7 @@ export function atlikti(sena, v) {
       s.zv[z].sukta += kiek; keista(); if (s.zv[z].sukta > SK.ventMax) { if (s.gt[z]) s.gt[z] = 'sutraiskyta'; } info(s.zv[z].sukta >= SK.ventMin ? 'Veržlė priveržta raktu.' : 'Veržlė beveik nepajudinta.'); return ok();
     }
     if (t === 'mlK' || t === 'mlS') { s.ml[p] = { sukta: 0.5, sveika: false }; info('Antgalis pasuktas raktu. Kažkas trakštelėjo.'); return ok(); }
-    if (t === 'sifVerzle') { s.sif.sukta += kiek; keista(); if (s.sif.sukta > 0.6) klaida('perverzta', { rodmuo: 'Plastikinė veržlė įskilo.' }); return ok(); }
+    if (t === 'sifVerzle') { s.sif.sukta += kiek; keista(); if (s.sif.sukta > 0.6) klaida('perverzta', { rodmuo: 'Plastikinė veržlė įskilo.' }); else info(s.sif.sukta >= SK.rankaMin ? 'Sifono veržlė priveržta.' : 'Veržlė pasukta nedaug.'); return ok(); }
   }
   if (d === 'vraktas') { s.tvirt += kiek; keista(); if (s.tvirt > SK.smMax) { s.tvirt = SK.smMax; klaida('keramika'); } else info(s.tvirt >= SK.smMin ? 'Maišytuvas nebesisuka.' : 'Maišytuvą dar galima pasukti ranka.'); return ok(); }
   if (d === 'plovimo') {

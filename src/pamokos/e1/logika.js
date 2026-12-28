@@ -265,7 +265,7 @@ export function atlikti(sena, v) {
     if (t2 === 'akle') { s.izol.jP = true; poPakeitimo(); info('Atsarginio laido galas užizoliuotas atskiru gnybtu.'); return ok(); }
     const a = grupeSu(s, t) || [t], b = grupeSu(s, t2) || [t2]; if (a === b) return ne('Šie laidai jau viename gnybte.');
     if (a.length + b.length > 3) return ne('Šis gnybtas turi tik tris vietas.');
-    s.jungtys = s.jungtys.filter((g) => g !== a && g !== b); s.jungtys.push([...a, ...b]); s.patempta.dezute = false; poPakeitimo(); return ok();
+    s.jungtys = s.jungtys.filter((g) => g !== a && g !== b); s.jungtys.push([...a, ...b]); s.patempta.dezute = false; poPakeitimo(); info(`Viename gnybte dabar ${a.length + b.length} laidai: ${[...a, ...b].map((w) => LAIDAI[w][0][0].toLowerCase() + LAIDAI[w][0].slice(1)).join('; ')}.`); return ok();
   }
   if (d === 'atsuktuvas') {
     if (t === 'svVarztai') { if (sargas()) return ok(); if (!s.svies.L && !s.svies.N && !s.svies.PE) return ne('Gnybtyne laidų dar nėra.'); s.sukta = !s.sukta; info(s.sukta ? 'Varžtai priveržti: spaudžia varį, ne izoliaciją.' : 'Varžtai atsukti.'); return ok(); }
@@ -277,8 +277,8 @@ export function atlikti(sena, v) {
     }
   }
   if (d === 'dangtis') { if (sargas()) return ok(); if (!s.jungtys.some((g) => g.length > 1)) return ne('Dėžutėje dar niekas nesujungta.'); s.dangtis = true; info('Laidai sulankstyti, dangtelis prisuktas.'); return ok(); }
-  if (d === 'remelis') { if (!s.idetas) return ne('Pirma įdėk jungiklį į dėžutę ir prisuk.'); if (sargas()) return ok(); s.remelis = true; return ok(); }
-  if (d === 'gaubtas') { if (sargas()) return ok(); if (!s.svies.L && !s.svies.N) return ne('Šviestuvas dar neprijungtas.'); s.gaubtas = true; return ok(); }
+  if (d === 'remelis') { if (!s.idetas) return ne('Pirma įdėk jungiklį į dėžutę ir prisuk.'); if (sargas()) return ok(); s.remelis = true; info('Rėmelis ir klavišas uždėti.'); return ok(); }
+  if (d === 'gaubtas') { if (sargas()) return ok(); if (!s.svies.L && !s.svies.N) return ne('Šviestuvas dar neprijungtas.'); s.gaubtas = true; info('Gaubtas uždėtas, laidų nebematyti.'); return ok(); }
   return ne('Su šiuo daiktu čia nieko nepadarysi.');
 
   function ijungti() {
