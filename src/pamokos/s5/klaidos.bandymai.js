@@ -40,6 +40,8 @@ export default [
   ['kietas', 'silikonas', [['glaistas', 'kampaiP']]],
   ['skyles', 'laikiklis', [['ieskiklis', 'laikiklisV'], ['greztuvas', 'laikiklisV'], ['laikiklis', 'laikiklisV']]],
   ['grindys', 'pertvara', [['pertvara', 'pertvaraV', 'grindys']]],
+  ['silDregnas', 'silikonas', [['silikonas', 'kampaiP']], { slapia: true }],
+  ['silMinkstas', 'galas', [['rankos', 'ventilis'], ['rankos', 'maisytuvasT']], { minkstas: true }],
   ['beIdeklo', 'valymas', [['rankos', 'trapasP'], ['rankos', 'trapasP', 'be']]],
   ['akleLiko', 'galas', [['rankos', 'ventilis'], ['rankos', 'maisytuvasT']], { akle: true }],
   ['naudoja', 'galas', [['rankos', 'ventilis']], { lubos: true }],

@@ -36,7 +36,7 @@ export const pradine = () => ({
   misinys: false, nuol: null, tikrL: false, tikrP: false, sausa: false, svaru: false, grunt: false, gsausas: false,
   sand: false, juosta: null, manz: null, manzT: false, hi: 0, aukst: null, kryptisBloga: false, lauk: false, lauk24: false,
   akle: false, vanduo: false, stovi: false, zyma: false, salia: false, testas: false,
-  plyt: null, grot: null, glaist: false, kampai: null, slapia: false,
+  plyt: null, grot: null, glaist: false, kampai: null, minkstas: false, slapia: false,
   akles: true, maisyt: false, iesk: false, gr: false, hole: false, laik: false, pertv: null,
   atidar: false, idk: true, plauk: false, isplauta: false, teka: false, bandL: false, bandJ: false,
   lubos: false, meistr: false, bala: false,
@@ -165,7 +165,7 @@ export function galimi(s, d) {
   if (d === 'teptukas' && darbas) t.push('sanduros');
   if (d === 'mentele') { if (darbas && !dangaYra(s)) t.push('grindys'); if (darbas && dangaYra(s)) t.push('sienos'); if (P) t.push('plytelesT'); }
   if (d === 'peilis' && P && s.kampai) t.push('kampaiP');
-  if (d === 'laikrodis') { if (darbas) t.push('grindys'); if (s.slapia) t.push('kampaiP'); if (s.teka) t.push('maisytuvasT'); }
+  if (d === 'laikrodis') { if (darbas) t.push('grindys'); if (s.slapia || s.minkstas) t.push('kampaiP'); if (s.teka) t.push('maisytuvasT'); }
   if (d === 'ieskiklis' && P && !s.laik) t.push('laikiklisV');
   if (d === 'greztuvas' && P && !s.gr && !s.laik) t.push('laikiklisV');
   if (d === 'trapas' && !T && !M) t.push('duobe');
@@ -228,12 +228,12 @@ export function parametras(s, v) {
   const { d, t } = v, pas = (pav, variantai) => ({ tipas: 'pasirinkimas', pav, variantai });
   const sl = (pav, min, max, zingsnis, pradzia, vnt, rodyti, piesinys, apie, mygtukas = 'Palikti taip') => ({ tipas: 'slankiklis', pav, min, max, zingsnis, pradzia, vnt, rodyti, piesinys, apie, mygtukas });
   if (d === 'trapas') return pas(`Grindims yra ${SK.grindys} cm, nuotakas iki stovo ${sk(SK.trasa)} m. Kurį trapą įstatysi?`, [
-    { v: 'A', pav: `Aukštas trapas: ${SK.trapai.A.h} cm, užtvara ${SK.trapai.A.u} mm`, apie: 'patogu valyti, didelis pralaidumas' },
-    { v: 'B', pav: `Žemas trapas: ${SK.trapai.B.h} cm, užtvara ${SK.trapai.B.u} mm`, apie: 'skirtas plonesnėms grindims' },
-    { v: 'C', pav: `Labai žemas trapas: ${SK.trapai.C.h} cm, užtvara ${SK.trapai.C.u} mm`, apie: 'telpa beveik visur' }]);
+    { v: 'A', pav: `Aukštas trapas: ${SK.trapai.A.h} cm, vandens užtvara ${SK.trapai.A.u} mm`, apie: 'patogu valyti, didelis pralaidumas' },
+    { v: 'B', pav: `Žemas trapas: ${SK.trapai.B.h} cm, vandens užtvara ${SK.trapai.B.u} mm`, apie: 'skirtas plonesnėms grindims' },
+    { v: 'C', pav: `Labai žemas trapas: ${SK.trapai.C.h} cm, vandens užtvara ${SK.trapai.C.u} mm`, apie: 'telpa beveik visur' }]);
   if (d === 'gulsciukas' && (t === 'lygisX' || t === 'lygisZ')) {
     const X = t === 'lygisX';
-    return sl(X ? 'Trapo kojeles sureguliuok: kairė–dešinė' : 'Trapo kojeles sureguliuok: galas–priekis', -3, 3, 1, X ? s.tx : s.tz, 'pad.', (x) => (x === 0 ? 'burbuliukas viduryje' : `burbuliukas pasislinkęs į ${x > 0 ? (X ? 'dešinį galą: ten aukščiau' : 'priekį: ten aukščiau') : X ? 'kairį galą: ten aukščiau' : 'galą (prie sienos): ten aukščiau'}`), (x) => PZ.gulsciukas(x, X ? 'kairė' : 'galas (siena)', X ? 'dešinė' : 'priekis'), 'Burbuliukas visada eina į aukštesnį galą. Suk kojeles (skaičius – pasukimo padalos), kol atsidurs viduryje.');
+    return { ...sl(X ? 'Trapo kojeles sureguliuok: kairė–dešinė' : 'Trapo kojeles sureguliuok: galas–priekis', -3, 3, 1, X ? s.tx : s.tz, 'padalų', (x) => (x === 0 ? 'burbuliukas viduryje' : `burbuliukas pasislinkęs į ${x > 0 ? (X ? 'dešinį galą: ten aukščiau' : 'priekį: ten aukščiau') : X ? 'kairį galą: ten aukščiau' : 'galą (prie sienos): ten aukščiau'}`), (x) => PZ.gulsciukas(x, X ? 'kairė' : 'galas (siena)', X ? 'dešinė' : 'priekis'), 'Burbuliukas visada eina į aukštesnį galą. Suk kojeles, kol jis atsidurs viduryje.'), beSkaiciaus: true };
   }
   if (d === 'vamzdis') return sl('Kiek žemiau bus vamzdžio galas prie stovo nei prie trapo?', -1, SK.kritimoRiba, 0.5, 0, 'cm', (x) => (x <= 0 ? 'vanduo netekės į stovą' : `${sk(x)} cm per ${sk(SK.trasa)} m – ${pr(x / SK.trasa)} cm metrui (${pr(nuotakoProc(x))} %)`), PZ.nuotakas, `Mažiausias nuolydis – ${sk(SK.nuotMin)} cm kiekvienam metrui (STR 2.07.01:2003).`, 'Nutiesti');
   if (d === 'rankos' && (t === 'jungtisT' || t === 'jungtisS')) return sl(t === 'jungtisT' ? 'Kiek įstumsi vamzdį į trapo atvamzdžio movą?' : 'Kiek įstumsi vamzdį į stovo atšakos movą?', 40, 100, 10, (t === 'jungtisT' ? s.jT : s.jS) ?? 40, '%', (x) => (x === 100 ? 'įstumta iki galo' : 'dar ne iki galo'), PZ.istumta);
@@ -268,7 +268,8 @@ export function atlikti(sena, v) {
   const rodmuo = (prietaisas, tekstas, t) => iv.push({ tipas: 'rodmuo', prietaisas, tekstas, taskai: [t] });
   const { d, t, kiek } = v;
   if (!galimi(s, d).includes(t)) return ne(kodelNe(s, d) || 'Su šiuo daiktu čia nieko nepadarysi.');
-  const beApsaugos = () => { if (!irSavi(s)) klaida('beApsaugos', { rodmuo: s.pirst ? 'Langas uždarytas: garai kaupiasi, svaigsta galva.' : 'Mišinys pateko ant odos: peršti.' }); };
+  const beApsaugos = (odai = 'Mišinys pateko ant odos: peršti.', garai = 'Langas uždarytas: garai kaupiasi, svaigsta galva.') => { if (!irSavi(s)) klaida('beApsaugos', { rodmuo: s.pirst ? garai : odai }); };
+  const silikonoApsauga = () => beApsaugos('Silikonas pateko ant odos: dirgina.', 'Langas uždarytas: kietėjantis silikonas skleidžia dirginančius garus.');
   const naujasTestas = () => { s.stovi = false; s.zyma = false; s.salia = false; s.testas = false; s.lauk24 = false; };
   const naujaDanga = () => { s.lauk = false; naujasTestas(); };
   const naujasNuotakas = () => { s.band = { p: false, T: false, S: false }; };
@@ -309,7 +310,8 @@ export function atlikti(sena, v) {
     const tr = SK.trapai[kiek], viso = tr.h + SK.nuotMin * SK.trasa + SK.plytele;
     rodmuo('Aukštis', `${sk(viso)} cm iš ${SK.grindys} cm`, 'duobe');
     if (!telpa(kiek)) klaida('netelpa', { rodmuo: `Trapas ${tr.h} cm + kritimas ${sk(SK.nuotMin * SK.trasa)} cm + plytelė ${sk(SK.plytele)} cm = ${sk(viso)} cm, o yra tik ${SK.grindys} cm: trapas kyšo virš grindų.` });
-    else info(`Trapas ${tr.h} cm, nuotako kritimas ${sk(SK.nuotMin * SK.trasa)} cm ir plytelė ${sk(SK.plytele)} cm telpa. Trapas pastatytas, bet dar neišlygintas.`);
+    else if (tr.u < SK.uztvaraMin) klaida('uztvara', { rodmuo: `Į aukštį trapas telpa, bet jo vandens užtvara tik ${tr.u} mm, o reikia bent ${SK.uztvaraMin} mm.` });
+    else info(`Trapas ${tr.h} cm, nuotako kritimas ${sk(SK.nuotMin * SK.trasa)} cm ir plytelė ${sk(SK.plytele)} cm telpa, vandens užtvara ${tr.u} mm. Trapas pastatytas, bet dar neišlygintas.`);
     return ok();
   }
   if (d === 'gulsciukas') {
@@ -337,6 +339,7 @@ export function atlikti(sena, v) {
   if (d === 'kibiras') {
     if (t === 'idklas') { s.isplauta = true; s.plauk = false; s.bala = false; info('Įdėklas išplautas: plaukų ir muilo nuosėdų nebėra.'); return ok(); }
     if (t === 'trapasP') {
+      if (s.misinys && !s.idk) { rodmuo('Trapas', 'vanduo nubėga kiaurai', 'trapasP'); info('Vanduo nubėgo tiesiai į nuotaką: sifono įdėklo trape nėra, todėl vandens užtvaros nėra ir kvapas tebekyla. Pirma iškelk groteles ir įstatyk įdėklą.'); return ok(); }
       if (s.misinys) { rodmuo('Trapas', 'sifone lieka vandens', 'trapasP'); info('Vanduo įpiltas į trapą: sifone lieka vandens užtvara, kuri nepraleidžia kvapo.'); return ok(); }
       if (s.vamzd === null) return ne('Trapas dar neprijungtas prie nuotako: vanduo išsilietų po grindimis. Pirma prijunk.');
       s.band.p = true;
@@ -373,6 +376,7 @@ export function atlikti(sena, v) {
     beApsaugos(); s.misinys = true; s.sausa = false; s.svaru = false; s.nuol = null; s.tikrL = false; s.tikrP = false;
     if (!isbandytasNuotakas(s)) klaida('neisbandyta', { rodmuo: 'Jungtys po mišiniu, o ar jos sandarios – nežinia.' });
     else info('Mišinys supiltas aplink trapą ir ant vamzdžio. Kol šlapias, liniuote suformuok nuolydį.');
+    if (s.tx !== 0 || s.tz !== 0) klaida('kreivas', { rodmuo: 'Trapas užlietas pakrypęs: prieš pilant burbuliukas nebuvo viduryje abiem kryptimis.' });
     return ok();
   }
   if (d === 'liniuote') {
@@ -381,7 +385,7 @@ export function atlikti(sena, v) {
     s.nuol = kiek; s.tikrL = false; s.tikrP = false; info('Paviršius išlygintas liniuote nuo krašto į trapą iš visų pusių.'); return ok();
   }
   if (d === 'sepetys') {
-    if (!s.sausa) return ne('Šviežio mišinio nešluostysi: palauk, kol sukietės.');
+    if (!s.sausa) return ne('Šviežio mišinio nešluosi: palauk, kol sukietės.');
     if (s.hi > 0) return ne('Ant hidroizoliacijos šluoti nebereikia.');
     s.svaru = true; info('Pagrindas nušluotas: dulkių ir trupinių nėra.'); return ok();
   }
@@ -415,7 +419,11 @@ export function atlikti(sena, v) {
     return ok();
   }
   if (d === 'laikrodis') {
-    if (t === 'kampaiP') { s.slapia = false; info('Išpjautos siūlės išdžiūvo ir švarios.'); return ok(); }
+    if (t === 'kampaiP') {
+      if (s.slapia) { s.slapia = false; info('Išpjautos siūlės išdžiūvo ir švarios.'); }
+      else { s.minkstas = false; rodmuo('Laikrodis', '24 h (tikslinama)', 'kampaiP'); info('Praėjo para: silikonas sukietėjo. Pvz., Ceresit CS 25 kietėja apie 2 mm per parą esant +23 °C; savo gaminio laiką žiūrėk apraše (tikslinama).'); }
+      return ok();
+    }
     if (t === 'maisytuvasT') {
       if (s.plauk) { info('Vanduo kaupiasi aplink trapą: kažkas trukdo nutekėti. Užsuk maišytuvą ir patikrink trapą.'); return ok(); }
       s.bandL = true; rodmuo('Laikrodis', '10 min (tikslinama)', 'maisytuvasT'); info('Vanduo bėgo dešimt minučių. Dabar patikrink jungtis servetėle.'); return ok();
@@ -436,14 +444,14 @@ export function atlikti(sena, v) {
     // plytelės
     if (s.lubos) { klaida('ardo', { rodmuo: 'Atplėšiant plytelę plyšta ir hidroizoliacija po ja: nuotėkis padidėja.' }); return ok(); }
     if (s.maisyt || s.laik || s.pertv) return ne('Pirma nuimk, kas pritvirtinta ant plytelių: maišytuvą, laikiklį ir pertvarą (rankomis).');
-    s.plyt = null; s.glaist = false; s.kampai = null; s.slapia = false; s.grot = null; s.atidar = false; s.gr = false; s.hole = false; s.teka = false; s.bala = false; naujasGalas(); info('Plytelės atsargiai nuimtos, hidroizoliacija po jomis liko.'); return ok();
+    s.plyt = null; s.glaist = false; s.kampai = null; s.minkstas = false; s.slapia = false; s.grot = null; s.atidar = false; s.gr = false; s.hole = false; s.teka = false; s.bala = false; naujasGalas(); info('Plytelės atsargiai nuimtos, hidroizoliacija po jomis liko.'); return ok();
   }
-  if (d === 'peilis') { const buvo = s.kampai; s.kampai = null; s.slapia = buvo === 'suskile' || buvo === 'glaistas'; naujasGalas(); info(s.slapia ? 'Sena siūlė išpjauta. Kampas drėgnas: leisk išdžiūti.' : 'Silikonas išpjautas.'); return ok(); }
+  if (d === 'peilis') { const buvo = s.kampai; s.kampai = null; s.minkstas = false; s.slapia = buvo === 'suskile' || buvo === 'glaistas'; naujasGalas(); info(s.slapia ? 'Sena siūlė išpjauta. Kampas drėgnas: leisk išdžiūti.' : 'Silikonas išpjautas.'); return ok(); }
   if (d === 'akle') { s.akle = true; info('Trapo anga užkimšta bandymo akle.'); return ok(); }
   if (d === 'plyteles') {
     if (s.akle) return ne('Trapas dar užkimštas: pirma ištrauk aklę.');
     if (s.hi === 0) { klaida('beHi', { rodmuo: 'Plytelės ir siūlės vandenį praleidžia: jis eina tiesiai į grindis.' }); return ok(); }
-    s.plyt = kiek; s.glaist = false; s.kampai = null; s.grot = null; s.atidar = false; s.teka = false; naujasGalas();
+    s.plyt = kiek; s.glaist = false; s.kampai = null; s.minkstas = false; s.grot = null; s.atidar = false; s.teka = false; naujasGalas();
     if (s.hi < 2) klaida('vienas', { rodmuo: 'Po vienu sluoksniu liko praleidimų.' });
     else if (!s.testas) klaida('nebandyta', { rodmuo: 'Sandarumas neįrodytas, o po plytelėmis jo nebepatikrinsi.' });
     else if (!s.manz) klaida('ivadai', { rodmuo: 'Vamzdžių įvadai uždengti be manžečių.' });
@@ -458,10 +466,10 @@ export function atlikti(sena, v) {
     s.kampai = 'glaistas'; naujasGalas(); klaida('kietas', { rodmuo: 'Kietas glaistas kampe po kurio laiko suskyla.' }); return ok();
   }
   if (d === 'silikonas') {
-    if (t === 'laikiklisV') { s.hole = true; info('Skylės užpildytos sanitariniu silikonu: danga po plytele vėl sandari.'); return ok(); }
+    if (t === 'laikiklisV') { silikonoApsauga(); s.hole = true; info('Skylės užpildytos sanitariniu silikonu: danga po plytele vėl sandari.'); return ok(); }
     if (s.kampai) return ne('Kampe jau yra siūlė. Pirma ją išpjauk peiliu.');
-    if (s.slapia) { klaida('nelaukta', { rodmuo: 'Silikonas ant drėgno kampo nelimpa ir atšoka.' }); return ok(); }
-    s.kampai = 'silikonas'; naujasGalas(); info('Kampai ir sandūros užpildyti sanitariniu silikonu, siūlė ištisa.'); return ok();
+    if (s.slapia) { klaida('silDregnas', { rodmuo: 'Silikonas ant drėgno kampo nelimpa ir atšoka.' }); return ok(); }
+    silikonoApsauga(); s.kampai = 'silikonas'; s.minkstas = true; naujasGalas(); info('Kampai ir sandūros užpildyti sanitariniu silikonu, siūlė ištisa. Jis dar minkštas: vandens neleisk, kol sukietės (laikrodis).'); return ok();
   }
   if (d === 'maisytuvas') {
     if (s.akles) return ne('Įvaduose dar stovi aklės: pirma jas išsuk rankomis.');
@@ -509,7 +517,7 @@ function rankos(s, v, { info, klaida, ok, rodmuo, ne, naujasNuotakas, naujasGala
     if (s.akle) { s.akle = false; const buvo = s.vanduo; s.vanduo = false; s.stovi = false; info(buvo ? 'Aklė ištraukta: vanduo nubėgo į nuotaką.' : 'Aklė ištraukta.'); return ok(); }
     if (s.teka) return ne('Kol bėga vanduo, trapo neardyk: pirma užsuk maišytuvą.');
     if (!s.atidar) {
-      s.atidar = true; naujasGalas();
+      s.atidar = true; s.bala = false; naujasGalas();
       info(!s.idk ? 'Grotelės iškeltos. Trape nėra sifono įdėklo – todėl ir kvepia: kanalizacijos oras eina tiesiai į vonią.' : s.plauk ? 'Grotelės ir įdėklas iškelti: įdėklas pilnas plaukų ir muilo.' : 'Grotelės ir įdėklas išsiima lengvai.');
       return ok();
     }
@@ -530,6 +538,7 @@ function rankos(s, v, { info, klaida, ok, rodmuo, ne, naujasNuotakas, naujasGala
     s.teka = true; s.bala = !!s.plauk || grotBlogos(s) || nuolBlogas(s);
     if (s.akle) { klaida('akleLiko', { efektas: 'potvynis', vieta: 'trapasP', rodmuo: 'Vanduo nebėga: trapas užkimštas ir dušas lipa per kraštą.' }); s.teka = false; return ok(); }
     if (s.lubos) { klaida('naudoja', { rodmuo: 'Vanduo bėga, o kaimynui lubos šlampa.' }); return ok(); }
+    if (s.minkstas) { s.teka = false; klaida('silMinkstas', { rodmuo: 'Silikonas dar minkštas: vanduo jį plauna iš kampo. Maišytuvą tuoj pat užsukai.' }); return ok(); }
     if (s.lizdas) klaida('lizdas', { rodmuo: 'Purslai pasiekia lizdą.' });
     const blogai = [];
     if (s.plauk) info('Vanduo lėtai nubėga ir telkšo aplink trapą.');
@@ -579,6 +588,8 @@ export const klaidos = {
   klijai: { pav: 'Netinkami plytelių klijai', pasekme: 'Plytelės atšoka, siūlės suskyla.', kodel: 'Drėgnoje vietoje ant judančio pagrindo reikia elastingų klijų.', taisyti: 'Nuimk plyteles ir klijuok elastingais klijais.' },
   betarpo: { pav: 'Kampuose ir prie trapo nepaliktas tarpas', pasekme: 'Plytelės spaudžia viena kitą ir skyla ar atšoka.', kodel: 'Kampų tarpą užpildo elastingas silikonas, kuris leidžia judėti.', taisyti: 'Palik tarpą kampuose ir prie trapo.' },
   kietas: { pav: 'Kampuose kietas glaistas vietoj silikono', pasekme: 'Siūlė suskyla ir praleidžia vandenį.', kodel: 'Kietas glaistas kampe neatlaiko judėjimo.', taisyti: 'Išpjauk, išdžiovink ir užpildyk sanitariniu silikonu.' },
+  silDregnas: { pav: 'Silikonas ant drėgno kampo', pasekme: 'Silikonas neprilimpa ir atšoka, po juo veisiasi pelėsis.', kodel: 'Sanitarinis silikonas limpa tik prie sauso ir švaraus paviršiaus.', taisyti: 'Palauk (laikrodis), kol kampas išdžius, ir tik tada pilk silikoną.' },
+  silMinkstas: { pav: 'Dušas paleistas, kol silikonas minkštas', pasekme: 'Vanduo išplauna nesukietėjusią siūlę: ji atšoka ir praleidžia.', kodel: 'Silikonas kietėja palaipsniui, nuo paviršiaus gilyn (pvz., Ceresit CS 25 – apie 2 mm per parą; tikslinama pagal gaminį).', taisyti: 'Nelaikyk vandens ant šviežios siūlės: palauk (laikrodis), kol sukietės, ir tik tada bandyk.' },
   akleLiko: { pav: 'Aklė palikta trape', pasekme: 'Vanduo nenuteka ir išsilieja per dušo kraštą.', kodel: 'Po užpylimo bandymo aklę reikia ištraukti.', taisyti: 'Ištrauk aklę.' },
   groteles: { pav: 'Netinkamas grotelių aukštis', pasekme: 'Aplink groteles telkšo vanduo arba į jas krenta purvas.', kodel: 'Grotelės turi būti lygiai su plytele arba šiek tiek žemiau.', taisyti: 'Sureguliuok grotelių aukštį.' },
   skyles: { pav: 'Skylės sienoje neužsandarintos', pasekme: 'Vanduo pro skyles patenka po plytelėmis.', kodel: 'Varžtas praduria hidroizoliaciją.', taisyti: 'Nuimk laikiklį, užpildyk skyles silikonu ir pritvirtink iš naujo.' },
@@ -604,6 +615,21 @@ function atverti(s, k) {
   if (k <= 1 && s.misinys) return V('mentele', 'grindys');
   return null;
 }
+// Tas pats kaip atverti(), tik žodžiais: ką pirma nuimti, kad žingsnį būtų galima taisyti
+const TRUKDO = {
+  'mentele plytelesT': 'Tai, ką reikia taisyti, yra po plytelėmis: pirma mentele nuimk plyteles.',
+  'mentele sienos': 'Pirma mentele nuimk hidroizoliacijos dangą su juosta ir manžetėmis.',
+  'mentele grindys': 'Dušo grindys jau išlietos: pirma mentele nukalk mišinį.',
+  'rankos trapasP': 'Pirma rankomis ištrauk bandymo aklę.',
+  'rankos maisytuvasT': 'Pirma rankomis užsuk maišytuvą.',
+  'rankos ventilis': 'Reikės nuimti maišytuvą: pirma užsuk linijos ventilį.',
+  'rankos ciaupas': 'Reikės nuimti maišytuvą: pirma išleisk slėgį pro čiaupą virš kibiro.',
+  'rankos ivadaiM': 'Pirma rankomis nuimk maišytuvą.',
+  'rankos laikiklisV': 'Pirma rankomis nuimk dušo laikiklį.',
+  'rankos pertvaraV': 'Pirma rankomis nuimk pertvarą.',
+};
+export const trukdo = (s, k) => { const v = atverti(s, k); return v ? TRUKDO[`${v.d} ${v.t}`] : null; };
+const poDanga = (s) => trukdo(s, 3);
 const trapasOk = (s) => s.trapas === 'B';
 const nuotakasOk = (s) => s.vamzd !== null && s.vamzd >= SK.nuotMin * SK.trasa && s.jT === 100 && s.jS === 100;
 const sandari = (s) => s.juosta !== null && s.manz === 'sava' && s.manzT;
@@ -613,35 +639,35 @@ const kol = (s) => (s.hi >= 2 && !s.kryptisBloga);
 export const zingsniai = [
   { id: 'vanduoU', nr: [], pav: 'Užsuk vandenį ir išleisk slėgį', zona: 'vanduo', ka: 'Užsuk linijos ventilį, tada atsuk čiaupą virš kibiro ir leisk vandeniui nubėgti.', kodel: 'Vėliau montuosi maišytuvą: linijoje neturi būti nei vandens, nei slėgio.', tikrinti: 'Iš čiaupo nieko nebėga.', atlikta: (s) => s.maisyt || (!s.iv && s.isl), kitas: (s) => (s.iv ? rk('ventilis') : rk('ciaupas')) },
   { id: 'elektra', nr: [], pav: 'Iškviesk elektriką dėl lizdo', zona: 'elektra', ka: 'Dušo zonoje ant sienos yra lizdas. Pats jo neliesk: iškviesk atestuotą elektriką, kad atjungtų ir perkeltų.', kodel: 'Dušo zonoje lizdų ir jungiklių neturi būti: purslai ir elektra – mirtinai pavojinga.', tikrinti: 'Ant sienos duše nebeliko lizdo.', atlikta: (s) => !s.lizdas, kitas: () => V('elektrikas', 'lizdas') },
-  { id: 'matuoti', nr: [1], pav: 'Išmatuok, ar tilps', zona: 'duobe', ka: 'Ruletė: grindų konstrukcijos aukštis duobėje ir nuotako ilgis iki stovo.', kodel: 'Jei aukščio trūksta, vanduo nenutekės – geriau dušo padėklas nei duobė be nuolydžio.', tikrinti: 'Žinai abu skaičius: aukštį cm ir trasos ilgį m.', atlikta: (s) => s.mg && s.mt, kitas: (s) => (!s.mg ? V('rulete', 'gylis') : V('rulete', 'trasa')) },
-  { id: 'trapas', nr: [1], pav: 'Parink trapą', zona: 'duobe', ka: 'Iš pasiūlytų trapų įstatyk tą, kuris telpa į aukštį ir turi pakankamą vandens užtvarą.', kodel: 'Trapas, nuotako kritimas ir plytelė turi tilpti į grindis, o užtvara – būti ne mažesnė kaip 50 mm.', tikrinti: 'Trapo aukštis + kritimas + plytelė ≤ grindų aukštis; grotelės nekyšo.', atlikta: (s) => trapasOk(s), kitas: (s) => atverti(s, 1) || (s.trapas ? rk('junge') : V('trapas', 'duobe', 'B')) },
-  { id: 'lygis', nr: [2], pav: 'Išlygink trapą', zona: 'trapas', ka: 'Gulsčiuku patikrink trapo jungę dviem kryptimis ir sureguliuok kojeles.', kodel: 'Pakreiptas trapas sausėja arba neišleidžia vandens.', tikrinti: 'Abiem kryptimis burbuliukas viduryje.', atlikta: (s) => s.tx === 0 && s.tz === 0, kitas: (s) => atverti(s, 1) || (s.tx !== 0 ? V('gulsciukas', 'lygisX', 0) : V('gulsciukas', 'lygisZ', 0)) },
-  { id: 'nuotakas', nr: [2], pav: 'Nutiesk ir sujunk nuotaką', zona: 'nuotakas', ka: `Vamzdį DN 50 nuo trapo iki stovo nutiesk su bent ${sk(SK.nuotMin)} cm metrui nuolydžiu ir abu galus įstumk iki galo.`, kodel: 'Be nuolydžio vanduo stovi vamzdyje, o neįstumta jungtis praleidžia po grindimis.', tikrinti: 'Vamzdis leidžiasi į stovą, abiejose movose galas įlindęs iki galo.', atlikta: (s) => nuotakasOk(s), dabar: (s) => (s.vamzd !== null && s.vamzd >= SK.nuotMin * SK.trasa && (s.jT !== 100 || s.jS !== 100) ? 'Vamzdis nutiestas. Dabar įstumk jo galus į abi movas iki galo.' : null),
+  { id: 'matuoti', nr: [1], pav: 'Išmatuok, ar tilps', zona: 'duobe', ka: 'Rulete išmatuok grindų konstrukcijos aukštį duobėje (nuo perdangos – laikančiosios plokštės) ir nuotako ilgį iki stovo atšakos (šoninio įvado stove).', kodel: 'Jei aukščio trūksta, vanduo nenutekės – geriau dušo padėklas nei duobė be nuolydžio.', tikrinti: 'Žinai abu skaičius: aukštį cm ir trasos ilgį m.', atlikta: (s) => s.mg && s.mt, kitas: (s) => (!s.mg ? V('rulete', 'gylis') : V('rulete', 'trasa')) },
+  { id: 'trapas', nr: [1], pav: 'Parink trapą', zona: 'duobe', ka: 'Iš pasiūlytų trapų įstatyk tą, kuris telpa į aukštį ir turi pakankamą vandens užtvarą (sifone stovintį vandenį, kuris neleidžia kvapui).', kodel: 'Trapas, nuotako kritimas ir plytelė turi tilpti į grindis, o užtvara – būti ne mažesnė kaip 50 mm.', tikrinti: 'Trapo aukštis + kritimas + plytelė ≤ grindų aukštis; grotelės nekyšo.', dabar: (s) => trukdo(s, 1) || (s.trapas && !trapasOk(s) ? 'Šis trapas netinka: rankomis išimk jį ir įstatyk kitą.' : null), atlikta: (s) => trapasOk(s), kitas: (s) => atverti(s, 1) || (s.trapas ? rk('junge') : V('trapas', 'duobe', 'B')) },
+  { id: 'lygis', nr: [2], pav: 'Išlygink trapą', zona: 'trapas', ka: 'Gulsčiuku dviem kryptimis patikrink trapo jungę (plokščią kraštą, prie kurio klijuojama hidroizoliacija) ir sureguliuok kojeles.', kodel: 'Jei trapas pakrypęs, prie vienos pusės vanduo neišbėga, o sifone gali likti per mažai vandens ir ims sklisti kvapas.', tikrinti: 'Abiem kryptimis burbuliukas viduryje.', dabar: (s) => trukdo(s, 1), atlikta: (s) => s.tx === 0 && s.tz === 0, kitas: (s) => atverti(s, 1) || (s.tx !== 0 ? V('gulsciukas', 'lygisX', 0) : V('gulsciukas', 'lygisZ', 0)) },
+  { id: 'nuotakas', nr: [2], pav: 'Nutiesk ir sujunk nuotaką', zona: 'nuotakas', ka: `Vamzdį DN 50 nuo trapo iki stovo nutiesk su bent ${sk(SK.nuotMin)} cm metrui nuolydžiu ir abu galus iki galo įstumk į movas (platesnius galus su sandarinimo žiedu).`, kodel: 'Be nuolydžio vanduo stovi vamzdyje, o neįstumta jungtis praleidžia po grindimis.', tikrinti: 'Vamzdis leidžiasi į stovą, abiejose movose galas įlindęs iki galo.', atlikta: (s) => nuotakasOk(s), dabar: (s) => trukdo(s, 1) || (s.vamzd !== null && s.vamzd < SK.nuotMin * SK.trasa ? 'Vamzdžio nuolydis per mažas: rankomis nuimk vamzdį ir nutiesk iš naujo.' : s.vamzd !== null && s.vamzd >= SK.nuotMin * SK.trasa && (s.jT !== 100 || s.jS !== 100) ? 'Vamzdis nutiestas. Dabar įstumk jo galus į abi movas iki galo.' : null),
     kitas: (s) => atverti(s, 1) || (s.vamzd === null ? V('vamzdis', 'trasa', 3) : s.vamzd < SK.nuotMin * SK.trasa ? rk('trasa') : s.jT !== 100 ? rk('jungtisT', 100) : rk('jungtisS', 100)) },
-  { id: 'bandytiN', nr: [3], pav: 'Išbandyk nuotaką', zona: 'nuotakas', ka: 'Įpilk vandens į trapą ir abi jungtis patikrink sausa servetėle.', kodel: 'Po mišiniu nesandarumo nebepasieksi.', tikrinti: 'Abi jungtys sausos, vanduo nubėga be gurguliavimo.', atlikta: (s) => isbandytasNuotakas(s), kitas: (s) => atverti(s, 1) || (!s.band.p ? V('kibiras', 'trapasP') : !s.band.T ? V('servetele', 'jungtisT') : V('servetele', 'jungtisS')) },
+  { id: 'bandytiN', nr: [3], pav: 'Išbandyk nuotaką', zona: 'nuotakas', ka: 'Įpilk vandens į trapą ir abi jungtis patikrink sausa servetėle.', kodel: 'Po mišiniu nesandarumo nebepasieksi.', tikrinti: 'Abi jungtys sausos, vanduo nubėga be gurguliavimo.', dabar: (s) => trukdo(s, 1), atlikta: (s) => isbandytasNuotakas(s), kitas: (s) => atverti(s, 1) || (!s.band.p ? V('kibiras', 'trapasP') : !s.band.T ? V('servetele', 'jungtisT') : V('servetele', 'jungtisS')) },
   { id: 'apsauga', nr: [], pav: 'Apsisaugok ir vėdink', zona: 'patalpa', ka: 'Užsimauk pirštines, užsidėk akinius ir atidaryk langą.', kodel: 'Cementas ėsdina odą, gruntai ir sandarikliai dirgina akis ir kvėpavimą.', tikrinti: 'Pirštinės ir akiniai ant tavęs, langas atidarytas.', atlikta: (s) => s.pirst && s.langas, kitas: (s) => (!s.pirst ? rk('pirstinesT') : rk('langas')) },
   { id: 'misinys', nr: [4], pav: 'Supilk nuolydžio mišinį', zona: 'duobe', ka: 'Aplink trapą ir ant vamzdžio supilk cementinį mišinį.', kodel: 'Iš jo formuojamos dušo grindys, kurios leidžiasi į trapą.', tikrinti: 'Mišinys apgaubė trapą, anga neužpilta.', atlikta: (s) => s.misinys, kitas: () => V('misinys', 'duobe') },
-  { id: 'nuolydis', nr: [4], pav: 'Suformuok nuolydį', zona: 'duobe', ka: `Liniuote nutrauk paviršių nuo krašto į trapą iš visų pusių, 1–2 % (ant ${SK.krastas} mm – apie 5–9 mm).`, kodel: 'Be nuolydžio vanduo telkšo ir prasiskverbia į siūles.', tikrinti: 'Kraštas aukščiau trapo, dušo plotas žemiau nei likusios grindys.', atlikta: (s) => nuolOk(s), kitas: (s) => ((s.sausa || s.hi > 0 || s.plyt || juostaDeta(s) || s.sand) ? atverti(s, 1) : null) || V('liniuote', 'grindys', 7) },
+  { id: 'nuolydis', nr: [4], pav: 'Suformuok nuolydį', zona: 'duobe', ka: `Liniuote nutrauk paviršių nuo krašto į trapą iš visų pusių, 1–2 % (ant ${SK.krastas} mm – apie 5–9 mm).`, kodel: 'Be nuolydžio vanduo telkšo ir prasiskverbia į siūles.', tikrinti: 'Kraštas aukščiau trapo, dušo plotas žemiau nei likusios grindys.', dabar: (s) => (s.sausa || s.hi > 0 || s.plyt || juostaDeta(s) || s.sand ? trukdo(s, 1) : null), atlikta: (s) => nuolOk(s), kitas: (s) => ((s.sausa || s.hi > 0 || s.plyt || juostaDeta(s) || s.sand) ? atverti(s, 1) : null) || V('liniuote', 'grindys', 7) },
   { id: 'tikrinti', nr: [4], pav: 'Patikrink nuolydį gulsčiuku', zona: 'duobe', ka: 'Gulsčiuką padėk nuo trapo į kraštą iš kairės, paskui iš priekio. Burbuliukas turi eiti į kraštą – ten aukščiau.', kodel: 'Kol mišinys šviežias, nuolydį dar gali pataisyti.', tikrinti: 'Abiejose pusėse burbuliukas link krašto ir 1–2 %.', atlikta: (s) => (s.tikrL && s.tikrP) || !!s.plyt, kitas: (s) => (!s.tikrL ? V('gulsciukas', 'nuolydisL') : V('gulsciukas', 'nuolydisP')) },
   { id: 'dziuti', nr: [5], pav: 'Palauk, kol sukietės', zona: 'duobe', ka: 'Palauk, kol mišinys sukietės ir išdžius.', kodel: 'Ant drėgno pagrindo hidroizoliacija atsilupa.', tikrinti: 'Mišinys šviesus, tvirtas, pirštu neįspaudžiamas.', atlikta: (s) => s.sausa, kitas: () => V('laikrodis', 'grindys') },
   { id: 'valyti', nr: [5], pav: 'Nušluok dulkes', zona: 'duobe', ka: 'Šepečiu nušluok dulkes ir trupinius.', kodel: 'Ant dulkių danga limpa prie dulkių, o ne prie grindų.', tikrinti: 'Perbraukus pirštu nelieka dulkių.', atlikta: (s) => s.svaru, kitas: () => V('sepetys', 'grindys') },
   { id: 'gruntas', nr: [5], pav: 'Nugruntuok ir palauk', zona: 'duobe', ka: 'Gruntu padenk grindis ir šlapias sienas, palauk, kol nebelips.', kodel: 'Gruntas suriša paviršių ir padeda dangai prikibti.', tikrinti: 'Gruntas nebelipnus.', atlikta: (s) => s.grunt && s.gsausas, dabar: (s) => (s.grunt && !s.gsausas ? 'Gruntas užteptas, dabar palauk, kol išdžius.' : null), kitas: (s) => (!s.grunt ? V('gruntas', 'grindys') : V('laikrodis', 'grindys')) },
-  { id: 'sandariklis', nr: [6], pav: 'Užtepk sandariklį sandūrose', zona: 'sienos', ka: 'Teptuku užtepk šviežią sandariklį kampuose, sienų ir grindų sandūrose, aplink įvadus ir trapo jungę.', kodel: 'Juosta ir manžetės įspaudžiamos tik į šviežią sandariklį.', tikrinti: 'Sandariklis ištisas, dar šlapias.', atlikta: (s) => s.sand || sandari(s), kitas: (s) => atverti(s, 3) || V('teptukas', 'sanduros') },
-  { id: 'juosta', nr: [6], pav: 'Įklijuok juostą ir kampus', zona: 'sienos', ka: `Įspausk sandarinimo juostą ir kampus į sandūras. Galai persidengia bent ${SK.perdanga} cm.`, kodel: 'Daugiausia nuotėkių atsiranda būtent sandūrose.', tikrinti: 'Juosta be pūslių ir raukšlių, galai persidengia.', atlikta: (s) => s.juosta !== null && s.juosta >= SK.perdanga, kitas: (s) => (s.juosta !== null ? atverti(s, 2) : atverti(s, 3) || (!s.sand ? V('teptukas', 'sanduros') : V('juosta', 'sanduros', SK.perdanga))) },
-  { id: 'manzetes', nr: [6], pav: 'Uždėk manžetes', zona: 'maisytuvas', ka: 'Tos pačios sistemos manžetes uždėk ant vamzdžių įvadų, o trapo manžetę – ant jungės.', kodel: 'Vanduo lengviausiai patenka palei vamzdį ir ties trapo junge.', tikrinti: 'Kiekvieną vamzdį ir trapą apgaubia manžetė.', atlikta: (s) => s.manz === 'sava' && s.manzT, kitas: (s) => (s.manz === 'kita' ? atverti(s, 2) : atverti(s, 3) || (!s.sand ? V('teptukas', 'sanduros') : !s.manz ? V('manzetes', 'ivadai', 'sava') : V('manzeteT', 'junge'))) },
-  { id: 'hi1', nr: [7, 8], pav: 'Pirmas sluoksnis iki reikiamo aukščio', zona: 'sienos', ka: `Voleliu patepk grindis ir dušo sienas – sienas bent iki ${SK.aukstis} cm (tikslinama).`, kodel: 'Purslai pasiekia sieną virš dušo galvutės.', tikrinti: 'Danga ištisa, siekia aukščiau galvutės ir apima visas šlapias sienas.', atlikta: (s) => s.hi >= 1 && s.aukst >= SK.aukstis, kitas: (s) => atverti(s, 3) || (s.hi === 0 ? V('volelis', 'sienos', SK.aukstis) : V('volelis', 'virsus', SK.aukstis)) },
-  { id: 'hi2', nr: [7], pav: 'Antras sluoksnis statmenai', zona: 'sienos', ka: 'Palauk, kol pirmas sluoksnis nebelips (apie 60 min), ir tepk antrą statmenai.', kodel: 'Du ploni sluoksniai uždengia vienas kito praleidimus.', tikrinti: 'Abu sluoksniai ištisi, be praleidimų.', atlikta: (s) => kol(s), dabar: (s) => (s.hi === 1 && s.lauk ? 'Pirmas sluoksnis išdžiūvęs: dabar tepk antrą.' : null), kitas: (s) => atverti(s, 3) || (!s.lauk ? V('laikrodis', 'grindys') : V('volelis', 'sienos', 'skersai')) },
-  { id: 'laukti', nr: [9], pav: 'Palauk prieš bandymą', zona: 'duobe', ka: 'Palauk, kol abu sluoksniai išdžius (pvz., 12–24 h).', kodel: 'Neišdžiūvusi danga vandenyje suminkštėja.', tikrinti: 'Praėjo gamintojo nurodytas laikas.', atlikta: (s) => s.lauk24 || !!s.plyt, kitas: (s) => atverti(s, 3) || V('laikrodis', 'grindys') },
-  { id: 'bandymas', nr: [9], pav: 'Užpylimo bandymas', zona: 'duobe', ka: 'Užkimšk trapą akle, pripilk vandens iki žymos, palik parai (tikslinama) ir patikrink lygį bei grindis šalia.', kodel: 'Po plytelėmis skylės rasti beveik neįmanoma.', tikrinti: 'Lygis nenukrito, šalia ir apačioje sausa.', atlikta: (s) => s.testas || !!s.plyt, dabar: (s) => (s.vanduo && s.stovi ? (!s.zyma ? 'Pažiūrėk į vandens lygio žymą (rankomis).' : 'Dabar servetėle patikrink grindis šalia dušo.') : s.vanduo ? 'Dušas pripiltas: dabar palauk parą (laikrodis).' : null),
+  { id: 'sandariklis', nr: [6], pav: 'Užtepk sandariklį sandūrose', zona: 'sienos', ka: 'Teptuku užtepk šviežią sandariklį kampuose, sienų ir grindų sandūrose, aplink įvadus ir trapo jungę.', kodel: 'Juosta ir manžetės įspaudžiamos tik į šviežią sandariklį.', tikrinti: 'Sandariklis ištisas, dar šlapias.', dabar: poDanga, atlikta: (s) => s.sand || sandari(s), kitas: (s) => atverti(s, 3) || V('teptukas', 'sanduros') },
+  { id: 'juosta', nr: [6], pav: 'Įklijuok juostą ir kampus', zona: 'sienos', ka: `Įspausk sandarinimo juostą ir kampus į sandūras. Galai persidengia bent ${SK.perdanga} cm.`, kodel: 'Daugiausia nuotėkių atsiranda būtent sandūrose.', tikrinti: 'Juosta be pūslių ir raukšlių, galai persidengia.', dabar: (s) => (s.juosta !== null ? `Juosta persidengia per mažai. ${trukdo(s, 2) || ''}`.trim() : trukdo(s, 3)), atlikta: (s) => s.juosta !== null && s.juosta >= SK.perdanga, kitas: (s) => (s.juosta !== null ? atverti(s, 2) : atverti(s, 3) || (!s.sand ? V('teptukas', 'sanduros') : V('juosta', 'sanduros', SK.perdanga))) },
+  { id: 'manzetes', nr: [6], pav: 'Uždėk manžetes', zona: 'maisytuvas', ka: 'Tos pačios sistemos manžetes uždėk ant vamzdžių įvadų, o trapo manžetę – ant jungės.', kodel: 'Vanduo lengviausiai patenka palei vamzdį ir ties trapo junge.', tikrinti: 'Kiekvieną vamzdį ir trapą apgaubia manžetė.', dabar: (s) => (s.manz === 'kita' ? `Uždėtos kito gamintojo manžetės. ${trukdo(s, 2) || ''}`.trim() : trukdo(s, 3)), atlikta: (s) => s.manz === 'sava' && s.manzT, kitas: (s) => (s.manz === 'kita' ? atverti(s, 2) : atverti(s, 3) || (!s.sand ? V('teptukas', 'sanduros') : !s.manz ? V('manzetes', 'ivadai', 'sava') : V('manzeteT', 'junge'))) },
+  { id: 'hi1', nr: [7, 8], pav: 'Pirmas sluoksnis iki reikiamo aukščio', zona: 'sienos', ka: `Voleliu patepk grindis ir dušo sienas – sienas bent iki ${SK.aukstis} cm (tikslinama).`, kodel: 'Purslai pasiekia sieną virš dušo galvutės.', tikrinti: 'Danga ištisa, siekia aukščiau galvutės ir apima visas šlapias sienas.', dabar: poDanga, atlikta: (s) => s.hi >= 1 && s.aukst >= SK.aukstis, kitas: (s) => atverti(s, 3) || (s.hi === 0 ? V('volelis', 'sienos', SK.aukstis) : V('volelis', 'virsus', SK.aukstis)) },
+  { id: 'hi2', nr: [7], pav: 'Antras sluoksnis statmenai', zona: 'sienos', ka: 'Palauk, kol pirmas sluoksnis nebelips (apie 60 min), ir tepk antrą statmenai.', kodel: 'Du ploni sluoksniai uždengia vienas kito praleidimus.', tikrinti: 'Abu sluoksniai ištisi, be praleidimų.', atlikta: (s) => kol(s), dabar: (s) => trukdo(s, 3) || (s.hi === 1 && s.lauk ? 'Pirmas sluoksnis išdžiūvęs: dabar tepk antrą.' : null), kitas: (s) => atverti(s, 3) || (!s.lauk ? V('laikrodis', 'grindys') : V('volelis', 'sienos', 'skersai')) },
+  { id: 'laukti', nr: [9], pav: 'Palauk prieš bandymą', zona: 'duobe', ka: 'Palauk, kol abu sluoksniai išdžius (pvz., 12–24 h).', kodel: 'Neišdžiūvusi danga vandenyje suminkštėja.', tikrinti: 'Praėjo gamintojo nurodytas laikas.', dabar: poDanga, atlikta: (s) => s.lauk24 || !!s.plyt, kitas: (s) => atverti(s, 3) || V('laikrodis', 'grindys') },
+  { id: 'bandymas', nr: [9], pav: 'Užpylimo bandymas', zona: 'duobe', ka: 'Užkimšk trapą akle, pripilk vandens iki žymos, palik parai (tikslinama) ir patikrink lygį bei grindis šalia.', kodel: 'Po plytelėmis skylės rasti beveik neįmanoma.', tikrinti: 'Lygis nenukrito, šalia ir apačioje sausa.', atlikta: (s) => s.testas || !!s.plyt, dabar: (s) => (s.plyt ? trukdo(s, 3) : s.vanduo && s.stovi ? (!s.zyma ? 'Pažiūrėk į vandens lygio žymą (rankomis).' : 'Dabar servetėle patikrink grindis šalia dušo.') : s.vanduo ? 'Dušas pripiltas: dabar palauk parą (laikrodis).' : null),
     kitas: (s) => (s.plyt ? atverti(s, 3) : !s.akle ? V('akle', 'trapasP') : !s.vanduo ? V('kibiras', 'grindys') : !s.stovi ? V('laikrodis', 'grindys') : !s.zyma ? rk('zyma') : V('servetele', 'salia')) },
   { id: 'ispilti', nr: [], pav: 'Ištrauk aklę', zona: 'trapas', ka: 'Ištrauk bandymo aklę ir leisk vandeniui nubėgti.', kodel: 'Likusi aklė užtvindytų dušą per pirmą maudymąsi.', tikrinti: 'Vanduo nubėgo, anga atvira.', atlikta: (s) => !s.akle && !s.vanduo, kitas: () => rk('trapasP') },
-  { id: 'plyteles', nr: [10], pav: 'Klijuok plyteles', zona: 'sienos', ka: 'Elastingais klijais priklijuok plyteles, palik tarpą kampuose ir prie trapo, dangos nepraduršk.', kodel: 'Plytelės nėra sandarios, bet saugo dangą nuo pažeidimų.', tikrinti: 'Nuolydis išliko, plytelės nepaskendusios tuščiose vietose.', atlikta: (s) => s.plyt === 'gerai', kitas: (s) => (s.plyt ? atverti(s, 3) : atverti(s, 3) || V('plyteles', 'grindys', 'gerai')) },
-  { id: 'groteles', nr: [10], pav: 'Nustatyk groteles', zona: 'trapas', ka: 'Grotelių viršų nustatyk ties plytele arba šiek tiek žemiau.', kodel: 'Kyšančios grotelės palieka balas, o įdubusios kaupia purvą.', tikrinti: 'Perbraukus liniuote grotelės nekliūva.', atlikta: (s) => s.grot !== null && !grotBlogos(s), kitas: (s) => (s.atidar ? rk('trapasP', 'pilnai') : rk('groteles', -1)) },
+  { id: 'plyteles', nr: [10], pav: 'Klijuok plyteles', zona: 'sienos', ka: 'Elastingais klijais priklijuok plyteles, palik tarpą kampuose ir prie trapo, dangos nepraduršk.', kodel: 'Plytelės nėra sandarios, bet saugo dangą nuo pažeidimų.', tikrinti: 'Nuolydis išliko, po plytelėmis nėra tuštumų.', dabar: poDanga, atlikta: (s) => s.plyt === 'gerai', kitas: (s) => (s.plyt ? atverti(s, 3) : atverti(s, 3) || V('plyteles', 'grindys', 'gerai')) },
+  { id: 'groteles', nr: [10], pav: 'Nustatyk groteles', zona: 'trapas', ka: 'Grotelių viršų nustatyk ties plytele arba šiek tiek žemiau.', kodel: 'Kyšančios grotelės palieka balas, o įdubusios kaupia purvą.', tikrinti: 'Perbraukus liniuote grotelės nekliūva.', dabar: (s) => (s.atidar ? 'Trapas atidarytas: pirma rankomis įstatyk įdėklą ir groteles.' : null), atlikta: (s) => s.grot !== null && !grotBlogos(s), kitas: (s) => (s.atidar ? rk('trapasP', 'pilnai') : rk('groteles', -1)) },
   { id: 'siules', nr: [11], pav: 'Užglaistyk siūles', zona: 'sienos', ka: 'Siūles tarp plytelių užpildyk glaistu (ne kampuose).', kodel: 'Glaistas saugo siūlę, bet kampuose kietas jis skyla.', tikrinti: 'Siūlės pilnos ir lygios.', atlikta: (s) => s.glaist, kitas: () => V('glaistas', 'siules') },
-  { id: 'silikonas', nr: [11], pav: 'Silikonas kampuose', zona: 'sienos', ka: 'Kampus ir sienų–grindų sandūras užpildyk sanitariniu silikonu.', kodel: 'Kietas glaistas kampuose suskyla nuo judėjimo.', tikrinti: 'Silikono siūlė ištisa, be plyšių.', atlikta: (s) => s.kampai === 'silikonas', dabar: (s) => (s.slapia ? 'Išpjauta siūlė drėgna: leisk išdžiūti (laikrodis).' : null), kitas: (s) => (s.kampai ? V('peilis', 'kampaiP') : s.slapia ? V('laikrodis', 'kampaiP') : V('silikonas', 'kampaiP')) },
-  { id: 'maisytuvas', nr: [12], pav: 'Sumontuok maišytuvą', zona: 'maisytuvas', ka: 'Išsuk įvadų akles ir prisuk maišytuvą (vanduo užsuktas).', kodel: 'Maišytuvas dedamas ant baigtų plytelių, o linijoje neturi būti slėgio.', tikrinti: 'Maišytuvas gulsčias, rozetės prie plytelių.', atlikta: (s) => s.maisyt, kitas: (s) => (s.iv ? rk('ventilis') : !s.isl ? rk('ciaupas') : s.akles ? rk('akles') : V('maisytuvas', 'maisytuvasT')) },
-  { id: 'laikiklis', nr: [12], pav: 'Pritvirtink dušo laikiklį', zona: 'maisytuvas', ka: 'Ieškikliu patikrink vietą, išgręžk, skyles užpildyk silikonu ir prisuk laikiklį.', kodel: 'Grąžtas neturi pataikyti į vamzdį ar laidą, o skylės neturi likti atviros.', tikrinti: 'Laikiklis tvirtas, aplink varžtus silikonas.', atlikta: (s) => s.laik && s.hole, kitas: (s) => (s.laik ? rk('laikiklisV') : !s.iesk ? V('ieskiklis', 'laikiklisV') : !s.gr ? V('greztuvas', 'laikiklisV') : !s.hole ? V('silikonas', 'laikiklisV') : V('laikiklis', 'laikiklisV')) },
-  { id: 'pertvara', nr: [10], pav: 'Pastatyk stiklo pertvarą', zona: 'duobe', ka: 'Pritvirtink pertvarą prie sienos, o grindų nepragręžk.', kodel: 'Pragręžtos grindys – vanduo į perdangą.', tikrinti: 'Grindyse nėra nė vienos skylės.', atlikta: (s) => s.pertv === 'siena', kitas: (s) => (s.pertv ? rk('pertvaraV') : V('pertvara', 'pertvaraV', 'siena')) },
+  { id: 'silikonas', nr: [11], pav: 'Silikonas kampuose', zona: 'sienos', ka: 'Kampus ir sienų–grindų sandūras užpildyk sanitariniu silikonu ir leisk jam sukietėti (laikrodis).', kodel: 'Kietas glaistas kampuose suskyla nuo judėjimo.', tikrinti: 'Silikono siūlė ištisa, be plyšių ir sukietėjusi.', atlikta: (s) => s.kampai === 'silikonas' && !s.minkstas, dabar: (s) => (s.kampai === 'silikonas' && s.minkstas ? 'Silikonas užteptas, bet dar minkštas: palauk, kol sukietės (laikrodis). Vandens neleisk.' : s.kampai && s.kampai !== 'silikonas' ? 'Kampe netinkama siūlė: pirma išpjauk ją peiliu.' : s.slapia ? 'Išpjauta siūlė drėgna: leisk išdžiūti (laikrodis).' : null), kitas: (s) => (s.kampai === 'silikonas' ? V('laikrodis', 'kampaiP') : s.kampai ? V('peilis', 'kampaiP') : s.slapia ? V('laikrodis', 'kampaiP') : V('silikonas', 'kampaiP')) },
+  { id: 'maisytuvas', nr: [12], pav: 'Sumontuok maišytuvą', zona: 'maisytuvas', ka: 'Išsuk įvadų akles ir prisuk maišytuvą (vanduo užsuktas).', kodel: 'Maišytuvas dedamas ant baigtų plytelių, o linijoje neturi būti slėgio.', tikrinti: 'Maišytuvas gulsčias, rozetės (apvalūs jungčių dangteliai) priglundusios prie plytelių.', atlikta: (s) => s.maisyt, kitas: (s) => (s.iv ? rk('ventilis') : !s.isl ? rk('ciaupas') : s.akles ? rk('akles') : V('maisytuvas', 'maisytuvasT')) },
+  { id: 'laikiklis', nr: [12], pav: 'Pritvirtink dušo laikiklį', zona: 'maisytuvas', ka: 'Ieškikliu patikrink vietą, išgręžk, skyles užpildyk silikonu ir prisuk laikiklį.', kodel: 'Grąžtas neturi pataikyti į vamzdį ar laidą, o skylės neturi likti atviros.', tikrinti: 'Laikiklis tvirtas, aplink varžtus silikonas.', dabar: (s) => (s.laik && !s.hole ? 'Laikiklis prisuktas į neužsandarintas skyles: rankomis jį nuimk.' : !s.laik && s.gr && !s.hole ? 'Skylės išgręžtos: prieš tvirtindamas užpildyk jas silikonu.' : null), atlikta: (s) => s.laik && s.hole, kitas: (s) => (s.laik ? rk('laikiklisV') : !s.iesk ? V('ieskiklis', 'laikiklisV') : !s.gr ? V('greztuvas', 'laikiklisV') : !s.hole ? V('silikonas', 'laikiklisV') : V('laikiklis', 'laikiklisV')) },
+  { id: 'pertvara', nr: [10], pav: 'Pastatyk stiklo pertvarą', zona: 'duobe', ka: 'Pritvirtink pertvarą prie sienos, o grindų nepragręžk.', kodel: 'Pragręžtos grindys – vanduo į perdangą.', tikrinti: 'Grindyse nėra nė vienos skylės.', dabar: (s) => (s.pertv === 'grindys' ? 'Pertvara prisukta į grindis: rankomis ją nuimk.' : null), atlikta: (s) => s.pertv === 'siena', kitas: (s) => (s.pertv ? rk('pertvaraV') : V('pertvara', 'pertvaraV', 'siena')) },
   { id: 'valymas', nr: [12], pav: 'Parodyk, kaip išvalyti trapą', zona: 'trapas', ka: 'Iškelk groteles ir įdėklą, išplauk ir įstatyk atgal.', kodel: 'Neišvalytas trapas užsikemša ir užlieja.', tikrinti: 'Įdėklas išsiima, švarus ir vėl vietoje.', atlikta: (s) => s.isplauta && !s.atidar && s.idk, kitas: (s) => (!s.atidar ? (s.teka ? rk('maisytuvasT') : rk('trapasP')) : !s.idk ? V('ideklas', 'trapasP') : !s.isplauta || s.plauk ? V('kibiras', 'idklas') : rk('trapasP', 'pilnai')) },
   { id: 'galas', nr: [12], pav: 'Galutinis bandymas', zona: 'maisytuvas', ka: 'Atsuk vandenį, paleisk dušą dešimčiai minučių (tikslinama), patikrink jungtis servetėle ir užsuk.', kodel: 'Santechnikos darbas baigiamas sandarumo bandymu.', tikrinti: 'Jungtys sausos, vanduo nubėga į trapą, balų nėra.', atlikta: (s) => s.bandL && s.bandJ && !s.teka, dabar: (s) => (s.teka && s.bandL && !s.bandJ ? 'Dabar servetėle patikrink maišytuvo jungtis.' : s.bandL && s.bandJ && s.teka ? 'Viskas sausa: užsuk maišytuvą.' : null),
     kitas: (s) => (s.atidar ? rk('trapasP', 'pilnai') : !s.iv ? rk('ventilis') : !s.bandL ? (s.teka ? V('laikrodis', 'maisytuvasT') : rk('maisytuvasT')) : !s.bandJ ? V('servetele', 'ivadaiM') : rk('maisytuvasT')) },
@@ -658,6 +684,6 @@ export const gedimai = [
   g('kvapas', 'Vonioje smirda kanalizacija, ypač kai dušas nenaudojamas.', 'Trape nėra sifono įdėklo: kvapas kyla tiesiai iš nuotako.', 'Įstatyti įdėklą į trapą, uždaryti groteles ir paleisti vandenį.', (s) => { s.idk = false; }),
   g('balos', 'Po dušo aplink groteles lieka bala.', 'Grotelės nustatytos aukščiau plytelės.', 'Sureguliuoti grotelių aukštį ties plytele arba šiek tiek žemiau ir išbandyti.', (s) => { s.grot = 4; s.bala = true; }),
   g('siule', 'Silikono siūlė kampe pajuodo ir suskilo.', 'Senas sandarinimas sudiro, po juo kaupiasi drėgmė ir pelėsis.', 'Išpjauti, išdžiovinti, naujas sanitarinis silikonas, vėdinti ir išbandyti.', (s) => { s.kampai = 'suskile'; s.langas = false; }),
-  g('lubos', 'Kaimynas apačioje sako: ant jo lubų drėgmės dėmė po tavo dušu.', 'Nesandari hidroizoliacija ar nuotako jungtis: vietą rasti gali tik meistras.', 'Užsukti vandenį, dušo nenaudoti ir iškviesti meistrą.', (s) => { s.lubos = true; }, { zingsniai: zingsniaiLubos, uzduotis: 'Rask, ką daryti dabar, ir sustabdyk žalą. Šio gedimo pats netaisyk.' }),
+  g('lubos', 'Kaimynas apačioje sako: ant jo lubų drėgmės dėmė po tavo dušu.', 'Nesandari hidroizoliacija ar nuotako jungtis: vietą rasti gali tik meistras.', 'Užsukti vandenį, dušo nenaudoti ir iškviesti meistrą.', (s) => { s.lubos = true; }, { zingsniai: zingsniaiLubos, pabaiga: ['Padarei viską, ką gali pats', 'Vanduo užsuktas, meistras iškviestas. Nuotėkis dar nepašalintas: dušo nenaudok, kol meistras neras vietos ir nesutaisys.'], uzduotis: 'Rask, ką daryti dabar, ir sustabdyk žalą. Šio gedimo pats netaisyk.' }),
 ];
 export default { kodas: 'S5', pradine, daiktai, taikiniai, zonos, galimi, kodelNe, antri, parametras, atlikti, bukle, ispejimai, klaidos, zingsniai, gedimai };
