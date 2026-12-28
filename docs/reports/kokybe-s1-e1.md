@@ -1,3 +1,16 @@
+# KOKYBĖ: E6 (kurimas 7e65acc), 2026-12-28 ~19:00 UTC
+
+## Verdiktas E6: **galima rodyti** (su viena taisytina smulkmena E6-1)
+
+- Logika: nauja nepriklausoma taisyklė (draudžiamoje vietoje prietaisas neatsiduria be klaidos; lemputė – tik užrakinus ir patikrinus; gedimas – išjungti, apžiūrėti, elektrikas), 2×3000 epizodų – pažeidimų nėra, 15/15 klaidų rūšių. Užuominos: 5/5 gedimų (nukrypimai iki 2 veiksmų, 600 ėjimų) ir „pats“ (iki 3 veiksmų) niekur neužstringa.
+- Naršyklė 1440 ir 390 px: abi dalys („Pats“ 100), 15/15 klaidų, 5/5 gedimų, `kita.mjs`, konsolė švari; kadrai peržiūrėti.
+- Lemputė: įskaitomas tik „išjungti, užrakinti, patikrinti indikatoriumi“; vien jungiklis – pavojinga klaida.
+- `vertinti()` pakeitimas: pradinius pavojus turi tik E6 (kitų 13 pamokų `bukle(pradine())` tuščia, joms elgsena nepasikeitė); iš karto spaudus „Baigiau“ – neišlaikyta, be klaidų; sugrąžinti pavojaus E6 neįmanoma (draudžiama vieta atmetama su klaida, ilgintuvas negrįžta).
+- **E6-1 (taisyti):** pasirinkus „Išjungsiu automatą skydelyje ir pažiūrėsiu, ar lemputė nebedega“ (praleista spynelė ir indikatorius) parodomas paaiškinimas, bet klaida neįrašoma ir balas lieka 100 – tikrais mygtukais patikrinta. Tas pats gedime „peršti“, pasirinkus tik vonios automatą. `docs/STANDARTAS.md`: klaida turi pasekmę. Praeiti toliau be teisingo pasirinkimo negalima.
+- Nepatikrinta: normų šaltiniai (E6.json žymi `patikrinta: taip`, pats šaltinio nemačiau – tikrinti); tikras telefonas, FPS.
+
+---
+
 # KOKYBĖ: E5 (kurimas fd2d7ed), 2026-12-28 ~18:15 UTC
 
 ## Verdiktas E5: **galima rodyti**
