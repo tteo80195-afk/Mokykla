@@ -2,7 +2,7 @@
 
 Sudarė MOKYTOJAS, 2026-12-28 (UTC).
 
-**Ką reiškia `patikrinta`.** `taip` – skaičių ar taisyklę perskaičiau nurodytame tekste ir žinau punktą (gamintojo instrukcijoje – skyrių). Tai **nereiškia**, kad patikrinta, jog tai naujausia redakcija, jei šaltinis yra kopija. `ne` – neradau, punktas nežinomas, šaltinis antrinis arba tai praktikos skaičius. Mokiniui `ne` rodoma kaip „tikslinama“.
+**Ką reiškia `patikrinta`.** `taip` – skaičių ar taisyklę perskaičiau nurodytame tekste ir žinau punktą (gamintojo instrukcijoje – skyrių). Tai **nereiškia**, kad patikrinta, jog tai naujausia redakcija, jei šaltinis yra kopija. Dalis „taip“ (pvz., STR 2.07.01 nuotakų lentelė, 1-22 240 p., 1-52 57–63 p.) remiasi paieškos ištraukomis ar automatiškai iš puslapio ištrauktu tekstu, o ne visu dokumentu, perskaitytu iš eilės: prieš skelbiant kaip patikimą juos verta sutikrinti su e-seimas. `ne` – neradau, punktas nežinomas, šaltinis antrinis arba tai praktikos skaičius. Mokiniui `ne` rodoma kaip „tikslinama“.
 
 **Prieigos ribos.** e-seimas.lrs.lt aktų puslapiai ir dalis vert.lt per WebFetch neatsidarė, e-tar.lt ir esavadai.lt neleidžia automatinio skaitymo. Todėl dalis aktų skaityta iš kopijų (infolex.lt, temidy.lt, suvirinimopasaulis.lt, statybajums.lt) arba iš paieškos ištraukų. Meistras ar savininkas turėtų sutikrinti su e-seimas.
 
@@ -50,23 +50,28 @@ Parduotuvių ir elektrikų svetainės teigia, kad pats gali pakeisti lemputę, l
 
 Lentelės sudarytos iš `data/pamokos/*.json`.
 
-### E4 Skydelis: automatai, srovės nuotėkio relė, grupės
+### S1 Praustuvo prijungimas
 
 | Žingsnis | Reikšmė | Kas tai | Šaltinis | Punktas | Patikrinta |
 |---|---|---|---|---|---|
-| 1 | 30 | mA (didžiausia vardinė skirtuminė srovė apsaugant kištukinių lizdų grupes) | Specialiųjų patalpų ir technologinių procesų elektros įrenginių įrengimo taisyklės | 57 p. | taip |
-| 3 | 16 | A (virš šios srovės prietaisui – atskira linija) | Elektros linijų ir instaliacijos įrengimo taisyklės | 53 p. | taip |
-| 3 | 1,5 | mm² (mažiausias varinis skerspjūvis buto grupinei linijai) | Specialiųjų patalpų ir technologinių procesų elektros įrenginių įrengimo taisyklės | 25 p. | taip |
-| 4 | A tipas: kintamoji ir pulsuojanti nuolatinė nuotėkio srovė; AC tipas: tik kintamoji | relės tipai | ETI automatinių jungiklių ir skirtuminės srovės įtaisų katalogas | relių tipų aprašas | taip |
-| 5 | 1/3 | relės vardinės skirtuminės srovės (didžiausias leistinas normalus nuotėkis; 30 mA relei – 10 mA) | Specialiųjų patalpų ir technologinių procesų elektros įrenginių įrengimo taisyklės | 61 p. | taip |
-| 5 | kelios grupės su atskirais automatais | gali būti jungiamos prie vienos relės | Specialiųjų patalpų ir technologinių procesų elektros įrenginių įrengimo taisyklės | 57 p. | taip |
-| 5 | butų skydeliuose (leidžiama ir aukštų skydeliuose) | relių įrengimo vieta | Specialiųjų patalpų ir technologinių procesų elektros įrenginių įrengimo taisyklės | 58 p. | taip |
-| 7 | mėlyna | N gyslos spalva | Elektros įrenginių įrengimo bendrosios taisyklės | 240 p. | taip |
-| 8 | atskiri gnybtai N ir PE | grupinės linijos neturi bendrų N ir PE | Specialiųjų patalpų ir technologinių procesų elektros įrenginių įrengimo taisyklės | 27 p. | taip |
-| 8 | žalia-geltona | PE gyslos spalva | Elektros įrenginių įrengimo bendrosios taisyklės | 240 p. | taip |
-| 9 | 3 | Nm (didžiausias momentas ETIMAT 6/10 automatams iki 63 A; kitiems aparatams – pagal jų duomenis) | ETI automatinių jungiklių ir skirtuminės srovės įtaisų katalogas | techninių duomenų lentelė | taip |
-| 10 | 1 | mėnuo (dažnai gamintojų rekomenduojamas bandymo periodas; žiūrėk savo relės instrukciją) | antriniai šaltiniai, gamintojo instrukcija neperskaityta | - | ne |
-| 11 | 0,5 | m (mažiausias atstumas nuo dujų vamzdžių iki jungiklių, lizdų ir elektros įrenginių elementų) | Specialiųjų patalpų ir technologinių procesų elektros įrenginių įrengimo taisyklės | 38 p. | taip |
+| 2 | 0,80 | m (praustuvo viršus nuo grindų, gyvenamosios patalpos) | STR 2.07.01:2003 „Vandentiekis ir nuotekų šalintuvas“ | 227 p. | taip |
+| 2 | 0,20 | m (sieninis čiaupas virš prietaiso, jei maišytuvas ne ant praustuvo) | STR 2.07.01:2003 „Vandentiekis ir nuotekų šalintuvas“ | 227 p. | taip |
+| 3 | 100 | µm (rekomenduojamo vandens filtro akutės, ne didesnės) | Aquasanita maišytuvo Eko 2561 montavimo instrukcija | montavimo instrukcijos įžanga | taip |
+| 4 | ranka, be įrankių | veržimo būdas | Aquasanita maišytuvo Eko 2561 montavimo instrukcija | montavimo instrukcija, lankstaus atvedimo įsukimas | taip |
+| 4 | nenurodyta | Nm (veržimo momentas; bendro nėra, vadovautis gaminio instrukcija) | gamintojo instrukcija konkrečiam gaminiui | - | ne |
+| 6 | šaltas dešinėje, karštas kairėje | pajungimo pusės | Hansgrohe praustuvo maišytuvo montavimo instrukcija | techniniai duomenys, jungtys | taip |
+| 6 | G 1/2 | col. (maišytuvo prijungimo sriegis šiame gaminyje) | Hansgrohe praustuvo maišytuvo montavimo instrukcija | techniniai duomenys, jungtys | taip |
+| 6 | G 3/8 | col. (dažnas žarnelės galas) | gaminio pakuotė | - | ne |
+| 6 | pagal gamintoją | mm (mažiausias žarnelės lenkimo spindulys) | žarnelės gamintojo instrukcija | - | ne |
+| 8 | 75 | mm (mažiausia praustuvo hidraulinė užtvara, kai nuotakas nevėdinamas, III sistema) | STR 2.07.01:2003 „Vandentiekis ir nuotekų šalintuvas“ | priedo lentelė „III sistemos nevėdinamų nuotakų įrengimo apribojimai“ | taip |
+| 8 | 50 | mm (bendras gamintojo nurodomas mažiausias užtvaros aukštis; nevėdinamame III sistemos atvade STR reikalauja 75 mm) | Viega „Techninis pritaikymas“, II tomas | skyrius apie hidraulinės užtvaros aukštį | taip |
+| 8 | 32 arba 40 | mm (praustuvo nuotako skersmuo) | gaminio pakuotė ir esamas išvadas | - | ne |
+| 9 | 0,1-0,5 | MPa (rekomenduojamas darbinis slėgis šiam maišytuvui) | Hansgrohe praustuvo maišytuvo montavimo instrukcija | techniniai duomenys | taip |
+| 9 | 1 | MPa (didžiausias leistinas darbinis slėgis šiam maišytuvui) | Hansgrohe praustuvo maišytuvo montavimo instrukcija | techniniai duomenys | taip |
+| 10 | 50 | °C (karšto vandens temperatūra čiaupe, ne žemesnė, matuojant po 1 min.) | HN 136:2023 „Karšto vandens visuomenės sveikatos saugos reikalavimai“ | 6.2 p. | taip |
+| 10 | 65 | °C (gamintojo rekomenduojama karšto vandens temperatūra; didesnė kaip 80 °C neleidžiama) | Hansgrohe praustuvo maišytuvo montavimo instrukcija | techniniai duomenys | taip |
+| 11 | 15 | min (laukimo trukmė prieš antrą apžiūrą) | mokyklos praktinė taisyklė | - | ne |
+| 11 | 1,5 | karto didesnis už didžiausią darbinį slėgį (naujo vamzdyno hidraulinis bandymas, ne šios pamokos darbas) | STR 2.07.01:2003 „Vandentiekis ir nuotekų šalintuvas“ | punkto numeris nenustatytas | ne |
 
 ### E1 Jungiklis ir šviestuvas
 
@@ -100,55 +105,6 @@ Lentelės sudarytos iš `data/pamokos/*.json`.
 | 15 | 1 | MΩ (mažiausia izoliacijos varža 230/400 V grandinei) | IEC 60364-6 izoliacijos varžos ribos | 61.1 lentelė (pagal antrinį šaltinį) | ne |
 | 15 | 500 | V nuolatinės srovės (bandymo įtampa) | IEC 60364-6 izoliacijos varžos ribos | 61.1 lentelė (pagal antrinį šaltinį) | ne |
 
-### E2 Kištukinis lizdas ir jo grandinė
-
-| Žingsnis | Reikšmė | Kas tai | Šaltinis | Punktas | Patikrinta |
-|---|---|---|---|---|---|
-| 1 | atjungti, neleisti įjungti, iškabinti ženklą, patikrinti, ar nėra įtampos | darbų eiliškumas | Saugos eksploatuojant elektros įrenginius taisyklės | 80 p. | taip |
-| 2 | išbandytas ir patikrintas indikatorius; veikimas tikrinamas prieš naudojant | priemonė | Saugos eksploatuojant elektros įrenginius taisyklės | 82-84 p. | taip |
-| 3 | 0,5 | m (mažiausias atstumas nuo dujų vamzdžių iki lizdo) | Specialiųjų patalpų ir technologinių procesų elektros įrenginių įrengimo taisyklės | 38 p. | taip |
-| 3 | 0, 1 ir 2 | vonios ir dušo zonos, kuriose lizdai draudžiami | Specialiųjų patalpų ir technologinių procesų elektros įrenginių įrengimo taisyklės | 128 p. | taip |
-| 3 | 15-45 | cm nuo grindų (apatinė horizontali instaliacijos zona: prasideda 15 cm, plotis 30 cm) | Elektros linijų ir instaliacijos įrengimo taisyklės | 53 p. | taip |
-| 3 | 30 | cm (įprastas lizdo aukštis; privalomo aukščio galiojančiose taisyklėse neradome) | praktika | - | ne |
-| 4 | 30 | mA (didžiausia srovės nuotėkio relės suveikimo srovė lizdų grupei) | Specialiųjų patalpų ir technologinių procesų elektros įrenginių įrengimo taisyklės | 57 p. | taip |
-| 4 | 16 | A (dažnas lizdų grandinės automatas; dydį parenka elektrikas pagal kabelį ir lizdą) | praktika | - | ne |
-| 4 | 10 | A (mažiausia vardinė lizdo su apsauginiu kontaktu srovė) | Specialiųjų patalpų ir technologinių procesų elektros įrenginių įrengimo taisyklės | 37 p. | taip |
-| 4 | 16 | A (virš šios srovės prietaisui reikia atskiros linijos) | Elektros linijų ir instaliacijos įrengimo taisyklės | 53 p. | taip |
-| 5 | 1,5 | mm² (mažiausias leidžiamas varinių laidininkų skerspjūvis buto grupinei linijai) | Specialiųjų patalpų ir technologinių procesų elektros įrenginių įrengimo taisyklės | 25 p. | taip |
-| 5 | 2,5 | mm² (įprastai lizdų grandinėms; tai praktika, ne rasta norma) | praktika | - | ne |
-| 5 | 3 | gyslos ar daugiau (L, N, PE iki lizdo) | Specialiųjų patalpų ir technologinių procesų elektros įrenginių įrengimo taisyklės | 27 p. | taip |
-| 6 | pagal gamintojo matą ant mechanizmo | mm (izoliacijos nuėmimo ilgis) | lizdo instrukcija | - | ne |
-| 6 | 10-15 | cm (paliekama laido atsarga; ilgio norma nenurodo) | praktika | - | ne |
-| 7 | žalia-geltona | PE gyslos spalva | Elektros įrenginių įrengimo bendrosios taisyklės | 240 p. | taip |
-| 8 | mėlyna | N gyslos spalva | Elektros įrenginių įrengimo bendrosios taisyklės | 240 p. | taip |
-| 8 | ruda | L gyslos spalva | LST EN 60445 | - | ne |
-| 9 | PE atšakojamas neišardant pagrindinės linijos | jungimo taisyklė | praktika pagal EĮĮBT principą, punktas neperskaitytas | - | ne |
-| 9 | varžtiniai ar spyruokliniai gnybtai, presavimas, virinimas, litavimas | leidžiami sujungimo būdai | Elektros linijų ir instaliacijos įrengimo taisyklės | 13 p. | taip |
-| 11 | 1 | MΩ (mažiausia izoliacijos varža) | IEC 60364-6 izoliacijos varžos ribos | 61.1 lentelė (pagal antrinį šaltinį) | ne |
-| 12 | pagal relės gamintoją | mėnesiai (kaip dažnai spausti bandymo mygtuką) | relės instrukcija | - | ne |
-
-### E3 Kabelis ir automatas: skerspjūvis, apkrova, ilgis
-
-| Žingsnis | Reikšmė | Kas tai | Šaltinis | Punktas | Patikrinta |
-|---|---|---|---|---|---|
-| 2 | 230 | V (vienfazio tinklo įtampa) | bendra žinia, atskirai netikrinta | - | ne |
-| 3 | Ib ≤ In ≤ Iz | A (apkrova, automatas, kabelio leistina srovė) | IEC 60364-4-43 | - | ne |
-| 4 | 19,5 | A (1,5 mm², būdas C, dvi apkrautos gyslos) | Elektros įrenginių įrengimo bendrosios taisyklės, leistinųjų srovių lentelė | lentelė, PVC izoliacija; stulpelių antraštės ištraukoje nematytos | ne |
-| 4 | 27 | A (2,5 mm², būdas C, dvi apkrautos gyslos) | Elektros įrenginių įrengimo bendrosios taisyklės, leistinųjų srovių lentelė | lentelė, PVC izoliacija; stulpelių antraštės ištraukoje nematytos | ne |
-| 4 | 14 | A (1,5 mm², būdas A2 – kabelis vamzdyje šiltinamoje sienoje) | Elektros įrenginių įrengimo bendrosios taisyklės, leistinųjų srovių lentelė | lentelė, PVC izoliacija; stulpelių antraštės ištraukoje nematytos | ne |
-| 4 | 18,5 | A (2,5 mm², būdas A2) | Elektros įrenginių įrengimo bendrosios taisyklės, leistinųjų srovių lentelė | lentelė, PVC izoliacija; stulpelių antraštės ištraukoje nematytos | ne |
-| 5 | 1,5 | mm² (mažiausias varinis skerspjūvis buto grupinei linijai) | Specialiųjų patalpų ir technologinių procesų elektros įrenginių įrengimo taisyklės | 25 p. | taip |
-| 5 | 1,5 | mm² (stacionarios instaliacijos jėgos ir apšvietimo grandinės, varis) | Elektros linijų ir instaliacijos įrengimo taisyklės | 5 p. ir 1 priedo 1 lentelė | taip |
-| 5 | 16 | A (virš šios srovės prietaisui – atskira linija iš skydelio) | Elektros linijų ir instaliacijos įrengimo taisyklės | 53 p. | taip |
-| 6 | 12,1 | Ω/km (1,5 mm² vienvielė varinė gysla, 20 °C) | IEC 60228 | - | ne |
-| 6 | 7,41 | Ω/km (2,5 mm² vienvielė varinė gysla, 20 °C) | IEC 60228 | - | ne |
-| 6 | 3 | % (rekomenduojama riba apšvietimui) | Elektrikų puslapis apie įtampos kritimo rekomendacijas pagal LST HD 60364-5-52 | LST HD 60364-5-52 G priedas pagal antrinį šaltinį | ne |
-| 6 | 5 | % (rekomenduojama riba kitiems imtuvams) | Elektrikų puslapis apie įtampos kritimo rekomendacijas pagal LST HD 60364-5-52 | LST HD 60364-5-52 G priedas pagal antrinį šaltinį | ne |
-| 7 | 3-5 | kartai In (B charakteristikos momentinis atjungimas) | ETI automatinių jungiklių ir skirtuminės srovės įtaisų katalogas | atjungimo charakteristikų lentelė | taip |
-| 7 | 5-10 | kartų In (C charakteristikos momentinis atjungimas) | ETI automatinių jungiklių ir skirtuminės srovės įtaisų katalogas | atjungimo charakteristikų lentelė | taip |
-| 8 | 1,13 | karto In (neatjungia bent 1 valandą) | ETI automatinių jungiklių ir skirtuminės srovės įtaisų katalogas | atjungimo charakteristikų lentelė | taip |
-| 8 | 1,45 | karto In (atjungia greičiau kaip per 1 valandą) | ETI automatinių jungiklių ir skirtuminės srovės įtaisų katalogas | atjungimo charakteristikų lentelė | taip |
-
 ### S2 Vamzdžių jungtys: PEX, daugiasluoksnis, presavimas ir užveržimas
 
 | Žingsnis | Reikšmė | Kas tai | Šaltinis | Punktas | Patikrinta |
@@ -178,46 +134,32 @@ Lentelės sudarytos iš `data/pamokos/*.json`.
 | 13 | užveržiama jungtis paliekama prieinama | montavimo vieta | praktinė taisyklė, normos punktas neperskaitytas | - | ne |
 | 13 | presuojamas jungtis KAN-therm leidžia tiesti grindyse ar po tinku | gamintojo leidimas | KAN-therm puslapis „Jungimo technika“ | skyrius „Jungimo technika“ | taip |
 
-### S1 Praustuvo prijungimas
+### E2 Kištukinis lizdas ir jo grandinė
 
 | Žingsnis | Reikšmė | Kas tai | Šaltinis | Punktas | Patikrinta |
 |---|---|---|---|---|---|
-| 2 | 0,80 | m (praustuvo viršus nuo grindų, gyvenamosios patalpos) | STR 2.07.01:2003 „Vandentiekis ir nuotekų šalintuvas“ | 227 p. | taip |
-| 2 | 0,20 | m (sieninis čiaupas virš prietaiso, jei maišytuvas ne ant praustuvo) | STR 2.07.01:2003 „Vandentiekis ir nuotekų šalintuvas“ | 227 p. | taip |
-| 3 | 100 | µm (rekomenduojamo vandens filtro akutės, ne didesnės) | Aquasanita maišytuvo Eko 2561 montavimo instrukcija | montavimo instrukcijos įžanga | taip |
-| 4 | ranka, be įrankių | veržimo būdas | Aquasanita maišytuvo Eko 2561 montavimo instrukcija | montavimo instrukcija, lankstaus atvedimo įsukimas | taip |
-| 4 | nenurodyta | Nm (veržimo momentas; bendro nėra, vadovautis gaminio instrukcija) | gamintojo instrukcija konkrečiam gaminiui | - | ne |
-| 6 | šaltas dešinėje, karštas kairėje | pajungimo pusės | Hansgrohe praustuvo maišytuvo montavimo instrukcija | techniniai duomenys, jungtys | taip |
-| 6 | G 1/2 | col. (maišytuvo prijungimo sriegis šiame gaminyje) | Hansgrohe praustuvo maišytuvo montavimo instrukcija | techniniai duomenys, jungtys | taip |
-| 6 | G 3/8 | col. (dažnas žarnelės galas) | gaminio pakuotė | - | ne |
-| 6 | pagal gamintoją | mm (mažiausias žarnelės lenkimo spindulys) | žarnelės gamintojo instrukcija | - | ne |
-| 8 | 75 | mm (mažiausia praustuvo hidraulinė užtvara, kai nuotakas nevėdinamas, III sistema) | STR 2.07.01:2003 „Vandentiekis ir nuotekų šalintuvas“ | priedo lentelė „III sistemos nevėdinamų nuotakų įrengimo apribojimai“ | taip |
-| 8 | 50 | mm (bendras gamintojo nurodomas mažiausias užtvaros aukštis; nevėdinamame III sistemos atvade STR reikalauja 75 mm) | Viega „Techninis pritaikymas“, II tomas | skyrius apie hidraulinės užtvaros aukštį | taip |
-| 8 | 32 arba 40 | mm (praustuvo nuotako skersmuo) | gaminio pakuotė ir esamas išvadas | - | ne |
-| 9 | 0,1-0,5 | MPa (rekomenduojamas darbinis slėgis šiam maišytuvui) | Hansgrohe praustuvo maišytuvo montavimo instrukcija | techniniai duomenys | taip |
-| 9 | 1 | MPa (didžiausias leistinas darbinis slėgis šiam maišytuvui) | Hansgrohe praustuvo maišytuvo montavimo instrukcija | techniniai duomenys | taip |
-| 10 | 50 | °C (karšto vandens temperatūra čiaupe, ne žemesnė, matuojant po 1 min.) | HN 136:2023 „Karšto vandens visuomenės sveikatos saugos reikalavimai“ | 6.2 p. | taip |
-| 10 | 65 | °C (gamintojo rekomenduojama karšto vandens temperatūra; didesnė kaip 80 °C neleidžiama) | Hansgrohe praustuvo maišytuvo montavimo instrukcija | techniniai duomenys | taip |
-| 11 | 15 | min (laukimo trukmė prieš antrą apžiūrą) | mokyklos praktinė taisyklė | - | ne |
-| 11 | 1,5 | karto didesnis už didžiausią darbinį slėgį (naujo vamzdyno hidraulinis bandymas, ne šios pamokos darbas) | STR 2.07.01:2003 „Vandentiekis ir nuotekų šalintuvas“ | punkto numeris nenustatytas | ne |
-
-### S4 WC su potinkiniu rėmu
-
-| Žingsnis | Reikšmė | Kas tai | Šaltinis | Punktas | Patikrinta |
-|---|---|---|---|---|---|
-| 1 | 112 | cm (šio rėmo montažinis aukštis) | Geberit katalogas: Duofix elementas pakabinamam WC, 112 cm, su Sigma 12 cm bakeliu | gaminio aprašas | taip |
-| 1 | 62 | cm (didžiausias puodo išsikišimas) | Geberit 111.300.00.5 duomenų lapas | duomenų lapas | taip |
-| 2 | 180 arba 230 | mm (tvirtinimo smeigių atstumas) | Geberit Duofix montavimo instrukcijos brėžiniai | montavimo brėžiniai (modelis pagal instrukcijos numerį) | taip |
-| 3 | 0-20 | cm (grindų konstrukcijos aukštis, kurį leidžia reguliuoti kojos) | Geberit 111.300.00.5 duomenų lapas | duomenų lapas | taip |
-| 4 | 0,40 | m (įprastas suaugusiųjų klozeto viršaus aukštis) | STR 2.07.01:2003 „Vandentiekis ir nuotekų šalintuvas“ | 227 p. aplinka; punktas tikrintinas | ne |
-| 5 | 400 | kg (apkrova, kuriai gamintojas išbandė rėmą, kai jis sumontuotas pagal instrukciją) | Geberit Duofix rėmų katalogo ištrauka | katalogo ištrauka apie rėmų apkrovą | taip |
-| 6 | 90 | mm (rėmo komplekto alkūnės skersmuo) | Geberit katalogas: Duofix elementas pakabinamam WC, 112 cm, su Sigma 12 cm bakeliu | komplektacija | taip |
-| 6 | 90/110 | mm (perėjimas į atvadą) | Geberit katalogas: Duofix elementas pakabinamam WC, 112 cm, su Sigma 12 cm bakeliu | komplektacija | taip |
-| 7 | 1/2 | colio (R 1/2" vandens pajungimas) | Geberit Duofix montavimo instrukcijos brėžiniai | montavimo brėžiniai (modelis pagal instrukcijos numerį) | taip |
-| 7 | 0,1-10 | bar (bakelio pripildymo vožtuvo darbinis slėgis) | Geberit Duofix montavimo vadovo | techniniai duomenys | taip |
-| 8 | 6/3 | l (gamyklinis didysis ir mažasis nuleidimas) | Geberit katalogas: Duofix elementas pakabinamam WC, 112 cm, su Sigma 12 cm bakeliu | gaminio aprašas | taip |
-| 8 | 15 | min (stebėjimo trukmė mokymui) | mokymo praktika, ne norma | - | ne |
-| 9 | 2 x 12,5 | mm (įprasta dvigubos apkalos storių sudėtis) | montavimo praktika, gamintojo punktas neperskaitytas | - | ne |
+| 1 | atjungti, neleisti įjungti, iškabinti ženklą, patikrinti, ar nėra įtampos | darbų eiliškumas | Saugos eksploatuojant elektros įrenginius taisyklės | 80 p. | taip |
+| 2 | išbandytas ir patikrintas indikatorius; veikimas tikrinamas prieš naudojant | priemonė | Saugos eksploatuojant elektros įrenginius taisyklės | 82-84 p. | taip |
+| 3 | 0,5 | m (mažiausias atstumas nuo dujų vamzdžių iki lizdo) | Specialiųjų patalpų ir technologinių procesų elektros įrenginių įrengimo taisyklės | 38 p. | taip |
+| 3 | 0, 1 ir 2 | vonios ir dušo zonos, kuriose lizdai draudžiami | Specialiųjų patalpų ir technologinių procesų elektros įrenginių įrengimo taisyklės | 128 p. | taip |
+| 3 | 15-45 | cm nuo grindų (apatinė horizontali instaliacijos zona: prasideda 15 cm, plotis 30 cm) | Elektros linijų ir instaliacijos įrengimo taisyklės | 53 p. | taip |
+| 3 | 30 | cm (įprastas lizdo aukštis; privalomo aukščio galiojančiose taisyklėse neradome) | praktika | - | ne |
+| 4 | 30 | mA (didžiausia srovės nuotėkio relės suveikimo srovė lizdų grupei) | Specialiųjų patalpų ir technologinių procesų elektros įrenginių įrengimo taisyklės | 57 p. | taip |
+| 4 | 16 | A (dažnas lizdų grandinės automatas; dydį parenka elektrikas pagal kabelį ir lizdą) | praktika | - | ne |
+| 4 | 10 | A (mažiausia vardinė lizdo su apsauginiu kontaktu srovė) | Specialiųjų patalpų ir technologinių procesų elektros įrenginių įrengimo taisyklės | 37 p. | taip |
+| 4 | 16 | A (virš šios srovės prietaisui reikia atskiros linijos) | Elektros linijų ir instaliacijos įrengimo taisyklės | 53 p. | taip |
+| 5 | 1,5 | mm² (mažiausias leidžiamas varinių laidininkų skerspjūvis buto grupinei linijai) | Specialiųjų patalpų ir technologinių procesų elektros įrenginių įrengimo taisyklės | 25 p. | taip |
+| 5 | 2,5 | mm² (įprastai lizdų grandinėms; tai praktika, ne rasta norma) | praktika | - | ne |
+| 5 | 3 | gyslos ar daugiau (L, N, PE iki lizdo) | Specialiųjų patalpų ir technologinių procesų elektros įrenginių įrengimo taisyklės | 27 p. | taip |
+| 6 | pagal gamintojo matą ant mechanizmo | mm (izoliacijos nuėmimo ilgis) | lizdo instrukcija | - | ne |
+| 6 | 10-15 | cm (paliekama laido atsarga; ilgio norma nenurodo) | praktika | - | ne |
+| 7 | žalia-geltona | PE gyslos spalva | Elektros įrenginių įrengimo bendrosios taisyklės | 240 p. | taip |
+| 8 | mėlyna | N gyslos spalva | Elektros įrenginių įrengimo bendrosios taisyklės | 240 p. | taip |
+| 8 | ruda | L gyslos spalva | LST EN 60445 | - | ne |
+| 9 | PE atšakojamas neišardant pagrindinės linijos | jungimo taisyklė | praktika pagal EĮĮBT principą, punktas neperskaitytas | - | ne |
+| 9 | varžtiniai ar spyruokliniai gnybtai, presavimas, virinimas, litavimas | leidžiami sujungimo būdai | Elektros linijų ir instaliacijos įrengimo taisyklės | 13 p. | taip |
+| 11 | 1 | MΩ (mažiausia izoliacijos varža) | IEC 60364-6 izoliacijos varžos ribos | 61.1 lentelė (pagal antrinį šaltinį) | ne |
+| 12 | pagal relės gamintoją | mėnesiai (kaip dažnai spausti bandymo mygtuką) | relės instrukcija | - | ne |
 
 ### S3 Nuotekos: nuolydis, trišakiai, alsuoklis
 
@@ -242,6 +184,64 @@ Lentelės sudarytos iš `data/pamokos/*.json`.
 | 9 | bent vienas stovas su vėdinamąja dalimi kiekviename išvade | vožtuvas jo nepakeičia | Straipsnis apie alsuoklius su nuorodomis į STR 2.07.01 punktus | STR 245 p. pagal antrinį šaltinį | ne |
 | 10 | pagal gamintoją | m (atstumas tarp apkabų) | vamzdžių gamintojo instrukcija | - | ne |
 | 11 | 75 | % atsuktų čiaupų vienu metu (daugiabučio nuotakyno bandymas pagal įmonės tvarką) | Kauno butų ūkio įmonės vandentiekio ir nuotekų sistemų įrengimo tvarka | 36.1 p. | ne |
+
+### E3 Kabelis ir automatas: skerspjūvis, apkrova, ilgis
+
+| Žingsnis | Reikšmė | Kas tai | Šaltinis | Punktas | Patikrinta |
+|---|---|---|---|---|---|
+| 2 | 230 | V (vienfazio tinklo įtampa) | bendra žinia, atskirai netikrinta | - | ne |
+| 3 | Ib ≤ In ≤ Iz | A (apkrova, automatas, kabelio leistina srovė) | IEC 60364-4-43 | - | ne |
+| 4 | 19,5 | A (1,5 mm², būdas C, dvi apkrautos gyslos) | Elektros įrenginių įrengimo bendrosios taisyklės, leistinųjų srovių lentelė | lentelė, PVC izoliacija; stulpelių antraštės ištraukoje nematytos | ne |
+| 4 | 27 | A (2,5 mm², būdas C, dvi apkrautos gyslos) | Elektros įrenginių įrengimo bendrosios taisyklės, leistinųjų srovių lentelė | lentelė, PVC izoliacija; stulpelių antraštės ištraukoje nematytos | ne |
+| 4 | 14 | A (1,5 mm², būdas A2 – kabelis vamzdyje šiltinamoje sienoje) | Elektros įrenginių įrengimo bendrosios taisyklės, leistinųjų srovių lentelė | lentelė, PVC izoliacija; stulpelių antraštės ištraukoje nematytos | ne |
+| 4 | 18,5 | A (2,5 mm², būdas A2) | Elektros įrenginių įrengimo bendrosios taisyklės, leistinųjų srovių lentelė | lentelė, PVC izoliacija; stulpelių antraštės ištraukoje nematytos | ne |
+| 5 | 1,5 | mm² (mažiausias varinis skerspjūvis buto grupinei linijai) | Specialiųjų patalpų ir technologinių procesų elektros įrenginių įrengimo taisyklės | 25 p. | taip |
+| 5 | 1,5 | mm² (stacionarios instaliacijos jėgos ir apšvietimo grandinės, varis) | Elektros linijų ir instaliacijos įrengimo taisyklės | 5 p. ir 1 priedo 1 lentelė | taip |
+| 5 | 16 | A (virš šios srovės prietaisui – atskira linija iš skydelio) | Elektros linijų ir instaliacijos įrengimo taisyklės | 53 p. | taip |
+| 6 | 12,1 | Ω/km (1,5 mm² vienvielė varinė gysla, 20 °C) | IEC 60228 | - | ne |
+| 6 | 7,41 | Ω/km (2,5 mm² vienvielė varinė gysla, 20 °C) | IEC 60228 | - | ne |
+| 6 | 3 | % (rekomenduojama riba apšvietimui) | Elektrikų puslapis apie įtampos kritimo rekomendacijas pagal LST HD 60364-5-52 | LST HD 60364-5-52 G priedas pagal antrinį šaltinį | ne |
+| 6 | 5 | % (rekomenduojama riba kitiems imtuvams) | Elektrikų puslapis apie įtampos kritimo rekomendacijas pagal LST HD 60364-5-52 | LST HD 60364-5-52 G priedas pagal antrinį šaltinį | ne |
+| 7 | 3-5 | kartai In (B charakteristikos momentinis atjungimas) | ETI automatinių jungiklių ir skirtuminės srovės įtaisų katalogas | atjungimo charakteristikų lentelė | taip |
+| 7 | 5-10 | kartų In (C charakteristikos momentinis atjungimas) | ETI automatinių jungiklių ir skirtuminės srovės įtaisų katalogas | atjungimo charakteristikų lentelė | taip |
+| 8 | 1,13 | karto In (neatjungia bent 1 valandą) | ETI automatinių jungiklių ir skirtuminės srovės įtaisų katalogas | atjungimo charakteristikų lentelė | taip |
+| 8 | 1,45 | karto In (atjungia greičiau kaip per 1 valandą) | ETI automatinių jungiklių ir skirtuminės srovės įtaisų katalogas | atjungimo charakteristikų lentelė | taip |
+
+### S4 WC su potinkiniu rėmu
+
+| Žingsnis | Reikšmė | Kas tai | Šaltinis | Punktas | Patikrinta |
+|---|---|---|---|---|---|
+| 1 | 112 | cm (šio rėmo montažinis aukštis) | Geberit katalogas: Duofix elementas pakabinamam WC, 112 cm, su Sigma 12 cm bakeliu | gaminio aprašas | taip |
+| 1 | 62 | cm (didžiausias puodo išsikišimas) | Geberit 111.300.00.5 duomenų lapas | duomenų lapas | taip |
+| 2 | 180 arba 230 | mm (tvirtinimo smeigių atstumas) | Geberit Duofix montavimo instrukcijos brėžiniai | montavimo brėžiniai (modelis pagal instrukcijos numerį) | taip |
+| 3 | 0-20 | cm (grindų konstrukcijos aukštis, kurį leidžia reguliuoti kojos) | Geberit 111.300.00.5 duomenų lapas | duomenų lapas | taip |
+| 4 | 0,40 | m (įprastas suaugusiųjų klozeto viršaus aukštis) | STR 2.07.01:2003 „Vandentiekis ir nuotekų šalintuvas“ | 227 p. aplinka; punktas tikrintinas | ne |
+| 5 | 400 | kg (apkrova, kurią, gamintojo teigimu, rėmas išbandytas atlaikyti) | Geberit Duofix rėmų katalogo ištrauka | katalogo ištrauka apie rėmų apkrovą | taip |
+| 6 | 90 | mm (rėmo komplekto alkūnės skersmuo) | Geberit katalogas: Duofix elementas pakabinamam WC, 112 cm, su Sigma 12 cm bakeliu | komplektacija | taip |
+| 6 | 90/110 | mm (perėjimas į atvadą) | Geberit katalogas: Duofix elementas pakabinamam WC, 112 cm, su Sigma 12 cm bakeliu | komplektacija | taip |
+| 7 | 1/2 | colio (R 1/2" vandens pajungimas) | Geberit Duofix montavimo instrukcijos brėžiniai | montavimo brėžiniai (modelis pagal instrukcijos numerį) | taip |
+| 7 | 0,1-10 | bar (bakelio pripildymo vožtuvo darbinis slėgis) | Geberit Duofix montavimo vadovo | techniniai duomenys | taip |
+| 8 | 6/3 | l (gamyklinis didysis ir mažasis nuleidimas) | Geberit katalogas: Duofix elementas pakabinamam WC, 112 cm, su Sigma 12 cm bakeliu | gaminio aprašas | taip |
+| 8 | 15 | min (stebėjimo trukmė mokymui) | mokymo praktika, ne norma | - | ne |
+| 9 | 2 x 12,5 | mm (įprasta dvigubos apkalos storių sudėtis) | montavimo praktika, gamintojo punktas neperskaitytas | - | ne |
+
+### E4 Skydelis: automatai, srovės nuotėkio relė, grupės
+
+| Žingsnis | Reikšmė | Kas tai | Šaltinis | Punktas | Patikrinta |
+|---|---|---|---|---|---|
+| 1 | 30 | mA (didžiausia vardinė skirtuminė srovė apsaugant kištukinių lizdų grupes) | Specialiųjų patalpų ir technologinių procesų elektros įrenginių įrengimo taisyklės | 57 p. | taip |
+| 3 | 16 | A (virš šios srovės prietaisui – atskira linija) | Elektros linijų ir instaliacijos įrengimo taisyklės | 53 p. | taip |
+| 3 | 1,5 | mm² (mažiausias varinis skerspjūvis buto grupinei linijai) | Specialiųjų patalpų ir technologinių procesų elektros įrenginių įrengimo taisyklės | 25 p. | taip |
+| 4 | A tipas: kintamoji ir pulsuojanti nuolatinė nuotėkio srovė; AC tipas: tik kintamoji | relės tipai | ETI automatinių jungiklių ir skirtuminės srovės įtaisų katalogas | relių tipų aprašas | taip |
+| 5 | 1/3 | relės vardinės skirtuminės srovės (didžiausias leistinas normalus nuotėkis; 30 mA relei – 10 mA) | Specialiųjų patalpų ir technologinių procesų elektros įrenginių įrengimo taisyklės | 61 p. | taip |
+| 5 | kelios grupės su atskirais automatais | gali būti jungiamos prie vienos relės | Specialiųjų patalpų ir technologinių procesų elektros įrenginių įrengimo taisyklės | 57 p. | taip |
+| 5 | butų skydeliuose (leidžiama ir aukštų skydeliuose) | relių įrengimo vieta | Specialiųjų patalpų ir technologinių procesų elektros įrenginių įrengimo taisyklės | 58 p. | taip |
+| 7 | mėlyna | N gyslos spalva | Elektros įrenginių įrengimo bendrosios taisyklės | 240 p. | taip |
+| 8 | atskiri gnybtai N ir PE | grupinės linijos neturi bendrų N ir PE | Specialiųjų patalpų ir technologinių procesų elektros įrenginių įrengimo taisyklės | 27 p. | taip |
+| 8 | žalia-geltona | PE gyslos spalva | Elektros įrenginių įrengimo bendrosios taisyklės | 240 p. | taip |
+| 9 | 3 | Nm (didžiausias momentas ETIMAT 6/10 automatams iki 63 A; kitiems aparatams – pagal jų duomenis) | ETI automatinių jungiklių ir skirtuminės srovės įtaisų katalogas | techninių duomenų lentelė | taip |
+| 10 | 1 | mėnuo (dažnai gamintojų rekomenduojamas bandymo periodas; žiūrėk savo relės instrukciją) | antriniai šaltiniai, gamintojo instrukcija neperskaityta | - | ne |
+| 11 | 0,5 | m (mažiausias atstumas nuo dujų vamzdžių iki jungiklių, lizdų ir elektros įrenginių elementų) | Specialiųjų patalpų ir technologinių procesų elektros įrenginių įrengimo taisyklės | 38 p. | taip |
 
 ## Šaltinių adresai (žiūrėta 2026-12-28)
 
