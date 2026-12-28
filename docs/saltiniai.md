@@ -84,7 +84,6 @@ Lentelės sudarytos iš `data/pamokos/*.json`.
 | 4 | dviejų polių indikatorius, išbandytas ir patikrintas | priemonė | Saugos eksploatuojant elektros įrenginius taisyklės | 82-84 p. | taip |
 | 5 | po tikrinimo | antra indikatoriaus patikra (griežčiau nei Saugos taisyklių 84 p., kur rasta tik patikra prieš) | mokyklos saugos standartas | Sauga | ne |
 | 6 | 0,8-1,7 | m (bendrojo apšvietimo jungiklio aukštis nuo grindų) | Apšvietimo elektros įrenginių įrengimo taisyklės | 165 p. | taip |
-| 6 | 1,8 | m (vaikų patalpose ne žemiau) | Apšvietimo elektros įrenginių įrengimo taisyklės | punktas neperskaitytas | ne |
 | 6 | 30 | cm (horizontalios instaliacijos zonos plotis) | Elektros linijų ir instaliacijos įrengimo taisyklės | 53 p. | taip |
 | 6 | 20 | cm (vertikalios instaliacijos zonos plotis) | Elektros linijų ir instaliacijos įrengimo taisyklės | 53 p. | taip |
 | 6 | 15 | cm (horizontalios zonos pradžia nuo lubų; nuo grindų 15 ir 90 cm) | Elektros linijų ir instaliacijos įrengimo taisyklės | 53 p. | taip |
@@ -148,7 +147,7 @@ Lentelės sudarytos iš `data/pamokos/*.json`.
 | 3 | 30 | mA (3 zonoje, dar 2,4 m už 2 zonos, lizdas leidžiamas su tokia nuotėkio apsauga) | Specialiųjų patalpų ir technologinių procesų elektros įrenginių įrengimo taisyklės | 124.4 p. | taip |
 | 3 | Be padėklo | dušas (zonos matuojamos nuo purkštuko centro; atstumai – taisyklių 5 priedo paveiksle, kurio neskaitėme) | Specialiųjų patalpų ir technologinių procesų elektros įrenginių įrengimo taisyklės | 131 p. | taip |
 | 3 | 15-45 | cm nuo grindų (apatinė horizontali instaliacijos zona: prasideda 15 cm, plotis 30 cm) | Elektros linijų ir instaliacijos įrengimo taisyklės | 53 p. | taip |
-| 3 | 30 | cm (įprastas lizdo aukštis; privalomo aukščio galiojančiose taisyklėse neradome) | praktika | - | ne |
+| 3 | 30 | cm (įprastas lizdo aukštis; namams privalomo aukščio galiojančiose taisyklėse neradome – 1-28 įsak. 166 p. 0,3 m riba skirta visuomeniniams ir gamybos pastatams) | praktika | - | ne |
 | 4 | 30 | mA (didžiausia srovės nuotėkio relės suveikimo srovė lizdų grupei) | Specialiųjų patalpų ir technologinių procesų elektros įrenginių įrengimo taisyklės | 57 p. | taip |
 | 4 | 16 | A (dažnas lizdų grandinės automatas; dydį parenka elektrikas pagal kabelį ir lizdą) | praktika | - | ne |
 | 4 | 10 | A (mažiausia vardinė lizdo su apsauginiu kontaktu srovė) | Specialiųjų patalpų ir technologinių procesų elektros įrenginių įrengimo taisyklės | 37 p. | taip |
@@ -183,12 +182,12 @@ Lentelės sudarytos iš `data/pamokos/*.json`.
 | 6 | apie 10 | mm (atitraukimas plėtimuisi) | gamintojo montavimo rekomendacijos | - | ne |
 | 7 | 45 | ° (prietaisų atšakų trišakiai ir alkūnės) | Kauno butų ūkio įmonės vandentiekio ir nuotekų sistemų įrengimo tvarka | 38 pav. pastaba | ne |
 | 7 | 87 | ° (dažnas WC trišakis vertikaliame stove) | Kauno butų ūkio įmonės vandentiekio ir nuotekų sistemų įrengimo tvarka | 38 pav. pastaba | ne |
-| 8 | 3 | prietaisai ar daugiau, arba posūkiai (tada atvado pradžioje – pravala) | STR 2.07.01:2003 | punkto numeris nenustatytas | ne |
+| 8 | 3 | prietaisai ar daugiau, arba posūkiai (tada atvado pradžioje – pravala) | STR 2.07.01:2003 | 238 p. | taip |
 | 8 | pasiekiama apžiūrai ir remontui | vamzdžių montavimo sąlyga | Straipsnis apie alsuoklius su nuorodomis į STR 2.07.01 punktus | STR 218 p. pagal antrinį šaltinį | ne |
-| 9 | 0,3-0,5 | m (stovo vėdinamosios dalies aukštis virš stogo) | STR 2.07.01:2003 „Vandentiekis ir nuotekų šalintuvas“ | 246 p. (punktas pagal antrinį šaltinį, reikšmė – iš STR ištraukos) | taip |
-| 9 | 3,0 | m (virš eksploatuojamo plokščio stogo, ne mažiau) | STR 2.07.01:2003 „Vandentiekis ir nuotekų šalintuvas“ | 246 p. (punktas pagal antrinį šaltinį, reikšmė – iš STR ištraukos) | taip |
-| 9 | 4,0 | m (ne arčiau balkonų, durų ir atidaromų langų) | Straipsnis apie alsuoklius su nuorodomis į STR 2.07.01 punktus | STR 246 p. pagal antrinį šaltinį | ne |
-| 9 | bent vienas stovas su vėdinamąja dalimi kiekviename išvade | vožtuvas jo nepakeičia | Straipsnis apie alsuoklius su nuorodomis į STR 2.07.01 punktus | STR 245 p. pagal antrinį šaltinį | ne |
+| 9 | 0,3-0,5 | m (stovo vėdinamosios dalies aukštis virš stogo) | STR 2.07.01:2003 „Vandentiekis ir nuotekų šalintuvas“ | 246 p. | taip |
+| 9 | 3,0 | m (virš eksploatuojamo plokščio stogo, ne mažiau) | STR 2.07.01:2003 „Vandentiekis ir nuotekų šalintuvas“ | 246 p. | taip |
+| 9 | 4,0 | m (ne arčiau balkonų, durų ir atidaromų langų) | STR 2.07.01:2003 | 246 p. | taip |
+| 9 | bent vienas stovas su vėdinamąja dalimi kiekviename išvade | vožtuvas jo nepakeičia | STR 2.07.01:2003 | 245 p. | taip |
 | 10 | pagal gamintoją | m (atstumas tarp apkabų) | vamzdžių gamintojo instrukcija | - | ne |
 | 11 | 75 | % atsuktų čiaupų vienu metu (daugiabučio nuotakyno bandymas pagal įmonės tvarką) | Kauno butų ūkio įmonės vandentiekio ir nuotekų sistemų įrengimo tvarka | 36.1 p. | ne |
 
@@ -274,6 +273,7 @@ Lentelės sudarytos iš `data/pamokos/*.json`.
 - KAN-therm puslapis „Jungimo technika“ (gamintojas): <https://lt.kan-therm.com/about/technika_laczenia.html>
 - Kauno butų ūkio įmonės vandentiekio ir nuotekų sistemų įrengimo tvarka (įmonės dokumentas, remiasi STR 2.07.01): <https://kbu.lt/wp-content/uploads/2018/08/Statinio-vandentiekio-ir-nuoteku-salinimo-sistemu-irengimas_v01_130514-1.pdf>
 - Lietuvos Respublikos energetikos įstatymas, 2 ir 22 str. (infolex.lt): <https://www.infolex.lt/ta/78701:str22>
+- STR 2.07.01:2003 (aplinkos ministro 2003-07-21 įsak. Nr. 390), e-seimas pradinis tekstas; skaityta paieškos ištraukomis: <https://e-seimas.lrs.lt/rs/legalact/TAD/TAIS.216857/>
 - STR 2.07.01:2003 (e-seimas spausdinimo versijos paieškos ištraukos): <https://e-seimas.lrs.lt/portal/legalActPrint/lt?jfwid=32wf948v&documentId=TAIS.216857&category=TAD>
 - STR 2.07.01:2003 „Vandentiekis ir nuotekų šalintuvas“ (aplinkos ministro 2003-07-21 įsak. Nr. 390), suvestinė redakcija: <https://e-seimas.lrs.lt/rs/actualedition/TAIS.216857/RRhjoAPTEP/>
 - Saugos eksploatuojant elektros įrenginius taisyklės (energetikos ministro 2010-03-30 įsak. Nr. 1-100); skaityta suvestinės nuo 2021-07-20 kopija: <https://suvirinimopasaulis.lt/wp-content/uploads/2022/04/SAUGOS-EKSPLOATUOJANT-ELEKTROS-IRENGINIUS-TAISYKLES2021-07-20.pdf>

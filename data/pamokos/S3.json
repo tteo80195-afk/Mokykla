@@ -222,10 +222,10 @@
         {
           "reiksme": "3",
           "vienetas": "prietaisai ar daugiau, arba posūkiai (tada atvado pradžioje – pravala)",
-          "saltinis": "STR 2.07.01:2003 (e-seimas spausdinimo versijos paieškos ištraukos)",
-          "punktas": "punkto numeris nenustatytas",
+          "saltinis": "STR 2.07.01:2003 (aplinkos ministro 2003-07-21 įsak. Nr. 390), e-seimas pradinis tekstas; skaityta paieškos ištraukomis",
+          "punktas": "238 p.",
           "data": "2026-12-28",
-          "patikrinta": "ne"
+          "patikrinta": "taip"
         },
         {
           "reiksme": "pasiekiama apžiūrai ir remontui",
@@ -247,7 +247,7 @@
           "reiksme": "0,3-0,5",
           "vienetas": "m (stovo vėdinamosios dalies aukštis virš stogo)",
           "saltinis": "STR 2.07.01:2003 „Vandentiekis ir nuotekų šalintuvas“ (aplinkos ministro 2003-07-21 įsak. Nr. 390), suvestinė redakcija",
-          "punktas": "246 p. (punktas pagal antrinį šaltinį, reikšmė – iš STR ištraukos)",
+          "punktas": "246 p.",
           "data": "2026-12-28",
           "patikrinta": "taip"
         },
@@ -255,25 +255,25 @@
           "reiksme": "3,0",
           "vienetas": "m (virš eksploatuojamo plokščio stogo, ne mažiau)",
           "saltinis": "STR 2.07.01:2003 „Vandentiekis ir nuotekų šalintuvas“ (aplinkos ministro 2003-07-21 įsak. Nr. 390), suvestinė redakcija",
-          "punktas": "246 p. (punktas pagal antrinį šaltinį, reikšmė – iš STR ištraukos)",
+          "punktas": "246 p.",
           "data": "2026-12-28",
           "patikrinta": "taip"
         },
         {
           "reiksme": "4,0",
           "vienetas": "m (ne arčiau balkonų, durų ir atidaromų langų)",
-          "saltinis": "Straipsnis apie alsuoklius su nuorodomis į STR 2.07.01 punktus (antrinis šaltinis)",
-          "punktas": "STR 246 p. pagal antrinį šaltinį",
+          "saltinis": "STR 2.07.01:2003 (aplinkos ministro 2003-07-21 įsak. Nr. 390), e-seimas pradinis tekstas; skaityta paieškos ištraukomis",
+          "punktas": "246 p.",
           "data": "2026-12-28",
-          "patikrinta": "ne"
+          "patikrinta": "taip"
         },
         {
           "reiksme": "bent vienas stovas su vėdinamąja dalimi kiekviename išvade",
           "vienetas": "vožtuvas jo nepakeičia",
-          "saltinis": "Straipsnis apie alsuoklius su nuorodomis į STR 2.07.01 punktus (antrinis šaltinis)",
-          "punktas": "STR 245 p. pagal antrinį šaltinį",
+          "saltinis": "STR 2.07.01:2003 (aplinkos ministro 2003-07-21 įsak. Nr. 390), e-seimas pradinis tekstas; skaityta paieškos ištraukomis",
+          "punktas": "245 p.",
           "data": "2026-12-28",
-          "patikrinta": "ne"
+          "patikrinta": "taip"
         }
       ]
     },
@@ -435,6 +435,11 @@
     "Sandarumo bandymas atliktas, sifonuose liko vandens."
   ],
   "saltiniai": [
+    {
+      "pavadinimas": "STR 2.07.01:2003 (aplinkos ministro 2003-07-21 įsak. Nr. 390), e-seimas pradinis tekstas; skaityta paieškos ištraukomis",
+      "url": "https://e-seimas.lrs.lt/rs/legalact/TAD/TAIS.216857/",
+      "data": "2026-12-28"
+    },
     {
       "pavadinimas": "STR 2.07.01:2003 „Vandentiekis ir nuotekų šalintuvas“ (aplinkos ministro 2003-07-21 įsak. Nr. 390), suvestinė redakcija",
       "url": "https://e-seimas.lrs.lt/rs/actualedition/TAIS.216857/RRhjoAPTEP/",
