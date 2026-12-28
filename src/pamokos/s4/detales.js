@@ -53,6 +53,8 @@ export function bakelis() {
   // nuleidimo vožtuvas: cilindras su mygtuku ir strypeliais
   anga.add(tinkl(cil(26, 70, 36), M.plastikas, { x: 8, y: -20, z: 16 }), tinkl(cil(30, 10, 36), M.plastikasPilkas, { x: 8, y: 18, z: 16 }), tinkl(cil(15, 14, 30), M.chromas, { x: 8, y: -52, z: 16 }));
   for (const x of [56, 84]) anga.add(tinkl(cil(4.5, 26, 16), M.chromasM, { x, y: 22, z: 12, rx: T2 }), sk(x, 22, 25.6, 5.2, M.plastikas));
+  // nuleidimo mygtukas vožtuvo priekyje (kol nėra plokštelės)
+  anga.add(tinkl(cil(21, 8, 32), M.plastikasPilkas, { x: 8, y: -12, z: 40, rx: T2 }), tinkl(cil(15, 8, 32), M.melyna, { x: 8, y: -12, z: 43, rx: T2 }));
   // pripildymo plūdė
   anga.add(tinkl(cil(20, 46, 24), M.plastikasPilkas, { x: 92, y: -36, z: 10 }));
   return g;
@@ -73,9 +75,9 @@ export function smeige(x) {
 export const dangtelisS = (x) => grupe(tinkl(cil(10, 48, 24), mat().kepure, { x, y: 320, z: 216, rx: T2 }), tinkl(cil(12, 6, 24), mat().kepure, { x, y: 320, z: 194, rx: T2 }));
 export const dangteliaiV = () => grupe(tinkl(cil(30, 18, 32), mat().kepure, { y: 360, z: 168, rx: T2 }), tinkl(cil(52, 18, 36), mat().kepure, { y: 220, z: 176, rx: T2 }));
 export function laikiklisA(uzdarytas) {
-  const m = mat(), g = grupe(tinkl(deze(30, 60, 14, 3), m.cinkas, { y: 156, z: 74 }), tinkl(deze(22, 14, 66, 3), m.cinkas, { y: 168, z: 100 }));
+  const m = mat(), g = grupe(tinkl(deze(30, 60, 18, 3), m.cinkas, { y: 156, z: 72 }), tinkl(deze(22, 14, 66, 3), m.cinkas, { y: 168, z: 100 }));
   if (uzdarytas) g.add(ziedas(v3(0, 220, 128), 49, 6, m.cinkas), tinkl(deze(34, 18, 20, 4), M.geltona, { y: 274, z: 128 }));
-  else g.add(tinkl(new THREE.TorusGeometry(49, 6, 10, 40, Math.PI), m.cinkas, { y: 220, z: 128, rz: Math.PI }), tinkl(new THREE.TorusGeometry(49, 6, 10, 24, Math.PI * 0.42), m.cinkas, { y: 232, z: 128, x: -18, rz: Math.PI * 0.55 }));
+  else g.add(tinkl(new THREE.TorusGeometry(49, 6, 10, 40, Math.PI), m.cinkas, { y: 220, z: 128, rz: Math.PI }), tinkl(new THREE.TorusGeometry(49, 6, 10, 24, Math.PI / 2), m.cinkas, { x: -17.5, y: 257.5, z: 128, rz: Math.PI * (140 / 180) }), tinkl(cil(8, 20, 20), M.chromasM, { x: -49, y: 220, z: 128, rx: T2 }));
   return g;
 }
 // ---- pakabinamas puodas. z = 0 – nugara (prie plytelių), y = 400 – viršaus briauna ----
@@ -89,7 +91,7 @@ export function puodas() {
   ];
   g.add(tinkl(loftas(eil, { seg: 72, luzis: 55 }), k));
   // vanduo dubenyje
-  const v = tinkl(new THREE.CircleGeometry(1, 48), M.vanduo, { y: 281, z: 285, rx: -T2, seselis: false }); v.scale.set(80, 92, 1); g.add(v);
+  const v = tinkl(new THREE.CircleGeometry(1, 48), M.vanduo, { y: 281, z: 285, rx: -T2, seselis: false }); v.scale.set(80, 92, 1); g.add(v); g.vanduo = v;
   // sėdynė: ovalus žiedas su lankstais
   const ov = (a, b, y) => (t) => [a * Math.cos(t * TAU), y, 322 - b * Math.sin(t * TAU)];
   g.add(tinkl(loftas([ov(180, 204, 402), ov(182, 207, 414), ov(176, 201, 419), ov(128, 156, 418), ov(122, 150, 412), ov(126, 154, 402)], { seg: 72, luzis: 40, uzdaras: true }), M.plastikas));

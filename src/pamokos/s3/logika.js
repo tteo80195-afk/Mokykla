@@ -40,7 +40,7 @@ export function bukle(s) {
     if (s.tarp < SK.tarpMin) k.add('beTarpo');
     if (s.tarp > SK.tarpMax) k.add('istraukta');
   }
-  if (s.tris === '87') k.add('status'); if (s.tris === '45pries') k.add('priesSrove');
+  if (s.tris === '45pries') k.add('priesSrove');
   if (s.prav === 'neuzsukta') k.add('dangtelis');
   if (s.a1 && s.a2 && !(s.a1 === 'tvirta' && s.a2 === 'slanki')) k.add('apkabos');
   if (s.nuol !== null) { const n = nuolydis(s); if (n < 0) k.add('atvirkscias'); else if (n < SK.nuolMin) k.add('mazasNuol'); else if (n > SK.nuolMax) k.add('didelisNuol'); }
@@ -74,7 +74,7 @@ export const taikiniai = {
   ventilis: ['Vandens ventilis', 'praustuvas'], sifonas: ['Vieta po praustuvu', 'praustuvas'], pradzia: ['Atvado pradžia', 'praustuvas'], galasP: ['Praustuvo galo aukštis', 'praustuvas'], ciaupas: ['Praustuvo maišytuvas', 'praustuvas'],
   trasa: ['Trasa iki stovo', 'visas'], atvadas: ['Atvado vieta ant sienos', 'visas'], a2: ['Apkaba viduryje', 'visas'], siena: ['Siena su vamzdžiais', 'visas'],
   galas: ['Vamzdis ant grindų', 'galas'],
-  stovas: ['Stovo prijungimo vieta', 'stovas'], movaA: ['Alkūnės mova', 'stovas'], a1: ['Apkaba prie movos', 'stovas'],
+  stovas: ['Stovo prijungimo vieta', 'stovas'], movaA: ['Mova prie stovo', 'stovas'], a1: ['Apkaba prie movos', 'stovas'],
   wc: ['WC atvado vieta', 'wc'], nuleidimas: ['WC nuleidimo mygtukas', 'wc'],
   virsus: ['Stovo viršus', 'virsus'],
 };
@@ -113,7 +113,7 @@ export function kodelNe(s, d) {
   if (d === 'kibiras' && s.kib) return 'Kibiras jau padėtas.';
   if (d === 'pjuklas' || d === 'peilis') { if (!s.dn) return 'Pirma paimk atvado vamzdį.'; if (s.ivest) return 'Vamzdis įstatytas. Pirma ištrauk jį iš movos.'; if (d === 'peilis' && s.pj === null) return 'Pirma nupjauk vamzdį, tada sklembk.'; }
   if (d === 'trisakis' && s.ivest) return 'Trišakį keisti galima tik ištraukus vamzdį iš movos.';
-  if (d === 'ziedas' || d === 'tepalas') { if (!s.tris) return 'Pirma stove įstatyk trišakį su alkūne – žiedas dedamas į jo movą.'; if (s.ivest) return 'Movoje jau vamzdis. Pirma jį ištrauk.'; }
+  if (d === 'ziedas' || d === 'tepalas') { if (!s.tris) return 'Pirma stove įstatyk trišakį – žiedas dedamas į jo movą.'; if (s.ivest) return 'Movoje jau vamzdis. Pirma jį ištrauk.'; }
   if (d === 'apkaba') { if (!s.ivest) return 'Pirma įstumk vamzdį į movą – tada bus ką prisegti.'; if (s.a1 && s.a2) return 'Abi apkabos jau uždėtos. Norėdamas pakeisti, pirma nuimk jas rankomis.'; }
   if (d === 'gulsciukas' && !s.ivest) return 'Nuolydį matuok, kai vamzdis įstatytas.';
   if (d === 'servetele' && !s.ivest) return 'Tikrinti dar nėra ko: vamzdis neįstatytas.';
@@ -125,7 +125,7 @@ export function kodelNe(s, d) {
 export function parametras(s, v) {
   const { d, t } = v;
   if (d === 'rulete') return { tipas: 'pasirinkimas', pav: 'Kur ves atvadas nuo praustuvo iki stovo?', variantai: [{ v: 'aplinkui', pav: 'Aplink spintelę ir nišą: 3,6 m, 4 alkūnės', apie: 'vamzdžio nematyti' }, { v: 'tiesi', pav: 'Tiesiai pasieniu: 2,0 m, 2 alkūnės', apie: 'vamzdis eina matomas, po apdaila' }] };
-  if (d === 'vamzdis' && t === 'atvadas') return { tipas: 'pasirinkimas', pav: 'Koks vamzdis praustuvo atvadui?', variantai: [{ v: 32, pav: 'DN 32', apie: 'plonesnis, lengviau paslėpti' }, { v: 50, pav: 'DN 50', apie: '' }] };
+  if (d === 'vamzdis' && t === 'atvadas') return { tipas: 'pasirinkimas', pav: 'Koks vamzdis praustuvo atvadui?', variantai: [{ v: 32, pav: 'DN 32', apie: 'plonesnis, lengviau paslėpti' }, { v: 40, pav: 'DN 40', apie: '' }, { v: 50, pav: 'DN 50', apie: '' }] };
   if (d === 'vamzdis' && t === 'wc') return { tipas: 'pasirinkimas', pav: 'Koks vamzdis WC atvadui į stovą?', variantai: [{ v: 50, pav: 'DN 50', apie: 'toks pat kaip praustuvo' }, { v: 110, pav: 'DN 110', apie: '' }] };
   if (d === 'pjuklas') return { tipas: 'slankiklis', pav: 'Kaip vesti pjūklą', min: -20, max: 20, zingsnis: 2, pradzia: 14, vnt: '°', rodyti: (x) => (Math.abs(x) <= SK.kampas ? 'pjūvis statmenas' : 'pjūvis įstrižas'), piesinys: PZ.pjuvis, mygtukas: 'Pjauti' };
   if (d === 'trisakis') return { tipas: 'pasirinkimas', pav: 'Kaip įjungti atvadą į stovą?', variantai: [{ v: '87', pav: 'Trišakis 87° (stačias)', apie: 'trumpiausia' }, { v: '45pries', pav: '45° trišakis ir alkūnė, atšaka žemyn', apie: 'mova atgręžta į stovą' }, { v: '45', pav: '45° trišakis ir alkūnė, atšaka aukštyn', apie: 'srovė įteka pasrovui' }] };
@@ -193,7 +193,7 @@ export function atlikti(sena, v) {
   }
   if (d === 'pjuklas') { s.pj = kiek; s.nusk = false; info(Math.abs(kiek) <= SK.kampas ? 'Vamzdis nupjautas statmenai, ant galo liko atplaišų.' : `Pjūvis įstrižas (${Math.abs(kiek)}°): viena galo pusė ilgesnė už kitą. Liko ir atplaišų.`); return ok(); }
   if (d === 'peilis') { s.nusk = true; info(Math.abs(s.pj) <= SK.kampas ? 'Briauna nusklembta aplinkui, atplaišos nuvalytos.' : 'Briauna nusklembta, bet pjūvis vis dar įstrižas – pjauk iš naujo.'); return ok(); }
-  if (d === 'trisakis') { jungiama(); s.tris = kiek; s.ziur = false; s.ziedas = false; s.tepta = false; info(kiek === '45' ? 'Trišakis ir alkūnė stove: atšaka kyla nuo stovo aukštyn, srovė įtekės pasrovui.' : 'Trišakis stove.'); return ok(); }
+  if (d === 'trisakis') { jungiama(); s.tris = kiek; s.ziur = false; s.ziedas = false; s.tepta = false; info(kiek === '45' ? 'Trišakis ir alkūnė stove: atšaka kyla nuo stovo aukštyn, srovė įtekės pasrovui.' : kiek === '87' ? 'Stačias trišakis stove. Virš grindų jis leidžiamas; 45° su alkūne įteka ramiau.' : 'Trišakis stove.'); return ok(); }
   if (d === 'pravala') { jungiama(); s.prav = kiek; info(kiek === 'uzsukta' ? 'Pravala atvado pradžioje, dangtelis užsuktas.' : 'Pravalos dangtelis įstatytas laisvai.'); return ok(); }
   if (d === 'ziedas') { s.ziedas = true; s.ziur = true; keista(); info('Žiedas įstatytas į griovelį, lygiai aplinkui.'); return ok(); }
   if (d === 'tepalas') { if (!s.ziedas) return ne('Movoje žiedo nėra – tepti nėra ko. Pirma įstatyk sandarinimo žiedą.'); s.tepta = true; keista(); info('Žiedas plonai pateptas.'); return ok(); }
@@ -211,9 +211,9 @@ export function atlikti(sena, v) {
     const k = t === 'movaA' ? 'A' : 'P';
     if (nuotekis(s)[k]) { const id = k === 'A' ? priezastisA(s) : 'dangtelis'; klaida(id, { efektas: 'lasa', vieta: k, rodmuo: 'Servetėlė šlapia.' }); return ok(); }
     if (!s.band.vanduo) { info('Servetėlė sausa, bet vandens dar neleidai – tai nieko neįrodo.'); return ok(); }
-    s.band[k] = true; info(k === 'A' ? 'Alkūnės mova sausa.' : 'Pravala sausa.'); return ok();
+    s.band[k] = true; info(k === 'A' ? 'Mova prie stovo sausa.' : 'Pravala sausa.'); return ok();
   }
-  if (d === 'apdaila') { s.apd = kiek; if (!isbandyta(s)) { const truksta = [!s.band.vanduo && 'vandens iš maišytuvo', !s.band.wc && 'WC nuleidimo', !s.band.A && 'alkūnės movos patikros', !s.band.P && 'pravalos patikros'].filter(Boolean); klaida('uzdengta', { rodmuo: `Po paskutinio pakeitimo dar trūksta: ${truksta.join(', ')}. Bet koks pakeitimas bandymą anuliuoja.` }); return ok(); } info(kiek === 'dureles' ? 'Vamzdžiai uždengti, prie pravalos prieisi pro dureles.' : 'Vamzdžiai uždengti vientisa plokšte.'); return ok(); }
+  if (d === 'apdaila') { s.apd = kiek; if (!isbandyta(s)) { const truksta = [!s.band.vanduo && 'vandens iš maišytuvo', !s.band.wc && 'WC nuleidimo', !s.band.A && 'movos prie stovo patikros', !s.band.P && 'pravalos patikros'].filter(Boolean); klaida('uzdengta', { rodmuo: `Po paskutinio pakeitimo dar trūksta: ${truksta.join(', ')}. Bet koks pakeitimas bandymą anuliuoja.` }); return ok(); } info(kiek === 'dureles' ? 'Vamzdžiai uždengti, prie pravalos prieisi pro dureles.' : 'Vamzdžiai uždengti vientisa plokšte.'); return ok(); }
   return ne('Su šiuo daiktu čia nieko nepadarysi.');
 }
 
@@ -221,10 +221,9 @@ export const klaidos = {
   neuzsukta: { pav: 'Dirbama neužsukus vandens', pasekme: 'Kas nors atsuka maišytuvą ir vanduo bėga tiesiai ant grindų.', kodel: 'Kol vamzdis atviras, į jį neturi patekti nė lašas.', taisyti: 'Pirma užsuk ventilį ir įspėk namiškius.' },
   atvira: { pav: 'Vanduo leidžiamas į nebaigtą vamzdyną', pasekme: 'Nuotekos išsilieja ant grindų ir sunkiasi į perdangą.', kodel: 'Vandenį leisti galima tik tada, kai sifonas, atvadas ir WC sujungti su stovu.', taisyti: 'Užsuk vandenį ir baik jungti.' },
   ilgaTrasa: { pav: 'Per ilgas atvadas su daug alkūnių', pasekme: 'Atvadas siurbia vandenį iš sifono ir kaupia nuosėdas.', kodel: `Nevėdinamam praustuvo atvadui – iki ${sk(SK.ilgisMax)} m ir ne daugiau kaip ${SK.alkunesMax} alkūnės.`, taisyti: 'Vesk trumpiausiu keliu su kuo mažiau posūkių.' },
-  mazas: { pav: 'Per mažas skersmuo', pasekme: 'Vamzdis greitai užanka plaukais ir muilu.', kodel: 'Praustuvo atvadui imamas DN 40–50.', taisyti: 'Paimk DN 50 vamzdį.' },
+  mazas: { pav: 'Per mažas skersmuo', pasekme: 'Vamzdis greitai užanka plaukais ir muilu.', kodel: 'Praustuvo atvadui imamas DN 40–50.', taisyti: 'Paimk DN 40 arba DN 50 vamzdį.' },
   istrizai: { pav: 'Vamzdis nupjautas įstrižai', pasekme: 'Viename šone galas nepasiekia žiedo gyliau, mova praleidžia.', kodel: 'Įstrižas galas žiedą spaudžia netolygiai.', taisyti: 'Pjauk statmenai, pjovimo dėžutėje.' },
   nenusklembta: { pav: 'Galas nenusklembtas', pasekme: 'Aštri briauna išstumia ar įpjauna žiedą, mova laša.', kodel: 'Po pjūklo lieka aštri briauna ir atplaišos.', taisyti: 'Ištrauk, nusklembk aplinkui ir nuvalyk.' },
-  status: { pav: 'Stačias įjungimas į stovą', pasekme: 'Sūkurys, nuosėdos ir grįžtamoji srovė į atšaką.', kodel: 'Atšaka turi įtekėti pasrovui, ne statmenai.', taisyti: 'Naudok 45° trišakį ir 45° alkūnę.' },
   priesSrove: { pav: 'Trišakis atgręžtas prieš srovę', pasekme: 'Iš stovo krintantis vanduo patenka į atšaką.', kodel: 'Atšaka turi nusileisti į stovą srovės kryptimi.', taisyti: 'Apsuk trišakį: atšaka kyla nuo stovo aukštyn.' },
   dangtelis: { pav: 'Pravalos dangtelis neužsuktas', pasekme: 'Kai vamzdis užsipildo, per dangtelį bėga nuotekos ir eina kvapas.', kodel: 'Pravala turi būti sandari, kol jos neatidarai.', taisyti: 'Užsuk dangtelį su tarpine.' },
   beZiedo: { pav: 'Vamzdis įstatytas be sandarinimo žiedo', kritine: true, pasekme: 'Nuotekos teka į perdangą pas kaimynus, patalpoje dujų kvapas.', kodel: 'Movą sandarina tik guminis žiedas griovelyje.', taisyti: 'Ištrauk, įstatyk žiedą, patepk ir surink iš naujo.' },
@@ -256,13 +255,13 @@ const geraPj = (s) => s.pj !== null && Math.abs(s.pj) <= SK.kampas;
 const geraTarp = (s) => s.ivest && s.tarp >= SK.tarpMin && s.tarp <= SK.tarpMax;
 
 export const zingsniai = [
-  { id: 'uzsukti', nr: [1], pav: 'Užsuk vandenį ir pastatyk kibirą', zona: 'praustuvas', ka: 'Užsuk vandens ventilį (praustuvui ir WC) ir įspėk namiškius nenuleisti vandens. Po sifono vieta pastatyk kibirą.', kodel: 'Kol dirbi, niekas neturi leisti vandens į atvirą vamzdį.', tikrinti: 'Maišytuvas vandens nebeduoda, WC bakelis nebeprisipildo.', atlikta: (s) => s.ivest || isbandyta(s) || (!s.iv && s.kib), kitas: (s) => atvirai(s, !s.kib ? V('kibiras', 'sifonas') : V('rankos', 'ventilis')) },
+  { id: 'uzsukti', nr: [1], pav: 'Užsuk vandenį ir pastatyk kibirą', zona: 'praustuvas', ka: 'Užsuk vandens ventilį (praustuvui ir WC) ir įspėk namiškius nenuleisti vandens. Po sifono vieta pastatyk kibirą.', kodel: 'Kol dirbi, niekas neturi leisti vandens į atvirą vamzdį.', tikrinti: 'Trišakis stove, atšaka atgręžta į praustuvo pusę; 45° atšaka kyla aukštyn.', atlikta: (s) => s.ivest || isbandyta(s) || (!s.iv && s.kib), kitas: (s) => atvirai(s, !s.kib ? V('kibiras', 'sifonas') : V('rankos', 'ventilis')) },
   { id: 'trasa', nr: [2], pav: 'Suplanuok trasą', zona: 'visas', ka: 'Rulete išmatuok trumpiausią kelią nuo praustuvo iki stovo.', kodel: 'Ilgas atvadas su daug alkūnių siurbia vandenį iš sifono ir kaupia nuosėdas.', tikrinti: `Ne ilgiau kaip ${sk(SK.ilgisMax)} m ir ne daugiau kaip ${SK.alkunesMax} alkūnės.`, atlikta: (s) => s.trasa === 'tiesi', kitas: (s) => atvirai(s, V('rulete', 'trasa', 'tiesi')) },
-  { id: 'vamzdis', nr: [3], pav: 'Parink skersmenį', zona: 'visas', ka: 'Praustuvo atvadui paimk DN 50 vamzdį.', kodel: 'Per plonas vamzdis kemšasi, o pasrovėje jis niekada neturi siaurėti.', tikrinti: 'Paimtas DN 50 (plonesnis DN 32 netinka).', atlikta: (s) => s.dn === 50, kitas: (s) => (s.ivest ? istraukti(s) : prep(s, V('vamzdis', 'atvadas', 50))) },
+  { id: 'vamzdis', nr: [3], pav: 'Parink skersmenį', zona: 'visas', ka: 'Praustuvo atvadui paimk DN 40 arba DN 50 vamzdį.', kodel: 'Per plonas vamzdis kemšasi, o pasrovėje jis niekada neturi siaurėti.', tikrinti: 'Paimtas DN 40 arba DN 50 (plonesnis DN 32 netinka).', atlikta: (s) => s.dn === 40 || s.dn === 50, kitas: (s) => (s.ivest ? istraukti(s) : prep(s, V('vamzdis', 'atvadas', 50))) },
   { id: 'pjauti', nr: [5], pav: 'Nupjauk ir nusklembk', zona: 'galas', ka: 'Pjauk statmenai, tada peiliu nusklembk briauną aplinkui.', kodel: 'Aštri briauna nuplėšia ar išstumia sandarinimo žiedą.', tikrinti: 'Galas lygus, briauna nusklembta aplink visą apskritimą.', atlikta: (s) => geraPj(s) && s.nusk, kitas: (s) => (s.ivest ? istraukti(s) : atvirai(s, !geraPj(s) ? V('pjuklas', 'galas', 0) : V('peilis', 'galas'))) },
-  { id: 'trisakis', nr: [7], pav: 'Įjunk į stovą 45° trišakiu', zona: 'stovas', ka: 'Stove įstatyk 45° trišakį su alkūne: atšaka kyla aukštyn, srovė įteka pasrovui.', kodel: 'Stačias įjungimas sukelia sūkurį ir nuosėdas.', tikrinti: 'Atšaka nukreipta pasrovui.', atlikta: (s) => s.tris === '45', kitas: (s) => (s.ivest ? istraukti(s) : prep(s, V('trisakis', 'stovas', '45'))) },
+  { id: 'trisakis', nr: [7], pav: 'Įjunk atvadą į stovą', zona: 'stovas', ka: 'Stove įstatyk trišakį. Geriausia 45° su alkūne: atšaka kyla aukštyn, srovė įteka pasrovui.', kodel: 'Įtekėdama pasrovui srovė nesisuka ir neneša nuosėdų atgal. Virš grindų leidžiamas ir stačias trišakis.', tikrinti: 'Atšaka nukreipta pasrovui.', atlikta: (s) => s.tris === '45' || s.tris === '87', kitas: (s) => (s.ivest ? istraukti(s) : prep(s, V('trisakis', 'stovas', '45'))) },
   { id: 'pravala', nr: [8], pav: 'Įrenk pravalą', zona: 'praustuvas', ka: 'Atvado pradžioje įstatyk pravalą ir užsuk dangtelį su tarpine.', kodel: 'Užsikimšus nereikės ardyti sienos.', tikrinti: 'Dangtelį galima atsukti, bet šiaip jis sandarus.', atlikta: (s) => s.prav === 'uzsukta', kitas: (s) => prep(s, V('pravala', 'pradzia', 'uzsukta')) },
-  { id: 'ziedas', nr: [6], pav: 'Patikrink ir patepk žiedą', zona: 'stovas', ka: 'Pažiūrėk į alkūnės movą: ar yra žiedas. Įstatyk ir patepk.', kodel: 'Be žiedo ar su pasisukusiu žiedu mova laša.', tikrinti: 'Žiedas griovelyje, lygus, plonai pateptas.', atlikta: (s) => s.ziur && s.ziedas && s.tepta, kitas: (s) => (s.ivest ? istraukti(s) : atvirai(s, !s.ziur ? V('rankos', 'movaA') : !s.ziedas ? V('ziedas', 'movaA') : V('tepalas', 'movaA'))) },
+  { id: 'ziedas', nr: [6], pav: 'Patikrink ir patepk žiedą', zona: 'stovas', ka: 'Pažiūrėk į movą prie stovo: ar yra žiedas. Įstatyk ir patepk.', kodel: 'Be žiedo ar su pasisukusiu žiedu mova laša.', tikrinti: 'Žiedas griovelyje, lygus, plonai pateptas.', atlikta: (s) => s.ziur && s.ziedas && s.tepta, kitas: (s) => (s.ivest ? istraukti(s) : atvirai(s, !s.ziur ? V('rankos', 'movaA') : !s.ziedas ? V('ziedas', 'movaA') : V('tepalas', 'movaA'))) },
   { id: 'istumti', nr: [6], pav: 'Įstumk ir atitrauk 10 mm', zona: 'visas', ka: 'Vamzdį įstumk į movą iki galo, tada atitrauk apie 10 mm.', kodel: 'Tarpelis leidžia vamzdžiui plėstis nuo karšto vandens.', tikrinti: 'Mėlyna žyma ant vamzdžio atitolusi nuo movos apie 10 mm.', atlikta: (s) => geraTarp(s), kitas: (s) => (s.ivest ? istraukti(s) : prep(s, V('rankos', 'atvadas', 10))) },
   { id: 'apkabos', nr: [10], pav: 'Pritvirtink apkabomis', zona: 'visas', ka: 'Prie movos – tvirta apkaba, viduryje – slanki.', kodel: 'Be atramų vamzdis išlinksta ir susidaro vandens kišenė.', tikrinti: 'Vamzdis nelinksta, bet gali ilgėti.', atlikta: (s) => s.a1 === 'tvirta' && s.a2 === 'slanki', kitas: (s) => { const k = s.a1 === 'tvirta' ? 'a2' : 'a1', gera = k === 'a1' ? 'tvirta' : 'slanki'; return atvirai(s, s[k] ? V('rankos', k) : V('apkaba', k, gera)); } },
   { id: 'nuolydis', nr: [4], pav: 'Nustatyk nuolydį', zona: 'praustuvas', ka: `Praustuvo galą pakelk ${SK.kelti} cm (3 cm metrui) ir patikrink gulsčiuku.`, kodel: 'Per mažas nuolydis palieka nuosėdas, per didelis – vanduo nubėga, o kietos dalys lieka.', tikrinti: `${sk(SK.nuolMin)}–${sk(SK.nuolMax)} cm metrui stovo link.`, atlikta: (s) => nuolGeras(s), kitas: (s) => atvirai(s, V('gulsciukas', 'galasP', Math.round(3 * ilgis(s)))) },
@@ -277,7 +276,7 @@ const g = (id, pozymis, priezastis, taisymas, kur, keisti) => ({ id, pozymis, pr
 export const gedimai = [
   g('gurguliuoja', 'Nuleidus WC gurguliuoja praustuvas.', 'Oro vožtuvas užstrigęs ir neįleidžia oro.', 'Pakeisti vožtuvą ir išbandyti iš naujo.', 'virsus', (s) => { s.vozt = 'uzstriges'; }),
   g('letai', 'Vanduo iš praustuvo nuteka lėtai.', 'Per mažas nuolydis: vamzdyje kaupiasi nuosėdos.', 'Praustuvo galą pakelti iki tinkamo nuolydžio ir išbandyti.', 'praustuvas', (s) => { s.nuol = 1; }),
-  g('slapia', 'Šlapia po alkūnės mova.', 'Vamzdžio galas nenusklembtas ir pažeidė žiedą.', 'Ištraukti vamzdį, nusklembti, įstatyti naują žiedą, patepti, surinkti.', 'stovas', (s) => { s.nusk = false; }),
+  g('slapia', 'Šlapia po mova prie stovo.', 'Vamzdžio galas nenusklembtas ir pažeidė žiedą.', 'Ištraukti vamzdį, nusklembti, įstatyti naują žiedą, patepti, surinkti.', 'stovas', (s) => { s.nusk = false; }),
   g('kvapas', 'Vonioje jaučiamas nuotekų kvapas, nors niekas nelaša.', 'Po praustuvu plokščias sifonas su sekliąja užtvara išdžiūsta.', 'Pakeisti į sifoną su 75 mm užtvara ir išbandyti.', 'praustuvas', (s) => { s.sif = 50; }),
   g('dangtelis', 'Laša ties atvado pradžia.', 'Pravalos dangtelis neužsuktas.', 'Užsukti dangtelį su tarpine ir išbandyti.', 'praustuvas', (s) => { s.prav = 'neuzsukta'; }),
 ];
