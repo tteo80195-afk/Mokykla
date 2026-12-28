@@ -23,7 +23,7 @@ Parduotuvių ir elektrikų svetainės teigia, kad pats gali pakeisti lemputę, l
 
 **→ KOORD / savininkui:** vienareikšmį atsakymą gali duoti tik VERT (raštiškas paklausimas). Iki tol formuluotės nekeisti.
 
-## Kas dar nepatikrinta (S1 ir E1)
+## Kas dar nepatikrinta
 
 - Elektrinių matavimų ribos (1 MΩ, 500 V) – iš antrinio IEC 60364-6 aprašo.
 - Gyslų spalvų punktas galiojančioje EĮĮBT (1-22) redakcijoje.
@@ -32,6 +32,11 @@ Parduotuvių ir elektrikų svetainės teigia, kad pats gali pakeisti lemputę, l
 - Žarnelės lenkimo spindulys, veržimo momentai, G 3/8 sriegis, nuotako skersmuo – priklauso nuo gaminio.
 - STR 2.07.01 vamzdyno bandymo (1,5 × darbinis slėgis) punkto numeris.
 - Jungiklių aukščio vaikų patalpose punktas 1-28 taisyklėse.
+- Lizdo aukštis: privalomo aukščio 1-309 matomame tekste neradau (ankstesnėje 2007 m. redakcijoje buvo 30 ir 115 cm); 30 cm yra praktika.
+- Lizdų grandinės 2,5 mm² ir 16 A automatas – praktika; rasta norma leidžia butų grupinėms linijoms nuo 1,5 mm² (1-52, 25 p.).
+- PE atšakojimas dėžutėje – praktika, punktas neperskaitytas.
+- Vamzdžių jungtys: skaičiai yra konkrečių gamintojų (Uponor, KAN-therm); kitos sistemos gali reikalauti kitų. Užveržiamos jungties veržimo momento neradau.
+- STR 2.07.01, HN ir LST reikalavimų presuojamoms jungtims atskirai neieškojau.
 
 ## Skaičiai pagal pamokas
 
@@ -69,6 +74,61 @@ Lentelės sudarytos iš `data/pamokos/*.json`.
 | 15 | 1 | MΩ (mažiausia izoliacijos varža 230/400 V grandinei) | IEC 60364-6 izoliacijos varžos ribos | 61.1 lentelė (pagal antrinį šaltinį) | ne |
 | 15 | 500 | V nuolatinės srovės (bandymo įtampa) | IEC 60364-6 izoliacijos varžos ribos | 61.1 lentelė (pagal antrinį šaltinį) | ne |
 
+### E2 Kištukinis lizdas ir jo grandinė
+
+| Žingsnis | Reikšmė | Kas tai | Šaltinis | Punktas | Patikrinta |
+|---|---|---|---|---|---|
+| 1 | atjungti, neleisti įjungti, iškabinti ženklą, patikrinti, ar nėra įtampos | darbų eiliškumas | Saugos eksploatuojant elektros įrenginius taisyklės | 80 p. | taip |
+| 2 | išbandytas ir patikrintas indikatorius; veikimas tikrinamas prieš naudojant | priemonė | Saugos eksploatuojant elektros įrenginius taisyklės | 82-84 p. | taip |
+| 3 | 0,5 | m (mažiausias atstumas nuo dujų vamzdžių iki lizdo) | Specialiųjų patalpų ir technologinių procesų elektros įrenginių įrengimo taisyklės | 38 p. | taip |
+| 3 | 0, 1 ir 2 | vonios ir dušo zonos, kuriose lizdai draudžiami | Specialiųjų patalpų ir technologinių procesų elektros įrenginių įrengimo taisyklės | 128 p. | taip |
+| 3 | 15-45 | cm nuo grindų (apatinė horizontali instaliacijos zona: prasideda 15 cm, plotis 30 cm) | Elektros linijų ir instaliacijos įrengimo taisyklės | 53 p. | taip |
+| 3 | 30 | cm (įprastas lizdo aukštis; privalomo aukščio galiojančiose taisyklėse neradome) | praktika | - | ne |
+| 4 | 30 | mA (didžiausia srovės nuotėkio relės suveikimo srovė lizdų grupei) | Specialiųjų patalpų ir technologinių procesų elektros įrenginių įrengimo taisyklės | 57 p. | taip |
+| 4 | 16 | A (dažnas lizdų grandinės automatas; dydį parenka elektrikas pagal kabelį ir lizdą) | praktika | - | ne |
+| 4 | 10 | A (mažiausia vardinė lizdo su apsauginiu kontaktu srovė) | Specialiųjų patalpų ir technologinių procesų elektros įrenginių įrengimo taisyklės | 37 p. | taip |
+| 4 | 16 | A (virš šios srovės prietaisui reikia atskiros linijos) | Elektros linijų ir instaliacijos įrengimo taisyklės | 53 p. | taip |
+| 5 | 1,5 | mm² (mažiausias leidžiamas varinių laidininkų skerspjūvis buto grupinei linijai) | Specialiųjų patalpų ir technologinių procesų elektros įrenginių įrengimo taisyklės | 25 p. | taip |
+| 5 | 2,5 | mm² (įprastai lizdų grandinėms; tai praktika, ne rasta norma) | praktika | - | ne |
+| 5 | 3 | gyslos ar daugiau (L, N, PE iki lizdo) | Specialiųjų patalpų ir technologinių procesų elektros įrenginių įrengimo taisyklės | 27 p. | taip |
+| 6 | pagal gamintojo matą ant mechanizmo | mm (izoliacijos nuėmimo ilgis) | lizdo instrukcija | - | ne |
+| 6 | 10-15 | cm (paliekama laido atsarga; ilgio norma nenurodo) | praktika | - | ne |
+| 7 | žalia-geltona | PE gyslos spalva | Elektros įrenginių įrengimo bendrosios taisyklės | spalvų punkto numeris galiojančioje redakcijoje nepatikrintas | ne |
+| 8 | mėlyna – N, ruda – L | gyslų spalvos | Elektros įrenginių įrengimo bendrosios taisyklės | spalvų punkto numeris galiojančioje redakcijoje nepatikrintas | ne |
+| 9 | PE atšakojamas neišardant pagrindinės linijos | jungimo taisyklė | praktika pagal EĮĮBT principą, punktas neperskaitytas | - | ne |
+| 9 | varžtiniai ar spyruokliniai gnybtai, presavimas, virinimas, litavimas | leidžiami sujungimo būdai | Elektros linijų ir instaliacijos įrengimo taisyklės | 13 p. | taip |
+| 11 | 1 | MΩ (mažiausia izoliacijos varža) | IEC 60364-6 izoliacijos varžos ribos | 61.1 lentelė (pagal antrinį šaltinį) | ne |
+| 12 | pagal relės gamintoją | mėnesiai (kaip dažnai spausti bandymo mygtuką) | relės instrukcija | - | ne |
+
+### S2 Vamzdžių jungtys: PEX, daugiasluoksnis, presavimas ir užveržimas
+
+| Žingsnis | Reikšmė | Kas tai | Šaltinis | Punktas | Patikrinta |
+|---|---|---|---|---|---|
+| 2 | U, C arba TH (pagal vamzdžio skersmenį ir sistemą) | presavimo žiaunų profilis (KAN-therm ultraPRESS) | KAN-therm puslapis „Jungimo technika“ | skyrius „Jungimo technika“ | taip |
+| 2 | 10 | bar (didžiausias darbinis slėgis, Uponor MLC 16 x 2) | Uponor daugiasluoksnių | 1 lentelė, 6 p. | taip |
+| 2 | 95 | °C (didžiausia trumpalaikė temperatūra; nuolatinė 70 °C) | Uponor daugiasluoksnių | 1 lentelė, 6 p. | taip |
+| 3 | statmenai ašiai | pjūvio kryptis | Uponor daugiasluoksnių | 17 p. | taip |
+| 4 | 80 | mm (16 x 2 daugiasluoksnis, lenkiant ranka) | Uponor daugiasluoksnių | 1 lentelė, 6 p. | taip |
+| 4 | 64 | mm (16 x 2 daugiasluoksnis su vidine spyruokle) | Uponor daugiasluoksnių | 1 lentelė, 6 p. | taip |
+| 4 | 128 | mm (16 mm PEX šaltai: 8 x išorinis skersmuo) | Uponor PEX vamzdynų sistemos techninė informacija | 6.5 sk. | taip |
+| 4 | 80 | mm (16 mm PEX su lenkimo atrama ar pašildžius: 5 x išorinis skersmuo) | Uponor PEX vamzdynų sistemos techninė informacija | 6.5 sk. | taip |
+| 5 | 2 | mm (mažiausia matoma nuožula po kalibravimo, Uponor MLC) | Uponor daugiasluoksnių | 18 p. | taip |
+| 6 | vamzdis matomas kontrolinėje angoje | įstūmimo kriterijus | Uponor daugiasluoksnių | 19 p. | taip |
+| 7 | 1 | kartas (įvorės presavimų skaičius) | KAN-therm puslapis „Jungimo technika“ | skyrius „Jungimo technika“ | taip |
+| 8 | 0,5-1 | mm (žiedo atstumas nuo vamzdžio krašto) | KAN-therm projektuotojo ir montuotojo vadovas | srieginių jungčių montavimo aprašas | taip |
+| 9 | iki atramos, be slydimo medžiagų | vamzdžio užmovimas | KAN-therm projektuotojo ir montuotojo vadovas | srieginių jungčių montavimo aprašas | taip |
+| 10 | pagal jungties gamintoją | Nm arba apsisukimai (veržimo momentas) | gaminio instrukcija | - | ne |
+| 11 | 1,2 | m (didžiausias atstumas tarp laikiklių, 16 mm horizontaliai, lentelės reikšmė) | Uponor daugiasluoksnių | 8 lentelė, 21 p. | taip |
+| 11 | 1,5 | m (tas pats vertikaliai) | Uponor daugiasluoksnių | 8 lentelė, 21 p. | taip |
+| 11 | 500 | mm (16 mm vamzdžiui atvirai montuojant) | Uponor daugiasluoksnių | 21 p. | taip |
+| 12 | 1,5 | karto darbinis slėgis, ne daugiau kaip 15 bar | Uponor daugiasluoksnių | 21 p. | taip |
+| 12 | 30 | min (bandymo pradžios trukmė) | Uponor daugiasluoksnių | 21 p. | taip |
+| 12 | 0,6 | bar (didžiausias leistinas kritimas per pirmąsias 30 min po dviejų patikrų) | Uponor daugiasluoksnių | 21 p. | taip |
+| 12 | 0,2 | bar (didžiausias leistinas kritimas per kitas 2 val.) | Uponor daugiasluoksnių | 21 p. | taip |
+| 12 | 1,5 | karto darbinis slėgis (statybos norma vamzdynui) | STR 2.07.01:2003 „Vandentiekis ir nuotekų šalintuvas“ | punkto numeris nenustatytas | ne |
+| 13 | užveržiama jungtis paliekama prieinama | montavimo vieta | praktinė taisyklė, normos punktas neperskaitytas | - | ne |
+| 13 | presuojamas jungtis KAN-therm leidžia tiesti grindyse ar po tinku | gamintojo leidimas | KAN-therm puslapis „Jungimo technika“ | skyrius „Jungimo technika“ | taip |
+
 ### S1 Praustuvo prijungimas
 
 | Žingsnis | Reikšmė | Kas tai | Šaltinis | Punktas | Patikrinta |
@@ -101,8 +161,13 @@ Lentelės sudarytos iš `data/pamokos/*.json`.
 - HN 136:2023 „Karšto vandens visuomenės sveikatos saugos reikalavimai“: <https://e-seimas.lrs.lt/rs/legalact/TAD/8be6a0520fa211ee9ac6bb8cb9c06455/format/OO3_ODT/>
 - Hansgrohe praustuvo maišytuvo montavimo instrukcija (Mediano S): <https://assets.hansgrohe.com/mam/celum/celum_assets/16__hrgh0422_pdf.pdf>
 - IEC 60364-6 izoliacijos varžos ribos (antrinis šaltinis, pats standartas neskaitytas): <https://nen.sulerr.com/en/guides/nen-3140/isolatieweerstandsmeting>
+- KAN-therm projektuotojo ir montuotojo vadovas (gamintojas): <https://lt.kan-therm.com/resfile/open/1968/kan-therm-guidebook-designer&contractor-LT-2025-V2.pdf>
+- KAN-therm puslapis „Jungimo technika“ (gamintojas): <https://lt.kan-therm.com/about/technika_laczenia.html>
 - Lietuvos Respublikos energetikos įstatymas, 2 ir 22 str. (infolex.lt): <https://www.infolex.lt/ta/78701:str22>
 - STR 2.07.01:2003 „Vandentiekis ir nuotekų šalintuvas“ (aplinkos ministro 2003-07-21 įsak. Nr. 390), suvestinė redakcija: <https://e-seimas.lrs.lt/rs/actualedition/TAIS.216857/RRhjoAPTEP/>
 - Saugos eksploatuojant elektros įrenginius taisyklės (energetikos ministro 2010-03-30 įsak. Nr. 1-100); skaityta suvestinės nuo 2021-07-20 kopija: <https://suvirinimopasaulis.lt/wp-content/uploads/2022/04/SAUGOS-EKSPLOATUOJANT-ELEKTROS-IRENGINIUS-TAISYKLES2021-07-20.pdf>
+- Specialiųjų patalpų ir technologinių procesų elektros įrenginių įrengimo taisyklės (energetikos ministro 2013-03-05 įsak. Nr. 1-52); skaityta temidy.lt kopija: <https://www.temidy.lt/teises-aktas/331801>
+- Uponor PEX vamzdynų sistemos techninė informacija (gamintojas): <https://www.uponor.com/getmedia/6616ccf4-03aa-4d20-a9df-242d635ed5c7/uponor-pex-vamzdynu-sistemos-technine-informa?sitename=Lithuania&disposition=attachment>
+- Uponor daugiasluoksnių (MLC) vamzdžių sistemos projektavimo ir montavimo taisyklės (gamintojas): <https://www.uponor.com/getmedia/45abc8fd-6917-4653-b836-ea928753d462/mlc-projektavimo-ir-montavimo-taisyklespdf?sitename=Lithuania>
 - Viega „Techninis pritaikymas“, II tomas (sifonai ir hidraulinė užtvara): <https://www.viega.com/content/dam/viega/aem_online_assets/download_assets/com/643997_awt_band_2_2017_lt_net.pdf>
 - WAGO 221 serijos jungties su svirtelėmis duomenys (gamintojas): <https://wago.com/lt/installation-terminal-blocks-and-connectors/splicing-connector-with-levers/p/221-423>

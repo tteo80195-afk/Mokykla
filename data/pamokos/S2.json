@@ -1,0 +1,510 @@
+{
+  "kodas": "S2",
+  "pavadinimas": "Vamzdžių jungtys: PEX, daugiasluoksnis, presavimas ir užveržimas",
+  "tikslas": "Teisingai nupjauti, sulenkti ir paruošti vamzdį, padaryti presuojamą ir užveržiamą jungtį bei patikrinti sandarumą slėgiu.",
+  "trukme_min": 45,
+  "irankiai": [
+    "plastikinių vamzdžių žirklės",
+    "kalibratorius su briaunos nusklembimu",
+    "lenkimo spyruoklė",
+    "ruletė ir žymeklis",
+    "presavimo įrankis su vamzdžio sistemai tinkančiais žiaunų įdėklais",
+    "du veržliarakčiai",
+    "slėgio bandymo pompa su manometru",
+    "skuduras ir kibiras"
+  ],
+  "medziagos": [
+    {
+      "pavadinimas": "daugiasluoksnis vamzdis (PE-RT/Al/PE-RT)",
+      "matmenys": "16 x 2 mm",
+      "kiekis": "3 m"
+    },
+    {
+      "pavadinimas": "PEX vamzdis (pažinimui ir lenkimui)",
+      "matmenys": "16 x 2 mm",
+      "kiekis": "1 m"
+    },
+    {
+      "pavadinimas": "presuojama jungtis tos pačios sistemos",
+      "matmenys": "16 mm",
+      "kiekis": 2
+    },
+    {
+      "pavadinimas": "užveržiama jungtis (korpusas, perpjautas žiedas, veržlė)",
+      "matmenys": "16 x 2 mm",
+      "kiekis": 1
+    },
+    {
+      "pavadinimas": "vamzdžių laikikliai",
+      "matmenys": "16 mm",
+      "kiekis": 4
+    },
+    {
+      "pavadinimas": "sriegio sandariklis (jungties korpuso sriegiui į armatūrą)",
+      "matmenys": "-",
+      "kiekis": 1
+    }
+  ],
+  "sauga": [
+    "Pirmas žingsnis: užsukti vandenį ir išleisti slėgį.",
+    "Presavimo žiaunos traiško pirštus: rankas laikyti toli nuo presuojamos vietos.",
+    "Slėgio bandymo metu nestovėti priešais aklę ir neveržti jungčių, kol sistemoje slėgis.",
+    "Dujų vamzdžių šios pamokos būdais nejungti ir neliesti: tai tik atestuoto specialisto darbas.",
+    "Elektros laidų šalia vamzdžių nekliudyti; prieš gręžiant laikikliams įsitikinti, kad sienoje nėra laidų ir vamzdžių.",
+    "Pabaigoje privalomas sandarumo bandymas."
+  ],
+  "zingsniai": [
+    {
+      "nr": 1,
+      "veiksmas": "Užsuk vandenį, atsuk žemiausią čiaupą ir išleisk likutį.",
+      "kodel": "Negalima pjauti vamzdžio, kuriame yra slėgis.",
+      "kaip_patikrinti": "Iš čiaupo nebebėga; manometras, jei yra, rodo nulį.",
+      "skaiciai": []
+    },
+    {
+      "nr": 2,
+      "veiksmas": "Pasirink vienos sistemos vamzdį, jungtį ir presavimo profilį.",
+      "kodel": "Skirtingų gamintojų jungtys ir žiaunos gali nesutapti: jungtis atrodo supresuota, bet laša.",
+      "kaip_patikrinti": "Ant vamzdžio perskaitytas skersmuo ir sienelė (16 x 2), ant žiaunų – profilis, leidžiamas jungties gamintojo.",
+      "skaiciai": [
+        {
+          "reiksme": "U, C arba TH (pagal vamzdžio skersmenį ir sistemą)",
+          "vienetas": "presavimo žiaunų profilis (KAN-therm ultraPRESS)",
+          "saltinis": "KAN-therm puslapis „Jungimo technika“ (gamintojas)",
+          "punktas": "skyrius „Jungimo technika“",
+          "data": "2026-12-28",
+          "patikrinta": "taip"
+        },
+        {
+          "reiksme": "10",
+          "vienetas": "bar (didžiausias darbinis slėgis, Uponor MLC 16 x 2)",
+          "saltinis": "Uponor daugiasluoksnių (MLC) vamzdžių sistemos projektavimo ir montavimo taisyklės (gamintojas)",
+          "punktas": "1 lentelė, 6 p.",
+          "data": "2026-12-28",
+          "patikrinta": "taip"
+        },
+        {
+          "reiksme": "95",
+          "vienetas": "°C (didžiausia trumpalaikė temperatūra; nuolatinė 70 °C)",
+          "saltinis": "Uponor daugiasluoksnių (MLC) vamzdžių sistemos projektavimo ir montavimo taisyklės (gamintojas)",
+          "punktas": "1 lentelė, 6 p.",
+          "data": "2026-12-28",
+          "patikrinta": "taip"
+        }
+      ]
+    },
+    {
+      "nr": 3,
+      "veiksmas": "Išmatuok ilgį, pažymėk ir nupjauk vamzdį žirklėmis stačiu kampu į ašį.",
+      "kodel": "Įstrižai nupjautas galas neįlenda iki galo vienoje pusėje ir sandarinimo žiedas lieka neuždengtas.",
+      "kaip_patikrinti": "Pjūvis lygus ir statmenas, vamzdis nesuplotas.",
+      "skaiciai": [
+        {
+          "reiksme": "statmenai ašiai",
+          "vienetas": "pjūvio kryptis",
+          "saltinis": "Uponor daugiasluoksnių (MLC) vamzdžių sistemos projektavimo ir montavimo taisyklės (gamintojas)",
+          "punktas": "17 p.",
+          "data": "2026-12-28",
+          "patikrinta": "taip"
+        }
+      ]
+    },
+    {
+      "nr": 4,
+      "veiksmas": "Sulenk vamzdį: daugiasluoksnį ranka arba su spyruokle, neaštriau už leistiną spindulį.",
+      "kodel": "Per staigiai sulenktas vamzdis suplokštėja ar įlūžta: sumažėja srautas ir lieka silpna vieta.",
+      "kaip_patikrinti": "Lankas tolygus, skerspjūvis apvalus, nėra baltų dėmių ar raukšlių.",
+      "skaiciai": [
+        {
+          "reiksme": "80",
+          "vienetas": "mm (16 x 2 daugiasluoksnis, lenkiant ranka)",
+          "saltinis": "Uponor daugiasluoksnių (MLC) vamzdžių sistemos projektavimo ir montavimo taisyklės (gamintojas)",
+          "punktas": "1 lentelė, 6 p.",
+          "data": "2026-12-28",
+          "patikrinta": "taip"
+        },
+        {
+          "reiksme": "64",
+          "vienetas": "mm (16 x 2 daugiasluoksnis su vidine spyruokle)",
+          "saltinis": "Uponor daugiasluoksnių (MLC) vamzdžių sistemos projektavimo ir montavimo taisyklės (gamintojas)",
+          "punktas": "1 lentelė, 6 p.",
+          "data": "2026-12-28",
+          "patikrinta": "taip"
+        },
+        {
+          "reiksme": "128",
+          "vienetas": "mm (16 mm PEX šaltai: 8 x išorinis skersmuo)",
+          "saltinis": "Uponor PEX vamzdynų sistemos techninė informacija (gamintojas)",
+          "punktas": "6.5 sk.",
+          "data": "2026-12-28",
+          "patikrinta": "taip"
+        },
+        {
+          "reiksme": "80",
+          "vienetas": "mm (16 mm PEX su lenkimo atrama ar pašildžius: 5 x išorinis skersmuo)",
+          "saltinis": "Uponor PEX vamzdynų sistemos techninė informacija (gamintojas)",
+          "punktas": "6.5 sk.",
+          "data": "2026-12-28",
+          "patikrinta": "taip"
+        }
+      ]
+    },
+    {
+      "nr": 5,
+      "veiksmas": "Kalibruok ir nusklembk vamzdžio galą kalibratoriumi, išvalyk drožles.",
+      "kodel": "Pjaunant galas suspaudžiamas: neatstatytas apvalumas ir aštri briauna nupjauna sandarinimo žiedą.",
+      "kaip_patikrinti": "Galas apvalus, viduje tolygi nuožula per visą apskritimą, drožlių nėra, aliuminio sluoksnis neatidengtas pjaunant per giliai.",
+      "skaiciai": [
+        {
+          "reiksme": "2",
+          "vienetas": "mm (mažiausia matoma nuožula po kalibravimo, Uponor MLC)",
+          "saltinis": "Uponor daugiasluoksnių (MLC) vamzdžių sistemos projektavimo ir montavimo taisyklės (gamintojas)",
+          "punktas": "18 p.",
+          "data": "2026-12-28",
+          "patikrinta": "taip"
+        }
+      ]
+    },
+    {
+      "nr": 6,
+      "veiksmas": "Presuojama jungtis: užstumk vamzdį ant jungties iki galo ir pažymėk ties įvorės kraštu.",
+      "kodel": "Neįstumtas vamzdis supresuojamas tuščiai ir po slėgiu išslysta.",
+      "kaip_patikrinti": "Vamzdis matomas kontrolinėje angoje; žyma nepasislinkusi.",
+      "skaiciai": [
+        {
+          "reiksme": "vamzdis matomas kontrolinėje angoje",
+          "vienetas": "įstūmimo kriterijus",
+          "saltinis": "Uponor daugiasluoksnių (MLC) vamzdžių sistemos projektavimo ir montavimo taisyklės (gamintojas)",
+          "punktas": "19 p.",
+          "data": "2026-12-28",
+          "patikrinta": "taip"
+        }
+      ]
+    },
+    {
+      "nr": 7,
+      "veiksmas": "Uždėk presavimo žiaunas ant įvorės pagal jos galo žymę ir presuok, kol įrankis visiškai užsidarys. Vieną įvorę presuok tik vieną kartą.",
+      "kodel": "Nebaigtas ar pakartotas presavimas nesandarus.",
+      "kaip_patikrinti": "Ant įvorės lygūs įspaudai iš abiejų pusių, vamzdis vis dar matomas angoje.",
+      "skaiciai": [
+        {
+          "reiksme": "1",
+          "vienetas": "kartas (įvorės presavimų skaičius)",
+          "saltinis": "KAN-therm puslapis „Jungimo technika“ (gamintojas)",
+          "punktas": "skyrius „Jungimo technika“",
+          "data": "2026-12-28",
+          "patikrinta": "taip"
+        }
+      ]
+    },
+    {
+      "nr": 8,
+      "veiksmas": "Užveržiama jungtis: ant vamzdžio užmauk veržlę, tada perpjautą žiedą, palikdamas tarpelį nuo vamzdžio krašto.",
+      "kodel": "Žiedas turi suspausti vamzdį ten, kur po juo yra jungties atvamzdis.",
+      "kaip_patikrinti": "Eilė: veržlė, žiedas, vamzdžio galas; tarpelis matomas.",
+      "skaiciai": [
+        {
+          "reiksme": "0,5-1",
+          "vienetas": "mm (žiedo atstumas nuo vamzdžio krašto)",
+          "saltinis": "KAN-therm projektuotojo ir montuotojo vadovas (gamintojas)",
+          "punktas": "srieginių jungčių montavimo aprašas",
+          "data": "2026-12-28",
+          "patikrinta": "taip"
+        }
+      ]
+    },
+    {
+      "nr": 9,
+      "veiksmas": "Užmauk vamzdį ant jungties atvamzdžio iki atramos, be tepalų, ir užsuk veržlę ranka.",
+      "kodel": "Tepalas ardo sandariklius, o ne iki galo užmautas vamzdis išslysta.",
+      "kaip_patikrinti": "Vamzdis atsiremia į jungties atramą, veržlė sukasi lengvai, sriegis nesukryžiuotas.",
+      "skaiciai": [
+        {
+          "reiksme": "iki atramos, be slydimo medžiagų",
+          "vienetas": "vamzdžio užmovimas",
+          "saltinis": "KAN-therm projektuotojo ir montuotojo vadovas (gamintojas)",
+          "punktas": "srieginių jungčių montavimo aprašas",
+          "data": "2026-12-28",
+          "patikrinta": "taip"
+        }
+      ]
+    },
+    {
+      "nr": 10,
+      "veiksmas": "Priveržk veržlę raktu, antru raktu laikydamas jungties korpusą.",
+      "kodel": "Be atsvaros sukasi visa jungtis ir atsilaisvina kita jos pusė; perveržus trūksta veržlė.",
+      "kaip_patikrinti": "Korpusas nepasisuko, veržlė tvirta, žiedas neišspaustas.",
+      "skaiciai": [
+        {
+          "reiksme": "pagal jungties gamintoją",
+          "vienetas": "Nm arba apsisukimai (veržimo momentas)",
+          "saltinis": "gaminio instrukcija",
+          "punktas": "-",
+          "data": "2026-12-28",
+          "patikrinta": "ne"
+        }
+      ]
+    },
+    {
+      "nr": 11,
+      "veiksmas": "Pritvirtink vamzdį laikikliais, palikdamas jam vietos plėstis.",
+      "kodel": "Neprilaikomas vamzdis linksta ir tampo jungtis; kietai įtemptas šildamas braška ir lūžta.",
+      "kaip_patikrinti": "Vamzdis laikikliuose nejuda į šonus, bet neįtemptas; šalia jungties yra laikiklis.",
+      "skaiciai": [
+        {
+          "reiksme": "1,2",
+          "vienetas": "m (didžiausias atstumas tarp laikiklių, 16 mm horizontaliai, lentelės reikšmė)",
+          "saltinis": "Uponor daugiasluoksnių (MLC) vamzdžių sistemos projektavimo ir montavimo taisyklės (gamintojas)",
+          "punktas": "8 lentelė, 21 p.",
+          "data": "2026-12-28",
+          "patikrinta": "taip"
+        },
+        {
+          "reiksme": "1,5",
+          "vienetas": "m (tas pats vertikaliai)",
+          "saltinis": "Uponor daugiasluoksnių (MLC) vamzdžių sistemos projektavimo ir montavimo taisyklės (gamintojas)",
+          "punktas": "8 lentelė, 21 p.",
+          "data": "2026-12-28",
+          "patikrinta": "taip"
+        },
+        {
+          "reiksme": "500",
+          "vienetas": "mm (16 mm vamzdžiui atvirai montuojant)",
+          "saltinis": "Uponor daugiasluoksnių (MLC) vamzdžių sistemos projektavimo ir montavimo taisyklės (gamintojas)",
+          "punktas": "21 p.",
+          "data": "2026-12-28",
+          "patikrinta": "taip"
+        }
+      ]
+    },
+    {
+      "nr": 12,
+      "veiksmas": "Slėgio bandymas: užpildyk vandeniu, išleisk orą, pompa pakelk slėgį ir stebėk manometrą bei jungtis. Tik po to jungtis galima uždengti.",
+      "kodel": "Paslėpta nesandari jungtis išryškėja po mėnesių, kai jau sugadinta siena ar grindys.",
+      "kaip_patikrinti": "Slėgis laikosi leistinose ribose, visos jungtys sausos.",
+      "skaiciai": [
+        {
+          "reiksme": "1,5",
+          "vienetas": "karto darbinis slėgis, ne daugiau kaip 15 bar",
+          "saltinis": "Uponor daugiasluoksnių (MLC) vamzdžių sistemos projektavimo ir montavimo taisyklės (gamintojas)",
+          "punktas": "21 p.",
+          "data": "2026-12-28",
+          "patikrinta": "taip"
+        },
+        {
+          "reiksme": "30",
+          "vienetas": "min (bandymo pradžios trukmė)",
+          "saltinis": "Uponor daugiasluoksnių (MLC) vamzdžių sistemos projektavimo ir montavimo taisyklės (gamintojas)",
+          "punktas": "21 p.",
+          "data": "2026-12-28",
+          "patikrinta": "taip"
+        },
+        {
+          "reiksme": "0,6",
+          "vienetas": "bar (didžiausias leistinas kritimas per pirmąsias 30 min po dviejų patikrų)",
+          "saltinis": "Uponor daugiasluoksnių (MLC) vamzdžių sistemos projektavimo ir montavimo taisyklės (gamintojas)",
+          "punktas": "21 p.",
+          "data": "2026-12-28",
+          "patikrinta": "taip"
+        },
+        {
+          "reiksme": "0,2",
+          "vienetas": "bar (didžiausias leistinas kritimas per kitas 2 val.)",
+          "saltinis": "Uponor daugiasluoksnių (MLC) vamzdžių sistemos projektavimo ir montavimo taisyklės (gamintojas)",
+          "punktas": "21 p.",
+          "data": "2026-12-28",
+          "patikrinta": "taip"
+        },
+        {
+          "reiksme": "1,5",
+          "vienetas": "karto darbinis slėgis (statybos norma vamzdynui)",
+          "saltinis": "STR 2.07.01:2003 „Vandentiekis ir nuotekų šalintuvas“ (aplinkos ministro 2003-07-21 įsak. Nr. 390), suvestinė redakcija",
+          "punktas": "punkto numeris nenustatytas",
+          "data": "2026-12-28",
+          "patikrinta": "ne"
+        }
+      ]
+    },
+    {
+      "nr": 13,
+      "veiksmas": "Patikrink, kad užveržiama jungtis liko pasiekiama.",
+      "kodel": "Srieginį sujungimą gali tekti paveržti; užtinkuoto pasiekti nebegalima.",
+      "kaip_patikrinti": "Jungtis spintelėje, nišoje ar už revizinių durelių.",
+      "skaiciai": [
+        {
+          "reiksme": "užveržiama jungtis paliekama prieinama",
+          "vienetas": "montavimo vieta",
+          "saltinis": "praktinė taisyklė, normos punktas neperskaitytas",
+          "punktas": "-",
+          "data": "2026-12-28",
+          "patikrinta": "ne"
+        },
+        {
+          "reiksme": "presuojamas jungtis KAN-therm leidžia tiesti grindyse ar po tinku",
+          "vienetas": "gamintojo leidimas",
+          "saltinis": "KAN-therm puslapis „Jungimo technika“ (gamintojas)",
+          "punktas": "skyrius „Jungimo technika“",
+          "data": "2026-12-28",
+          "patikrinta": "taip"
+        }
+      ]
+    }
+  ],
+  "klaidos": [
+    {
+      "klaida": "Pjaunama su slėgiu sistemoje",
+      "pasekme": "Stipri srovė, užliejimas, karštu vandeniu galima nusiplikyti.",
+      "kaip_atpazinti": "Vos įpjovus trykšta vanduo.",
+      "kaip_taisyti": "Užsukti įvadą, išleisti slėgį, pažeistą atkarpą pakeisti.",
+      "kritine": true
+    },
+    {
+      "klaida": "Nupjauta įstrižai",
+      "pasekme": "Vienoje pusėje vamzdis nepasiekia sandariklių, jungtis laša.",
+      "kaip_atpazinti": "Pridėjus prie atramos lieka pleišto formos tarpas.",
+      "kaip_taisyti": "Nupjauti iš naujo stačiu kampu.",
+      "kritine": false
+    },
+    {
+      "klaida": "Nekalibruotas ir nenusklembtas galas",
+      "pasekme": "Sandarinimo žiedas nupjaunamas ar išstumiamas.",
+      "kaip_atpazinti": "Vamzdis lenda sunkiai, ant galo aštri briauna.",
+      "kaip_taisyti": "Nupjauti galą, kalibruoti, patikrinti žiedus; pažeistą jungtį keisti.",
+      "kritine": true
+    },
+    {
+      "klaida": "Vamzdis neįstumtas iki galo prieš presuojant",
+      "pasekme": "Po slėgiu vamzdis išslysta ir užlieja patalpą.",
+      "kaip_atpazinti": "Kontrolinėje angoje vamzdžio nematyti.",
+      "kaip_taisyti": "Išpjauti jungtį ir presuoti naują: perpresuoti negalima.",
+      "kritine": true
+    },
+    {
+      "klaida": "Netinkamas presavimo profilis ar dydis",
+      "pasekme": "Jungtis atrodo supresuota, bet nesandari.",
+      "kaip_atpazinti": "Įspaudai nelygūs, liko užvartos ar tarpas.",
+      "kaip_taisyti": "Išpjauti ir presuoti nauja jungtimi su tinkamomis žiaunomis.",
+      "kritine": true
+    },
+    {
+      "klaida": "Pamiršta supresuoti jungtį",
+      "pasekme": "Po slėgiu ar vėliau jungtis išsiskiria.",
+      "kaip_atpazinti": "Ant įvorės nėra įspaudų.",
+      "kaip_taisyti": "Išleisti slėgį ir supresuoti; apžiūrėti visas jungtis.",
+      "kritine": true
+    },
+    {
+      "klaida": "Per aštrus lenkimas",
+      "pasekme": "Vamzdis įlūžta, sumažėja srautas, vėliau trūksta.",
+      "kaip_atpazinti": "Suplota vieta, raukšlė ar balta dėmė.",
+      "kaip_taisyti": "Išpjauti pažeistą atkarpą ir pakeisti.",
+      "kritine": true
+    },
+    {
+      "klaida": "Veržiama vienu raktu",
+      "pasekme": "Sukasi visa jungtis, atsilaisvina kita pusė.",
+      "kaip_atpazinti": "Korpusas pasisuko kartu su veržle.",
+      "kaip_taisyti": "Perveržti dviem raktais ir patikrinti abi puses.",
+      "kritine": false
+    },
+    {
+      "klaida": "Perveržta užveržiama jungtis",
+      "pasekme": "Įskyla veržlė, suplojamas vamzdis.",
+      "kaip_atpazinti": "Žiedas išspaustas, veržlėje įtrūkis.",
+      "kaip_taisyti": "Pakeisti žiedą ir veržlę, nupjauti deformuotą vamzdžio galą.",
+      "kritine": false
+    },
+    {
+      "klaida": "Jungtis uždengta be slėgio bandymo",
+      "pasekme": "Nuotėkis pastebimas tik sugadinus apdailą.",
+      "kaip_atpazinti": "Nėra bandymo įrašo; vėliau drėgnos dėmės.",
+      "kaip_taisyti": "Atidengti, taisyti, išbandyti slėgiu.",
+      "kritine": true
+    },
+    {
+      "klaida": "Sumaišytos skirtingų sistemų detalės",
+      "pasekme": "Negarantuojamas sandarumas ir gamintojas neatsako.",
+      "kaip_atpazinti": "Skirtingi ženklai ant vamzdžio, jungties ir žiaunų dokumentų.",
+      "kaip_taisyti": "Naudoti vienos sistemos detales arba gamintojo raštu patvirtintą derinį.",
+      "kritine": false
+    }
+  ],
+  "gedimai": [
+    {
+      "pozymis": "Laša iš presuotos jungties",
+      "priezastis": "Vamzdis neįstumtas, nekalibruotas arba presuota netinkamu profiliu.",
+      "taisymas": "Išleisti slėgį, jungtį išpjauti, galą paruošti iš naujo, presuoti naują."
+    },
+    {
+      "pozymis": "Rasoja ar laša ties užveržiama veržle",
+      "priezastis": "Nepakankamai priveržta, žiedas vietoje neatsistojo arba vamzdis ne iki atramos.",
+      "taisymas": "Išleisti slėgį, išardyti, patikrinti vamzdį ir žiedą, surinkti iš naujo ir priveržti."
+    },
+    {
+      "pozymis": "Laša tik ties korpuso sriegiu į armatūrą",
+      "priezastis": "Trūksta sriegio sandariklio arba jis netinkamai suvyniotas.",
+      "taisymas": "Išsukti, nuvalyti sriegį, užsandarinti iš naujo."
+    },
+    {
+      "pozymis": "Slėgis bandymo metu krinta, bet jungtys atrodo sausos",
+      "priezastis": "Liko oro, keitėsi vandens temperatūra arba laša paslėptoje vietoje.",
+      "taisymas": "Išleisti orą, palaukti, kol susivienodins temperatūra, pakartoti; apžiūrėti su sausu popieriumi."
+    },
+    {
+      "pozymis": "Silpna srovė už posūkio",
+      "priezastis": "Vamzdis įlūžęs lenkiant.",
+      "taisymas": "Pakeisti atkarpą, lenkti su spyruokle."
+    },
+    {
+      "pozymis": "Vamzdis braška ar kaukši leidžiant karštą vandenį",
+      "priezastis": "Laikikliai suspaudžia vamzdį, nėra vietos plėstis.",
+      "taisymas": "Atlaisvinti laikiklius, palikti slankią atramą ir kompensacinį posūkį."
+    }
+  ],
+  "kada_kviesti_meistra": [
+    "Jungtis bus paslėpta grindyse ar sienoje, o slėgio bandymo įrangos neturi.",
+    "Reikia jungtis prie daugiabučio stovo ar bendro naudojimo vamzdžių.",
+    "Senas plieninis vamzdis rūdijęs ar sriegis trupa.",
+    "Šildymo sistema su katilu ar centralizuotu šilumos tiekimu.",
+    "Bet koks dujų vamzdis."
+  ],
+  "kontrolinis_sarasas": [
+    "Vanduo užsuktas, slėgis išleistas.",
+    "Vamzdis, jungtis ir presavimo profilis iš vienos sistemos.",
+    "Pjūvis statmenas, galas kalibruotas ir nusklembtas, drožlės išvalytos.",
+    "Lenkimai ne aštresni už leistiną spindulį.",
+    "Vamzdis matomas presuojamos jungties kontrolinėje angoje.",
+    "Kiekviena įvorė supresuota vieną kartą.",
+    "Užveržiama jungtis: veržlė, žiedas, vamzdis iki atramos, veržta dviem raktais.",
+    "Laikikliai pritvirtinti.",
+    "Slėgio bandymas atliktas, jungtys sausos.",
+    "Srieginės jungtys pasiekiamos."
+  ],
+  "saltiniai": [
+    {
+      "pavadinimas": "Uponor daugiasluoksnių (MLC) vamzdžių sistemos projektavimo ir montavimo taisyklės (gamintojas)",
+      "url": "https://www.uponor.com/getmedia/45abc8fd-6917-4653-b836-ea928753d462/mlc-projektavimo-ir-montavimo-taisyklespdf?sitename=Lithuania",
+      "data": "2026-12-28"
+    },
+    {
+      "pavadinimas": "Uponor PEX vamzdynų sistemos techninė informacija (gamintojas)",
+      "url": "https://www.uponor.com/getmedia/6616ccf4-03aa-4d20-a9df-242d635ed5c7/uponor-pex-vamzdynu-sistemos-technine-informa?sitename=Lithuania&disposition=attachment",
+      "data": "2026-12-28"
+    },
+    {
+      "pavadinimas": "KAN-therm projektuotojo ir montuotojo vadovas (gamintojas)",
+      "url": "https://lt.kan-therm.com/resfile/open/1968/kan-therm-guidebook-designer&contractor-LT-2025-V2.pdf",
+      "data": "2026-12-28"
+    },
+    {
+      "pavadinimas": "KAN-therm puslapis „Jungimo technika“ (gamintojas)",
+      "url": "https://lt.kan-therm.com/about/technika_laczenia.html",
+      "data": "2026-12-28"
+    },
+    {
+      "pavadinimas": "STR 2.07.01:2003 „Vandentiekis ir nuotekų šalintuvas“ (aplinkos ministro 2003-07-21 įsak. Nr. 390), suvestinė redakcija",
+      "url": "https://e-seimas.lrs.lt/rs/actualedition/TAIS.216857/RRhjoAPTEP/",
+      "data": "2026-12-28"
+    }
+  ]
+}

@@ -41,14 +41,14 @@
       "kiekis": "pagal trasą"
     },
     {
-      "pavadinimas": "varinis instaliacijos kabelis į jungiklį",
-      "matmenys": "3 x 1,5 mm² (naudojamos 2 gyslos, trečia izoliuojama)",
+      "pavadinimas": "varinis instaliacijos kabelis į jungiklį (gyslos: ruda, juoda, pilka, žaliai geltona)",
+      "matmenys": "4 x 1,5 mm² (ruda ir juoda naudojamos, pilka izoliuojama, žaliai geltona lieka PE)",
       "kiekis": "pagal trasą"
     },
     {
       "pavadinimas": "jungtys su svirtelėmis (pvz., WAGO 221)",
       "matmenys": "0,2-4 mm²",
-      "kiekis": 4
+      "kiekis": 7
     }
   ],
   "sauga": [
@@ -311,9 +311,9 @@
     },
     {
       "nr": 12,
-      "veiksmas": "Grįžtančią iš jungiklio gyslą (pažymėk ją rudai) sujunk su šviestuvo fazine gysla. Nenaudojamą trečią gyslą izoliuok atskira jungtimi abiejuose galuose arba, jei tai PE, palik prijungtą prie PE.",
+      "veiksmas": "Grįžtančią iš jungiklio juodą gyslą sujunk su šviestuvo fazine gysla. Nenaudojamą pilką gyslą izoliuok atskiromis jungtimis abiejuose galuose; jungiklio dėžutėje taip pat izoliuok žaliai geltonos galą.",
       "kodel": "Tai valdoma fazė: įtampa joje yra tik įjungus jungiklį. Mėlynos ir žaliai geltonos gyslos fazei nenaudojamos.",
-      "kaip_patikrinti": "Dėžutėje keturios jungtys ar trys ir izoliuotas galas; nė vienas plikas varis nematyti.",
+      "kaip_patikrinti": "Paskirstymo dėžutėje keturios jungtys (N, PE, fazė į jungiklį, valdoma fazė) ir izoliuotas pilkos gyslos galas; plikas varis niekur nematyti.",
       "skaiciai": [
         {
           "reiksme": "varžtiniai ar spyruokliniai gnybtai, presavimas, virinimas, litavimas",
