@@ -2,4 +2,6 @@
 import paskelbtos from './index.js';
 import S2 from './s2/index.js';
 import E2 from './e2/index.js';
-export default [...paskelbtos.filter((p) => p !== S2 && p !== E2), S2, E2];
+import E3 from './e3/index.js';
+const dar = [S2, E2, E3];
+export default [...paskelbtos.filter((p) => !dar.includes(p)), ...dar];

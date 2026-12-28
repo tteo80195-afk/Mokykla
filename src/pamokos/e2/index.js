@@ -14,6 +14,7 @@ export default {
     `Nuvalymo ilgis ${SK.galas} mm galioja tik šiam lizdo modeliui: tikrą ilgį nurodo gamintojas.`,
     `Mažiausia izoliacijos varža – ${SK.izolRiba} MΩ (tikslinama). Šiame modelyje ji neskaičiuojama: elektrikas ją išmatuoja savo prietaisu.`,
     'Laisvo gnybto varža – 0,5 Ω, žmogaus kūno – 1000 Ω (supaprastinta).',
+    'Dušo 2 zonos plotis – 0,6 m (tikslinama).',
     'Leistinus atstumus ir zonas tikrame bute patikrina elektrikas pagal galiojančias taisykles.',
   ],
 };

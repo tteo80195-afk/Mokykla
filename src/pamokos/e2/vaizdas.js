@@ -1,6 +1,6 @@
 // E2 vaizdas: mokomoji siena su skydeliu, dujų vamzdžiu, trimis dėžutėmis ir dušo kampu.
 import { THREE, v3, grupe, padek, tinkl, cil, deze, plokste, sukinys } from '../../trimate/formos.js';
-import { M, dazai, mediena, std, fiz } from '../../trimate/medziagos.js';
+import { M, dazai, etikete, mediena, std, fiz } from '../../trimate/medziagos.js';
 import * as D from '../../trimate/detales/elektra.js';
 import { gulsciukas } from '../../trimate/detales/santechnika.js';
 import { Detale, Reiksme } from '../../trimate/judesys.js';
@@ -47,8 +47,8 @@ export function kurti(sc) {
   // sienoje: kabeliai ir draudžiamos zonos
   const kab = new THREE.Group(), kelias = (...t) => kab.add(D.kabelis(t.map((p) => v3(...p)), 5)), Z = -13;
   kelias([SKY.x + 30, SKY.y - 40, Z], [SKY.x + 30, 300, Z], [B.x - 34, 300, Z]); kelias([B.x + 34, 300, Z], [KIT.x - 26, 300, Z]); kelias([SKY.x + 48, SKY.y - 40, Z], [SKY.x + 48, 1420, Z], [LIZ.x, 1420, Z]);
-  const zona = (x1, x2, h) => { const w = x2 - x1, m = tinkl(new THREE.PlaneGeometry(w, h), std({ color: '#c8231c', transparent: true, opacity: 0.26, depthWrite: false }), { x: (x1 + x2) / 2, y: h / 2, z: 3, seselis: false }); kab.add(m); for (const x of [x1, x2]) kab.add(tinkl(deze(6, h, 2, 0.5), M.raudona, { x, y: h / 2, z: 4, seselis: false })); };
-  zona(DUJ - 1000 * SK.dujos, DUJ + 1000 * SK.dujos, LUB); zona(DUS - 600, DUS, 2250); g.add(kab); kab.visible = false;
+  const zona = (x1, x2, h, eil) => { const L = etikete(560, 80 * eil.length + 30, (x) => { x.fillStyle = '#fff'; x.beginPath(); x.roundRect(0, 0, 560, 80 * eil.length + 30, 16); x.fill(); x.fillStyle = '#8f1610'; x.textAlign = 'center'; x.textBaseline = 'middle'; eil.forEach((t, i) => { x.font = `${i ? 600 : 700} 62px Arial`; x.fillText(t, 280, 57 + i * 80); }); }, { px: 1.4 }); L.position.set((x1 + x2) / 2, 1980, 60); kab.add(L); const w = x2 - x1, m = tinkl(new THREE.PlaneGeometry(w, h), std({ color: '#c8231c', transparent: true, opacity: 0.26, depthWrite: false }), { x: (x1 + x2) / 2, y: h / 2, z: 3, seselis: false }); kab.add(m); for (const x of [x1, x2]) kab.add(tinkl(deze(6, h, 2, 0.5), M.raudona, { x, y: h / 2, z: 4, seselis: false })); };
+  zona(DUJ - 1000 * SK.dujos, DUJ + 1000 * SK.dujos, LUB, ['Prie dujų', '0,5 m į šonus']); zona(DUS - 1000 * SK.dusas, DUS, 2250, ['Dušo 2 zona', '0,6 m į šoną']); g.add(kab); kab.visible = false;
   // laidai: t – ateinantis, o – išeinantis, p ir g – du trumpo laido galai
   const w = {}, naujas = (id, k) => { w[id] = new D.Gysla(k); g.add(w[id].g); w[id].g.visible = false; }; for (const [id, [, k]] of Object.entries(LAIDAI)) naujas(id, k); for (const k of P) naujas('g' + k, k); naujas('tilt', '1');
   const gn = Array.from({ length: 6 }, () => { const o = { 1: D.gnybtas(1), 2: D.gnybtas(2), 3: D.gnybtas(3) }, q = new THREE.Group(); Object.values(o).forEach((x) => q.add(x)); q.o = o; g.add(q); q.visible = false; return q; });
