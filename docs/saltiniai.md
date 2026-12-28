@@ -50,6 +50,9 @@ Parduotuvių ir elektrikų svetainės teigia, kad pats gali pakeisti lemputę, l
 - **S5 (dušas):** dušo grindų nuolydis (1–2 %) – tiekėjų nurodymai; hidroizoliacijos aukščio sienose ir užleidimo ant sienų Lietuvos normos punkto neradau (STR 2.05.13 punktų perskaityti nepavyko); DIN 18534 – tik antrinis aprašas. Mapei ir Ceresit laikai galioja tik tiems gaminiams. STR 2.07.01 trapo eilutė – iš paieškos ištraukos.
 - **E5 (perjungikliai):** atskirų normų perjungikliams neieškojau; taikomos tos pačios taisyklės kaip E1. Gyslų skaičius ir gnybtų išdėstymas – schemos logika ir gamintojo schema.
 
+- **S6 (trasavimas):** WC atvado skersmuo (110 mm) – projektavimo praktika; trapo nevėdinamo atvado nuolydis 0,018 imtas iš STR 2.07.01 lentelės paieškos ištraukos. Kiti skaičiai – tie patys, kaip S1–S4.
+- **E6 (vonios zonos):** 1-52 taisyklės skaitytos temidy.lt kopijoje per santrauką gaunantį įrankį, ne pačiam perskaičius visą tekstą. Ar tai galiojanti redakcija, nepatikrinta. Paslėptų laidų gylio (129 p.) pamokoje nerašiau: perskaityta formuluotė kelia abejonių. Dušo be padėklo atstumai (5 priedo paveikslas) neperskaityti.
+
 ## Skaičiai pagal pamokas
 
 Lentelės sudarytos iš `data/pamokos/*.json`.
@@ -288,6 +291,47 @@ Lentelės sudarytos iš `data/pamokos/*.json`.
 | 10 | dėžutės uždengiamos dangteliais | reikalavimas | Elektros linijų ir instaliacijos įrengimo taisyklės | 19 p. | taip |
 | 11 | 4 | klavišų padėčių deriniai, kuriuos reikia išbandyti | schemos logika | - | ne |
 | 11 | 0,5 | MΩ (mažiausia izoliacijos varža instaliacijai, matuojant 1000 V) | Elektros įrenginių bandymų normų ir apimties aprašas | 36 lentelė | taip |
+
+### S6 Vonios trasavimas nuo stovo iki prietaisų
+
+| Žingsnis | Reikšmė | Kas tai | Šaltinis | Punktas | Patikrinta |
+|---|---|---|---|---|---|
+| 2 | 110 | mm (WC atvadas) | projektavimo praktika | - | ne |
+| 2 | 90/110 | mm (potinkinio rėmo alkūnė ir perėjimas į atvadą) | Geberit katalogas: Duofix elementas pakabinamam WC, 112 cm, su Sigma 12 cm bakeliu | komplektacija | taip |
+| 3 | 3,0 | m (didžiausias nevėdinamo praustuvo atvado ilgis, III sistema) | STR 2.07.01:2003 „Vandentiekis ir nuotekų šalintuvas“ | priedo lentelė „III sistemos nevėdinamų nuotakų įrengimo apribojimai“ | taip |
+| 3 | 0,018-0,044 | m/m (praustuvo nevėdinamo atvado nuolydis) | STR 2.07.01:2003 „Vandentiekis ir nuotekų šalintuvas“ | priedo lentelė „III sistemos nevėdinamų nuotakų įrengimo apribojimai“ | taip |
+| 3 | 2 | alkūnės (didžiausias skaičius tame pačiame atvade) | STR 2.07.01:2003 „Vandentiekis ir nuotekų šalintuvas“ | priedo lentelė „III sistemos nevėdinamų nuotakų įrengimo apribojimai“ | taip |
+| 3 | 3 | prietaisai ar daugiau, arba posūkiai (tada atvado pradžioje – pravala) | STR 2.07.01:2003 | 238 p. | taip |
+| 4 | 0,018 | m/m (mažiausias nevėdinamo trapo nuotako nuolydis) | STR 2.07.01:2003 „Vandentiekis ir nuotekų šalintuvas“ | priedo lentelė „III sistemos nevėdinamų nuotakų įrengimo apribojimai“ | ne |
+| 5 | šaltas dešinėje, karštas kairėje | pajungimo pusės | Hansgrohe praustuvo maišytuvo montavimo instrukcija | techniniai duomenys, jungtys | taip |
+| 5 | 0,80 | m (praustuvo viršus nuo grindų) | STR 2.07.01:2003 „Vandentiekis ir nuotekų šalintuvas“ | 227 p. | taip |
+| 7 | 80 | mm (16 x 2 daugiasluoksnio lenkimo spindulys ranka) | Uponor daugiasluoksnių | 1 lentelė, 6 p. | taip |
+| 7 | 1,2 | m (didžiausias atstumas tarp laikiklių horizontaliai, 16 mm) | Uponor daugiasluoksnių | 8 lentelė, 21 p. | taip |
+| 8 | presuojamas jungtis KAN-therm leidžia tiesti grindyse ar po tinku | gamintojo leidimas | KAN-therm puslapis „Jungimo technika“ | skyrius „Jungimo technika“ | taip |
+| 9 | 1,5 | karto darbinis slėgis, ne daugiau kaip 15 bar (bandymo slėgis) | Uponor daugiasluoksnių | 21 p. | taip |
+| 9 | 30 | min (pirmasis bandymo etapas) | Uponor daugiasluoksnių | 21 p. | taip |
+| 9 | 0,6 | bar (didžiausias kritimas per pirmąsias 30 min) | Uponor daugiasluoksnių | 21 p. | taip |
+
+### E6 Vonios zonos ir elektros sauga drėgnoje patalpoje
+
+| Žingsnis | Reikšmė | Kas tai | Šaltinis | Punktas | Patikrinta |
+|---|---|---|---|---|---|
+| 1 | 12 V kintamosios ar 30 V nuolatinės srovės | vienintelė įtampa 0 zonos įrenginiams | Specialiųjų patalpų ir technologinių procesų elektros įrenginių įrengimo taisyklės | 124.1 p. | taip |
+| 1 | IP X7 | apsaugos nuo vandens laipsnis 0 zonoje | Specialiųjų patalpų ir technologinių procesų elektros įrenginių įrengimo taisyklės | 1 priedo 3 lentelė | taip |
+| 2 | 2,25 | m (1 zonos viršutinė riba nuo grindų) | Specialiųjų patalpų ir technologinių procesų elektros įrenginių įrengimo taisyklės | 122 p. | taip |
+| 2 | stacionarūs vandens šildytuvai, ištraukiamoji ventiliacija, saugios įtampos sistemos, grindinis šildymas su įžemintu tinklu | kas leidžiama 1 zonoje | Specialiųjų patalpų ir technologinių procesų elektros įrenginių įrengimo taisyklės | 124.2 p. | taip |
+| 2 | IP X4 | butų vonios 1 zonos apsaugos nuo vandens laipsnis (IP X5, jei yra vandens srovės, pvz., masažinis dušas) | Specialiųjų patalpų ir technologinių procesų elektros įrenginių įrengimo taisyklės | 1 priedo 3 lentelė | taip |
+| 3 | 0,6 | m (2 zonos plotis nuo 1 zonos ribos, aukštis iki 2,25 m) | Specialiųjų patalpų ir technologinių procesų elektros įrenginių įrengimo taisyklės | 122 p. | taip |
+| 3 | II klasės šviestuvai, bent IP X4 | kas papildomai leidžiama 2 zonoje | Specialiųjų patalpų ir technologinių procesų elektros įrenginių įrengimo taisyklės | 124.3 p. | taip |
+| 3 | IP X4 | butų vonios 2 zonos apsaugos nuo vandens laipsnis | Specialiųjų patalpų ir technologinių procesų elektros įrenginių įrengimo taisyklės | 1 priedo 3 lentelė | taip |
+| 4 | 2,4 | m (3 zonos plotis nuo 2 zonos ribos) | Specialiųjų patalpų ir technologinių procesų elektros įrenginių įrengimo taisyklės | 122 p. | taip |
+| 4 | 30 | mA (didžiausia srovės skirtuminės apsaugos srovė lizdui 3 zonoje; kitos leidžiamos priemonės – skiriamasis transformatorius ar saugi įtampa) | Specialiųjų patalpų ir technologinių procesų elektros įrenginių įrengimo taisyklės | 124.4 p. | taip |
+| 4 | IP X1 | butų vonios 3 zonos apsaugos nuo vandens laipsnis | Specialiųjų patalpų ir technologinių procesų elektros įrenginių įrengimo taisyklės | 1 priedo 3 lentelė | taip |
+| 5 | draudžiami: lizdai, jungiamosios dėžutės, movos, komutavimo aparatai | 0, 1 ir 2 zonos | Specialiųjų patalpų ir technologinių procesų elektros įrenginių įrengimo taisyklės | 128 p. | taip |
+| 5 | 2,4 | m (nuo šio aukščio leidžiamos sieninės dėžutės) | Specialiųjų patalpų ir technologinių procesų elektros įrenginių įrengimo taisyklės | 128–129 p. | taip |
+| 6 | IP 2X | mažiausia apsauga nuo prisilietimo prie srovinių dalių | Specialiųjų patalpų ir technologinių procesų elektros įrenginių įrengimo taisyklės | 125 p. | taip |
+| 7 | nuo purkštuko centro | dušo be padėklo zonų matavimo pradžia | Specialiųjų patalpų ir technologinių procesų elektros įrenginių įrengimo taisyklės | 131 p. | taip |
+| 8 | visos pasiekiamos pasyviosios ir pašalinės laidžiosios dalys | kas jungiama prie potencialų suvienodinimo laidininko | Specialiųjų patalpų ir technologinių procesų elektros įrenginių įrengimo taisyklės | 130 p. | taip |
 
 ### P1 Laminato klojimas plaukiojančiu būdu
 
