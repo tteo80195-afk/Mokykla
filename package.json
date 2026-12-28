@@ -1,0 +1,11 @@
+{
+  "name": "statybu-mokykla",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test src/",
+    "surinkti": "node scripts/surinkti.mjs"
+  },
+  "dependencies": { "three": "0.180.0" },
+  "devDependencies": { "esbuild": "0.25.9" }
+}
