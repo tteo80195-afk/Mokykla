@@ -301,10 +301,10 @@ function daryk(v) {
 function suskleisk() { let k = false; for (const z of zinute) if (z.tipas === 'klaida') { z.atverta = false; k = true; } if (k) rodykZinia(); }
 const maz = (t) => (/^\S?[A-ZĄČĘĖĮŠŲŪŽ]/.test(t.slice(1)) ? t : t[0].toLowerCase() + t.slice(1)); // santrumpos (LED, PE) lieka didžiosiomis
 function rodykZinia() {
-  let nr = 0; const el = []; for (const i of zinute) {
+  let nr = 0; const el = [], kls = h('section.kls'); for (const i of zinute) { // klaidų kortelės – kartu: telefone atverta rodoma ekrano apačioje, kad liktų matoma pasekmė ir mygtukai
     if (i.tipas === 'rodmuo' && i.zona && zona !== i.zona && zona !== 'visas') el.push(h('div', {}, `${i.prietaisas}, matuota kitur (${i.vieta}): ${i.tekstas}`)); // kitos vietos rodmuo nerodomas taip, lyg būtų išmatuotas čia
     else if (i.tipas === 'rodmuo') el.push(h('div.rod', {}, h('span', {}, i.prietaisas), h('b', {}, i.tekstas)));
-    else if (i.tipas === 'klaida') { if (eiga?.stabdo) continue; const k = pam.logika.klaidos[i.id], at = i.atverta ?? !nr; nr++; el.push(h('div', { class: 'kl' }, h('details', { open: at, ontoggle: (e) => { i.atverta = e.target.open; } }, h('summary', {}, h('h3', {}, `Klaida: ${maz(k.pav)}`)), i.rodmuo && h('p', {}, h('strong', {}, i.rodmuo)), h('p', {}, k.pasekme), h('p', {}, h('strong', {}, 'Kodėl. '), k.kodel), h('p', {}, h('strong', {}, 'Kaip taisyti. '), k.taisyti), h('button', { type: 'button', onclick: atgal }, 'Atgal prieš klaidą'), h('button', { type: 'button', onclick: () => { zinute = zinute.filter((z) => z !== i); rodykZinia(); } }, 'Supratau, taisau')))); } else if (i.tekstas) el.push(h('div', {}, i.tekstas));
+    else if (i.tipas === 'klaida') { if (eiga?.stabdo) continue; const k = pam.logika.klaidos[i.id], at = i.atverta ?? !nr; if (!nr++) el.push(kls); kls.append(h('div', { class: 'kl' }, h('details', { open: at, ontoggle: (e) => { i.atverta = e.target.open; } }, h('summary', {}, h('h3', {}, `Klaida: ${maz(k.pav)}`)), i.rodmuo && h('p', {}, h('strong', {}, i.rodmuo)), h('p', {}, k.pasekme), h('p', {}, h('strong', {}, 'Kodėl. '), k.kodel), h('p', {}, h('strong', {}, 'Kaip taisyti. '), k.taisyti), h('button', { type: 'button', onclick: atgal }, 'Atgal prieš klaidą'), h('button', { type: 'button', onclick: () => { zinute = zinute.filter((z) => z !== i); rodykZinia(); } }, 'Supratau, taisau')))); } else if (i.tekstas) el.push(h('div', {}, i.tekstas));
   } $('#zinia').replaceChildren(...el);
 }
 function stabdyk(i) {
