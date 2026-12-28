@@ -1,4 +1,4 @@
-# VIDUS (e1228) pamokose – būsena (2026-12-28 18:20 UTC)
+# VIDUS (e1228) pamokose – būsena (2026-12-28, po KOKYBĖS S4–S6 verdiktų)
 
 Šaka `darbas/pamokos` (iš `kurimas`; į `kurimas` nesulieju).
 
@@ -11,7 +11,11 @@ Padaryta (naršyklėje 1440 ir 390 px, konsolė švari):
 
 Nepatikrinta: tikras telefonas, kadrų dažnis, klaviatūra.
 
-**Bandytojų ir naujoko radiniai (įkelta, head 865845c; `npm test` 162/162, `kokybe-radiniai` 21/21):**
+**KOKYBĖS radiniai (c56d23b; `npm test` 165/165, `kokybe-radiniai` 25/25, naršyklėje S4 24/24, S5 40/40, S6 22/22):**
+- S6-1…S6-4 (edadb9b): „lėtai“ užuomina nebesisuka ratu; movos po perdarymo tikrinamos iš naujo; „dėmėje“ aklas ardymas – klaida;
+  atsukus su linijų neturinčiu kolektoriumi – klaida. S4-1: neišleistas slėgis – klaida. S5-1: šlapi darbai su lizdu – klaida iškart.
+
+**Bandytojų ir naujoko radiniai (ankstesni):**
 - S3: M75 (gulsčiukas nebeperrašo nuolydžio), faktai 4–5 (DN 40 ir 87° leidžiami, žingsniai juos priima, 703ca0c).
 - S4 (ce16e11): 7 „pirmiausia“ radiniai, tekstai, vaizdas. S5 (cf4ff57): 1–6, vaizdas; vienas senas testas (mažas trapas paslėptas)
   pakeistas griežtesniu (klaida iškart). S6 (73bdb26): 1, 2, 3, 5, 6, 17. Naršyklėje S3–S6 eiga, gedimai, klaidos – 0 blogų.
