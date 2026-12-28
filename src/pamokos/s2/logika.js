@@ -231,7 +231,7 @@ export function atlikti(sena, v) {
     if (g.n > 1) { klaida('dukart'); return ok(); } info(`Presas užsidarė iki galo ir atsileido. Ant įvorės – ${kiek === 'U16' ? 'du lygūs įspaudai' : 'nelygus įspaudas'}.`); return ok();
   }
   if (d === 'raktas' || d === 'raktai') {
-    if (sargas()) return ok(); s.B.sukta += kiek; keista();
+    if (kiek === 0) return ne('Raktas nepasuktas: veržlė liko kaip buvusi.'); if (sargas()) return ok(); s.B.sukta += kiek; keista();
     if (d === 'raktas' && kiek > 0) { s.srieg = false; klaida('vienuRaktu'); return ok(); }
     info(s.B.sukta >= SK.verMin ? 'Veržlė priveržta, korpusas nepasisuko.' : 'Veržlė pasukta nedaug.'); return ok();
   }
@@ -240,7 +240,7 @@ export function atlikti(sena, v) {
     if (kiek > SK.bandymoMax) { klaida('perDidelis', { rodmuo: `Pakelta iki ${kiek} bar, o riba – ${SK.bandymoMax} bar.` }); return ok(); }
     if (s.cia) return ne('Žemiausias čiaupas atidarytas – slėgis nekils. Uždaryk jį.');
     s.bar = kiek; s.bar0 = kiek; s.band = { s30: false, s120: false }; if (teka()) { if (s.bar) s.bar = Math.min(s.bar, 1.5); mano(); return ok(); }
-    mano(); info(kiek < SK.bandymo ? 'Slėgis pakeltas, bet bandymui jo per mažai.' : 'Slėgis pakeltas. Dabar palik 30 minučių ir stebėk manometrą.'); return ok();
+    mano(); info(kiek < SK.bandymo ? 'Slėgis pakeltas, bet bandymui jo per mažai.' : s.oras ? 'Slėgis pakeltas, bet rodyklė virpa: linijoje dar yra oro.' : 'Slėgis pakeltas. Dabar palik 30 minučių ir stebėk manometrą.'); return ok();
   }
   if (d === 'jungtis') { s.jung = { sis: kiek, K: null, D: null }; info(kiek === 'sava' ? 'Mova „A sistema“, 16 × 2, profilis U: sutampa su vamzdžiu.' : 'Mova „B sistema“, 16 × 2, profilis TH.'); return ok(); }
   if (d === 'verzle') { if (n.zied !== null) return ne('Veržlės per žiedą neužmausi. Nuimk žiedą ir pradėk nuo veržlės.'); n.verz = true; info(`Veržlė užmauta sriegiu į vamzdžio galą.${n.kalB ? '' : ' Bet šis galas dar nekalibruotas: kalibruojant veržlę teks nuimti.'}`); return ok(); }

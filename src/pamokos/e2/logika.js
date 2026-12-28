@@ -196,7 +196,7 @@ export function atlikti(sena, v) {
     if (t === 'remN') { if (sargas(true)) return ok(); s.remelis = false; keista(); info('Rėmelis nuimtas.'); return ok(); }
     if (t === 'mech') {
       if (sargas()) return ok(); if (!s.liz.L || !s.liz.N) return ne('Prie lizdo dar neprijungti L ir N laidai.');
-      s.idetas = true; s.sudeta = kiek; s.lygu = s.prisukta = false; keista(); info(kiek === 'lankais' ? 'Gyslos sulenktos lankais, mechanizmas įstatytas. Dabar jį išlygink gulsčiuku ir prisuk.' : 'Mechanizmas įstumtas, bet ėjo sunkiai.'); return ok();
+      s.idetas = true; s.sudeta = kiek; s.lygu = s.prisukta = false; keista(); info(kiek === 'lankais' && !s.patempta && !s.z.palikta ? 'Gyslos sulenktos lankais, mechanizmas įstatytas. Bet laidų nepatempei, todėl nežinai, ar gnybtai juos laiko. Mechanizmą dar gali ištraukti.' : kiek === 'lankais' ? 'Gyslos sulenktos lankais, mechanizmas įstatytas. Dabar jį išlygink gulsčiuku ir prisuk.' : 'Mechanizmas įstumtas, bet ėjo sunkiai.'); return ok();
     }
     if (['gL', 'gN', 'gPE'].includes(t) || (t === 'oPE' && (t2 || s.liz.PE === 'oPE'))) {
       const w = t === 'oPE' ? 'oPE' : lizGalas(t), kur = P.find((k) => s.liz[k] === w); if (sargas()) return ok();
@@ -229,7 +229,7 @@ export function atlikti(sena, v) {
   if (d === 'gnybtas') {
     if (sargas()) return ok(); if (!t2) return ne('Pasirink antrą laidą, su kuriuo jungti.'); if ([t, t2].includes(s.liz.PE) && s.liz.PE === 'oPE') return ne('Šis laidas įkištas į lizdo gnybtą. Pirma jį ištrauk.');
     const a = grupeSu(s, t) || [t], b = grupeSu(s, t2) || [t2]; if (a === b) return ne('Šie laidai jau viename gnybte.'); if (a.length + b.length > 3) return ne('Šis gnybtas turi tik tris vietas.');
-    s.jungtys = s.jungtys.filter((g) => g !== a && g !== b); s.jungtys.push([...a, ...b]); isirutula(); info(`Viename gnybte dabar ${a.length + b.length} laidai: ${[...a, ...b].map((w) => LAIDAI[w][0].toLowerCase()).join('; ')}.`); return ok();
+    s.jungtys = s.jungtys.filter((g) => g !== a && g !== b); s.jungtys.push([...a, ...b]); isirutula(); info(`Viename gnybte dabar ${a.length + b.length} laidai: ${[...a, ...b].map((w) => LAIDAI[w][0][0].toLowerCase() + LAIDAI[w][0].slice(1)).join('; ')}.`); return ok();
   }
   if (d === 'laidelis') { if (sargas()) return ok(); s.tilt = true; keista(); klaida('tiltelis'); return ok(); }
   if (d === 'atsuktuvas') {

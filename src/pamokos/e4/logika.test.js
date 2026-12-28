@@ -36,3 +36,8 @@ test('relės srovės: teisingai sujungus skirtumo nėra, nulį aplenkus – yra'
 test('nustatytas gedimas: be skambučio ar priežasties neįskaitoma', () => {
   for (const g of L.gedimai) { const e = new Eiga(L, 'gedimas', { gedimas: g }); assert.equal(e.vertinti().iskaityta, false, g.id); }
 });
+test('stende: be kištuko ištraukimo ir trijų matavimų dirbti neleidžiama', () => {
+  let s = kelias(L, L.pradine(), L.zingsniai.slice(0, L.zingsniai.findIndex((z) => z.id === 'kistukas'))).s; const kl = (v) => L.atlikti(s, v).ivykiai.filter((i) => i.tipas === 'klaida').map((i) => i.id), d = (d, t) => { s = L.atlikti(s, { d, t }).s; }, jun = { d: 'jungtuvas', t: 'v1' };
+  assert.deepEqual(kl(jun), ['tinkle']); d('indikatorius', 'stG'); assert.equal(s.ind.st, false); d('rankos', 'kist'); assert.deepEqual(kl(jun), ['nepatikrinta']);
+  d('indikatorius', 'stG'); assert.equal(s.ind.st, false); d('indikatorius', 'lizS'); d('indikatorius', 'stG'); assert.deepEqual(kl(jun), ['nepatikrinta']); d('indikatorius', 'lizS'); assert.deepEqual(kl(jun), []);
+});

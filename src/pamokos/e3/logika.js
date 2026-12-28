@@ -120,12 +120,12 @@ export function atlikti(sena, v) {
   }
   if (d === 'rulete') { s.ilg = true; iv.push({ tipas: 'rodmuo', prietaisas: 'Ruletė', tekstas: `${SK.ilgis} m`, taskai: ['trasa'] }); info(`Trasa nuo skydelio iki lizdų su visais posūkiais – ${SK.ilgis} m.`); return ok(); }
   if (d === 'automatas') {
-    const buvo = s.aut; s.aut = kiek; s.autIj = false; s.band = { ilgai: false, iskart: false }; keista();
+    const buvo = s.aut; if (buvo === kiek) return ne(`Automatas ${kiek} jau uždėtas.`); s.aut = kiek; s.autIj = false; s.band = { ilgai: false, iskart: false }; keista();
     if (buvo && kiek === 'B20' && buvo !== 'B20' && s.kab && s.kab !== 'al' && AUTAI[kiek][0] > iz(s)) { s.z.didinta = true; klaida('padidintas', { rodmuo: `Automatas ${kiek} praleidžia ${AUTAI[kiek][0]} A, o kabelis šioje sienoje – tik ${sk(iz(s))} A.` }); return ok(); }
-    if (!(AUTAI[kiek][0] > iz(s))) s.z.didinta = false; info(`Automatas ${kiek} uždėtas ant bėgelio.`); return ok();
+    if (!(AUTAI[kiek][0] > iz(s))) s.z.didinta = false; info(`Automatas ${kiek} uždėtas ant bėgelio.${kiek === 'B20' ? ' Jis leis tekėti 20 A. Rinkis mažiausią automatą, kuris didesnis už apkrovos srovę: tada kabelis turi daugiau atsargos.' : ''}`); return ok();
   }
   if (d === 'rele') { s.rele = true; keista(); info('30 mA nuotėkio relė uždėta prieš automatą.'); return ok(); }
-  if (d === 'kabelis') { s.kab = kiek; s.krit = null; keista(); info(`Į vamzdelį įtrauktas kabelis ${KAB[kiek][0]}.`); return ok(); }
+  if (d === 'kabelis') { if (s.kab === kiek) return ne('Šis kabelis jau įtrauktas.'); s.kab = kiek; s.krit = null; keista(); info(`Į vamzdelį įtrauktas kabelis ${KAB[kiek][0]}.`); return ok(); }
   if (d === 'elektrikas') {
     if (!s.srove || !s.aut || !s.kab || !s.kloj) return ne('Lapas dar tuščias. Elektrikui reikia apkrovos, automato, klojimo būdo ir kabelio.');
     const b = bukle(s); if (b.length) { rodyk(b); return ok(); }

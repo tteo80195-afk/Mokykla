@@ -7,6 +7,7 @@ export default [
   ['bendra', 'planas', [['piestukas', 'pOrk', 'kartu']]],
   ['vienarele', 'reles', [['piestukas', 'pRel', 'viena']]],
   ['tinkle', 'kistukas', [['jungtuvas', 'v1']]],
+  ['nepatikrinta', 'kistukas', [['rankos', 'kist'], ['jungtuvas', 'v1']]],
   ['perdidelis', 'skirtumas', [['automatas', 'v3', 'B25'], ...ap]],
   ['bereles', 'begelis', [['jungtuvas', 'v1'], ['automatas', 'v3', 'B10'], ['automatas', 'v4', 'B16'], ['rudas', 'aIn']]],
   ['beautomato', 'begelis', [['jungtuvas', 'v1'], ['rele', 'v2'], ['kab2', 'rOut', 'L']]],
