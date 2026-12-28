@@ -146,3 +146,10 @@ test('po nepavykusio nuleidimo servetėlė nesako, kad vandens nenuleidai', () =
   e.daryk({ d: 'rankos', t: 'nuleidimas' }); const r = e.daryk({ d: 'servetele', t: 'poPuodu' });
   assert.doesNotMatch(r.ivykiai[0].tekstas, /nenuleidai/);
 });
+
+test('vamzdį jungiant neišleidus slėgio – klaida; užuomina pirma išleidžia', () => {
+  const s = iki('vanduo'), uzsukta = { ...s, iv: false, isl: false };
+  assert.deepEqual(L.zingsniai.find((q) => q.id === 'vanduo').kitas(uzsukta), { d: 'rankos', t: 'ciaupas' });
+  assert.ok(ids(L.atlikti(uzsukta, { d: 'vamzdis', t: 'jungtisV', kiek: 'instr' })).includes('neuzsukta'));
+  assert.deepEqual(ids(L.atlikti({ ...s, iv: false, isl: true }, { d: 'vamzdis', t: 'jungtisV', kiek: 'instr' })), []);
+});

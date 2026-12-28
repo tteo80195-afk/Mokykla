@@ -264,8 +264,9 @@ export function atlikti(sena, v) {
   if (d === 'alkune') { s.alk = kiek; s.lock = false; keista(); info(kiek === 100 ? 'Alkūnė įstumta į perėjimą iki galo. Dar užfiksuok ją rėmo laikiklyje.' : 'Alkūnė įdėta, bet ne iki galo.'); return ok(); }
   if (d === 'vamzdis') {
     if (s.iv) { klaida('neuzsukta', { rodmuo: 'Linijos ventilis atsuktas: vanduo trykšta iš jungties.', efektas: 'potvynis', vieta: 'jungtisV' }); }
+    else if (!s.isl) klaida('neuzsukta', { rodmuo: 'Slėgis neišleistas: prijungiant iš vamzdžio trykšta likęs vanduo.', efektas: 'potvynis', vieta: 'jungtisV' });
     s.vamzd = kiek; keista();
-    if (!s.iv) info(kiek === 'instr' ? 'Vamzdis prijungtas prie bakelio kampinio ventilio.' : 'Vamzdis prijungtas prie bakelio ventilio.'); return ok();
+    if (!s.iv && s.isl) info(kiek === 'instr' ? 'Vamzdis prijungtas prie bakelio kampinio ventilio.' : 'Vamzdis prijungtas prie bakelio ventilio.'); return ok();
   }
   if (d === 'bandymoJ') { s.bandJ = true; info('Laikina jungtis nuo nuleidimo vamzdžio į alkūnę: nuleistas vanduo nubėgs į nuotekas.'); return ok(); }
   if (d === 'laikrodis') {
@@ -420,7 +421,7 @@ export const zingsniai = [
   { id: 'perejimas', nr: [6], pav: 'Nutiesk jungtį iki stovo', zona: 'apacia', ka: 'Perėjimą nutiesk su nuolydžiu į stovą ir įstumk į movą iki galo.', kodel: 'Po apdaila prie šios jungties prieiti sunku arba neįmanoma.', tikrinti: 'Vamzdis leidžiasi į stovą, movoje įlindęs iki galo.', atlikta: (s) => perGerai(s),
     kitas: (s) => atverti(s) || (s.per && s.per.kr !== 'zemyn' ? rk('atvadasT') : !s.per ? V('perejimas', 'atvadasT', 'zemyn') : rk('perejimas', 100)) },
   { id: 'alkune', nr: [6], pav: 'Prijunk alkūnę', zona: 'apacia', ka: 'Alkūnę įstumk į perėjimą iki galo ir užfiksuok rėmo laikiklyje.', kodel: 'Nejudanti alkūnė laiko puodo nuotekų jungtį.', tikrinti: 'Alkūnė laikiklyje, jungtys įstumtos iki galo.', atlikta: (s) => s.alk === 100 && s.lock, kitas: (s) => atverti(s) || (s.alk === null ? V('alkune', 'alkuneT', 100) : s.alk < 100 ? rk('alkuneT', 100) : rk('laikiklisA')) },
-  { id: 'vanduo', nr: [7], pav: 'Prijunk vandenį', zona: 'bakelis', ka: 'Prie bakelio kampinio ventilio prijunk vamzdį, veržk pagal instrukciją.', kodel: 'Per stipriai užveržus suskyla jungtis, per silpnai – laša sienos viduje.', tikrinti: 'Ventilis pasiekiamas pro aptarnavimo angą.', atlikta: (s) => s.vamzd === 'instr', kitas: (s) => atverti(s) || (s.iv ? rk('ventilis') : s.vamzd ? rk('jungtisV') : V('vamzdis', 'jungtisV', 'instr')) },
+  { id: 'vanduo', nr: [7], pav: 'Prijunk vandenį', zona: 'bakelis', ka: 'Prie bakelio kampinio ventilio prijunk vamzdį, veržk pagal instrukciją.', kodel: 'Per stipriai užveržus suskyla jungtis, per silpnai – laša sienos viduje.', tikrinti: 'Ventilis pasiekiamas pro aptarnavimo angą.', atlikta: (s) => s.vamzd === 'instr', kitas: (s) => atverti(s) || (s.iv ? rk('ventilis') : s.vamzd ? rk('jungtisV') : !s.isl ? rk('ciaupas') : V('vamzdis', 'jungtisV', 'instr')) },
   { id: 'bandyti', nr: [8], pav: 'Sandarumo bandymas', zona: 'bakelis', ka: `Atsuk abu ventilius, uždėk laikiną jungtį, nuleisk bent ${SK.nuleidimai} kartus, palauk ir apžiūrėk tris jungtis servetėle.`, kodel: 'Tai paskutinė proga rasti nesandarumą be ardymo.', tikrinti: `Palaukus ${SK.laikas} min servetėlės sausos, vanduo bakelyje sustoja ties žyma. Stebėjimo laikas – prielaida – tikslinama.`, atlikta: (s) => isbandyta(s),
     dabar: (s) => (s.iv && s.kamp === 100 && s.bandJ && s.band.nul >= SK.nuleidimai && s.band.lauk ? 'Liko patikrinti servetėle: vandens įvadą, stovo movą ir alkūnę.' : null),
     kitas: (s) => atverti(s) || (!s.iv ? rk('ventilis') : s.kamp !== 100 ? rk('kampinis', 100) : !s.bandJ ? V('bandymoJ', 'nuleidVamzdis') : s.band.nul < SK.nuleidimai ? rk('nuleidimas') : !s.band.lauk ? V('laikrodis', 'bakelis') : !s.band.J ? V('servetele', 'jungtisV') : !s.band.M ? V('servetele', 'atvadasT') : V('servetele', 'alkuneT')) },

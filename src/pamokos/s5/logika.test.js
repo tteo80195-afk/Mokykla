@@ -135,3 +135,9 @@ test('iškėlus groteles bala nubėga, o šluojant šviežią mišinį parašyta
   assert.equal(daryk(s, 'rankos', 'trapasP').s.bala, false);
   assert.match(tekstai(daryk(iki('tikrinti'), 'sepetys', 'grindys')), /nešluosi:/);
 });
+
+test('šlapi darbai su lizdu dušo zonoje – klaida iškart, ne tik paleidus dušą', () => {
+  const s = { ...iki('misinys'), lizdas: true };
+  assert.ok(ids(L.atlikti(s, { d: 'misinys', t: 'duobe' })).includes('lizdas'));
+  assert.ok(!ids(L.atlikti({ ...s, lizdas: false }, { d: 'misinys', t: 'duobe' })).includes('lizdas'));
+});

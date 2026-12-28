@@ -337,12 +337,15 @@ export function atlikti(sena, v) {
     else info(`Vamzdis nutiestas su ${pr(kiek / SK.trasa)} cm metrui nuolydžiu. Dabar įstumk galus į movas.`);
     return ok();
   }
+  // šlapias darbas, kol dušo zonoje likęs lizdas po įtampa
+  const lizdasSlapiai = () => { if (s.lizdas) klaida('lizdas', { rodmuo: 'Dirbama su vandeniu, o dušo zonoje lizdas po įtampa.' }); };
   if (d === 'kibiras') {
     if (t === 'idklas') { s.isplauta = true; s.plauk = false; s.bala = false; info('Įdėklas išplautas: plaukų ir muilo nuosėdų nebėra.'); return ok(); }
     if (t === 'trapasP') {
       if (s.misinys && !s.idk) { rodmuo('Trapas', 'vanduo nubėga kiaurai', 'trapasP'); info('Vanduo nubėgo tiesiai į nuotaką: sifono įdėklo trape nėra, todėl vandens užtvaros nėra ir kvapas tebekyla. Pirma iškelk groteles ir įstatyk įdėklą.'); return ok(); }
       if (s.misinys) { rodmuo('Trapas', 'sifone lieka vandens', 'trapasP'); info('Vanduo įpiltas į trapą: sifone lieka vandens užtvara, kuri nepraleidžia kvapo.'); return ok(); }
       if (s.vamzd === null) return ne('Trapas dar neprijungtas prie nuotako: vanduo išsilietų po grindimis. Pirma prijunk.');
+      lizdasSlapiai();
       s.band.p = true;
       if (s.vamzd <= 0) { klaida('nuotakas', { rodmuo: 'Vanduo grįžta atgal į trapą: vamzdis nesileidžia į stovą.' }); return ok(); }
       if (nuotakoProc(s.vamzd) * 10 < SK.nuotMin * 10 - 1e-6) { klaida('nuotakas', { rodmuo: 'Vanduo nubėga lėtai ir burbuliuoja: vamzdis beveik gulsčias.' }); return ok(); }
@@ -352,7 +355,7 @@ export function atlikti(sena, v) {
     // užpylimo bandymas
     if (!s.akle) { klaida('beAkles', { rodmuo: 'Vanduo iškart nutekėjo pro neužkimštą trapą: bandymas nieko neparodo.' }); return ok(); }
     if (!s.lauk24) { klaida('nelaukta', { rodmuo: 'Neišdžiūvusi danga vandenyje suminkštėjo ir pradėjo luptis.' }); s.hi = 1; naujaDanga(); return ok(); }
-    s.vanduo = true; s.stovi = false; s.zyma = false; s.salia = false; s.testas = false;
+    lizdasSlapiai(); s.vanduo = true; s.stovi = false; s.zyma = false; s.salia = false; s.testas = false;
     rodmuo('Vandens lygis', 'iki žymos', 'zyma'); info('Dušas užpiltas iki žymos. Dabar palauk ir stebėk.'); return ok();
   }
   if (d === 'servetele') {
@@ -374,7 +377,7 @@ export function atlikti(sena, v) {
   }
   if (d === 'misinys') {
     if (s.vamzd === null) return ne('Po mišiniu liktų trapas be nuotako. Pirma nutiesk vamzdį iki stovo ir jį išbandyk.');
-    beApsaugos(); s.misinys = true; s.sausa = false; s.svaru = false; s.nuol = null; s.tikrL = false; s.tikrP = false;
+    lizdasSlapiai(); beApsaugos(); s.misinys = true; s.sausa = false; s.svaru = false; s.nuol = null; s.tikrL = false; s.tikrP = false;
     if (!isbandytasNuotakas(s)) klaida('neisbandyta', { rodmuo: 'Jungtys po mišiniu, o ar jos sandarios – nežinia.' });
     else info('Mišinys supiltas aplink trapą ir ant vamzdžio. Kol šlapias, liniuote suformuok nuolydį.');
     if (s.tx !== 0 || s.tz !== 0) klaida('kreivas', { rodmuo: 'Trapas užlietas pakrypęs: prieš pilant burbuliukas nebuvo viduryje abiem kryptimis.' });
