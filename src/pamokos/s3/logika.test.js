@@ -50,3 +50,10 @@ test('M75: matavimas gulsčiuku nesugadina įrengto nuolydžio', () => {
   assert.equal(r.s.nuol, s.nuol); assert.equal(r.s.band.vanduo, true, 'matavimas neanuliuoja bandymo');
   assert.ok(r.ivykiai.some((i) => i.tipas === 'rodmuo'));
 });
+test('faktai 4–5: DN 40 tinka, stačias trišakis į stovą virš grindų – ne klaida', () => {
+  const p = L.parametras(iki('vamzdis'), { d: 'vamzdis', t: 'atvadas' });
+  assert.ok(p.variantai.some((x) => x.v === 40), 'DN 40 galima pasirinkti');
+  assert.ok(!L.bukle({ ...iki('bandyti'), dn: 40 }).includes('mazas'));
+  const k = L.bukle({ ...iki('bandyti'), tris: '87' });
+  assert.ok(!k.includes('status') && !('status' in L.klaidos));
+});
