@@ -125,7 +125,7 @@ export function atlikti(sena, v) {
     case 'palL': s.palL = null; s.vand = false; s.metai = false; info('Lauko palangė nuimta.'); return ok();
     case 'plevele': s.plev = false; info('Apsauginė plėvelė nuimta. Palikta saulėje ji priliptų.'); return ok();
     case 'kalend': {
-      if (s.metai) return ne('Metai jau praėjo.'); const b = bukle(s); for (const [id, r] of [['putosSauleje', 'Putos lauke pageltusios ir trupa.'], ['juostos', 'Ant angokraščio rasa ir pelėsis.'], ['palange', 'Po langu drėgna dėmė.'], ['pleistaiPalikti', 'Rėmas ties pleištu išlinkęs.'], ['beKaladeliu', 'Rėmas nusėdo, varčia remiasi į apačią.'], ['neparuosta', 'Juosta atšoko nuo dulkėto krašto.']]) if (b.includes(id)) { klaida(id, r); return ok(); }
+      if (s.metai) return ne('Metai jau praėjo.'); s.z.metu = true; const b = bukle(s); for (const [id, r] of [['putosSauleje', 'Putos lauke pageltusios ir trupa.'], ['juostos', 'Ant angokraščio rasa ir pelėsis.'], ['palange', 'Po langu drėgna dėmė.'], ['pleistaiPalikti', 'Rėmas ties pleištu išlinkęs.'], ['beKaladeliu', 'Rėmas nusėdo, varčia remiasi į apačią.'], ['neparuosta', 'Juosta atšoko nuo dulkėto krašto.']]) if (b.includes(id)) { klaida(id, r); return ok(); }
       s.metai = true; info('Praėjo metai. Angokraščiai sausi, varčia varstosi laisvai, po palange sausa.'); return ok(); }
   }
   if (d === 'rulete' && t === 'anga') { if (s.matas === kiek) return ne('Taip jau išmatavai.'); s.matas = kiek; s.uzs = null; s.jv = s.jl = null; s.varc = 'ant'; const m = kiek === 'viena' ? `${SK.W[0]} × ${SK.H[0]} mm` : `${SK.W.join(' / ')} × ${SK.H.join(' / ')} mm`; rodmuo('Ruletė', m, ['anga']); info(kiek === 'viena' ? 'Užrašytas vienas plotis ir vienas aukštis.' : `Siauriausia vieta – ${Math.min(...SK.W)} mm, žemiausia – ${Math.min(...SK.H)} mm. Įstrižainės ${SK.istr.join(' ir ')} mm: anga beveik stati.`); return ok(); }
@@ -208,7 +208,7 @@ const Z = {
 export const zingsniai = Object.values(Z);
 const g = (id, pozymis, priezastis, taisymas, kur, keisti, [pav, ka, zona, atlikta, v]) => ({ id, pozymis, priezastis, taisymas, kur, uzduotis: 'Rask priežastį, pataisyk ir priimk darbą iš naujo.',
   zingsniai: [{ id: 'ieskoti', nr: [], pav, zona, ka, kodel: 'Tą patį požymį gali sukelti kelios priežastys. Pirma pamatuok, tada ardyk.', tikrinti: 'Žinai, kas negerai.', atlikta, kitas: () => v }, ...zingsniai],
-  paruosti: (s) => { s.lap = s.var2 = s.vand = s.metai = false; s.aps = false; s.z = {}; keisti(s); return s; } });
+  paruosti: (s) => { s.lap = s.var2 = s.vand = s.metai = false; s.aps = false; s.z = { metu: true }; keisti(s); return s; } });
 export const gedimai = [
   g('kliuva', 'Varčia kliūva apačioje ir pati užsidaro.', 'Rėmas be kaladėlių nusėdo ir pasviro.', 'Išpjauti putas, atsukti sraigtus, pakišti kaladėles, išlyginti ir pritvirtinti iš naujo.', 'anga', (s) => { s.kal = false; s.kr = 3; }, ['Patikrink rėmą', 'Prie rėmo šono pridėk gulsčiuką.', 'anga', (s) => !!s.z.kr || lygu(s), V('gulsciukas', 'sonas')]),
   g('pucia', 'Pro uždarytą langą jaučiamas vėjas.', 'Varčia nepriglunda: nesureguliuotas prispaudimas.', 'Šešiakampiu raktu sureguliuoti prispaudimą ir patikrinti lapeliu.', 'anga', (s) => { s.reg = false; }, ['Patikrink tarpinę', 'Tarp varčios ir rėmo priverk popieriaus lapelį ir patrauk.', 'anga', (s) => !!s.z.lap || s.reg, V('lapelis', 'tarpine')]),

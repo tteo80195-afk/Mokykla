@@ -2,6 +2,7 @@
 import { THREE, v3, grupe, padek, tinkl, cil, deze, vamzdis } from '../../trimate/formos.js';
 import { M, std, fiz, drobe, tekst, dazai, etikete } from '../../trimate/medziagos.js';
 import { lenta, pakas, ritinys, ozys, apsaugos, irankiai as I } from '../../trimate/detales/grindys.js';
+import { lapas } from '../../trimate/detales/lapai.js';
 import { juostosRitinys } from '../../trimate/detales/vonia.js';
 import { Detale, Reiksme } from '../../trimate/judesys.js';
 import { pletimasis } from '../../fizika/grindys.js';
@@ -15,7 +16,6 @@ function betonas(rx, ry, c = [139, 138, 134]) {
   const t = drobe(512, 512, (x) => { x.fillStyle = `rgb(${c})`; x.fillRect(0, 0, 512, 512); for (let i = 0; i < 90; i++) { const r = 20 + a() * 70, X = a() * 512, Y = a() * 512, d = a() > 0.5 ? '255,255,250' : '70,68,62'; for (const dx of [-512, 0, 512]) for (const dy of [-512, 0, 512]) { const g = x.createRadialGradient(X + dx, Y + dy, 0, X + dx, Y + dy, r); g.addColorStop(0, `rgba(${d},.09)`); g.addColorStop(1, `rgba(${d},0)`); x.fillStyle = g; x.fillRect(X + dx - r, Y + dy - r, 2 * r, 2 * r); } } for (let i = 0; i < 2600; i++) { x.fillStyle = a() > 0.5 ? 'rgba(60,58,54,.22)' : 'rgba(240,238,230,.2)'; x.fillRect(a() * 512, a() * 512, 1 + a() * 1.6, 1 + a() * 1.6); } });
   return std({ map: tekst(t, { rx, ry }), roughness: 0.93 });
 }
-const lapas = (w, h, f) => { const g = grupe(tinkl(deze(w, h, 1.6, 0.4), std({ color: '#fbfaf5', roughness: 0.8 })), tinkl(deze(34, 14, 0.6, 0.2), std({ color: '#e9d9a0', roughness: 0.7, transparent: true, opacity: 0.85 }), { y: h / 2, z: 1.4, rz: 0.06 })); g.veid = (p) => { if (g.e) { g.remove(g.e); g.e.material.map.dispose(); } g.e = padek(etikete(w - 8, h - 8, p, { px: 4 }), 0, 0, 1.6); g.add(g.e); }; if (f) g.veid(f); return g; };
 const TX = '#22282b';
 
 export function kurti(sc) {
