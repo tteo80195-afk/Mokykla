@@ -94,7 +94,7 @@ export function kurti(sc) {
     rentgenas: { pav: 'Be vatos', f: (v) => { S.children[0].visible = !v; sc.reikia(true); } },
     zonos: {
       visas: { is: [300, 1500, 3600], i: [90, 1170, 100], plotis: 3000, aukstis: 1250 },
-      prietaisai: { is: [-560, 1230, 1900], i: [-680, 960, 200], plotis: 1340, aukstis: 560 },
+      prietaisai: { is: [-500, 1230, 1900], i: [-610, 960, 200], plotis: 1560, aukstis: 560 },
       skydelis: { is: [SKY.x + 60, SKY.y - 60, 1100], i: [SKY.x, SKY.y - 92, 30], plotis: 360, aukstis: 440 },
       siena: { is: [SIE.x + 120, 1330, 1250], i: [SIE.x + 14, 1212, 50], plotis: 520, aukstis: 720 },
       lapas: { is: [LAP.x, LAP.y + 20, 1200], i: [LAP.x, LAP.y, 20], plotis: 430, aukstis: 600 },

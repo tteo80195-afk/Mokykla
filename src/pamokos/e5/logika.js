@@ -177,7 +177,7 @@ export function atlikti(sena, v) {
     }
     if (t === 'autB') { s.autB = !s.autB; info(`Automatas „Lizdai“ ${s.autB ? 'įjungtas' : 'išjungtas'}.${s.autB ? '' : ' Bet tu dirbsi prie šviesos grandinės – ji maitinama iš automato „Šviesa“.'}`); return ok(); }
     if (t === 'rele') { s.rele = !s.rele; info(s.rele ? 'Nuotėkio relė įjungta.' : 'Nuotėkio relė išjungta. Ji atjungia visą butą, bet užrakinti reikia tos grandinės automatą, prie kurios dirbi.'); if (s.rele && s.automatas) return paleisti(null); return ok(); }
-    if (t === 'uzr') { s.uzraktas = false; info('Spynelė nuimta.'); return ok(); }
+    if (t === 'uzr') { s.uzraktas = false; const buvo = s.patikra.pries || s.patikra.LN; s.patikra = {}; info(`Spynelė nuimta.${buvo ? ' Jei dar dirbsi prie laidų, užrakink ir įtampos nebuvimą tikrink iš naujo.' : ''}`); return ok(); }
     if (/^klav/.test(t)) { const pries = tinklas(s).sviesa > 0.5; s.kl[k] = 1 - s.kl[k]; if (!s.automatas || !s.rele) { info('Klavišas perjungtas, bet įtampos grandinėje nėra. Tai dar nereiškia, kad gyslas galima liesti.'); return ok(); } return paleisti(pries); }
     if (/^rem/.test(t)) { if (sargas(true)) return ok(); s.remelis[k] = false; keista(); info('Rėmelis nuimtas. Mechanizmą dėžutėje laiko varžtai.'); return ok(); }
     if (/^pat/.test(t)) {

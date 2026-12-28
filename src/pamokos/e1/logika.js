@@ -175,7 +175,7 @@ export function atlikti(sena, v) {
     if (t === 'autB' || t === 'autC') { s[t] = !s[t]; const p = t === 'autB' ? 'Lizdai' : 'Virtuvė'; info(`Automatas „${p}“ ${s[t] ? 'įjungtas' : 'išjungtas'}. ${s[t] ? '' : 'Bet tu dirbsi prie šviesos grandinės – ji maitinama iš automato „Šviesa“.'}`); return ok(); }
     if (t === 'rele') { s.rele = !s.rele; if (s.rele && s.bandyta.T) s.bandyta.atstatyta = true; info(s.rele ? 'Nuotėkio relė įjungta.' : 'Nuotėkio relė išjungta. Ji atjungia visą butą, bet užrakinti reikia tos grandinės automatą, prie kurios dirbi.'); if (s.rele && s.automatas) return paleisti(); return ok(); }
     if (t === 'releT') { if (!s.rele) return ne('Relė išjungta. Pirma pakelk jos svirtelę.'); s.rele = false; if (s.z.ijungta) s.bandyta.T = true; iv.push({ tipas: 'pasekme', efektas: 'rele', tekstas: 'Mygtukas T sukuria tyčinį nuotėkį ir relė atjungė. Taip ir turi būti – apsauga veikia.' }); return ok(); }
-    if (t === 'uzr') { s.uzraktas = false; info('Spynelė nuimta.'); return ok(); }
+    if (t === 'uzr') { s.uzraktas = false; const buvo = s.patikra.pries || s.patikra.LN; s.patikra = {}; info(`Spynelė nuimta.${buvo ? ' Jei dar dirbsi prie laidų, užrakink ir įtampos nebuvimą tikrink iš naujo.' : ''}`); return ok(); }
     if (t === 'klavisas') {
       s.on = !s.on;
       if (!(s.automatas && s.rele)) { info('Klavišas perjungtas, bet įtampos grandinėje nėra.'); return ok(); }
