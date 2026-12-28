@@ -38,9 +38,9 @@ export function ozys(L = 620, H = 520) {
   return g;
 }
 export function apsaugos() {
-  const st = fiz({ color: '#dfeef2', roughness: 0.05, transparent: true, opacity: 0.5, clearcoat: 1, depthWrite: false });
-  const ak = grupe(tinkl(deze(68, 48, 5, 12), st, { x: -37, seselis: false }), tinkl(deze(68, 48, 5, 12), st, { x: 37, seselis: false }), tinkl(deze(150, 9, 9, 3), M.juodasPl, { y: 24 }), tinkl(deze(6, 9, 120, 2), M.juodasPl, { x: -74, y: 20, z: -60 }), tinkl(deze(6, 9, 120, 2), M.juodasPl, { x: 74, y: 20, z: -60 }));
-  const re = grupe(tinkl(lenktas([[0, 58], [34, 50, 16], [62, 22, 18], [66, 0, 4], [60, 0]], 56), std({ color: '#f2f3f1', roughness: 0.85 })), tinkl(cil(17, 8, 40), M.melyna, { x: 26, y: 40, z: 22, rx: 0.6, rz: -0.5 }), tinkl(new THREE.TorusGeometry(62, 2.4, 8, 50), M.geltona, { rx: T2, y: 3 }));
+  const st = fiz({ color: '#8fc3d6', roughness: 0.05, transparent: true, opacity: 0.62, clearcoat: 1, depthWrite: false });
+  const ak = grupe(tinkl(deze(68, 48, 5, 12), st, { x: -37, seselis: false }), tinkl(deze(68, 48, 5, 12), st, { x: 37, seselis: false }), tinkl(deze(150, 9, 9, 3), M.juodasPl, { y: 24 }), tinkl(deze(16, 8, 9, 3), M.juodasPl, { y: 8 }), ...[-37, 37].map((x) => { const r = tinkl(new THREE.TorusGeometry(31, 3.4, 10, 44), M.juodasPl, { x }); r.scale.set(1.14, 0.8, 1); return r; }), tinkl(deze(6, 9, 120, 2), M.juodasPl, { x: -74, y: 20, z: -60 }), tinkl(deze(6, 9, 120, 2), M.juodasPl, { x: 74, y: 20, z: -60 }));
+  const re = grupe(tinkl(lenktas([[0, 58], [34, 50, 16], [62, 22, 18], [66, 0, 4], [60, 0]], 56), std({ color: '#f2f3f1', roughness: 0.85 })), tinkl(cil(17, 8, 40), M.melyna, { x: 26, y: 40, z: 22, rx: 0.6, rz: -0.5 }), tinkl(new THREE.TorusGeometry(62, 2.4, 8, 50), std({ color: '#cfd2cc', roughness: 0.8 }), { rx: T2, y: 3 }), tinkl(deze(44, 3, 9, 1), M.chromasM, { y: 27, z: -57, rx: -0.9 }), ...[0, 1].map((i) => tinkl(vamzdis([v3(-60, 4, -12 + i * 24), v3(-92, 3, 30 + i * 24), v3(-40, 3, 92 + i * 22), v3(40, 3, 92 + i * 22), v3(92, 3, 30 + i * 24), v3(60, 4, -12 + i * 24)], 2.2), M.geltona)));
   const lank = new THREE.TorusGeometry(82, 7, 12, 50, Math.PI), au = grupe(tinkl(lank, M.juodasPl), ...[-1, 1].map((k) => grupe(tinkl(lenktas([[0, 0], [38, 0, 8], [42, 24, 12], [0, 32]], 48), M.raudona, { x: k * 84, y: -8, rz: k * -T2 }), tinkl(new THREE.TorusGeometry(28, 9, 12, 40), M.juodasPl, { x: k * 78, y: -8, ry: T2 }))));
   return { ak, re, au };
 }

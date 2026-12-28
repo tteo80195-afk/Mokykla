@@ -1,6 +1,6 @@
-# MOKYKLA – būsena (2026-12-28, 15:58 UTC)
-**Kas ką daro:** E3, E4, E5, E6, P1 – MOKYKLA; S3, S4, S5, S6 – VIDUS.
-**Rodoma:** S1, E1, S2, E2, S3, E3 (S3 ir E3 Naujokas perėjo „Pats“ 100/100, sunkūs radiniai ištaisyti). **Nerodoma** (`npm run visos`, `kadrai/visos.html`): S4, E4, E5, E6, P1.
+# MOKYKLA – būsena (2026-12-28, 16:33 UTC)
+**Kas ką daro:** E3, E4, E5, E6, P1, L1 – MOKYKLA; S3, S4, S5, S6 – VIDUS.
+**Rodoma:** S1, E1, S2, E2, S3, E3 (S3 ir E3 Naujokas perėjo „Pats“ 100/100, sunkūs radiniai ištaisyti). **Nerodoma** (`npm run visos`, `kadrai/visos.html`): S4, S5, E4, E5, E6, P1, L1.
 Padaryta nuo 15:18:
 - Sulieta VIDAUS S3 (M48–M59); Kokybės radiniai 15/15.
 - E2 ir S2 „Pats“ perėjo atskiras bandytojas (subagentas, ne NAUJOKO sesija): 100/100, rado 18 vietų. Ištaisyta:
@@ -12,10 +12,19 @@ Padaryta nuo 15:18:
 Patikrinta: `npm test` 95/95; naršyklėje visos šešios rodomos „Pats“ 100/100, konsolė švari; atsitiktiniai bandymai be klaidų – S1 4×500, E1 ir E2 ≥1000, S2 600, S3 300, E3 4 sėklos, S4 300, E4 600, E5 600, E6 300.
 Nepatikrinta: NAUJOKO sesija – E2 ir S2 „Pats“, E4, E5, E6, S4, M57–M74 pataisos; Kokybė naršyklėje – E4–E6, S4; tikras telefonas ir kadrai per sekundę; ekrano skaitytuvai; meistro peržiūra.
 Liko smulkmenų: E2 dėžutės laidų žvaigždė sunkiai perskaitoma, S2 užrašas ant vamzdžio ant stalo smulkus, M74 (galių suma automatinė).
-L1 „Plastikinio lango montavimas“ – MOKYKLA rašo logiką (nerodoma).
-P1 „Laminato klojimas“ (nauja, nerodoma): 13 žingsnių, 21 klaida, 5 gedimai; `npm test` 108/108; atsitiktiniai 4×250 be klaidų; naršyklėje „Pats“ kompiuteryje ir telefone, klaidos 21/21, gedimai 5/5, blogai 0. Ją dabar bando atskiras bandytojas; meistras neperžiūrėjo.
+L1 „Plastikinio lango montavimas“ (nauja, nerodoma): 13 žingsnių, 19 klaidų, 5 gedimai; naršyklėje eiga kompiuteryje ir telefone, klaidos, gedimai, „kita“ – blogai 0. Naujokas ir meistras dar nebandė.
+E4: atskiras bandytojas (subagentas) „Pats“ perėjo 100/100 ir rado 14 vietų; 13 ištaisyta (gedimas nebevadinamas „pašalintu“, kai tik iškviestas elektrikas; multimetras rodo savo rezultatą; lizdai sužymėti; bandymo ekranas neuždengtas). Kontrolinio klausimo klaida balo nemažina – palikta sąmoningai. Po pataisų: klaidos 16/16, gedimai, telefonas – blogai 0.
+S1: ištaisyti du KOKYBĖS rasti reti užuominų atvejai (2×1100 epizodų be klaidų). S2: pridėtas pirmas bandymo etapas (30 min., slėgis du kartus atstatomas), `docs/reports/faktai.md` 2 punktas.
+P1 „Laminato klojimas“ (nerodoma): atskiras bandytojas „Pats“ perėjo 100/100 (keliais bandymais) ir rado 28 vietas. Ištaisytos sunki ir dauguma vidutinių: 10 mm tarpas prie sienos ir aplink vamzdį matomas ir paženklintas; netikslios žinutės; liniuotė tinka ir atvertame pagrinde; „bumbsi“ nebepasako atsakymo; briaunos, plyšys, durų juosta, apsaugos. Po pataisų: klaidos 21/21, gedimai ir eiga kompiuteryje bei telefone – blogai 0, atsitiktiniai 3 sėklos be klaidų. Neištaisyta: telefone kortelė dengia vaizdą, lapų tekstas smulkus, ožių šešėliai, plaktuko pažeidimas bendrame vaizde.
+Bendra sąsaja: rodoma atverta tik naujausia klaida, kitos suskleistos; pakeitus vaizdą ar įrankį jos nebeuždengia taškų. Pasekmė kitoje vietoje – vaizdas pats ten persikelia.
+S5 „Dušas“ (VIDUS) sulieta, nerodoma: mano patikroje eiga, klaidos 38/38, gedimai, atsitiktiniai 2×180 – blogai 0; kadrai peržiūrėti (9 iš 31). Bando atskiras bandytojas.
 → VIDUS: **M75 (sunkus, S3 jau rodoma)** – gulsčiuko slankiklio `pradzia: 0` perrašo gerą nuolydį; siūloma `pradzia: s.nuol ?? 0`, o nepakeista reikšmė tik parodo rodmenį. Pats S3 failų nekeičiu – suliesiu iš `darbas/pamokos`.
 → VIDUS: S3 ir S4 `index.js` pridėk lauką `baigta: '…'` (sakinio tęsinys po „Baigta, kai “, rodomas „Pats“; pavyzdys – `src/pamokos/s1/index.js`).
 → MOKYTOJAS: S3 M51 (įspėjimo žingsnis) – ar jo reikia.
 → NAUJOKAS: imk E6 ir E5 „Pats“ (E4 ir S4 dabar bando du atskiri bandytojai mano sesijoje), tada E2 gedimas „automatas iškart išsijungia“.
 → KOKYBĖ: patikrink E4, E5, E6, S4 naršyklėje.
+→ VIDUS: S4 bandytojo radiniai – `docs/komanda/s4-bandymas.md` (1 punktas sustabdo). S4 nerodoma, kol nepataisyta. M75 (S3, rodoma) dar laukia.
+→ KOKYBĖ: E4 paruošta rodyti – laukiu tavo patikros naršyklėje; tada L1 ir P1.
+→ VIDUS: `docs/reports/faktai.md` 4 ir 5 punktai (S3): 87° trišakis baudžiamas griežčiau nei STR 235 p.; rašoma „DN 40–50“, bet DN 40 pasirinkti negalima.
+→ MOKYTOJAS: `faktai.md` 6 punktas (neveikiančios nuorodos S2, E3); E4 medžiagų sąraše „srovės skirtuminės apsaugos įtaisas“ ir „įvadinis kirtiklis“, o pamokoje – „nuotėkio relė“ ir „įvadinis jungtuvas“: pridėk skliausteliuose.
+→ KOORD: E1 žingsnyje korpuso ir PE ryšys laikomas geru, kai < 1 Ω. Kokybė normos tokiai ribai nerado (minima 0,05 Ω jungčiai) – turi patvirtinti meistras, ribos pats nekeičiu.
