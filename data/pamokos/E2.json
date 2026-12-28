@@ -225,10 +225,10 @@
         {
           "reiksme": "žalia-geltona",
           "vienetas": "PE gyslos spalva",
-          "saltinis": "Elektros įrenginių įrengimo bendrosios taisyklės (ankstesnė redakcija, ūkio ministro 2007-01-31 įsak. Nr. 4-40)",
-          "punktas": "spalvų punkto numeris galiojančioje redakcijoje nepatikrintas",
+          "saltinis": "Elektros įrenginių įrengimo bendrosios taisyklės (energetikos ministro 2012-02-03 įsak. Nr. 1-22); skaityta temidy.lt kopija, redakcija nuo 2025-12-24",
+          "punktas": "240 p.",
           "data": "2026-12-28",
-          "patikrinta": "ne"
+          "patikrinta": "taip"
         }
       ]
     },
@@ -239,10 +239,18 @@
       "kaip_patikrinti": "Ruda – L, mėlyna – N, žaliai geltona – įžeminimo gnybtas; nė vienas plikas varis nematyti.",
       "skaiciai": [
         {
-          "reiksme": "mėlyna – N, ruda – L",
-          "vienetas": "gyslų spalvos",
-          "saltinis": "Elektros įrenginių įrengimo bendrosios taisyklės (ankstesnė redakcija, ūkio ministro 2007-01-31 įsak. Nr. 4-40)",
-          "punktas": "spalvų punkto numeris galiojančioje redakcijoje nepatikrintas",
+          "reiksme": "mėlyna",
+          "vienetas": "N gyslos spalva",
+          "saltinis": "Elektros įrenginių įrengimo bendrosios taisyklės (energetikos ministro 2012-02-03 įsak. Nr. 1-22); skaityta temidy.lt kopija, redakcija nuo 2025-12-24",
+          "punktas": "240 p.",
+          "data": "2026-12-28",
+          "patikrinta": "taip"
+        },
+        {
+          "reiksme": "ruda",
+          "vienetas": "L gyslos spalva",
+          "saltinis": "LST EN 60445 (pats standartas neskaitytas)",
+          "punktas": "-",
           "data": "2026-12-28",
           "patikrinta": "ne"
         }
@@ -464,8 +472,8 @@
       "data": "2026-12-28"
     },
     {
-      "pavadinimas": "Elektros įrenginių įrengimo bendrosios taisyklės (ankstesnė redakcija, ūkio ministro 2007-01-31 įsak. Nr. 4-40)",
-      "url": "https://www.statybajums.lt/aplinka/darbo-gaisrine-sauga/elektros-irenginiu-irengimo-bendrosios-taisykles/",
+      "pavadinimas": "Elektros įrenginių įrengimo bendrosios taisyklės (energetikos ministro 2012-02-03 įsak. Nr. 1-22); skaityta temidy.lt kopija, redakcija nuo 2025-12-24",
+      "url": "https://www.temidy.lt/teises-aktas/315996",
       "data": "2026-12-28"
     },
     {

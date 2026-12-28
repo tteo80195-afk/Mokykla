@@ -185,8 +185,16 @@
       "kaip_patikrinti": "Sifonas stovi be įtempimo, išleidimo vamzdelis leidžiasi nuotako link, į movą įeina iki galo.",
       "skaiciai": [
         {
+          "reiksme": "75",
+          "vienetas": "mm (mažiausia praustuvo hidraulinė užtvara, kai nuotakas nevėdinamas, III sistema)",
+          "saltinis": "STR 2.07.01:2003 „Vandentiekis ir nuotekų šalintuvas“ (aplinkos ministro 2003-07-21 įsak. Nr. 390), suvestinė redakcija",
+          "punktas": "priedo lentelė „III sistemos nevėdinamų nuotakų įrengimo apribojimai“",
+          "data": "2026-12-28",
+          "patikrinta": "taip"
+        },
+        {
           "reiksme": "50",
-          "vienetas": "mm (mažiausias hidraulinės užtvaros aukštis)",
+          "vienetas": "mm (bendras gamintojo nurodomas mažiausias užtvaros aukštis; praustuvui taikyti STR 75 mm)",
           "saltinis": "Viega „Techninis pritaikymas“, II tomas (sifonai ir hidraulinė užtvara)",
           "punktas": "skyrius apie hidraulinės užtvaros aukštį",
           "data": "2026-12-28",
