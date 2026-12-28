@@ -113,9 +113,17 @@ export function kurti(sc) {
   // multimetras su laidais prie N1 arba PE šynos
   const mm = D.multimetras(); mm.rodyk('0.0', 'Ω'); const mmG = grupe(padek(mm, 190, -70, LEN + 18), ...['N1', 'PE'].flatMap((k, i) => { const e = gn(k, 2, 0).add(v3(0, 0, 10)); return [tinkl(vamzdis([v3(172 + 36 * i, -122, LEN + 36), v3(160, -160, 70), v3((e.x + 150) / 2, BY - 34, 96), v3(e.x + 10, BY - 14, e.z + 40), v3(e.x + 3, BY - 4, e.z + 22)], 2.2, { seg: 60 }), i ? M.raudona : M.juoda), tinkl(cil(3.4, 30, 20, 2), i ? M.raudona : M.juoda, { x: e.x + 1.5, y: BY - 2, z: e.z + 16, rx: T2 })]; })), dM = new Detale(sc, mmG, { nuo: [120, 0, 120] }); S.add(mmG);
 
+  // dviejų polių indikatorius: rodomas tik matuojant
+  const ind = D.indikatorius(), zA = ind.A, zB = ind.B, viela = tinkl(new THREE.BufferGeometry(), std({ color: '#26292b', roughness: 0.5 })), indD = [zA, zB, viela]; indD.forEach((q) => { S.add(q); q.visible = false; });
+  function matuok(t, s) {
+    const liz = t === 'lizS', a = liz ? v3(KP.x - 9.5, KP.y, LEN - 7 + 12) : s.jun ? v3(X.jun - 9, 34, OZ) : v3(-238, -184, 38), b = liz ? v3(KP.x + 9.5, KP.y, LEN - 7 + 12) : s.jun ? v3(X.jun + 9, 34, OZ) : v3(-227, -174, 42), Y = v3(0, 1, 0);
+    [[zA, a, liz ? v3(-0.55, 0.35, 0.75) : v3(-0.05, -0.75, 0.6)], [zB, b, liz ? v3(0.5, 0.6, 0.65) : v3(0.55, 0.62, 0.6)]].forEach(([z, p, d]) => { d.normalize(); z.quaternion.setFromUnitVectors(Y, d); z.position.copy(p).addScaledVector(d, 13); z.visible = true; });
+    const kr = (z, l) => z.position.clone().addScaledVector(Y.clone().applyQuaternion(z.quaternion), l), e1 = kr(zA, 64), e2 = kr(zB, 176), m = e1.clone().lerp(e2, 0.5).add(v3(0, 0, 60));
+    viela.geometry.dispose(); viela.geometry = new THREE.TubeGeometry(new THREE.CatmullRomCurve3([e1, e1.clone().add(v3(0, 0, 26)), m, e2.clone().add(v3(0, 0, 24)), e2]), 40, 2.4, 10); viela.visible = true;
+  }
   let pask = null;
   function atnaujink(s, { anim = true } = {}) {
-    const o = { anim }, gr = { ...o, ms: 160 }; pask = s;
+    const o = { anim }, gr = { ...o, ms: 160 }; pask = s; indD.forEach((q) => { q.visible = false; });
     pIv.dek(s.n.iv ? 1 : 0, gr); pR.dek(s.n.rele ? 1 : 0, gr); s.n.a.forEach((x, i) => pA[i].dek(x ? 1 : 0, gr)); s.zym.forEach((z, i) => zym[i](z)); datL(s.data);
     sviesa.forEach((q, i) => q.dek(gyva(s, i) && (i !== 3 || s.sild) ? 1 : 0, gr)); sKi.visible = s.sild; sGu.visible = !s.sild; rul.dek(s.dujos, [DX + DUJOS / 2 + 5, HN.y - 40, HZ + 6], [0, 0, 0], o); planas(s.plan);
     kiIn.visible = s.kist; kiOut.visible = !s.kist; dJ.dek(s.jun, [X.jun, 0, OZ], [0, 0, 0], o); dR.dek(s.rele, [X.rele, 0, OZ], [0, 0, 0], o); sR.dek(1, gr); for (const a of ['a1', 'a2']) for (const k of Object.keys(AUT)) { dA[a + k].dek(s[a] === k, [X[a], 0, OZ], [0, 0, 0], o); sA[a + k].dek(1, gr); }
@@ -129,6 +137,7 @@ export function kurti(sc) {
   function efektas(i, s) {
     if (i.efektas === 'perk') { spustel(mygt.bPerk); const k = 'a2' + s.a2; veliau(() => sA[k].dek(0, { ms: 90 }), 500); veliau(() => sA[k].dek(1, { ms: 300 }), 2600); }
     if (i.efektas === 'nuot') { spustel(i.tipas === 'klaida' ? mygt.bApkr : mygt.bNuot); veliau(() => sR.dek(0, { ms: 90 }), 300); veliau(() => sR.dek(1, { ms: 300 }), 2600); }
+    if (i.prietaisas === 'Indikatorius') matuok(i.taskai[0], s);
     if (i.taskai?.[0] === 'bApkr') spustel(mygt.bApkr);
     const kr = i.efektas?.match?.(/^nA(\d)$/); if (kr) { pA[kr[1]].dek(1, { anim: false }); veliau(() => pA[kr[1]].dek(0, { ms: 90 }), 350); }
     if (i.efektas === 'nRele') { pR.dek(1, { anim: false }); veliau(() => pR.dek(0, { ms: 90 }), 350); }
@@ -143,7 +152,7 @@ export function kurti(sc) {
       case 'nIv': return h(VX.iv, 12, 30); case 'nRele': return h(VX.rele - 9, 12, 30); case 'nT': return h(VX.rele + 9.5, 13, 26); case 'gaubtas': return h(-112, 104, 14); case 'data': return h(-62, -76, 12); case 'skamb': return v3(HN.x + 210, HN.y + 20, 8);
       case 'prSild': return s.sild ? v3(KX + 250, LY + 90, 44) : v3(KX + 190, ST + 34, 410); case 'dujos': return v3(DX + DUJOS / 2, HN.y - 40, 40);
       case 'pLemp': return pn(218, EY[0]); case 'pOrk': return pn(218, EY[2]); case 'pRel': return pn(82, (EY[1] + EY[2]) / 2);
-      case 'kist': return r(KP.x, KP.y, LEN + 46); case 'v1': return r(X.jun, 0, 34); case 'v2': return r(X.rele, 0, 34); case 'v3': return r(X.a1, 0, s.a1 ? 100 : 34); case 'v4': return r(X.a2, 0, s.a2 ? 100 : 34);
+      case 'kist': return r(KP.x, KP.y, LEN + 46); case 'lizS': return r(KP.x, KP.y, LEN + 14); case 'stG': return s.jun ? r(X.jun, 40, OZ + 10) : r(-230, -182, 44); case 'v1': return r(X.jun, 0, 34); case 'v2': return r(X.rele, 0, 34); case 'v3': return r(X.a1, 0, s.a1 ? 100 : 34); case 'v4': return r(X.a2, 0, s.a2 ? 100 : 34);
       case 'rIn': return r(X.rele - 12, 44, OZ); case 'rN': return r(X.rele + 12, 44, OZ); case 'aIn': return r((X.a1 + X.a2) / 2, 50, OZ); case 'rOut': return r(X.rele - 9, -44, OZ); case 'G1': return r(X.a1, -46, OZ); case 'G2': return r(X.a2, -46, OZ);
       case 'N0': case 'N1': case 'PE': return r(BX[t], BY, LEN + 30); case 'vApar': return r((X.jun + X.rele) / 2, -34, OZ + 6); case 'vAut': return r((X.a1 + X.a2) / 2, -34, OZ + 6); case 'vSyn': return r((BX.N1 + BX.PE) / 2, BY, LEN + 32); case 'laidai': return r(-28, -70, OZ);
       case 'bApkr': case 'bPerk': case 'bNuot': return r(PB[t], BD.y - 18, LEN + 40); default: return null;
@@ -151,7 +160,7 @@ export function kurti(sc) {
   }
   const lank = (sp) => { const q = new D.Gysla(sp, { r: 5, rv: 2.6 }); q.dek([v3(-60, -26, 0), v3(-26, 30, 0), v3(26, -30, 0), v3(60, 26, 0)], 20); return q.g; };
   const kabM = (w) => { const o = grupe(tinkl(cil(w * 3, 90, 28), M.apvalkalas, { y: -40 })); KN.forEach((k, i) => { const q = new D.Gysla(k, { r: w * 0.95, rv: w * 0.5 }); q.dek([v3((i - 1) * w * 1.4, 0, 0), v3((i - 1) * w * 2.4, 24, 0), v3((i - 1) * w * 4.4, 62, 0)], 14); o.add(q.g); }); return o; };
-  const mini = { piestukas: () => padek(grupe(tinkl(cil(5, 120, 6), M.geltona), tinkl(cil(5, 18, 6, 0.6), mediena(1, 1), { y: 69 }), tinkl(cil(1.7, 5, 6, 0.3), M.juoda, { y: 76 }), tinkl(cil(5.4, 12, 20), M.chromasM, { y: -64 }), tinkl(cil(5, 10, 20), M.raudona, { y: -75 })), 0, 0, 0, 0, 0, -0.7), dinam: () => grupe(D.atsuktuvas(), tinkl(cil(17.4, 20, 40), M.juodasPl, { y: 16 }), padek(uzr(26, 11, '3 Nm', { d: 9, spalva: '#fff', px: 12 }), 0, 16, 17.6)), multimetras: D.multimetras,
+  const mini = { piestukas: () => padek(grupe(tinkl(cil(5, 120, 6), M.geltona), tinkl(cil(5, 18, 6, 0.6), mediena(1, 1), { y: 69 }), tinkl(cil(1.7, 5, 6, 0.3), M.juoda, { y: 76 }), tinkl(cil(5.4, 12, 20), M.chromasM, { y: -64 }), tinkl(cil(5, 10, 20), M.raudona, { y: -75 })), 0, 0, 0, 0, 0, -0.7), dinam: () => grupe(D.atsuktuvas(), tinkl(cil(17.4, 20, 40), M.juodasPl, { y: 16 }), padek(uzr(26, 11, '3 Nm', { d: 9, spalva: '#fff', px: 12 }), 0, 16, 17.6)), multimetras: D.multimetras, indikatorius: D.indikatorius,
     rulete: () => grupe(tinkl(deze(70, 66, 34, 12), M.geltona), tinkl(cil(20, 1, 40), M.juodasPl, { z: 17.4, rx: T2 }), tinkl(deze(90, 0.8, 19, 0.3), M.geltona, { x: 72, y: -28 }), tinkl(deze(2, 14, 20, 0.6), M.plienas, { x: 117, y: -31 })), telefonas: () => grupe(tinkl(deze(72, 150, 9, 10), M.juodasPl), tinkl(deze(66, 142, 1, 7), std({ color: '#27506b', roughness: 0.15, emissive: '#1b4a66', emissiveIntensity: 0.5 }), { z: 4.6 }), tinkl(cil(13, 1, 32), std({ color: '#2f9e57' }), { y: -44, z: 5.4, rx: T2 })),
     jungtuvas: D.jungtuvas, rele: D.rele, automatas: () => grupe(padek(D.automatas({ srove: 'B10' }), -20), D.automatas({ srove: 'B16' }), padek(D.automatas({ srove: 'B25' }), 20)), rudas: () => lank('L'), melynas: () => lank('N'), kab1: () => kabM(5), kab2: () => kabM(6.4) };
   return {
