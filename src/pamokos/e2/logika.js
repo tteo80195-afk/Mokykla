@@ -264,7 +264,7 @@ export function atlikti(sena, v) {
     if (b.includes('tiltelis')) { klaida('tiltelis', { rodmuo: 'Elektrikas rado: N ir PE sujungti.' }); return ok(); }
     if (b.includes('bePE')) { klaida('bePE', { rodmuo: rpe > 5 ? 'Lizdo įžeminimo kontaktas su PE nesujungtas: prietaisas rodo „OL“.' : 'Kitas lizdas liko be PE: prietaisas rodo „OL“.' }); return ok(); }
     if (b.includes('pePerLizda')) klaida('pePerLizda'); if (!s.patempta && !s.z.palikta) klaida('nepatempta');
-    s.elek = true; rodmuo('Elektriko matavimas', `PE ${sk(Math.max(rpe, rk), 2)} Ω`, ['priekis']); info(`PE vientisas. Iki skydelio ${SK.tiek} m, iki kito lizdo ${SK.toliau} m: tokio ${SK.tiek + SK.toliau} m laido varža ir turi būti apie ${sk(F.laidoVarza(SK.tiek + SK.toliau, SK.S), 2)} Ω, o nutrūkęs rodytų „OL“. Izoliacijos varža didesnė kaip ${sk(SK.izolRiba)} MΩ, 30 mA relė atjungia laiku.`); return ok();
+    s.elek = true; rodmuo('Elektriko matavimas', `PE ${sk(Math.max(rpe, rk), 2)} Ω`, ['priekis']); info(`PE vientisas: ${SK.tiek + SK.toliau} m laido varža (iki skydelio ir kito lizdo) turi būti apie ${sk(F.laidoVarza(SK.tiek + SK.toliau, SK.S), 2)} Ω. Izoliacija geresnė kaip ${sk(SK.izolRiba)} MΩ, 30 mA relė atjungia laiku.`); return ok();
   }
   function ijungti() {
     if (!s.remelis) { klaida('atviri', { efektas: 'smugis' }); return ok(); }
