@@ -61,5 +61,19 @@ for (const [kod, L, aut, ind, pr] of [['E1', E1, 'autA', 'lizdas', [V('rankos', 
   chk(pilnas > 0 && !kl.includes('pilnasArdomas'), 'S1: užuomina pilno praustuvo neliepia ardyti', `praustuve ${pilnas} l, užuomina → ${kl.join(',')}`); }
 // 13 (S3 gedimas „dangtelis“): pravala nuimama neužsukus vandens – jokios pasekmės
 { const g = S3.gedimai.find((x) => x.id === 'dangtelis'), e = new Eiga(S3, 'gedimas', { gedimas: g }), iv = e.s.iv; const kl = eik(e, V('rankos', 'pradzia')); chk(!iv || kl.length > 0, 'S3: pravalos nuėmimas neužsukus vandens turi pasekmę', 'klaidų nėra'); }
+// --- 2026-12-28 (kurimas a0d65b1): E4 ---
+const E4 = (await import('../src/pamokos/e4/logika.js')).default;
+const g4 = (id) => new Eiga(E4, 'gedimas', { gedimas: E4.gedimai.find((x) => x.id === id) });
+// 14 (SAUGA, E4 gedimas „nulis“): stende perjungiami laidai šiame bandyme nė karto nepaėmus indikatoriaus
+{ const e = g4('nulis'); const kl = eik(e, V('kab2', 'N1', 'N'), V('dinam', 'vSyn', 'mom'), V('rankos', 'laidai'), V('multimetras', 'N1'), V('multimetras', 'PE'), V('rankos', 'bApkr'), V('rankos', 'bPerk', 'aut'), V('rankos', 'bNuot', 'rele')), r = e.vertinti();
+  chk(kl.length || !r.iskaityta, 'E4 gedimas „nulis“: be įtampos patikros stende dirbti neįskaitoma', `balas ${r.balas}, įskaityta, klaidų nėra`); }
+// 15 (E4 gedimas „kvapas“): į rusenantį skydelį vėl įjungiama įtampa – jokios klaidos
+{ const e = g4('kvapas'); const kl = eik(e, V('rankos', 'nIv'), V('rankos', 'nIv'), V('rankos', 'nIv'), V('telefonas', 'skamb', 'elektrikas')), r = e.vertinti();
+  chk(kl.length || r.balas < 100, 'E4 gedimas „kvapas“: vėl įjungus įtampą yra klaida', `balas ${r.balas}, įskaityta=${r.iskaityta}`); }
+// 16 (E4 gedimas „automatas“): įvadiniu jungtuvu (ar rele) paduodama įtampa į trumpai sujungusį šildytuvą – automatas neiššoka
+{ const e = g4('automatas'); eik(e, V('rankos', 'nIv'), V('rankos', 'nA3'), V('rankos', 'nIv')); chk(!(e.s.sild && e.s.n.iv && e.s.n.rele && e.s.n.a[3]), 'E4 gedimas „automatas“: trumpas šildytuve išmuša automatą, kad ir kaip paduodama įtampa', 'šildytuvas prijungtas, 4 automatas įjungtas ir laikosi'); }
+// 17, 18 (S1 gedimas „kvapas“, rodoma pamoka): užuomina sukasi ratu arba veda į klaidą
+{ const g = S1.gedimai.find((x) => x.id === 'kvapas');
+  for (const [pav, v] of [['uždarius dugno vožtuvą', V('rankos', 'kamstis')], ['nusukus sifoną', V('rankos', 'sifVerzle')]]) { const e = new Eiga(S1, 'gedimas', { gedimas: g }); eik(e, v); const k = veda(S1, e.s, g.zingsniai); chk(!k, `S1 gedimas „kvapas“: ${pav} užuomina veda iki galo`, k); } }
 console.log(`KOKYBĖ radiniai: ${ok}/${n}`);
 process.exit(ok === n ? 0 : 1);
