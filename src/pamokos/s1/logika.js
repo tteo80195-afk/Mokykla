@@ -174,7 +174,7 @@ export function atlikti(sena, v) {
     if (t === 'jK' || t === 'jS') { const z = kasVentilyje(s, p); if (poSlegiu(p)) return ok(); s.zv[z] = null; s.gt[z] = null; keista(); info('Veržlė atsukta, sena tarpinė išimta.'); return ok(); }
     if (t === 'galasK' || t === 'galasS') {
       if (!t2) return ne('Pasirink ventilį, ant kurio suksi veržlę.');
-      const q = t2.slice(4); if (s.akle[q]) return ne('Ant ventilio dar užsukta aklė. Pirma nusuk ją raktu.');
+      const q = t2.slice(4); if (s.akle[q]) return ne('Ant ventilio dar užsukta aklė – laikinas žalvarinis dangtelis, kuris neleidžia vandeniui bėgti. Pirma nusuk ją raktu.');
       if (s.vent[q]) { klaida('neuzsuktas', { efektas: 'potvynis', vieta: q }); return ok(); }
       s.zv[p] = { kur: q, sukta: 0, susukta: kiek === 'sukasi' }; keista(); info('Veržlė ranka užsukta iki galo.'); return ok();
     }
@@ -245,7 +245,7 @@ export function atlikti(sena, v) {
   }
   if (d === 'vraktas') { s.tvirt += kiek; keista(); if (s.tvirt > SK.smMax) { s.tvirt = SK.smMax; klaida('keramika'); } else info(s.tvirt >= SK.smMin ? 'Maišytuvas nebesisuka.' : 'Maišytuvą dar galima pasukti ranka.'); return ok(); }
   if (d === 'plovimo') {
-    if (s.akle[p]) return ne('Ant ventilio dar užsukta aklė. Pirma nusuk ją raktu.');
+    if (s.akle[p]) return ne('Ant ventilio dar užsukta aklė – laikinas žalvarinis dangtelis, kuris neleidžia vandeniui bėgti. Pirma nusuk ją raktu.');
     if (!s.kibiras) { klaida('beKibiro'); return ok(); }
     if (s.vent[p]) { klaida('neuzsuktas', { efektas: 'potvynis', vieta: p }); return ok(); }
     s.plauta[p] = true; iv.push({ tipas: 'pasekme', efektas: 'plovimas', vieta: p, tekstas: 'Iš pradžių bėgo rusvas vanduo su smėliu, paskui – švarus. Ventilis vėl užsuktas.' }); return ok();
@@ -309,7 +309,7 @@ const zvGerai = (s, z) => s.zv[z] && s.zv[z].kur === z && !s.zv[z].susukta && s.
 const bandymas = (s) => s.z.baigta || false; void bandymas;
 export const zingsniai = [
   { id: 'uzsukti', nr: [1], pav: 'Užsuk vandenį', zona: 'ventiliai', ka: 'Rankomis užsuk abu kampinius ventilius: karštą ir šaltą.', kodel: 'Vamzdžiuose vanduo suslėgtas. Atlaisvinus jungtį neužsukus, jis trykštų visa jėga, o karštas nudegintų.', tikrinti: 'Rankenėlės pasuktos iki galo pagal laikrodžio rodyklę.', atlikta: (s) => uzsukta(s) || (!s.akle.K && !s.akle.S && visosZv(s)), kitas: (s) => V('rankos', s.vent.K ? 'ventK' : 'ventS') },
-  { id: 'slegis', nr: [1], pav: 'Išleisk slėgį į kibirą', zona: 'ventiliai', ka: 'Pakišk kibirą ir raktu nusuk akles nuo abiejų ventilių.', kodel: 'Užsukus ventilį už jo dar lieka vandens ir slėgio. Kibire jam vieta, ant grindų – ne.', tikrinti: 'Likęs vanduo ištekėjo ir nustojo lašėti: ventiliai laiko.', atlikta: (s) => !s.akle.K && !s.akle.S, kitas: (s) => beSlegio(s, V('raktas', s.akle.K ? 'ventK' : 'ventS')) },
+  { id: 'slegis', nr: [1], pav: 'Išleisk slėgį į kibirą', zona: 'ventiliai', ka: 'Pakišk kibirą ir raktu nusuk akles – žalvarinius dangtelius – nuo abiejų ventilių.', kodel: 'Užsukus ventilį už jo dar lieka vandens ir slėgio. Kibire jam vieta, ant grindų – ne.', tikrinti: 'Likęs vanduo ištekėjo ir nustojo lašėti: ventiliai laiko.', atlikta: (s) => !s.akle.K && !s.akle.S, kitas: (s) => beSlegio(s, V('raktas', s.akle.K ? 'ventK' : 'ventS')) },
   { id: 'lygis', nr: [2], pav: 'Patikrink praustuvą', zona: 'virsus', ka: 'Uždėk gulsčiuką ant praustuvo krašto ir išmatuok aukštį.', kodel: 'Kreivame praustuve vanduo lieka vienoje pusėje, o judantis laužo sifono ir žarnelių jungtis.', tikrinti: 'Burbuliukas viduryje, praustuvas nejuda.', atlikta: (s) => s.gulsc, kitas: () => V('gulsciukas', 'praustuvas') },
   { id: 'plauti', nr: [3], pav: 'Praplauk vamzdžius', zona: 'ventiliai', ka: 'Užmauk plovimo žarną ant kiekvieno ventilio ir trumpam paleisk vandenį į kibirą.', kodel: 'Po darbų vamzdžiuose lieka smėlio, drožlių ir rūdžių. Jie subraižytų maišytuvo kasetę.', tikrinti: 'Bėga skaidrus vanduo be trupinių.', atlikta: (s) => s.plauta.K && s.plauta.S, kitas: (s) => { const z = !s.plauta.K ? 'K' : 'S'; if (kasVentilyje(s, z)) return beSlegio(s, V('rankos', 'j' + z)); if (!s.kibiras) return V('kibiras', 'grindys'); if (s.vent[z]) return V('rankos', 'vent' + z); return V('plovimo', 'vent' + z); } },
   { id: 'zarneles', nr: [4], pav: 'Įsuk žarneles į maišytuvą', zona: 'stalas', ka: 'Ant stalo ranka įsuk abi žarneles į maišytuvo lizdus, kol atsirems.', kodel: 'Antgalį sandarina guminis žiedas. Ranka pakanka, o raktas žiedą suplėšytų.', tikrinti: 'Juodo žiedo nebesimato, pintinė nesusisukusi.', atlikta: (s) => zarnGerai(s, 'K') && zarnGerai(s, 'S'), kitas: (s) => { const z = !zarnGerai(s, 'K') ? 'K' : 'S'; if (s.ideta) return maisytuvasIsima(s); return s.ml[z] ? V('rankos', 'ml' + z) : V('zarnele', 'ml' + z, 0.125); } },

@@ -39,6 +39,7 @@ const gaukVaizda = (p) => (vaizdai[p.kodas] ||= p.kurti(sc));
 /* ---------- Pamoka ir etapai ---------- */
 function pradeti(p) {
   pam = p; vaizdas = gaukVaizda(p); document.body.className = 'pamoka'; $('#kur').textContent = p.duom.pavadinimas;
+  for (const d of p.logika.daiktai) if (d.id !== 'rankos' && !minis[p.kodas + d.id]) minieile(d.id); // paveikslėliai pradedami piešti dar skaitant „Kam to reikia“
   sc.rodyk(vaizdas.saknis, vaizdas.rodymas); const s = P.skaityk()[p.kodas]; eik(s?.etapas && s.etapas !== 'kam' ? s.etapas : 'kam', { testi: true });
 }
 function etapuJuosta() {
@@ -136,7 +137,8 @@ function pieskLenta() {
 function daiktas(d, imk) {
   const nieko = d.id !== 'rankos' && !pam.logika.galimi(eiga.s, d.id).length, b = h('button' + (imk === d.id && ranka !== d.id ? '.sek' : '') + (nieko ? '.pad' : ''), { type: 'button', id: 'd-' + d.id, 'aria-pressed': String(ranka === d.id), title: d.apie || null, onclick: (e) => { if (b.velktas) { b.velktas = false; return; } imti(ranka === d.id ? null : d.id, e.detail === 0); } });
   b.innerHTML = d.id === 'rankos' ? RANKA : ''; if (d.id !== 'rankos') { const src = minis[pam.kodas + d.id]; b.append(h('img', { alt: '', src: src || 'data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%221%22 height=%221%22/%3E', 'data-mini': d.id, draggable: 'false' })); if (!src) minieile(d.id); }
-  b.append(h('span', {}, d.pav)); b.addEventListener('pointerdown', (e) => vilkti(e, d.id, b)); return b;
+  b.append(h('span', {}, d.pav)); const zyma = ranka === d.id ? 'rankoje' : imk === d.id ? 'imk šitą' : null; if (zyma) b.append(h('b.zyma', {}, zyma));
+  b.addEventListener('pointerdown', (e) => vilkti(e, d.id, b)); return b;
 }
 // Paveikslėliai kuriami po vieną, kad neužlaikytų pirmo vaizdo
 const eile = []; function minieile(id) { const r = pam; if (eile.some((q) => q.id === id && q.r === r)) return; eile.push({ id, r }); if (eile.length === 1) setTimeout(minikurk, 30); }
@@ -153,6 +155,18 @@ function vilkti(e, id, b) {
   const gal = (q) => { removeEventListener('pointermove', jud); removeEventListener('pointerup', gal); removeEventListener('pointercancel', gal); removeEventListener('touchmove', stab); if (!g) return; g.remove(); setTimeout(() => { b.velktas = false; const n = document.getElementById('d-' + id); if (n) n.velktas = false; }, 0); if (q.type === 'pointerup') { const t = artimiausias(q.clientX, q.clientY, 60); if (t) paspausta(t); } };
   const stab = (q) => { if (g) q.preventDefault(); };
   addEventListener('pointermove', jud, { passive: false }); addEventListener('pointerup', gal); addEventListener('pointercancel', gal); addEventListener('touchmove', stab, { passive: false });
+}
+
+// Spaudžiama tiesiai į vaizdą: tuščios rankos ima tai, ką pasiekia; kitu atveju pasakoma, ko trūksta
+function spaustaScena(x, y) {
+  if (!eiga || eiga.stabdo || laukia || !['pagalba', 'pats', 'gedimas'].includes(etapas)) return;
+  const pav = (id) => pam.logika.daiktai.find((d) => d.id === id).pav, sakyk = (tekstas) => { zinute = [...zinute.filter((z) => z.tipas === 'klaida'), { tipas: 'info', tekstas }]; rodykZinia(); };
+  const spausk = (t) => (zona === 'visas' && susigrude(t) ? iZona(pam.logika.taikiniai[t][1]) : paspausta(t));
+  if (ranka) { const t = artimiausias(x, y, 40); return t ? spausk(t) : sakyk(`Rankoje – „${pav(ranka)}“. Spausk vieną iš pažymėtų taškų arba pasirink kitą daiktą.`); }
+  const k = kitas(), r = $('#scena').getBoundingClientRect(), o = {}; sc.kamera.updateMatrixWorld(); let art = null, m = 45;
+  for (const t of pam.logika.galimi(eiga.s, 'rankos')) { const p = vaizdas.taskas(t, eiga.s); if (!p) continue; sc.ekrane(p, o); const s = Math.hypot(o.x - (x - r.left), o.y - (y - r.top)); if (o.matosi && s < m) { m = s; art = t; } }
+  if (art && (!k || k.v.d === 'rankos')) { const z = zona; imti('rankos'); if (z !== zona) { clearTimeout(veluok); iZona(z, 0); } return spausk(art); }
+  sakyk(k ? `Rankoje nieko nėra. Pirma paimk daiktą „${pav(k.v.d)}“.` : 'Rankoje nieko nėra. Pirma pasirink rankas, įrankį arba detalę.');
 }
 
 /* ---------- Zonos ir taikiniai ---------- */
@@ -203,7 +217,7 @@ function apaciosTurinys() {
 }
 function slankiklis(p, siul, ok, uz) {
   let x = p.pradzia; const dyd = h('span.dyd'), ap = h('small'), pies = h('div'), inp = h('input', { type: 'range', id: 'slank', min: String(p.min), max: String(p.max), step: String(p.zingsnis), 'aria-label': p.pav, oninput: () => { x = +inp.value; rod(); } }); inp.value = x;
-  const rod = () => { dyd.textContent = `${x} ${p.vnt}`; ap.textContent = p.rodyti ? p.rodyti(x) : ''; if (!p.rodyti) pies.innerHTML = laidoPiesinys(x, p.max); inp.setAttribute('aria-valuetext', `${x} ${p.vnt} ${ap.textContent}`); }; rod();
+  const rod = () => { dyd.textContent = `${x} ${p.vnt}`; ap.textContent = p.rodyti ? p.rodyti(x) : ''; if (p.piesinys) pies.innerHTML = p.piesinys(x); else if (!p.rodyti) pies.innerHTML = laidoPiesinys(x, p.max); inp.setAttribute('aria-valuetext', `${x} ${p.vnt} ${ap.textContent}`); }; rod();
   return h('div.par', {}, h('h3', {}, p.pav), p.apie && h('small', {}, p.apie), pies, inp, siul !== null && siul !== undefined && h('small', {}, `Šiam žingsniui: ${siul} ${p.vnt}`), h('div.eil', {}, dyd, ap, h('button', { type: 'button', onclick: uz }, 'Atšaukti'), h('button.pag', { type: 'button', id: 'gerai', onclick: () => ok(x) }, p.mygtukas)));
 }
 function pasirinkimas(p, siul, ok, uz) {
@@ -283,8 +297,9 @@ function start() {
 }
 function startas3D() {
   try { sc = new Scena($('#drobe'), { ramu }); } catch (e) { $('#kraunama').textContent = 'Šis įrenginys nerodo 3D vaizdo (WebGL). Atnaujink naršyklę arba atidaryk kitame įrenginyje.'; console.info(String(e)); return; }
+  { const dr = $('#drobe'); let x0, y0, t0; dr.addEventListener('pointerdown', (e) => { x0 = e.clientX; y0 = e.clientY; t0 = e.isPrimary && !e.button ? e.timeStamp : -1e9; }); dr.addEventListener('pointerup', (e) => { if (e.timeStamp - t0 < 500 && Math.hypot(e.clientX - x0, e.clientY - y0) < 7) spaustaScena(e.clientX, e.clientY); }); }
   sc.klausytojai.add(vietos); if (!pam) { sc.krastas = 0; rodykScena(pamokos[0]); } $('#kraunama').remove();
   // bandymams: būsena ir valdymas iš testų
-  window.mokykla = { get eiga() { return eiga; }, get etapas() { return etapas; }, sc, pamokos, eik, imti, daryk, get zona() { return zona; }, get ranka() { return ranka; }, get pam() { return pam; } };
+  window.mokykla = { get eiga() { return eiga; }, get etapas() { return etapas; }, sc, pamokos, eik, imti, daryk, vaizdas: () => vaizdas, get zona() { return zona; }, get ranka() { return ranka; }, get pam() { return pam; } };
 }
 start();

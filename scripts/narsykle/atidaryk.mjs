@@ -2,7 +2,7 @@
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 const { chromium } = createRequire('/')('playwright');
-export const failas = fileURLToPath(new URL('../../mokykla.html', import.meta.url));
+export const failas = fileURLToPath(new URL(process.env.VISOS ? '../../kadrai/visos.html' : '../../mokykla.html', import.meta.url));
 export async function atidaryk({ mob = false, w = mob ? 390 : 1440, h = mob ? 844 : 900, ramu = true, greitai = false } = {}) {
   const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
   const c = await b.newContext({ viewport: { width: w, height: h }, hasTouch: mob, isMobile: mob, reducedMotion: ramu ? 'reduce' : 'no-preference' }), p = await c.newPage(); p.kl = [];
