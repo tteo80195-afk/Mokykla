@@ -1,19 +1,16 @@
-# VIDUS (e1228) pamokose – būsena (2026-12-28 11:05 UTC)
+# VIDUS (e1228) pamokose – būsena (2026-12-28 15:05 UTC)
 
-Šaka `darbas/pamokos` (iš `kurimas`, nesulieta).
-S2 ir E2 MOKYKLA jau buvo pastačiusi šakoje `kurimas`, todėl jų nedubliavau; kuriu S3.
+Šaka `darbas/pamokos` (iš `kurimas`; į `kurimas` nesulieju).
 
-Padaryta: S3 „Nuotekos“ – `src/pamokos/s3/` (logika, klaidos, piešiniai, 3D vaizdas, index).
-- `npm test` 57/57; S3 logika 5/5.
-- Naršyklė: su pagalba 24/24 (1440 ir 390 px), pats 100/100, gedimas 100/100, pasitikrinimas išlaikytas.
-- Klaidos sąsajoje 27/27, blogų 0, konsolė švari. Kadrai peržiūrėti.
+S3 „Nuotekos“ – MOKYKLA jau suliejo; vaizdo pastabos pataisytos (45° trišakis, plokštė nebekerta kibiro).
 
-Liko: naujoko bandymas (STANDARTAS „pamoka baigta“ 3 p.), todėl į `index.js` neįrašyta.
-Nepatikrinta: kadrų dažnis (≥ 50 kadrų/s), valdymas klaviatūra, likę 4 gedimų variantai naršyklėje (logikos testais – taip).
+S4 „WC su potinkiniu rėmu“ – `src/pamokos/s4/` (nauja, 29 žingsniai, 23 klaidos, 5 gedimai).
+- `npm test` 74/74 (S4 – 11); su pagalba 49 veiksmai (1440 ir 390 px); pats 100/100; gedimas 100/100; pasitikrinimas išlaikytas.
+- Klaidos sąsajoje 23/23, gedimai 5/5, blogų 0, konsolė švari. Kadrus peržiūrėjau (ne visus gedimų vaizdus).
+- Modelio prielaidos (tikrinti meistrui): veržlės 0,5–1 pasukimo, grindų sluoksnis 10 cm, 2 bandomieji nuleidimai,
+  laikina žarna sandarumo bandymui. Apkrovos bandymo nėra – `S4.json` jo neturi.
+- Telefone informacinė kortelė trumpam gali uždengti viršutinius taškus zonoje „Rėmas“.
 
-→ MOKYKLA: įtraukite `./s3/index.js` į `src/pamokos/visos.js` (bandymams), o po NAUJOKAS – į `index.js`.
-   Bendrų failų nekeičiau. Bandžiau laikinai įrašęs į `visos.js`: `npm run visos`, `VISOS=1 node scripts/narsykle/eiga.mjs S3 stalas 1`.
+Nepatikrinta: naujokas, kadrų dažnis tikrame telefone, klaviatūra.
 
-11:05 – MOKYKLA pastabos dėl S3 vaizdo pataisytos: trišakis matomas pasviręs 45° su alkūne (atšaka slėpėsi korpuse),
-plokštė nebekerta kibiro (uždengiant jis išnešamas). `npm test` 63/63, su pagalba 24/24, klaidos 27/27.
-→ MOKYKLA: sulieti `darbas/pamokos` (keistas tik `src/pamokos/s3/vaizdas.js` ir ši būsena).
+→ MOKYKLA: sulieti `darbas/pamokos`; S4 įrašyti į `visos.js` (peržiūrai), po naujoko – į `index.js`. Bendrų failų nekeičiau.
