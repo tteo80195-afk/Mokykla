@@ -26,6 +26,14 @@ test('kiekvienos klaidos pasekmė parodoma', () => {
   assert.deepEqual(Object.keys(L.klaidos).filter((k) => !rasta.has(k)), []);
 });
 test('palikti pradiniai pavojai – neišlaikyta', () => { const e = new Eiga(L, 'pats'), r = e.vertinti(); assert.equal(r.iskaityta, false); assert.ok(['lizdasZonoje', 'jungiklisZonoje', 'dezuteZonoje', 'kambarinis', 'ilgintuvas'].every((k) => r.liko.includes(k)), JSON.stringify(r.liko)); });
+test('pamokos paliktas pavojus – neatliktas darbas, o sugrąžintas – jau mokinio klaida', () => {
+  const e = new Eiga(L, 'pats'), r = e.vertinti(); assert.deepEqual([r.klaidos, r.kritine, r.iskaityta], [[], null, false]); assert.ok(r.liko.includes('ilgintuvas'));
+  const f = new Eiga(L, 'pats'); while (f.zingsnis().z.id !== 'sukabinti') f.daryk(f.zingsnis().v); f.s = { ...f.s, ilg: true }; assert.equal(f.vertinti().kritine, 'ilgintuvas');
+});
+test('perdegusi lemputė įtampos neparodo; gedime pirma išjungiama', () => {
+  const s = iki('lempute'), r = L.atlikti(s, { d: 'rankos', t: 'skyd', kiek: 'akimis' }); assert.equal(r.ivykiai[0].tipas, 'negalima'); assert.ok(!r.s.lemp);
+  const g = new Eiga(L, 'gedimas', { gedimas: L.gedimai.find((x) => x.id === 'gaubte') }); g.daryk({ d: 'lupa', t: 'svII' }); assert.equal(g.s.ziur, false);
+});
 test('visi gedimai pataisomi be naujų klaidų', () => {
   for (const g of L.gedimai) { const e = new Eiga(L, 'gedimas', { gedimas: g }); assert.equal(e.vertinti().iskaityta, false, g.id); let n = 0; const f = new Eiga(L, 'gedimas', { gedimas: g }); while (f.zingsnis()) { const { v } = f.zingsnis(), p = L.parametras(f.s, v); assert.ok(L.galimi(f.s, v.d).includes(v.t), g.id + JSON.stringify(v)); assert.equal(!!p, v.kiek !== undefined); if (p) { assert.ok(p.variantai.some((x) => x.v === v.kiek)); assert.ok(p.variantai.length > 1); } assert.deepEqual(blogi(f.daryk(v)), [], g.id + JSON.stringify(v)); assert.ok(++n < 20); } assert.equal(f.vertinti().iskaityta, true, g.id); }
 });

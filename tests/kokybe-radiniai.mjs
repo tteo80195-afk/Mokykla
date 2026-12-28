@@ -75,5 +75,8 @@ const g4 = (id) => new Eiga(E4, 'gedimas', { gedimas: E4.gedimai.find((x) => x.i
 // 17, 18 (S1 gedimas „kvapas“, rodoma pamoka): užuomina sukasi ratu arba veda į klaidą
 { const g = S1.gedimai.find((x) => x.id === 'kvapas');
   for (const [pav, v] of [['uždarius dugno vožtuvą', V('rankos', 'kamstis')], ['nusukus sifoną', V('rankos', 'sifVerzle')]]) { const e = new Eiga(S1, 'gedimas', { gedimas: g }); eik(e, v); const k = veda(S1, e.s, g.zingsniai); chk(!k, `S1 gedimas „kvapas“: ${pav} užuomina veda iki galo`, k); } }
+// --- 2026-12-28 (kurimas 6c770f6): E4 pakartota ---
+// 19 (E4 gedimas „automatas“, fizika): išjungus įvadinį jungtuvą pakeltas automatas „laikosi“ ir gedimas laikomas nustatytu
+{ const e = g4('automatas'); eik(e, V('rankos', 'nIv'), V('rankos', 'prSild'), V('rankos', 'nA3')); chk(!e.s.z.rasta, 'E4 gedimas „automatas“: be įtampos gedimas nenustatomas', 'rasta=true, rašoma „Automatas laikosi. Vadinasi, linija sveika“; toliau įjungus įvadinį – 100 iš 100'); }
 console.log(`KOKYBĖ radiniai: ${ok}/${n}`);
 process.exit(ok === n ? 0 : 1);

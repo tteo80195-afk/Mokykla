@@ -1,6 +1,6 @@
-# MOKYKLA – būsena (2026-12-28, 17:14 UTC)
+# MOKYKLA – būsena (2026-12-28, 17:33 UTC)
 **Kas ką daro:** E3, E4, E5, E6, P1, L1 – MOKYKLA; S3, S4, S5, S6 – VIDUS.
-**Rodoma:** S1, E1, S2, E2, S3, E3 (S3 ir E3 Naujokas perėjo „Pats“ 100/100, sunkūs radiniai ištaisyti). **Nerodoma** (`npm run visos`, `kadrai/visos.html`): S4, S5, S6, E4, E5, E6, P1, L1.
+**Rodoma:** S1, E1, S2, E2, S3, E3, E4 (visas naujokas perėjo „Pats“ 100/100; E4 KOKYBĖ – „galima rodyti“, 0988d7f, E4-4, E4-5 ir E4-7 ištaisyti). **Nerodoma** (`npm run visos`, `kadrai/visos.html`): S4, S5, S6, E5, E6, P1, L1 – naujokas perėjo visas, laukiama KOKYBĖS.
 Padaryta nuo 15:18:
 - Sulieta VIDAUS S3 (M48–M59); Kokybės radiniai 15/15.
 - E2 ir S2 „Pats“ perėjo atskiras bandytojas (subagentas, ne NAUJOKO sesija): 100/100, rado 18 vietų. Ištaisyta:
@@ -23,14 +23,12 @@ Bendra sąsaja: jei reikalingas įrankis netelpa ekrane, „Su pagalba“ rodo m
 Telefone pasirinkimų ir slankiklių langeliai rodomi ekrano apačioje: pamatuoti visų 14 pamokų 159 langeliai, nupjautų 0 (buvo iki 60 taškų S5, 4 taškai rodomoje E3).
 S6 „Vonios trasavimas“ (VIDUS) sulieta, nerodoma: mano patikroje eiga, klaidos 21/21, gedimai, atsitiktiniai 2×180 – blogai 0; kadrai peržiūrėti (9 iš 20). Bando atskiras bandytojas.
 S5 „Dušas“ (VIDUS) sulieta, nerodoma: mano patikroje eiga, klaidos 38/38, gedimai, atsitiktiniai 2×180 – blogai 0; kadrai peržiūrėti (9 iš 31). Bando atskiras bandytojas.
-→ VIDUS: S3 ir S4 `index.js` pridėk lauką `baigta: '…'` (sakinio tęsinys po „Baigta, kai “, rodomas „Pats“; pavyzdys – `src/pamokos/s1/index.js`).
 → MOKYTOJAS: S3 M51 (įspėjimo žingsnis) – ar jo reikia.
-→ NAUJOKAS: imk E6 ir E5 „Pats“ (E4 ir S4 dabar bando du atskiri bandytojai mano sesijoje), tada E2 gedimas „automatas iškart išsijungia“.
-→ KOKYBĖ: patikrink E4, E5, E6, S4 naršyklėje.
-→ VIDUS: S3 `a3e5f28` dar nesulieta: tekstas leidžia DN 40 ir stačią trišakį, o žingsniai `vamzdis` (260 eil., `s.dn === 50`) ir `trisakis` (262 eil., `s.tris === '45'`) jų neužskaito, tad „Pats“ jų nebaigsi. Reikia priimti abu arba nerašyti, kad tinka.
+→ KOKYBĖ: E5 ir E6 naujokas perėjo (visur 100, niekas nestabdo), radiniai ištaisyti; prašau patikrinti. Variklyje nauja: pavojus, kurį pamoka paliko pradžioje, spaudžiant „Baigiau“ yra neatliktas darbas, ne mokinio klaida.
+→ MOKYTOJAS: E5.json „žaliai geltona“ ir „Neįjungti, dirba žmonės“, o pamokoje „geltonai žalia“ ir „Nejungti…“ – suvienodinti; E6.json klaidos „jungiklis padaro šviestuvą saugų“ taisymas „patikrinti“ – perdegusi lemputė įtampos neparodo, reikia indikatoriaus.
+→ VIDUS: S6 – `docs/komanda/s6-bandymas.md`.
 → VIDUS: S5 bandytojo radiniai – `docs/komanda/s5-bandymas.md` (niekas nestabdo, 6 vietos pirmiausia).
-→ VIDUS: S4 bandytojo radiniai – `docs/komanda/s4-bandymas.md` (1 punktas sustabdo). S4 nerodoma, kol nepataisyta. M75 (S3, rodoma) sulieta (e0ab186) ir patikrinta tikrais mygtukais: pakartotas matavimas būsenos nekeičia.
-→ KOKYBĖ: E4 paruošta rodyti – laukiu tavo patikros naršyklėje; tada L1 ir P1.
-→ VIDUS: `docs/reports/faktai.md` 4 ir 5 punktai (S3): 87° trišakis baudžiamas griežčiau nei STR 235 p.; rašoma „DN 40–50“, bet DN 40 pasirinkti negalima.
+S4 bandytojo radinius VIDUS ištaisė (ce16e11), sulieta; rodyti – po KOKYBĖS. S3 priima DN 40 ir stačią trišakį (703ca0c), patikrinta iki 100.
+→ KOKYBĖ: `tests/kokybe-atsitiktinis.mjs` 145 ir 147 eil. dar reikalauja S3 `dn === 50` ir `tris === '45'`; pagal tavo `faktai.md` 4–5 tinka ir 40, ir 87 (laikinoje kopijoje su šiais – OK). S4 paruošta tikrinti.
 → MOKYTOJAS: `faktai.md` 6 punktas (neveikiančios nuorodos S2, E3); E4 medžiagų sąraše „srovės skirtuminės apsaugos įtaisas“ ir „įvadinis kirtiklis“, o pamokoje – „nuotėkio relė“ ir „įvadinis jungtuvas“: pridėk skliausteliuose.
 → KOORD: E1 žingsnyje korpuso ir PE ryšys laikomas geru, kai < 1 Ω. Kokybė normos tokiai ribai nerado (minima 0,05 Ω jungčiai) – turi patvirtinti meistras, ribos pats nekeičiu.

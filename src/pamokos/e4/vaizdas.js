@@ -151,7 +151,7 @@ export function kurti(sc) {
     switch (t) {
       case 'nIv': return h(VX.iv, 12, 30); case 'nRele': return h(VX.rele - 9, 12, 30); case 'nT': return h(VX.rele + 9.5, 13, 26); case 'gaubtas': return h(-112, 104, 14); case 'data': return h(-62, -76, 12); case 'skamb': return v3(HN.x + 210, HN.y + 20, 8);
       case 'prSild': return s.sild ? v3(KX + 250, LY + 90, 44) : v3(KX + 190, ST + 34, 410); case 'dujos': return v3(DX + DUJOS / 2, HN.y - 40, 40);
-      case 'pLemp': return pn(218, EY[0]); case 'pOrk': return pn(218, EY[2]); case 'pRel': return pn(82, (EY[1] + EY[2]) / 2);
+      case 'pLemp': return pn(374, EY[0]); case 'pOrk': return pn(374, EY[2]); case 'pRel': return pn(82, (EY[1] + EY[2]) / 2);
       case 'kist': return r(KP.x, KP.y, LEN + 46); case 'lizS': return r(KP.x, KP.y, LEN + 14); case 'stG': return s.jun ? r(X.jun, 40, OZ + 10) : r(-230, -182, 44); case 'v1': return r(X.jun, 0, 34); case 'v2': return r(X.rele, 0, 34); case 'v3': return r(X.a1, 0, s.a1 ? 100 : 34); case 'v4': return r(X.a2, 0, s.a2 ? 100 : 34);
       case 'rIn': return r(X.rele - 12, 44, OZ); case 'rN': return r(X.rele + 12, 44, OZ); case 'aIn': return r((X.a1 + X.a2) / 2, 50, OZ); case 'rOut': return r(X.rele - 9, -44, OZ); case 'G1': return r(X.a1, -46, OZ); case 'G2': return r(X.a2, -46, OZ);
       case 'N0': case 'N1': case 'PE': return r(BX[t], BY, LEN + 30); case 'vApar': return r((X.jun + X.rele) / 2, -34, OZ + 6); case 'vAut': return r((X.a1 + X.a2) / 2, -34, OZ + 6); case 'vSyn': return r((BX.N1 + BX.PE) / 2, BY, LEN + 32); case 'laidai': return r(-28, -70, OZ);
