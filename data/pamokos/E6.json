@@ -1,0 +1,352 @@
+{
+  "kodas": "E6",
+  "pavadinimas": "Vonios zonos ir elektros sauga drėgnoje patalpoje",
+  "tikslas": "Atpažinti vonios ir dušo zonas, žinoti, kas kurioje leidžiama, ir pastebėti pavojingą įrangą dar prieš ja naudojantis.",
+  "trukme_min": 40,
+  "irankiai": [
+    "ruletė",
+    "vonios planas ar brėžinys",
+    "spalvoti žymekliai arba lipni juosta zonoms žymėti",
+    "prietaisų etiketės su IP žymenimis (mokomosios)"
+  ],
+  "medziagos": [
+    {
+      "pavadinimas": "mokomasis vonios stendas su vonia ar dušo padėklu, be prijungtos įtampos",
+      "matmenys": "-",
+      "kiekis": 1
+    },
+    {
+      "pavadinimas": "mokomieji prietaisai: šviestuvai, lizdas, jungiklis, ventiliatorius, vandens šildytuvas (maketai)",
+      "matmenys": "su etiketėmis",
+      "kiekis": "po 1"
+    }
+  ],
+  "sauga": [
+    "Šioje pamokoje nieko nejungiama: tik matuojama, žymima ir vertinama.",
+    "Vonios elektros darbus turi atlikti ar patikrinti atestuotas elektrikas.",
+    "Šlapiomis rankomis ir stovint vandenyje elektros prietaisų neliesti.",
+    "Ilgintuvo ar nešiojamo prietaiso iš koridoriaus į vonią netiesti.",
+    "Pamačius sugadintą įrangą vonioje, išjungti automatą skydelyje ir kviesti elektriką."
+  ],
+  "zingsniai": [
+    {
+      "nr": 1,
+      "veiksmas": "Pažymėk 0 zoną: vonios ar dušo rinktuvo vidų.",
+      "kodel": "Čia žmogus yra vandenyje – pavojus didžiausias.",
+      "kaip_patikrinti": "Pažymėtas tik indo vidus.",
+      "skaiciai": [
+        {
+          "reiksme": "12 V kintamosios ar 30 V nuolatinės srovės",
+          "vienetas": "vienintelė įtampa 0 zonos įrenginiams",
+          "saltinis": "Specialiųjų patalpų ir technologinių procesų elektros įrenginių įrengimo taisyklės (energetikos ministro 2013-03-05 įsak. Nr. 1-52); skaityta temidy.lt kopija",
+          "punktas": "124.1 p.",
+          "data": "2026-12-28",
+          "patikrinta": "taip"
+        },
+        {
+          "reiksme": "IP X7",
+          "vienetas": "apsaugos nuo vandens laipsnis 0 zonoje",
+          "saltinis": "Specialiųjų patalpų ir technologinių procesų elektros įrenginių įrengimo taisyklės (energetikos ministro 2013-03-05 įsak. Nr. 1-52); skaityta temidy.lt kopija",
+          "punktas": "1 priedo 3 lentelė",
+          "data": "2026-12-28",
+          "patikrinta": "taip"
+        }
+      ]
+    },
+    {
+      "nr": 2,
+      "veiksmas": "Pažymėk 1 zoną: erdvę virš vonios ar dušo iki viršutinės ribos.",
+      "kodel": "Čia vanduo pasiekia tiesiogiai.",
+      "kaip_patikrinti": "Riba pažymėta ant sienos.",
+      "skaiciai": [
+        {
+          "reiksme": "2,25",
+          "vienetas": "m (1 zonos viršutinė riba nuo grindų)",
+          "saltinis": "Specialiųjų patalpų ir technologinių procesų elektros įrenginių įrengimo taisyklės (energetikos ministro 2013-03-05 įsak. Nr. 1-52); skaityta temidy.lt kopija",
+          "punktas": "122 p.",
+          "data": "2026-12-28",
+          "patikrinta": "taip"
+        },
+        {
+          "reiksme": "stacionarūs vandens šildytuvai, ištraukiamoji ventiliacija, saugios įtampos sistemos, grindinis šildymas su įžemintu tinklu",
+          "vienetas": "kas leidžiama 1 zonoje",
+          "saltinis": "Specialiųjų patalpų ir technologinių procesų elektros įrenginių įrengimo taisyklės (energetikos ministro 2013-03-05 įsak. Nr. 1-52); skaityta temidy.lt kopija",
+          "punktas": "124.2 p.",
+          "data": "2026-12-28",
+          "patikrinta": "taip"
+        },
+        {
+          "reiksme": "IP X4",
+          "vienetas": "butų vonios 1 zonos apsaugos nuo vandens laipsnis (IP X5, jei yra vandens srovės, pvz., masažinis dušas)",
+          "saltinis": "Specialiųjų patalpų ir technologinių procesų elektros įrenginių įrengimo taisyklės (energetikos ministro 2013-03-05 įsak. Nr. 1-52); skaityta temidy.lt kopija",
+          "punktas": "1 priedo 3 lentelė",
+          "data": "2026-12-28",
+          "patikrinta": "taip"
+        }
+      ]
+    },
+    {
+      "nr": 3,
+      "veiksmas": "Pažymėk 2 zoną aplink 1 zoną.",
+      "kodel": "Čia krenta purslai ir žmogus pasiekia prietaisus iš vonios.",
+      "kaip_patikrinti": "Ruletė nuo vonios krašto.",
+      "skaiciai": [
+        {
+          "reiksme": "0,6",
+          "vienetas": "m (2 zonos plotis nuo 1 zonos ribos, aukštis iki 2,25 m)",
+          "saltinis": "Specialiųjų patalpų ir technologinių procesų elektros įrenginių įrengimo taisyklės (energetikos ministro 2013-03-05 įsak. Nr. 1-52); skaityta temidy.lt kopija",
+          "punktas": "122 p.",
+          "data": "2026-12-28",
+          "patikrinta": "taip"
+        },
+        {
+          "reiksme": "II klasės šviestuvai, bent IP X4",
+          "vienetas": "kas papildomai leidžiama 2 zonoje",
+          "saltinis": "Specialiųjų patalpų ir technologinių procesų elektros įrenginių įrengimo taisyklės (energetikos ministro 2013-03-05 įsak. Nr. 1-52); skaityta temidy.lt kopija",
+          "punktas": "124.3 p.",
+          "data": "2026-12-28",
+          "patikrinta": "taip"
+        },
+        {
+          "reiksme": "IP X4",
+          "vienetas": "butų vonios 2 zonos apsaugos nuo vandens laipsnis",
+          "saltinis": "Specialiųjų patalpų ir technologinių procesų elektros įrenginių įrengimo taisyklės (energetikos ministro 2013-03-05 įsak. Nr. 1-52); skaityta temidy.lt kopija",
+          "punktas": "1 priedo 3 lentelė",
+          "data": "2026-12-28",
+          "patikrinta": "taip"
+        }
+      ]
+    },
+    {
+      "nr": 4,
+      "veiksmas": "Pažymėk 3 zoną ir nuspręsk, kur galėtų būti lizdas.",
+      "kodel": "Lizdas leidžiamas tik toliau nuo vandens ir tik su apsauga.",
+      "kaip_patikrinti": "Lizdas už 2 zonos ir turi 30 mA apsaugą.",
+      "skaiciai": [
+        {
+          "reiksme": "2,4",
+          "vienetas": "m (3 zonos plotis nuo 2 zonos ribos)",
+          "saltinis": "Specialiųjų patalpų ir technologinių procesų elektros įrenginių įrengimo taisyklės (energetikos ministro 2013-03-05 įsak. Nr. 1-52); skaityta temidy.lt kopija",
+          "punktas": "122 p.",
+          "data": "2026-12-28",
+          "patikrinta": "taip"
+        },
+        {
+          "reiksme": "30",
+          "vienetas": "mA (didžiausia srovės skirtuminės apsaugos srovė lizdui 3 zonoje; kitos leidžiamos priemonės – skiriamasis transformatorius ar saugi įtampa)",
+          "saltinis": "Specialiųjų patalpų ir technologinių procesų elektros įrenginių įrengimo taisyklės (energetikos ministro 2013-03-05 įsak. Nr. 1-52); skaityta temidy.lt kopija",
+          "punktas": "124.4 p.",
+          "data": "2026-12-28",
+          "patikrinta": "taip"
+        },
+        {
+          "reiksme": "IP X1",
+          "vienetas": "butų vonios 3 zonos apsaugos nuo vandens laipsnis",
+          "saltinis": "Specialiųjų patalpų ir technologinių procesų elektros įrenginių įrengimo taisyklės (energetikos ministro 2013-03-05 įsak. Nr. 1-52); skaityta temidy.lt kopija",
+          "punktas": "1 priedo 3 lentelė",
+          "data": "2026-12-28",
+          "patikrinta": "taip"
+        }
+      ]
+    },
+    {
+      "nr": 5,
+      "veiksmas": "Patikrink, ar 0–2 zonose nėra lizdų, jungiamųjų dėžučių ir jungiklių.",
+      "kodel": "Juose susikaupusi drėgmė sukelia nuotėkį ir smūgį.",
+      "kaip_patikrinti": "Zonose nėra nieko, išskyrus jungiklius, esančius pačiame įrenginyje.",
+      "skaiciai": [
+        {
+          "reiksme": "draudžiami: lizdai, jungiamosios dėžutės, movos, komutavimo aparatai",
+          "vienetas": "0, 1 ir 2 zonos",
+          "saltinis": "Specialiųjų patalpų ir technologinių procesų elektros įrenginių įrengimo taisyklės (energetikos ministro 2013-03-05 įsak. Nr. 1-52); skaityta temidy.lt kopija",
+          "punktas": "128 p.",
+          "data": "2026-12-28",
+          "patikrinta": "taip"
+        },
+        {
+          "reiksme": "2,4",
+          "vienetas": "m (nuo šio aukščio leidžiamos sieninės dėžutės)",
+          "saltinis": "Specialiųjų patalpų ir technologinių procesų elektros įrenginių įrengimo taisyklės (energetikos ministro 2013-03-05 įsak. Nr. 1-52); skaityta temidy.lt kopija",
+          "punktas": "128–129 p.",
+          "data": "2026-12-28",
+          "patikrinta": "taip"
+        }
+      ]
+    },
+    {
+      "nr": 6,
+      "veiksmas": "Perskaityk prietaisų IP žymenis ir priskirk kiekvieną leidžiamai zonai.",
+      "kodel": "Ne kiekvienas „drėgmei atsparus“ prietaisas tinka purslams.",
+      "kaip_patikrinti": "Kiekvienas maketas padėtas tik ten, kur jo žymuo tinka.",
+      "skaiciai": [
+        {
+          "reiksme": "IP 2X",
+          "vienetas": "mažiausia apsauga nuo prisilietimo prie srovinių dalių",
+          "saltinis": "Specialiųjų patalpų ir technologinių procesų elektros įrenginių įrengimo taisyklės (energetikos ministro 2013-03-05 įsak. Nr. 1-52); skaityta temidy.lt kopija",
+          "punktas": "125 p.",
+          "data": "2026-12-28",
+          "patikrinta": "taip"
+        }
+      ]
+    },
+    {
+      "nr": 7,
+      "veiksmas": "Dušui be padėklo zonas matuok nuo dušo galvutės, tikslius atstumus paimk iš taisyklių paveikslo.",
+      "kodel": "Be padėklo nėra indo krašto, nuo kurio matuoti.",
+      "kaip_patikrinti": "Zonos pažymėtos aplink purkštuką; abejojant – klausiama elektriko.",
+      "skaiciai": [
+        {
+          "reiksme": "nuo purkštuko centro",
+          "vienetas": "dušo be padėklo zonų matavimo pradžia",
+          "saltinis": "Specialiųjų patalpų ir technologinių procesų elektros įrenginių įrengimo taisyklės (energetikos ministro 2013-03-05 įsak. Nr. 1-52); skaityta temidy.lt kopija",
+          "punktas": "131 p.",
+          "data": "2026-12-28",
+          "patikrinta": "taip"
+        }
+      ]
+    },
+    {
+      "nr": 8,
+      "veiksmas": "Patikrink potencialų suvienodinimą ir nuotėkio apsaugą: paprašyk elektriko parodyti.",
+      "kodel": "Metaliniai vamzdžiai ar vonia gali gauti įtampą; suvienodinimas ir apsauga mažina pavojų.",
+      "kaip_patikrinti": "Elektrikas parodo suvienodinimo laidininko prijungimą ir išbando relę.",
+      "skaiciai": [
+        {
+          "reiksme": "visos pasiekiamos pasyviosios ir pašalinės laidžiosios dalys",
+          "vienetas": "kas jungiama prie potencialų suvienodinimo laidininko",
+          "saltinis": "Specialiųjų patalpų ir technologinių procesų elektros įrenginių įrengimo taisyklės (energetikos ministro 2013-03-05 įsak. Nr. 1-52); skaityta temidy.lt kopija",
+          "punktas": "130 p.",
+          "data": "2026-12-28",
+          "patikrinta": "taip"
+        }
+      ]
+    }
+  ],
+  "klaidos": [
+    {
+      "klaida": "Lizdas 1 ar 2 zonoje",
+      "pasekme": "Mirtinas elektros smūgis",
+      "kaip_atpazinti": "Lizdą galima pasiekti iš vonios ar dušo",
+      "kaip_taisyti": "Išjungti automatą; elektrikas perkelia",
+      "kritine": true
+    },
+    {
+      "klaida": "Jungiklis pasiekiamas iš vonios",
+      "pasekme": "Smūgis šlapia ranka",
+      "kaip_atpazinti": "Jungiklis zonose",
+      "kaip_taisyti": "Perkelti už zonų ar už durų",
+      "kritine": true
+    },
+    {
+      "klaida": "Ilgintuvas ar nešiojamas šildytuvas vonioje",
+      "pasekme": "Įkritęs į vandenį užmuša",
+      "kaip_atpazinti": "Laidas per duris",
+      "kaip_taisyti": "Išnešti, naudoti tik stacionarius leistinus prietaisus",
+      "kritine": true
+    },
+    {
+      "klaida": "Kambarinis šviestuvas virš vonios",
+      "pasekme": "Vanduo ir garai patenka į vidų",
+      "kaip_atpazinti": "Nėra IP žymens",
+      "kaip_taisyti": "Keisti į tinkamo IP šviestuvą; dirba elektrikas",
+      "kritine": true
+    },
+    {
+      "klaida": "IP žymuo neperskaitytas",
+      "pasekme": "Prietaisas netinka zonai",
+      "kaip_atpazinti": "Etiketėje mažesnis IP nei reikia",
+      "kaip_taisyti": "Parinkti pagal zoną",
+      "kritine": false
+    },
+    {
+      "klaida": "Lizdas 3 zonoje be nuotėkio apsaugos",
+      "pasekme": "Gedimo atveju srovė teka per žmogų",
+      "kaip_atpazinti": "Skydelyje nėra relės šiai linijai",
+      "kaip_taisyti": "Elektrikas įrengia 30 mA apsaugą",
+      "kritine": true
+    },
+    {
+      "klaida": "Zonos matuotos tik nuo grindų plano, pamiršus aukštį",
+      "pasekme": "Įranga atsiduria zonoje",
+      "kaip_atpazinti": "Prietaisas žemiau 2,25 m virš vonios",
+      "kaip_taisyti": "Matuoti trimis kryptimis",
+      "kritine": false
+    },
+    {
+      "klaida": "Potencialų suvienodinimo laidas nuimtas remontuojant",
+      "pasekme": "Ant metalinių dalių gali atsirasti pavojinga įtampa",
+      "kaip_atpazinti": "Laisvas žaliai geltonas laidas prie vamzdžio",
+      "kaip_taisyti": "Kviesti elektriką prijungti ir išmatuoti",
+      "kritine": true
+    },
+    {
+      "klaida": "Dėžutė užglaistyta vonios zonoje",
+      "pasekme": "Drėgmė ir nuotėkis, gedimo vietos nerasi",
+      "kaip_atpazinti": "Plane dėžutė zonoje",
+      "kaip_taisyti": "Elektrikas perkelia sujungimą",
+      "kritine": true
+    },
+    {
+      "klaida": "Ventiliatorius sumontuotas be IP ir apsaugos patikros",
+      "pasekme": "Kondensatas sugadina variklį, pavojus",
+      "kaip_atpazinti": "Etiketėje nėra tinkamo IP",
+      "kaip_taisyti": "Parinkti tinkamą ir patikėti elektrikui",
+      "kritine": false
+    },
+    {
+      "klaida": "Manyta, kad išjungtas jungiklis padaro šviestuvą saugų",
+      "pasekme": "Smūgis keičiant lemputę",
+      "kaip_atpazinti": "Automatas įjungtas",
+      "kaip_taisyti": "Išjungti automatą ir patikrinti",
+      "kritine": true
+    }
+  ],
+  "gedimai": [
+    {
+      "pozymis": "Prausiantis „peršti“ nuo čiaupo ar vandens",
+      "priezastis": "Ant vamzdžių yra įtampa: gedęs prietaisas ar nutrūkęs suvienodinimas",
+      "taisymas": "Nebenaudoti vandens, išjungti elektrą skydelyje, iškart kviesti elektriką"
+    },
+    {
+      "pozymis": "Įjungus vonios šviesą išmuša relę",
+      "priezastis": "Drėgmė šviestuve ar dėžutėje",
+      "taisymas": "Palikti išjungtą; elektrikas išdžiovina ir pakeičia"
+    },
+    {
+      "pozymis": "Šviestuvo gaubte vanduo",
+      "priezastis": "Netinkamas IP ar pažeista tarpinė",
+      "taisymas": "Išjungti automatą, keisti šviestuvą"
+    },
+    {
+      "pozymis": "Lizdas apie vonią parudavęs",
+      "priezastis": "Drėgmė ir kaitimas",
+      "taisymas": "Nebenaudoti, išjungti automatą, kviesti elektriką"
+    },
+    {
+      "pozymis": "Ventiliatorius ūžia ar nesisuka",
+      "priezastis": "Kondensatas ar sugedęs variklis",
+      "taisymas": "Išjungti; valo ar keičia elektrikas"
+    }
+  ],
+  "kada_kviesti_meistra": [
+    "Bet koks elektros prietaiso jungimas, keitimas ar perkėlimas vonioje.",
+    "Jaučiamas peršėjimas liečiant vandenį ar metalą.",
+    "Neaišku, ar yra nuotėkio apsauga ir potencialų suvienodinimas.",
+    "Planuojamas dušas be padėklo ir reikia nustatyti zonas."
+  ],
+  "kontrolinis_sarasas": [
+    "Pažymėtos 0, 1, 2 ir 3 zonos.",
+    "0–2 zonose nėra lizdų, dėžučių ir jungiklių.",
+    "Kiekvieno prietaiso IP tinka jo zonai.",
+    "Lizdas tik 3 zonoje ir su 30 mA apsauga.",
+    "Elektrikas patvirtino potencialų suvienodinimą.",
+    "Ilgintuvų ir nešiojamų prietaisų vonioje nėra."
+  ],
+  "saltiniai": [
+    {
+      "pavadinimas": "Specialiųjų patalpų ir technologinių procesų elektros įrenginių įrengimo taisyklės (energetikos ministro 2013-03-05 įsak. Nr. 1-52); skaityta temidy.lt kopija",
+      "url": "https://www.temidy.lt/teises-aktas/331801",
+      "data": "2026-12-28"
+    }
+  ]
+}

@@ -1,0 +1,415 @@
+{
+  "kodas": "S6",
+  "pavadinimas": "Vonios trasavimas nuo stovo iki prietaisų",
+  "tikslas": "Suplanuoti vonios vandens ir nuotekų trasas: išdėstyti prietaisus, apskaičiuoti nuolydžius, parinkti vamzdžius, numatyti uždarymą ir patikrinti prieš uždengiant.",
+  "trukme_min": 60,
+  "irankiai": [
+    "ruletė ir lazerinis nivelyras ar gulsčiukas",
+    "milimetrinis popierius ar planavimo programa",
+    "žymeklis ir siūlas trasoms žymėti",
+    "slėgio bandymo siurblys su manometru (stende)",
+    "kibiras vandens nuotekoms išbandyti",
+    "fotoaparatas ar telefonas trasoms nufotografuoti"
+  ],
+  "medziagos": [
+    {
+      "pavadinimas": "daugiasluoksnis ar PEX vandens vamzdis su tos pačios sistemos jungtimis",
+      "matmenys": "16 mm",
+      "kiekis": "pagal planą"
+    },
+    {
+      "pavadinimas": "uždarymo ventiliai",
+      "matmenys": "1/2\"",
+      "kiekis": "prie kiekvieno prietaiso arba kolektoriuje"
+    },
+    {
+      "pavadinimas": "nuotekų vamzdžiai ir 45° alkūnės",
+      "matmenys": "DN 40/50 ir DN 110",
+      "kiekis": "pagal planą"
+    },
+    {
+      "pavadinimas": "pravalos",
+      "matmenys": "pagal vamzdį",
+      "kiekis": "pagal planą"
+    },
+    {
+      "pavadinimas": "vamzdžių laikikliai ir apsauginiai gofruoti vamzdžiai ar izoliacija",
+      "matmenys": "pagal vamzdį",
+      "kiekis": "pagal trasą"
+    }
+  ],
+  "sauga": [
+    "Simuliatorius nesuteikia meistro kvalifikacijos.",
+    "Stovas, bendri ventiliai ir skaitiklių plombos – ne tavo: jų nepjauti ir neliesti be namo valdytojo ir specialisto.",
+    "Prieš darbą užsukti vandenį ir įspėti namiškius bei, jei liečiamas stovas, kaimynus.",
+    "Nežinant, kur eina elektros laidai, negręžti ir nekalti; elektros darbų vonioje nedaryti.",
+    "Vagų laikančiose sienose ir perdangoje nedaryti be projekto."
+  ],
+  "zingsniai": [
+    {
+      "nr": 1,
+      "veiksmas": "Išmatuok vonią ir nubraižyk planą: stovas, langas, durys, būsimi prietaisai.",
+      "kodel": "Plane klaida kainuoja trintuką, sienoje – visą apdailą.",
+      "kaip_patikrinti": "Plane pažymėti stovo vieta ir aukštis, kuriame prie jo galima jungtis.",
+      "skaiciai": []
+    },
+    {
+      "nr": 2,
+      "veiksmas": "Prietaisus išdėstyk pradėdamas nuo WC: jis turi būti arčiausiai stovo.",
+      "kodel": "WC vamzdis storiausias ir jam sunkiausia rasti nuolydį.",
+      "kaip_patikrinti": "WC atvadas trumpiausias, be stačių posūkių.",
+      "skaiciai": [
+        {
+          "reiksme": "110",
+          "vienetas": "mm (WC atvadas)",
+          "saltinis": "projektavimo praktika (norminis punktas neperskaitytas)",
+          "punktas": "-",
+          "data": "2026-12-28",
+          "patikrinta": "ne"
+        },
+        {
+          "reiksme": "90/110",
+          "vienetas": "mm (potinkinio rėmo alkūnė ir perėjimas į atvadą)",
+          "saltinis": "Geberit katalogas: Duofix elementas pakabinamam WC, 112 cm, su Sigma 12 cm bakeliu (gamintojas)",
+          "punktas": "komplektacija",
+          "data": "2026-12-28",
+          "patikrinta": "taip"
+        }
+      ]
+    },
+    {
+      "nr": 3,
+      "veiksmas": "Kiekvienam prietaisui patikrink nuotako ilgį, nuolydį ir alkūnių skaičių.",
+      "kodel": "Per ilgas ar per daug posūkių turintis atvadas ištraukia vandenį iš sifono ir kaupia nuosėdas.",
+      "kaip_patikrinti": "Kiekviena atšaka telpa į ribas arba numatytas vėdinimas.",
+      "skaiciai": [
+        {
+          "reiksme": "3,0",
+          "vienetas": "m (didžiausias nevėdinamo praustuvo atvado ilgis, III sistema)",
+          "saltinis": "STR 2.07.01:2003 „Vandentiekis ir nuotekų šalintuvas“ (aplinkos ministro 2003-07-21 įsak. Nr. 390), suvestinė redakcija",
+          "punktas": "priedo lentelė „III sistemos nevėdinamų nuotakų įrengimo apribojimai“",
+          "data": "2026-12-28",
+          "patikrinta": "taip"
+        },
+        {
+          "reiksme": "0,018-0,044",
+          "vienetas": "m/m (praustuvo nevėdinamo atvado nuolydis)",
+          "saltinis": "STR 2.07.01:2003 „Vandentiekis ir nuotekų šalintuvas“ (aplinkos ministro 2003-07-21 įsak. Nr. 390), suvestinė redakcija",
+          "punktas": "priedo lentelė „III sistemos nevėdinamų nuotakų įrengimo apribojimai“",
+          "data": "2026-12-28",
+          "patikrinta": "taip"
+        },
+        {
+          "reiksme": "2",
+          "vienetas": "alkūnės (didžiausias skaičius tame pačiame atvade)",
+          "saltinis": "STR 2.07.01:2003 „Vandentiekis ir nuotekų šalintuvas“ (aplinkos ministro 2003-07-21 įsak. Nr. 390), suvestinė redakcija",
+          "punktas": "priedo lentelė „III sistemos nevėdinamų nuotakų įrengimo apribojimai“",
+          "data": "2026-12-28",
+          "patikrinta": "taip"
+        },
+        {
+          "reiksme": "3",
+          "vienetas": "prietaisai ar daugiau, arba posūkiai (tada atvado pradžioje – pravala)",
+          "saltinis": "STR 2.07.01:2003 (aplinkos ministro 2003-07-21 įsak. Nr. 390), e-seimas pradinis tekstas; skaityta paieškos ištraukomis",
+          "punktas": "238 p.",
+          "data": "2026-12-28",
+          "patikrinta": "taip"
+        }
+      ]
+    },
+    {
+      "nr": 4,
+      "veiksmas": "Apskaičiuok, ar stovo atšakos aukščio užtenka: kritimas = ilgis × nuolydis, plius trapo ar sifono aukštis.",
+      "kodel": "Jei aukščio trūksta, nuolydžio nebus – reikės kito išdėstymo ar padėklo.",
+      "kaip_patikrinti": "Skaičiavimas užrašytas prie kiekvienos atšakos, visi aukščiai telpa į grindis ar sieną.",
+      "skaiciai": [
+        {
+          "reiksme": "0,018",
+          "vienetas": "m/m (mažiausias nevėdinamo trapo nuotako nuolydis)",
+          "saltinis": "STR 2.07.01:2003 „Vandentiekis ir nuotekų šalintuvas“ (aplinkos ministro 2003-07-21 įsak. Nr. 390), suvestinė redakcija",
+          "punktas": "priedo lentelė „III sistemos nevėdinamų nuotakų įrengimo apribojimai“",
+          "data": "2026-12-28",
+          "patikrinta": "ne"
+        }
+      ]
+    },
+    {
+      "nr": 5,
+      "veiksmas": "Pažymėk vandens įvadų vietas: karštas kairėje, šaltas dešinėje, vienodame aukštyje.",
+      "kodel": "Sukeisti įvadai – atvirkščiai veikiantis maišytuvas ir pavojus nusiplikyti.",
+      "kaip_patikrinti": "Kiekvieno prietaiso įvadai pažymėti ant sienos pagal jo gamintojo brėžinį.",
+      "skaiciai": [
+        {
+          "reiksme": "šaltas dešinėje, karštas kairėje",
+          "vienetas": "pajungimo pusės",
+          "saltinis": "Hansgrohe praustuvo maišytuvo montavimo instrukcija (Mediano S)",
+          "punktas": "techniniai duomenys, jungtys",
+          "data": "2026-12-28",
+          "patikrinta": "taip"
+        },
+        {
+          "reiksme": "0,80",
+          "vienetas": "m (praustuvo viršus nuo grindų)",
+          "saltinis": "STR 2.07.01:2003 „Vandentiekis ir nuotekų šalintuvas“ (aplinkos ministro 2003-07-21 įsak. Nr. 390), suvestinė redakcija",
+          "punktas": "227 p.",
+          "data": "2026-12-28",
+          "patikrinta": "taip"
+        }
+      ]
+    },
+    {
+      "nr": 6,
+      "veiksmas": "Pasirink schemą: kolektorius su atskira linija kiekvienam prietaisui arba trišakiai.",
+      "kodel": "Su kolektoriumi grindyse nėra jungčių ir galima užsukti vieną prietaisą.",
+      "kaip_patikrinti": "Schemoje aišku, kuriuo ventiliu užsukamas kiekvienas prietaisas.",
+      "skaiciai": []
+    },
+    {
+      "nr": 7,
+      "veiksmas": "Nutiesk vandens vamzdžius tiesiomis atkarpomis, lenk ne aštriau už leistiną spindulį ir tvirtink.",
+      "kodel": "Tiesią trasą lengva prisiminti ir nepragręžti; per staigus lankas suploja vamzdį.",
+      "kaip_patikrinti": "Lankai tolygūs, laikikliai reikiamu atstumu, grindyse vamzdžiai apsaugoti.",
+      "skaiciai": [
+        {
+          "reiksme": "80",
+          "vienetas": "mm (16 x 2 daugiasluoksnio lenkimo spindulys ranka)",
+          "saltinis": "Uponor daugiasluoksnių (MLC) vamzdžių sistemos projektavimo ir montavimo taisyklės (gamintojas)",
+          "punktas": "1 lentelė, 6 p.",
+          "data": "2026-12-28",
+          "patikrinta": "taip"
+        },
+        {
+          "reiksme": "1,2",
+          "vienetas": "m (didžiausias atstumas tarp laikiklių horizontaliai, 16 mm)",
+          "saltinis": "Uponor daugiasluoksnių (MLC) vamzdžių sistemos projektavimo ir montavimo taisyklės (gamintojas)",
+          "punktas": "8 lentelė, 21 p.",
+          "data": "2026-12-28",
+          "patikrinta": "taip"
+        }
+      ]
+    },
+    {
+      "nr": 8,
+      "veiksmas": "Jungtis, kurios bus paslėptos, daryk tik tokias, kurias gamintojas leidžia paslėpti; kitas palik pasiekiamas.",
+      "kodel": "Nepasiekiama užveržiama jungtis – būsimas nuotėkis, kurio neišeis paveržti.",
+      "kaip_patikrinti": "Prie kiekvienos srieginės jungties yra prieiga.",
+      "skaiciai": [
+        {
+          "reiksme": "presuojamas jungtis KAN-therm leidžia tiesti grindyse ar po tinku",
+          "vienetas": "gamintojo leidimas",
+          "saltinis": "KAN-therm puslapis „Jungimo technika“ (gamintojas)",
+          "punktas": "skyrius „Jungimo technika“",
+          "data": "2026-12-28",
+          "patikrinta": "taip"
+        }
+      ]
+    },
+    {
+      "nr": 9,
+      "veiksmas": "Prieš uždengdamas atlik vandentiekio slėgio bandymą.",
+      "kodel": "Po plytelėmis nuotėkį randa tik vanduo pas kaimynus.",
+      "kaip_patikrinti": "Slėgis per bandymą krenta ne daugiau kaip leidžiama, jungtys sausos.",
+      "skaiciai": [
+        {
+          "reiksme": "1,5",
+          "vienetas": "karto darbinis slėgis, ne daugiau kaip 15 bar (bandymo slėgis)",
+          "saltinis": "Uponor daugiasluoksnių (MLC) vamzdžių sistemos projektavimo ir montavimo taisyklės (gamintojas)",
+          "punktas": "21 p.",
+          "data": "2026-12-28",
+          "patikrinta": "taip"
+        },
+        {
+          "reiksme": "30",
+          "vienetas": "min (pirmasis bandymo etapas)",
+          "saltinis": "Uponor daugiasluoksnių (MLC) vamzdžių sistemos projektavimo ir montavimo taisyklės (gamintojas)",
+          "punktas": "21 p.",
+          "data": "2026-12-28",
+          "patikrinta": "taip"
+        },
+        {
+          "reiksme": "0,6",
+          "vienetas": "bar (didžiausias kritimas per pirmąsias 30 min)",
+          "saltinis": "Uponor daugiasluoksnių (MLC) vamzdžių sistemos projektavimo ir montavimo taisyklės (gamintojas)",
+          "punktas": "21 p.",
+          "data": "2026-12-28",
+          "patikrinta": "taip"
+        }
+      ]
+    },
+    {
+      "nr": 10,
+      "veiksmas": "Išbandyk nuotekas vandeniu: pilk į kiekvieną atvadą ir apžiūrėk jungtis.",
+      "kodel": "Nuotekų nesandarumas paslėptas lieka ilgai ir pridaro daugiausia žalos.",
+      "kaip_patikrinti": "Visos movos sausos, vanduo nubėga be gurguliavimo.",
+      "skaiciai": []
+    },
+    {
+      "nr": 11,
+      "veiksmas": "Nufotografuok visas trasas su rulete kadre ir išsaugok planą.",
+      "kodel": "Po metų niekas neatsimins, kur galima gręžti.",
+      "kaip_patikrinti": "Nuotraukose matyti atstumai nuo kampų ir grindų.",
+      "skaiciai": []
+    }
+  ],
+  "klaidos": [
+    {
+      "klaida": "Trasos pradėtos tiesti be plano",
+      "pasekme": "Vamzdžiai netelpa ar kertasi, nuolydžio pritrūksta",
+      "kaip_atpazinti": "Perdarinėjama vietoje",
+      "kaip_taisyti": "Nubraižyti planą su aukščiais",
+      "kritine": false
+    },
+    {
+      "klaida": "WC nutolintas nuo stovo",
+      "pasekme": "Storam vamzdžiui trūksta nuolydžio, užsikimšimai",
+      "kaip_atpazinti": "Ilgas DN 110 atvadas su posūkiais",
+      "kaip_taisyti": "Perkelti WC arčiau arba konsultuotis dėl sprendimo",
+      "kritine": false
+    },
+    {
+      "klaida": "Nuotako nuolydis per mažas ar atvirkštinis",
+      "pasekme": "Vanduo stovi, vamzdis užakta",
+      "kaip_atpazinti": "Gulsčiukas rodo nuokrypį į prietaisą",
+      "kaip_taisyti": "Perdėti vamzdį prieš uždengiant",
+      "kritine": true
+    },
+    {
+      "klaida": "Per ilga atšaka be vėdinimo",
+      "pasekme": "Sifonas ištuštėja, patalpoje smirda",
+      "kaip_atpazinti": "Gurguliavimas leidžiant vandenį",
+      "kaip_taisyti": "Sutrumpinti, didinti vėdinimą ar dėti vožtuvą",
+      "kritine": false
+    },
+    {
+      "klaida": "Stačias 90° įjungimas gulsčiame nuotake",
+      "pasekme": "Nuosėdos ir kamščiai",
+      "kaip_atpazinti": "Trišakis statmenas srovei",
+      "kaip_taisyti": "Keisti į 45° trišakį ir alkūnę",
+      "kritine": false
+    },
+    {
+      "klaida": "Sukeisti karšto ir šalto įvadai",
+      "pasekme": "Galima nusiplikyti",
+      "kaip_atpazinti": "Atsukus šaltą bėga karštas",
+      "kaip_taisyti": "Perjungti prieš apdailą",
+      "kritine": true
+    },
+    {
+      "klaida": "Nenumatyta prietaisų uždarymo vieta",
+      "pasekme": "Gendant vienam prietaisui tenka užsukti visą butą",
+      "kaip_atpazinti": "Nėra ventilių",
+      "kaip_taisyti": "Įrengti ventilius ar kolektorių",
+      "kritine": false
+    },
+    {
+      "klaida": "Srieginė jungtis palikta po grindimis",
+      "pasekme": "Atsileidus nuotėkio nepasieksi",
+      "kaip_atpazinti": "Plane jungtis be prieigos",
+      "kaip_taisyti": "Keisti į gamintojo leidžiamą paslėpti jungtį ar įrengti reviziją",
+      "kritine": true
+    },
+    {
+      "klaida": "Vamzdis sulenktas per staigiai",
+      "pasekme": "Susiaurėja ar įtrūksta",
+      "kaip_atpazinti": "Suplokštėjęs, pabalęs lankas",
+      "kaip_taisyti": "Iškirpti pažeistą atkarpą",
+      "kritine": true
+    },
+    {
+      "klaida": "Slėgio bandymas praleistas",
+      "pasekme": "Paslėptas nuotėkis ir užlieti kaimynai",
+      "kaip_atpazinti": "Nėra užrašytų rodmenų",
+      "kaip_taisyti": "Išbandyti prieš uždengiant",
+      "kritine": true
+    },
+    {
+      "klaida": "Nupjautas ar gręžtas stovas savavališkai",
+      "pasekme": "Užliejimas, ginčas su namo savininkais",
+      "kaip_atpazinti": "Naujas prijungimas be derinimo",
+      "kaip_taisyti": "Stabdyti, kviesti valdytoją ir specialistą",
+      "kritine": true
+    },
+    {
+      "klaida": "Trasos nenufotografuotos",
+      "pasekme": "Vėliau pragręžiamas vamzdis",
+      "kaip_atpazinti": "Nėra plano",
+      "kaip_taisyti": "Fotografuoti prieš uždengiant",
+      "kritine": false
+    }
+  ],
+  "gedimai": [
+    {
+      "pozymis": "Praustuvas lėtai nuteka, vonioje burbuliuoja",
+      "priezastis": "Per mažas nuolydis ar bendra atšaka be vėdinimo",
+      "taisymas": "Patikrinti nuolydį, išvalyti, numatyti vėdinimą"
+    },
+    {
+      "pozymis": "Leidžiant vandenį į vieną prietaisą kyla vanduo trape",
+      "priezastis": "Užsikimšimas žemiau sujungimo",
+      "taisymas": "Valyti per pravalą; jei stove – kviesti namo valdytoją"
+    },
+    {
+      "pozymis": "Manometro slėgis krenta",
+      "priezastis": "Nesandari jungtis",
+      "taisymas": "Rasti šlapią vietą, perdaryti jungtį, bandyti iš naujo"
+    },
+    {
+      "pozymis": "Iš vieno čiaupo karštas vanduo bėga labai silpnai",
+      "priezastis": "Sulenktas ar užsikimšęs vamzdis, neatsuktas ventilis",
+      "taisymas": "Patikrinti ventilį, filtrą ir lankus"
+    },
+    {
+      "pozymis": "Sienoje ar lubose drėgmės dėmė",
+      "priezastis": "Paslėptas nuotėkis",
+      "taisymas": "Užsukti vandenį ir kviesti meistrą"
+    }
+  ],
+  "kada_kviesti_meistra": [
+    "Reikia jungtis į stovą ar keisti bendrus vamzdžius.",
+    "Perkeliami prietaisai keičia buto planą ar reikia projekto.",
+    "Vagos laikančiose sienose ar perdangoje.",
+    "Nuotekų atšaka netelpa į nuolydžio ribas.",
+    "Grindinio šildymo ar elektros darbai."
+  ],
+  "kontrolinis_sarasas": [
+    "Planas su aukščiais nubraižytas.",
+    "Nuotakų ilgiai, nuolydžiai ir alkūnės patikrinti.",
+    "Karštas kairėje, šaltas dešinėje.",
+    "Kiekvieną prietaisą galima užsukti.",
+    "Paslėptos tik leidžiamos jungtys.",
+    "Slėgio ir nuotekų bandymai atlikti.",
+    "Trasos nufotografuotos."
+  ],
+  "saltiniai": [
+    {
+      "pavadinimas": "STR 2.07.01:2003 „Vandentiekis ir nuotekų šalintuvas“ (aplinkos ministro 2003-07-21 įsak. Nr. 390), suvestinė redakcija",
+      "url": "https://e-seimas.lrs.lt/rs/actualedition/TAIS.216857/RRhjoAPTEP/",
+      "data": "2026-12-28"
+    },
+    {
+      "pavadinimas": "STR 2.07.01:2003 (aplinkos ministro 2003-07-21 įsak. Nr. 390), e-seimas pradinis tekstas; skaityta paieškos ištraukomis",
+      "url": "https://e-seimas.lrs.lt/rs/legalact/TAD/TAIS.216857/",
+      "data": "2026-12-28"
+    },
+    {
+      "pavadinimas": "Hansgrohe praustuvo maišytuvo montavimo instrukcija (Mediano S)",
+      "url": "https://assets.hansgrohe.com/mam/celum/celum_assets/16__hrgh0422_pdf.pdf",
+      "data": "2026-12-28"
+    },
+    {
+      "pavadinimas": "Uponor daugiasluoksnių (MLC) vamzdžių sistemos projektavimo ir montavimo taisyklės (gamintojas)",
+      "url": "https://www.uponor.com/getmedia/45abc8fd-6917-4653-b836-ea928753d462/mlc-projektavimo-ir-montavimo-taisyklespdf?sitename=Lithuania",
+      "data": "2026-12-28"
+    },
+    {
+      "pavadinimas": "KAN-therm puslapis „Jungimo technika“ (gamintojas)",
+      "url": "https://lt.kan-therm.com/about/technika_laczenia.html",
+      "data": "2026-12-28"
+    },
+    {
+      "pavadinimas": "Geberit katalogas: Duofix elementas pakabinamam WC, 112 cm, su Sigma 12 cm bakeliu (gamintojas)",
+      "url": "https://catalog.geberit.lt/lt-LT/product/PRO_3933392",
+      "data": "2026-12-28"
+    }
+  ]
+}

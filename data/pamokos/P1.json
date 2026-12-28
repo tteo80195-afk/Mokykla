@@ -67,9 +67,17 @@
           "reiksme": "18–22",
           "vienetas": "°C (gyvenamųjų patalpų temperatūra šaltuoju metų laiku)",
           "saltinis": "HN 42:2009 „Gyvenamųjų ir visuomeninių pastatų patalpų mikroklimatas“ (sveikatos apsaugos ministro 2009-12-29 įsak. V-1081); skaityta paieškos ištrauka",
-          "punktas": "mikroklimato ribų lentelė",
+          "punktas": "1 lentelė, 1 eil.",
           "data": "2026-12-28",
-          "patikrinta": "ne"
+          "patikrinta": "taip"
+        },
+        {
+          "reiksme": "35–60",
+          "vienetas": "% santykinė oro drėgmė gyvenamosiose patalpose šaltuoju metų laiku (higienos norma, ne gamintojo klojimo sąlyga)",
+          "saltinis": "HN 42:2009 „Gyvenamųjų ir visuomeninių pastatų patalpų mikroklimatas“ (sveikatos apsaugos ministro 2009-12-29 įsak. V-1081); skaityta paieškos ištrauka",
+          "punktas": "1 lentelė, 3 eil.",
+          "data": "2026-12-28",
+          "patikrinta": "taip"
         },
         {
           "reiksme": "15–25",
@@ -569,7 +577,7 @@
     },
     {
       "pavadinimas": "HN 42:2009 „Gyvenamųjų ir visuomeninių pastatų patalpų mikroklimatas“ (sveikatos apsaugos ministro 2009-12-29 įsak. V-1081); skaityta paieškos ištrauka",
-      "url": "https://www.infolex.lt/ta/128106",
+      "url": "https://e-seimas.lrs.lt/rs/legalact/TAD/TAIS.362676/format/OO3_ODT/",
       "data": "2026-12-28"
     }
   ]
