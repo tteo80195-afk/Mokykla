@@ -1,3 +1,17 @@
+# KOKYBĖ: S5 (kurimas e7b062a), 2026-12-28 ~21:35 UTC
+
+## Verdiktas S5: **galima rodyti**
+
+- Logika: nauja nepriklausoma S5 taisyklė (maišytuvas tik be slėgio ir išleidus; gręžiama patikrinus; mišinys po išbandyto nuotako; chemija su pirštinėmis, akiniais ir langu; plytelės po dviejų sluoksnių, bandymo ir manžečių; dušas neleidžiamas su lizdu; pabaigos sąrašas), 2×2000 epizodų – pažeidimų nėra, 38/40 klaidų rūšių (lizdas, akleLiko parodytos naršyklėje).
+- Užuominos: 5/5 gedimų (200 ėjimų) ir „pats“ (600 ėjimų) niekur neužstringa.
+- Naršyklė 1440 ir 390 px: abi dalys („Pats“ 100), 40/40 klaidų, 5/5 gedimų, `kita.mjs`, konsolė švari; kortelių mygtukai pasiekiami 390×844 ir 360×640; kadrai peržiūrėti.
+
+**S5-1 (sauga, spręsti autoriui, nelaikau blokuojančiu).** „Pats“: visus darbus daryti įprasta eile, o elektriką iškviesti tik prieš paleidžiant maišytuvą (54-as veiksmas iš 58) – klaidų nėra, balas 100, įskaityta. Iki tol su įjungtu lizdu dušo zonoje formuojamos šlapios grindys ir pilamas vanduo bandymui. Lizdo klaida (`lizdas`) atsiranda tik leidžiant dušą. Apeiti elektriko visai negalima. Siūlymas: pirmas šlapias darbas su lizdu – klaida arba bent perspėjimas.
+
+Nepatikrinta: 4 S5.json skaičiai `patikrinta: ne` (tikrinti), kitų normų šaltinių nemačiau; tikras telefonas, FPS.
+
+---
+
 # KOKYBĖ: L1 (kurimas e7b062a), 2026-12-28 ~21:10 UTC
 
 ## Verdiktas L1: **galima rodyti**
