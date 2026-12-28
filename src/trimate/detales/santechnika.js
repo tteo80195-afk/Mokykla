@@ -74,12 +74,13 @@ export class Zarnele {
     this.g.add(this.vir, this.ap);
   }
   // a – viršutinio galo taškas ir kryptis (kur žiūri sriegis), b – apatinio galo veržlės plokštuma ir kryptis nuo ventilio į žarną
-  kreive(a, da, b, db, svyra = 60) {
+  kreive(a, da, b, db, svyra = 60, vija = 0) {
     const up = v3(0, 1, 0);
     this.vir.position.copy(a); this.vir.quaternion.setFromUnitVectors(up, da);
     this.ap.position.copy(b); this.ap.quaternion.setFromUnitVectors(up, db);
     const p0 = a.clone().addScaledVector(da, -34), p3 = b.clone().addScaledVector(db, 33);
-    const kr = new THREE.CubicBezierCurve3(p0, p0.clone().addScaledVector(da, -svyra), p3.clone().addScaledVector(db, svyra), p3);
+    const bz = new THREE.CubicBezierCurve3(p0, p0.clone().addScaledVector(da, -svyra), p3.clone().addScaledVector(db, svyra), p3); let kr = bz;
+    if (vija) { kr = new THREE.Curve(); kr.getPoint = (t, o = new THREE.Vector3()) => { bz.getPoint(t, o); const A = 11 * vija * Math.sin(Math.PI * t) ** 0.7, f = t * Math.PI * 6; o.x += A * Math.cos(f); o.z += A * Math.sin(f); return o; }; }
     this.v.geometry.dispose(); this.v.geometry = new THREE.TubeGeometry(kr, 70, 6.1, 18, false);
     const L = kr.getLength(); this.m.map.repeat.set(3, 3); this.m.map.repeat.set(L / 12, 3); this.m.bumpMap.repeat.set(L / 12, 3);
   }
@@ -97,9 +98,10 @@ export function kampinisVentilis(puse) {
   const r = new THREE.Group(); r.name = 'rankena';
   const z = (y, R, k) => (t) => { const q = R - k * (0.5 + 0.5 * Math.cos(t * Math.PI * 2 * 9)) ** 3; return [q * Math.cos(t * Math.PI * 2), y, -q * Math.sin(t * Math.PI * 2)]; };
   r.add(tinkl(loftas([z(0, 9, 0), z(0, 17, 0), z(1.5, 18.5, 0.6), z(4, 19, 2.4), z(17, 18, 2.2), z(20.5, 16, 0.8), z(21.5, 13, 0), z(20.9, 9.5, 0), z(20.9, 0.01, 0)], { seg: 108, luzis: 45 }), M.chromas));
-  r.add(tinkl(cil(9, 0.8, 36), puse === 'K' ? M.raudona : M.melyna, { y: 21.1, seselis: false }));
+  const pl = new THREE.Group(); pl.rotation.x = Math.PI / 2; pl.position.z = 68; g.add(pl);
+  pl.add(tinkl(cil(9, 0.8, 36), puse === 'K' ? M.raudona : M.melyna, { y: 21.1, seselis: false }));
   const e = etikete(12, 12, (x) => { x.fillStyle = '#fff'; x.font = '700 9px sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(puse === 'K' ? 'K' : 'Š', 6, 6.6); }, { px: 16 });
-  e.rotation.x = -Math.PI / 2; e.position.y = 21.7; r.add(e);
+  e.rotation.x = -Math.PI / 2; e.position.y = 21.7; pl.add(e);
   // žymė, kad matytųsi sukimas
   r.add(tinkl(deze(2, 1.2, 6, 0.4), M.juodasPl, { y: 21, z: -13.4 }));
   g.add(padek(r, 0, 0, 68, Math.PI / 2)); g.rankena = r;
@@ -121,6 +123,8 @@ export const nuotakoTarpine = () => tinkl(lenktas([[20.8, 0], [31, 0, 0.8], [30,
 export const nuotakoVerzle = () => grupe(tinkl(verzleRantyta(31, 13, 20.8, 8, 3), M.juodasPl), tinkl(sukinys([[20.8, 13], [30, 13], [30, 14.6], [20.8, 14.6]], 56), M.plastikas));
 
 // Butelinis sifonas. Pradžia – įvado vamzdžio viršus (ties nuotako sriegio galu). kritimas – kiek išleidimas nuleistas.
+// Užtvara – nuo išleidimo dugno iki panardinto vamzdžio galo
+export const UZTVARA = 54;
 export const SIF = { ivadas: 84, kunoVirsus: -70, isejimas: -96, apacia: -178, vandensLygis: -104 };
 export function sifonas() {
   const g = new THREE.Group(), b = (this_ => this_)(fiz({ color: '#f4f4f1', roughness: 0.3, clearcoat: 0.3, clearcoatRoughness: 0.25 }));
@@ -141,11 +145,11 @@ export function sifonas() {
   g.isv = padek(tinkl(verzleRantyta(24, 18, 16.4, 20, 1.6), b), 0, SIF.isejimas, -40, -Math.PI / 2); k.add(g.isv);
   g.add(k);
   // vidus „pjūviui“: panardintas vamzdis ir vanduo
-  g.vidus = grupe(tinkl(cil(13, 74, 36), fiz({ color: '#cfd6d8', roughness: 0.3, transparent: true, opacity: 0.55, depthWrite: false }), { y: SIF.kunoVirsus - 42, seselis: false }));
+  g.vidus = grupe(tinkl(cil(13, 96, 36), fiz({ color: '#cfd6d8', roughness: 0.3, transparent: true, opacity: 0.55, depthWrite: false }), { y: SIF.kunoVirsus - 48, seselis: false }));
   g.vandens = tinkl(cil(27.5, 1, 40), M.vanduo, { seselis: false }); g.vidus.add(g.vandens); g.add(g.vidus);
   g.vidus.visible = false;
   g.lygis = (mm) => { // mm – užtvaros gylis virš panardinto vamzdžio galo
-    const apac = SIF.apacia + 4, galas = SIF.kunoVirsus - 79, h = mm <= 0 ? 6 : galas - apac + mm; g.vandens.scale.y = h; g.vandens.position.y = apac + h / 2; };
+    const apac = SIF.apacia + 4, galas = SIF.kunoVirsus - 96, h = mm <= 0 ? 0.5 : galas - apac + mm; g.vandens.scale.y = h; g.vandens.position.y = apac + h / 2; };
   g.lygis(0);
   g.skaidrus = (t) => { b.transparent = t; b.opacity = t ? 0.28 : 1; b.depthWrite = !t; b.needsUpdate = true; g.vidus.visible = t; };
   return g;

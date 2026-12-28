@@ -166,8 +166,8 @@ export function sviestuvas() {
   // trijų vietų varžtinis gnybtynas su užrašais
   const gn = grupe(tinkl(deze(30, 17, 12, 1.2), std({ color: '#f2f1ec', roughness: 0.4 }), { z: 6 }));
   [['L', -9], ['N', 0], ['PE', 9]].forEach(([, x]) => { gn.add(tinkl(cil(3.1, 0.5, 24), M.juoda, { x, y: 3, z: 12.1, rx: T2, seselis: false }), varztas(2.5, x, 3, 11.4), tinkl(cil(2.2, 0.5, 20), M.juoda, { x, y: -8.6, z: 7, seselis: false })); });
-  const e = rasyk(34, 9, [['L', 8, 4.8, 6.4, '#17191a', '700'], ['N', 17, 4.8, 6.4, '#17191a', '700']], { px: 20 }); e.position.set(0, 14, 3.2 + 1.6); gn.add(e);
-  const z = etikete(9, 9, (x) => { x.strokeStyle = '#17191a'; x.lineWidth = 0.8; x.beginPath(); x.arc(4.5, 4.5, 3.9, 0, 7); x.stroke(); x.beginPath(); x.moveTo(4.5, 1.6); x.lineTo(4.5, 4.4); x.moveTo(2, 4.4); x.lineTo(7, 4.4); x.moveTo(2.8, 5.7); x.lineTo(6.2, 5.7); x.moveTo(3.6, 7); x.lineTo(5.4, 7); x.stroke(); }, { px: 24 }); z.position.set(9.5, 14, 4.9); gn.add(z);
+  const e = rasyk(28, 6, [['L', 5, 3.2, 5, '#17191a', '700'], ['N', 14, 3.2, 5, '#17191a', '700']], { px: 24 }); e.position.set(0, -3.6, 12.15); gn.add(e);
+  const z = etikete(9, 9, (x) => { x.strokeStyle = '#17191a'; x.lineWidth = 0.8; x.beginPath(); x.arc(4.5, 4.5, 3.9, 0, 7); x.stroke(); x.beginPath(); x.moveTo(4.5, 1.6); x.lineTo(4.5, 4.4); x.moveTo(2, 4.4); x.lineTo(7, 4.4); x.moveTo(2.8, 5.7); x.lineTo(6.2, 5.7); x.moveTo(3.6, 7); x.lineTo(5.4, 7); x.stroke(); }, { px: 24 }); z.scale.setScalar(0.56); z.position.set(9, -3.6, 12.2); gn.add(z);
   g.add(padek(gn, 0, -44, 4));
   // vidiniai laidai iki patrono ir įžeminimo ąselė
   const la = (sp, t) => { const q = new Gysla(sp, { r: 1.15, rv: 0.6 }); q.dek(t, 0); return q.g; };

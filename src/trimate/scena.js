@@ -31,6 +31,7 @@ export class Scena {
     s.castShadow = true; s.shadow.mapSize.set(2048, 2048); s.shadow.radius = 5; s.shadow.normalBias = 1.2; s.shadow.bias = -0.0004;
     this.scena.add(s, s.target);
     this.sviesa = new THREE.HemisphereLight('#ffffff', '#cfc9bd', 0.4); this.scena.add(this.sviesa);
+    const pap = (this.papild = new THREE.DirectionalLight('#eef3f6', 0.45)); pap.position.set(-1500, -900, 900); this.scena.add(pap);
     if (!M.chromas) sukurtiMedziagas();
     this.saknis = null;
     const o = (this.valdymas = new OrbitControls(this.kamera, drobe));
@@ -44,18 +45,18 @@ export class Scena {
   }
   dydis() {
     const p = this.drobe.parentElement, w = Math.max(1, p.clientWidth), h = Math.max(1, p.clientHeight);
-    this.r.setSize(w, h, false); this.kamera.aspect = w / h; this.kamera.updateProjectionMatrix();
-    this.plotis = w; this.aukstis = h;
+    this.r.setSize(w, h, false); this.kamera.aspect = w / h;
+    this.plotis = w; this.aukstis = h; this.poslink(this._posl || 0);
     if (this.zona && !this.kamJud) this.iZona(this.zona, 0);
     this.reikia(true);
   }
   // Rodoma pamokos šaknis; šviesa nustatoma pagal pamoką
-  rodyk(saknis, { saule = [700, 2200, 1900], taikinys = [0, 700, 200], aprep = 900, min = 90, max = 3600 } = {}) {
+  rodyk(saknis, { saule = [700, 2200, 1900], taikinys = [0, 700, 200], aprep = 900, papildoma = 0.45, min = 90, max = 6000 } = {}) {
     if (this.saknis) this.scena.remove(this.saknis);
     this.saknis = saknis; if (saknis) this.scena.add(saknis);
     this.saule.position.set(...saule); this.saule.target.position.set(...taikinys);
     const c = this.saule.shadow.camera; c.left = c.bottom = -aprep; c.right = c.top = aprep; c.near = 100; c.far = 6000; c.updateProjectionMatrix();
-    this.valdymas.minDistance = min; this.valdymas.maxDistance = max;
+    this.papild.intensity = papildoma; this.valdymas.minDistance = min; this.valdymas.maxDistance = max;
     this.reikia(true);
   }
   reikia(sesel = false) {
@@ -91,13 +92,17 @@ export class Scena {
     this.zona = z;
     const t2 = new THREE.Vector3(...z.i), p2 = new THREE.Vector3(...z.is);
     // siaurame ekrane atsitraukiama tiek, kad tilptų reikiamas plotis
-    const reikPl = z.plotis || 0, reikAuk = z.aukstis || 0, k = Math.tan((this.kamera.fov * Math.PI) / 360);
+    const reikPl = z.plotis || 0, reikAuk = ((z.aukstis || 0) * this.aukstis) / Math.max(120, this.aukstis - (this.krastas || 0)), k = Math.tan((this.kamera.fov * Math.PI) / 360);
     let d = p2.distanceTo(t2);
     if (reikPl) d = Math.max(reikPl / (2 * k * this.kamera.aspect), reikAuk / (2 * k));
     p2.sub(t2).setLength(d).add(t2);
     if (this.ramu || !ms) { this.kamJud = null; this.valdymas.target.copy(t2); this.kamera.position.copy(p2); this.valdymas.update(); this.reikia(); return Promise.resolve(); }
     return new Promise((ok) => { this.kamJud = { ms, ok, p1: this.kamera.position.clone(), p2, t1: this.valdymas.target.clone(), t2 }; this.reikia(); });
   }
+  // Vaizdas pakeliamas, kad apatinis langelis neuždengtų darbo vietos
+  poslink(px) { this._posl = px; if (px) this.kamera.setViewOffset(this.plotis, this.aukstis, 0, px, this.plotis, this.aukstis); else this.kamera.clearViewOffset(); this.kamera.updateProjectionMatrix(); this.reikia(); }
+  pasuk(a, b) { const o = this.kamera.position.clone().sub(this.valdymas.target), s = new THREE.Spherical().setFromVector3(o); s.theta += a; s.phi = Math.min(Math.PI - 0.05, Math.max(0.05, s.phi + b)); this.kamJud = null; this.kamera.position.setFromSpherical(s).add(this.valdymas.target); this.reikia(); }
+  artink(k) { const o = this.kamera.position.clone().sub(this.valdymas.target); o.setLength(Math.min(this.valdymas.maxDistance, Math.max(this.valdymas.minDistance, o.length() * k))); this.kamJud = null; this.kamera.position.copy(this.valdymas.target).add(o); this.reikia(); }
   ekrane(p, out = {}) {
     const v = (this._v ||= new THREE.Vector3()); v.copy(p).project(this.kamera);
     out.x = (v.x * 0.5 + 0.5) * this.plotis; out.y = (-v.y * 0.5 + 0.5) * this.aukstis; out.matosi = v.z < 1 && Math.abs(v.x) < 1.02 && Math.abs(v.y) < 1.02;

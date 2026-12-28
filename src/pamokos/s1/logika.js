@@ -87,7 +87,7 @@ export const daiktai = [
 ];
 export const taikiniai = {
   ventK: ['Karšto vandens ventilis', 'ventiliai'], ventS: ['Šalto vandens ventilis', 'ventiliai'], jK: ['Jungtis prie karšto ventilio', 'ventiliai'], jS: ['Jungtis prie šalto ventilio', 'ventiliai'],
-  grindys: ['Po ventiliais', 'ventiliai'], praustuvas: ['Praustuvo kraštas', 'virsus'],
+  grindys: ['Grindys po ventiliais', 'visas'], praustuvas: ['Praustuvo kraštas', 'virsus'],
   mlK: ['Kairysis maišytuvo lizdas', 'stalas'], mlS: ['Dešinysis maišytuvo lizdas', 'stalas'], mpad: ['Maišytuvo pagrindas', 'stalas'], sifGalas: ['Sifono įvadas', 'stalas'],
   anga: ['Maišytuvo anga', 'virsus'], smeige: ['Maišytuvo smeigė iš apačios', 'apacia'], galasK: ['Žarnelės galas – raudona žyma', 'ventiliai'], galasS: ['Žarnelės galas – mėlyna žyma', 'ventiliai'],
   skyle: ['Dugno anga iš viršaus', 'virsus'], skyleAp: ['Dugno anga iš apačios', 'sifonas'], voztGalas: ['Dugno vožtuvo sriegis', 'sifonas'], sifVerzle: ['Sifono veržlė', 'sifonas'], puodas: ['Sifono dugnas', 'sifonas'],
