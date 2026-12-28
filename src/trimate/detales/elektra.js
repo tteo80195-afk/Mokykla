@@ -113,6 +113,17 @@ export function uzraktas() {
   g.add(padek(k, 27, -84, 36, 0, -0.12, 0.14), tinkl(new THREE.TorusGeometry(7, 0.5, 8, 30), M.juodasPl, { x: 17, y: -52, z: 36, rz: 0.4 }));
   return g;
 }
+// Izoliacinės juostos ritinėlis
+export function juosta() {
+  const jm = std({ color: '#1d1e20', roughness: 0.42 });
+  return grupe(tinkl(sukinys([[17, -9], [30, -9], [30.6, -8.4], [30.6, 8.4], [30, 9], [17, 9], [17, -9]], 72), jm), tinkl(sukinys([[15.5, -9.4], [17.2, -9.4], [17.2, 9.4], [15.5, 9.4], [15.5, -9.4]], 72), std({ color: '#b98f5c', roughness: 0.8 })),
+    tinkl(deze(0.6, 17.5, 24, 0.1), jm, { x: 30.3, z: 10 }));
+}
+// Susuktų laidų gumulas po juosta (klaidai parodyti)
+export function juostosGumulas() {
+  const t = []; for (let i = 0; i <= 60; i++) { const y = -24 + i * 0.8, g = Math.sin((i / 60) * Math.PI) ** 0.35; t.push([Math.max(0.6, (7.4 + (i % 7 === 0 ? 1.1 : 0) + 1.4 * Math.sin(i * 0.8)) * g), y]); }
+  return grupe(tinkl(sukinys(t, 40), std({ color: '#1d1e20', roughness: 0.42 }), { rz: 1.2 }));
+}
 export function lizdas() {
   const g = new THREE.Group(); const p = M.plastikas;
   g.add(tinkl(plokste(82, 82, 9, 7, [{ x: 0, y: 0, r: 27.5 }], 2), p));

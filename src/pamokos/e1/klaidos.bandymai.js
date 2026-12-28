@@ -13,6 +13,7 @@ export default [
   ['sumaisytaSpalva', 'ijungti', [ij, kl], { ...nu, jungtys: [['tL', 'j1'], ['jL', 'sL'], ['tN', 'sN'], ['tPE', 'sPE', 'jPE']] }],
   ['sviestuveSukeista', 'ijungti', [ij, kl], { ...nu, svies: { L: 'svN', N: 'svL', PE: 'svPE' } }],
   ['laisvasGalas', 'ijungti', [ij], { ...nu, izol: {} }],
+  ['suJuosta', 'dezute', [['juosta', 'dezute']]],
   ['perTrumpai', 'valyti', [['zniples', 'dezute', 6], ['gnybtas', 'tN', undefined, 'sN'], ['rankos', 'patD']]],
   ['perIlgai', 'ijungti', [ij], { ...nu, galai: { dezute: 18, jungiklis: 11, sviestuvas: 11 } }],
   ['nematuota', 'ijungti', [ij], { ...nu, matuota: {} }],

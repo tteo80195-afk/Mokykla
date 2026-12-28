@@ -68,15 +68,24 @@ function kam() {
   dek($('#lenta'), h('h2', {}, d.pavadinimas), pam.atsargiai && h('p.atsarg', {}, pam.atsargiai), h('p', {}, pam.kam), h('p', {}, h('strong', {}, 'Pastatysi: '), pam.rezultatas), h('p', {}, h('strong', {}, 'Rasi paruošta: '), pam.paruosta),
     h('div.eilut', {}, h('button.pag', { type: 'button', id: 'pradeti', onclick: () => { P.irasyk(pam.kodas, { kam: true }); eik('pamatai'); } }, 'Žiūrėti, kaip daroma'), h('button', { type: 'button', onclick: () => { P.irasyk(pam.kodas, { kam: true }); eik('pagalba', { testi: true }); } }, 'Iš karto daryti su pagalba')),
     h('h3', {}, 'Sauga'), h('ul.t', {}, d.sauga.map((x) => h('li', {}, x))),
+    paruostaJau(),
     h('details', {}, h('summary', {}, 'Įrankiai ir medžiagos'), h('ul.t', {}, d.irankiai.map((x) => h('li', {}, x)), d.medziagos.map((m) => h('li', {}, `${m.pavadinimas} (${m.matmenys}) – ${m.kiekis}`)))),
     h('details', {}, h('summary', {}, 'Kada kviesti meistrą'), h('ul.t', {}, d.kada_kviesti_meistra.map((x) => h('li', {}, x)))),
     h('details', {}, h('summary', {}, 'Kuo remiasi skaičiavimai'), h('ul.t', {}, pam.prielaidos.map((x) => h('li', {}, x)))),
     saltiniai(), h('p.meist', {}, 'Pamoką dar turi peržiūrėti meistras.'));
 }
+// Duomenų žingsniai, kurių simuliatoriuje daryti nereikia, nes jau padaryti
+function paruostaJau() {
+  const yra = new Set(pam.logika.zingsniai.flatMap((z) => z.nr)), z = pam.duom.zingsniai.filter((q) => !yra.has(q.nr));
+  return z.length ? h('details', {}, h('summary', {}, 'Kas čia jau padaryta, o tikrame darbe būtina patikrinti'), z.map((q) => h('div.zing', {}, h('p', {}, q.veiksmas), h('p.kodel', {}, h('strong', {}, 'Kodėl. '), q.kodel), h('p', {}, h('strong', {}, 'Kaip patikrinti. '), q.kaip_patikrinti), skaiciuSarasas(q.skaiciai || [])))) : null;
+}
 const saltiniai = () => h('details', {}, h('summary', {}, 'Šaltiniai'), h('ul.t', {}, pam.duom.saltiniai.map((s) => h('li', {}, h('a', { href: s.url, target: '_blank', rel: 'noopener' }, s.pavadinimas), ` (žiūrėta ${s.data})`))));
 function skaiciai(z) {
   const v = (z.nr || []).flatMap((n) => pam.duom.zingsniai.find((q) => q.nr === n)?.skaiciai || []); if (!v.length) return null;
-  return h('details', {}, h('summary', {}, 'Skaičiai ir šaltiniai'), h('ul.t', {}, v.map((q) => { const [vnt, ...ap] = String(q.vienetas).split(' ('); return h('li', {}, h('strong', {}, `${q.reiksme} ${vnt}`), ap.length ? ` – ${ap.join(' (').replace(/\)$/, '')}. ` : '. ', q.patikrinta === 'taip' || q.patikrinta === true ? h('small', {}, `${q.saltinis}, ${q.punktas}`) : h('span.tiksl', {}, 'tikslinama')); })));
+  return h('details', {}, h('summary', {}, 'Skaičiai ir šaltiniai'), skaiciuSarasas(v));
+}
+function skaiciuSarasas(v) {
+  return h('ul.t', {}, v.map((q) => { const [vnt, ...ap] = String(q.vienetas).split(' ('); return h('li', {}, h('strong', {}, `${String(q.reiksme).replace(/(\d)-(\d)/g, '$1–$2')} ${vnt}`), ap.length ? ` – ${ap.join(' (').replace(/\)$/, '')}. ` : '. ', q.patikrinta === 'taip' || q.patikrinta === true ? h('small', {}, `${q.saltinis}, ${q.punktas}`) : h('span.tiksl', {}, 'tikslinama')); }));
 }
 
 /* ---------- Pamatai: parodymas ---------- */

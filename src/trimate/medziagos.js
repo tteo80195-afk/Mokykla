@@ -75,9 +75,9 @@ export function etikete(w, h, piesti, { px = 12, ...kita } = {}) {
   m.receiveShadow = true;
   return m;
 }
-// Geltonai žalias apsauginis laidas: dvi juostos išilgai
+// Geltonai žalias apsauginis laidas: trys juostos aplink, kad abi spalvos matytųsi iš bet kurios pusės
 export function geltonaZalia() {
-  const c = drobe(64, 8, (x) => { x.fillStyle = '#f2cf12'; x.fillRect(0, 0, 64, 8); x.fillStyle = '#1f8a3b'; x.fillRect(0, 0, 14, 8); x.fillRect(32, 0, 14, 8); });
+  const c = drobe(66, 8, (x) => { x.fillStyle = '#f2cf12'; x.fillRect(0, 0, 66, 8); x.fillStyle = '#1f8a3b'; for (const a of [0, 22, 44]) x.fillRect(a, 0, 10, 8); });
   const t = tekst(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.rotation = Math.PI / 2;
   return std({ map: t, roughness: 0.42 });
 }

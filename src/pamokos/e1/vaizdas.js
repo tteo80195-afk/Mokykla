@@ -109,9 +109,10 @@ export function kurti(sc) {
     });
     gau.dek(s.gaubtas, [0, 0, 0], [0, 0, 0], o);
     const n = tinklas(s); svR.dek(s.automatas && s.rele ? n.sviesa : 0, { ...o, ms: 160 });
-    [zA, zB, viela].forEach((q) => { q.visible = false; }); pask = s; sc.reikia(true);
+    [zA, zB, viela, gumulas].forEach((q) => { q.visible = false; }); pask = s; sc.reikia(true);
   }
   function efektas(i, s) {
+    if (i.id === 'suJuosta') { gumulas.visible = true; sc.reikia(true); }
     if (i.tipas !== 'rodmuo') return; const liz = i.taskai[0] === 'lizdas';
     const a = liz ? LIZ.clone().add(v3(-9.5, 0, -7)) : i.taskai[0] === 'korpusas' ? taskas('korpusas', s).add(v3(-20, -4, 0)) : prie(i.taskai[0]), b = liz ? LIZ.clone().add(v3(9.5, 0, -7)) : i.taskai[1] === 'PE' ? taskas('korpusas', s).add(v3(60, 10, 40)) : prie(i.taskai[1]);
     const lub = i.taskai[0] === 'korpusas', kr = (x) => (lub ? v3(x * 0.5, -0.6, 0.7) : v3(x < 0 ? -0.72 : 0.42, -0.72, 0.5)).normalize(), Y = v3(0, 1, 0);
@@ -139,7 +140,8 @@ export function kurti(sc) {
       default: return null;
     }
   }
-  const mini = { uzraktas: D.uzraktas, indikatorius: D.indikatorius, zniples: D.izoliacijosZnyples, gnybtas: () => grupe(padek(D.gnybtas(3), 0, 0, 0, -0.3), padek(D.gnybtas(2), 21, -6, 6, -0.3)), atsuktuvas: () => padek(D.atsuktuvas(), 0, 0, 0, 0, 0, -0.7), multimetras: D.multimetras, dangtis: () => D.dezutesDangtis(62), remelis: D.jungiklioRemelis, gaubtas: D.gaubtas };
+  const mini = { uzraktas: D.uzraktas, indikatorius: D.indikatorius, zniples: D.izoliacijosZnyples, gnybtas: () => grupe(padek(D.gnybtas(3), 0, 0, 0, -0.3), padek(D.gnybtas(2), 21, -6, 6, -0.3)), atsuktuvas: () => padek(D.atsuktuvas(), 0, 0, 0, 0, 0, -0.7), multimetras: D.multimetras, dangtis: () => D.dezutesDangtis(62), remelis: D.jungiklioRemelis, gaubtas: D.gaubtas, juosta: () => padek(grupe(D.juosta()), 0, 0, 0, 0.9) };
+  const gumulas = padek(D.juostosGumulas(), DEZ.x + 4, DEZ.y - 6, 26); gumulas.visible = false; g.add(gumulas);
   return {
     saknis: g, atnaujink, efektas, isvalyk() { [zA, zB, viela].forEach((q) => { q.visible = false; }); }, taskas, miniatiura: (id) => mini[id]?.(),
     rodymas: { saule: [-900, 1900, 2600], taikinys: [0, 1700, 0], aprep: 1500, papildoma: 1.15 },

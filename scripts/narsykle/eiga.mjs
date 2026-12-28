@@ -1,12 +1,12 @@
 // Visa pamoka per tikrus mygtukus: node scripts/narsykle/eiga.mjs S1 stalas|mobilus 1|2 [kadrų aplankas]
 // 1 dalis – pradžia, parodymas, su pagalba; 2 dalis – pats, gedimas, pasitikrinimas
 import { atidaryk } from './atidaryk.mjs'; const [, , kod, kur, dalis, kadr] = process.argv, mob = kur === 'mobilus', K = `${kadr}/${kod}${mob ? 'm' : 's'}`;
-const { b, p } = await atidaryk({ mob, greitai: !kadr }); p.setDefaultTimeout(8000); const sp = (s) => (mob ? p.tap(s) : p.click(s)); let n = 0; const foto = async (v) => { if (kadr) await p.screenshot({ path: `${K}-${v}.png` }); };
+const { b, p } = await atidaryk({ mob, greitai: !kadr, ramu: !process.env.JUDESYS }); p.setDefaultTimeout(8000); const sp = (s) => (mob ? p.tap(s) : p.click(s)); let n = 0; const foto = async (v) => { if (kadr) await p.screenshot({ path: `${K}-${v}.png` }); };
 const perpilda = async (kur) => { const r = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth); if (r > 0) console.log('PERPILDA', kur, r); };
 // vienas veiksmas per mygtukus
 async function veiksmas(v, t) {
   if (await p.evaluate(() => window.mokykla.ranka) !== v.d) await sp('#d-' + v.d);
-  for (const q of [v.t, v.t2].filter(Boolean)) { const sel = `.tk[data-t="${q}"]`; const z = await p.evaluate((q) => mokykla.pam.logika.taikiniai[q][1], q); if (!(await p.$(sel)) || (z !== 'visas' && await p.evaluate(() => mokykla.zona) === 'visas')) { await sp(`[data-zona="${z}"]`); } await p.waitForTimeout(60);
+  for (const q of [v.t, v.t2].filter(Boolean)) { const sel = `.tk[data-t="${q}"]`; const z = await p.evaluate((q) => mokykla.pam.logika.taikiniai[q][1], q); if (!(await p.$(sel)) || (z !== 'visas' && await p.evaluate(() => mokykla.zona) === 'visas')) { await sp(`[data-zona="${z}"]`); } await p.waitForTimeout(60); if (process.env.JUDESYS) await p.waitForFunction(() => !mokykla.sc.kamJud);
     const mat = await p.$eval(sel, (e) => { const r = document.querySelector('#scena').getBoundingClientRect(); return e.style.visibility !== 'hidden' && e.X > 8 && e.Y > 8 && e.X < r.width - 8 && e.Y < r.height - 8; }).catch(() => null);
     if (!mat) console.log('NEMATOMAS', t, q, mat, await p.evaluate(() => mokykla.zona)); const d = await p.$eval(sel, (e) => [e.X, e.Y]); const r = await (await p.$('#scena')).boundingBox();
     const virs = await p.evaluate(([x, y]) => { const e = document.elementFromPoint(x, y); return !!e?.closest('.tk'); }, [r.x + d[0], r.y + d[1]]); if (!virs) console.log('UŽDENGTAS', t, q, await p.evaluate(([x, y]) => document.elementFromPoint(x, y)?.outerHTML.slice(0, 120), [r.x + d[0], r.y + d[1]]));

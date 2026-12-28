@@ -85,6 +85,7 @@ export const daiktai = [
   { id: 'indikatorius', pav: 'Dviejų polių indikatorius', apie: 'patikrinti, ar yra įtampa' },
   { id: 'zniples', pav: 'Izoliacijos žnyplės', apie: 'nuvalyti laidų galus' },
   { id: 'gnybtas', pav: 'Svirtiniai gnybtai', apie: 'sujungti du laidus' },
+  { id: 'juosta', pav: 'Izoliacinė juosta', apie: 'laidams apvynioti' },
   { id: 'atsuktuvas', pav: 'Izoliuotas atsuktuvas', apie: 'varžtams' },
   { id: 'multimetras', pav: 'Multimetras (Ω)', apie: 'varžai be įtampos' },
   { id: 'dangtis', pav: 'Dėžutės dangtelis', apie: '' },
@@ -115,6 +116,7 @@ export function galimi(s, d) {
   }
   if (d === 'uzraktas' && !s.uzraktas) t.push('autA', 'autB', 'autC');
   if (d === 'indikatorius' || d === 'multimetras') { if (d === 'indikatorius') t.push('lizdas'); else if (!s.gaubtas) t.push('korpusas'); if (!s.dangtis) t.push('tL', 'tN', 'tPE'); }
+  if (d === 'juosta') { if (!s.dangtis && s.galai.dezute) t.push('dezute'); }
   if (d === 'zniples') { if (!s.dangtis) t.push('dezute'); if (!s.idetas) t.push('jungiklis'); if (!s.gaubtas) t.push('sviestuvas'); }
   if (d === 'gnybtas') { if (!s.dangtis) t.push(...Object.keys(LAIDAI).filter((w) => !s.izol[w])); if (!s.idetas) t.push(...['jgP', 'jgPE'].filter((w) => !s.izol[w])); }
   if (d === 'atsuktuvas') { if (s.dangtis) t.push('dezute'); if (!s.remelis) t.push('jungiklis'); if (!s.gaubtas) t.push('svVarztai'); }
@@ -232,6 +234,7 @@ export function atlikti(sena, v) {
     else if (pora === 'L–N') { s.matuota.LN = true; info(`Trumpojo jungimo nėra. Rodoma tik lempos varža (tikros LED lempos elektronika gali rodyti ir „OL“).`); } else info(`Tarp ${pora} ryšio nėra – taip ir turi būti.`);
     return ok();
   }
+  if (d === 'juosta') { if (sargas()) return ok(); klaida('suJuosta'); return ok(); }
   if (d === 'zniples') {
     if (sargas()) return ok();
     const jau = { dezute: s.jungtys.some((g) => g.length > 1), jungiklis: s.jung.L || s.jung[1], sviestuvas: s.svies.L || s.svies.N || s.svies.PE }[t];
@@ -298,6 +301,7 @@ export const klaidos = {
   sumaisytaSpalva: { pav: 'Sukeisti jungiklio laidai', pasekme: 'Veiks, bet kitas meistras, pamatęs rudą laidą, klaidingai manys, kad įtampa ateina juo.', kodel: 'Susitarimas toks: rudas atneša nuolatinę fazę į gnybtą L, juodas parneša įjungtą fazę iš gnybto 1 (↗).', taisyti: 'Rudas – į L, juodas – į 1.' },
   sviestuveSukeista: { pav: 'Šviestuve sukeisti L ir N', pasekme: 'Šviečia, bet įjungus fazė atsiduria ant patrono sriegio – ją lengva paliesti sukant lemputę.', kodel: 'Gnybtas L sujungtas su giliai esančiu centriniu kontaktu, N – su sriegiu.', taisyti: 'Rudas – į L, mėlynas – į N.' },
   perTrumpai: { pav: 'Laido galas nuvalytas per trumpai', pasekme: 'Gnybtas spaudžia izoliaciją arba vos kliudo varį: laidas ištrūksta, kontaktas kaista.', kodel: 'Blogo kontakto varža kaista srovės kvadratu: 0,5 Ω sandūra esant 16 A – 128 W, tiek kaista lituoklis.', taisyti: 'Nuvalyk tiek, kiek rodo žyma ant gnybto.' },
+  suJuosta: { pav: 'Laidai susukti ir apvynioti juosta', kritine: true, pasekme: 'Susukti laidai ilgainiui atsilaisvina, jungtis kaista, juosta lydosi – gali kilti gaisras.', kodel: 'Juosta tik izoliuoja, bet laidų nespaudžia. Gnybte varį visą laiką spaudžia spyruoklė, todėl kontaktas nesilpnėja.', taisyti: 'Juostą padėk. Laidus junk svirtiniais gnybtais.' },
   laisvasGalas: { pav: 'Paliktas neizoliuotas nenaudojamo laido galas', kritine: true, pasekme: 'Plikas laisvas galas dėžutėje gali paliesti gnybtą – ir kitame jo gale atsirastų 230 V.', kodel: 'Kabelyje į jungiklį keturios gyslos, o reikia dviejų. Likusių galų niekas nelaiko, todėl kiekvieną uždarai atskirame gnybte.', taisyti: 'Pilką užizoliuok abiejuose galuose, geltonai žalią – jungiklio dėžutėje.' },
   perIlgai: { pav: 'Laido galas nuvalytas per ilgai', kritine: true, pasekme: 'Iš gnybto kyšo plikas varis. Sulanksčius laidus dėžutėje jis paliečia gretimą.', kodel: 'Visas plikas varis turi būti gnybto viduje – tada nėra ką paliesti nei pirštui, nei kitam laidui.', taisyti: 'Trumpink galą iki gnybto žymos.' },
   nematuota: { pav: 'Įjungta neišmatavus', pasekme: 'Jei būtų klaida, ją parodytų ne prietaisas, o išmuštas automatas arba smūgis.', kodel: 'Be įtampos multimetru patikrini du dalykus: tarp L ir N nėra trumpojo jungimo, o korpusas sujungtas su PE.', taisyti: 'Prieš uždarydamas matuok L–N dėžutėje ir korpusą–PE šviestuve.' },
