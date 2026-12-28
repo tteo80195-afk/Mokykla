@@ -190,6 +190,7 @@ const TAISYKLES = {
       // fizika ir pasekmės
       if (b.z.nuotekis !== undefined && b.n.rele && gyv(b, b.z.nuotekis)) o.push('grandinė su nuotėkiu gauna įtampą, o relė neiššoka');
       if (b.z.trump !== undefined && b.sild && gyv(b, b.z.trump)) o.push('trumpai sujungęs šildytuvas gauna įtampą, o automatas neiššoka');
+      if (!a.z.rasta && b.z.rasta && b.z.trump !== undefined && !(b.n.iv && b.n.rele)) o.push('[fizika] automatas „laikosi“ ir gedimas nustatytas be įtampos');
       if (a.z.kvapas && !a.n.iv && b.n.iv && !kl.length) o.push('į kaistantį skydelį (degėsių kvapas) vėl įjungiama įtampa – jokios klaidos');
       return o;
     },

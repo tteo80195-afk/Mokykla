@@ -1,3 +1,32 @@
+# KOKYBĖ: E4 pakartota (kurimas 6c770f6), 2026-12-28 ~17:30 UTC
+
+## Verdiktas E4: **galima rodyti**
+
+Visos trys ankstesnės kliūtys ištaisytos ir patikrintos tikrais mygtukais (1440 ir 390 px):
+
+| Buvo | Dabar |
+|---|---|
+| „nulis“: be indikatoriaus 100/100 | `kab2`, `dinam`, `laidai`, `multimetras`, `automatas` be patikros – kritinė klaida, bandymas neįskaitomas; „lizdas → stendas“ be antro lizdo irgi neužtenka |
+| „kvapas“: vėl įjungta įtampa be klaidos | kritinė klaida per įvadinį, relę ir automatą, bet kokia eile |
+| „automatas“: trumpas neišmuša | išmuša per įvadinį, relę, automatą ir kištuką |
+
+**Bandymo mygtukai be įtampos patikros – saugu pagal STANDARTAS.md.** Laidų neliečia, „Bandymo dėžutė“ pagal pamokos prielaidas į tinklą nejungta, o be patikros nei vieno gedimo baigti nepavyksta. Siūlymas (ne kliūtis): mokinys prielaidos nemato (ji suskleista), o ekrane rašoma „per relę ištekėjo 8,5 A“ – įrašyti ant dėžutės ar žingsnyje „imituoja, į tinklą nejungta“.
+
+### Liko (verdikto nekeičia, taisyti verta)
+
+| # | Svarba | Radinys | Atkartojimas („Gedimas“) |
+|---|---|---|---|
+| E4-4 | vidutinė, fizika | Gedime „automatas“ diagnozė padaroma **be įtampos**: rašoma „Automatas laikosi. Vadinasi, linija sveika…“, gedimas nustatytas, 100 iš 100. Pataisa – `logika.js` 180 eil. reikalauti `s.n.iv && s.n.rele`. | įvadinis išj. → ištraukti šildytuvą → 4 automatas įj. → įvadinis įj. → Baigiau (`node tests/kokybe-radiniai.mjs`, 19) |
+| E4-5 | smulki | „kvapas“: paspaudus T rašoma „Dabar pakelk svirtelę“, o tai padarius – kritinė klaida. | T → relės svirtelė |
+| E4-6 | smulki | „automatas“: į trumpąjį kelti galima be galo – tik tekstas, be klaidos ir balo. | 4 automatas kelis kartus |
+| E4-7 | smulki | „tinklas“: indikatorius lizde liepia „įjunk svirteles“, nors visos įjungtos. | indikatorius → lizdas |
+
+### Patikrinta
+
+`npm test` 138/138; `kokybe-radiniai.mjs` 20/21 (krenta E4-4); atsitiktinis E4 3000 (sėklos 1, 7) – savos saugos ir pabaigos taisyklės laikosi, „su pagalba“ visur pasiekia pabaigą; naršyklėje `visos.html`: abi dalys 1440 ir 390 px (100 iš 100), `klaidos.mjs` 17/17, `gedimai.mjs` 6/6 abiem dydžiais, `kita.mjs` 0 blogų, konsolė švari (laiko riba 40 s tik laikinoje kopijoje). Nepatikrinta: ankstesnės E4 smulkmenos (plano mygtukai, 390 px užrašai), tikras telefonas, FPS, normos („tikrinti“).
+
+---
+
 # KOKYBĖ: E4 (kurimas 7e92371), 2026-12-28 ~16:54 UTC
 
 ## Verdiktas E4: **ne** (dar nerodyti) – liko 2 saugos spragos gedimuose ir 1 fizikos klaida; pataisos mažos
