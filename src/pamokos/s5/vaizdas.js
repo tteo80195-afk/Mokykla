@@ -52,7 +52,9 @@ export function kurti(sc) {
   for (const y of [300, 1000]) g.add(tinkl(deze(40, 18, 40, 4), M.plienas, { x: VX, y, z: 20 }));
   const vent = padek(rutulinis(), VX, 760, 40, 0, 0, T2); g.add(vent);
   const ventR = new Reiksme(sc, (k) => { vent.rankena.rotation.z = -T2 * (1 - k); }, 1);
-  g.add(tinkl(verzleSesiakampe(36, 34, 0, true), M.zalvaris, { x: VX, y: 483, z: 40 }), D.atk(v3(VX, 500, 40), v3(VX, 500, 110), 14, M.chromas), D.lankstas([v3(VX, 500, 106), v3(VX, 498, 132), v3(VX, 478, 148), v3(VX, 450, 150)], 9, M.chromas, 24), tinkl(cil(11, 14, 24), M.chromas, { x: VX, y: 444, z: 150 }), tinkl(deze(54, 10, 10, 3), M.melyna, { x: VX, y: 528, z: 100 }), tinkl(cil(6, 22, 20), M.chromas, { x: VX, y: 516, z: 100 }));
+  g.add(tinkl(verzleSesiakampe(36, 34, 0, true), M.zalvaris, { x: VX, y: 483, z: 40 }), D.atk(v3(VX, 500, 40), v3(VX, 500, 110), 14, M.chromas), D.lankstas([v3(VX, 500, 106), v3(VX, 498, 132), v3(VX, 478, 148), v3(VX, 450, 150)], 9, M.chromas, 24), tinkl(cil(11, 14, 24), M.chromas, { x: VX, y: 444, z: 150 }), tinkl(cil(6, 22, 20), M.chromas, { x: VX, y: 516, z: 100 }));
+  const rankenele = tinkl(deze(54, 10, 10, 3), M.melyna, { x: VX, y: 528, z: 100 }); g.add(rankenele);
+  const ciaupR = new Reiksme(sc, (k) => { rankenele.rotation.y = T2 * k; }, 0);
   const kib = padek(kibiras(), VX, RF, 180); g.add(kib);
   // ---- stovas su atšaka ----
   g.add(D.atk(v3(STOV[0], 0, STOV[1]), v3(STOV[0], 1600, STOV[1]), 55, M.ppPilkas));
@@ -113,6 +115,7 @@ export function kurti(sc) {
   const spalvink = (s) => {
     const sp = s.grunt ? (s.gsausas ? ['#8fa2ab', 0.85] : ['#6f8fa0', 0.12]) : s.sausa ? ['#938d80', 0.95] : ['#69635a', 0.35];
     misM.color.set(sp[0]); misM.roughness = sp[1];
+    gruntM.color.set(s.gsausas ? '#8fa2ab' : '#5f859a'); gruntM.roughness = s.gsausas ? 0.85 : 0.1;
   };
   const dulkes = dalis((s) => [s.misinys && s.sausa && !s.svaru && !s.plyt && !s.hi, s.nuol], (s) => {
     if (!(s.misinys && s.sausa && !s.svaru && !s.plyt && !s.hi)) return null;
@@ -120,40 +123,47 @@ export function kurti(sc) {
     for (let i = 0; i < n; i++) { const x = ((i * 733) % 860) - 430, z = ((i * 397) % 860) + 20, r = 2 + ((i * 13) % 6); t.makeScale(r * 1.6, r * 0.6, r); t.setPosition(x, aukstisG(s, x, z, 1.5), z); o.setMatrixAt(i, t); }
     return o;
   });
+  // gruntas ant šlapių sienų (tamsesnis, kol šlapias)
+  const gruntM = pm(std({ color: '#6f8fa0', roughness: 0.15 }), 0.5);
+  const gruntS = dalis((s) => [s.misinys && s.grunt && !s.hi && !s.plyt, s.nuol], (s) => {
+    if (!(s.misinys && s.grunt && !s.hi && !s.plyt)) return null;
+    const E = krastas(s), h = FT + SK.aukstis * 10 - E;
+    return grupe(plokstuma(900, h, gruntM, 0, E + h / 2, 0.8), plokstuma(900, h, gruntM, 449, E + h / 2, 450, 0, -T2));
+  });
   // ---- sandariklis, juosta, manžetės, danga ----
   const sandM = pm(std({ color: '#2b79b8', roughness: 0.05, metalness: 0.2 })), juostM = pm(std({ color: '#d9dde0', roughness: 0.7 })), kraM = std({ color: '#e0b21a', roughness: 0.7 });
-  const virsY = (s) => (s.aukst ? FT + s.aukst * 10 : 1900);
+  const virsY = (s) => FT + (s.aukst || SK.aukstis) * 10;
   // sandūros: grindų ir sienų, vertikalus kampas, atviri dušo kraštai
-  const sandurai = (s, plotis, mt, pr, virs, sutrumpinta = 0) => {
+  const sandurai = (s, plotis, mt, pr, virs, sutrumpinta = 0, gyl = 0) => { // gyl – kiek arčiau kambario nei sandariklis
     const E = krastas(s) + pr, o = new THREE.Group(), h = virs - E, box = (w, hh, d, x, y, z) => o.add(tinkl(deze(w, hh, d, 0.6), mt, { x, y, z, seselis: false }));
-    box(900 - sutrumpinta, 3, plotis, -sutrumpinta / 2, E, plotis / 2); box(900 - sutrumpinta, plotis, 3, -sutrumpinta / 2, E + plotis / 2, 2.5);
-    box(plotis, 3, 900, 450 - plotis / 2, E + 0.6, 450); box(3, plotis, 900, 447.5, E + plotis / 2, 450);
-    box(plotis, h, 3, 450 - plotis / 2, E + h / 2, 3.5); box(3, h, plotis, 446.5, E + h / 2, plotis / 2);
+    box(900 - sutrumpinta, 3, plotis, -sutrumpinta / 2, E, plotis / 2); box(900 - sutrumpinta, plotis, 3, -sutrumpinta / 2, E + plotis / 2, 2.5 + gyl);
+    box(plotis, 3, 900, 450 - plotis / 2, E + 0.6, 450); box(3, plotis, 900, 447.5 - gyl, E + plotis / 2, 450);
+    box(plotis, h, 3, 450 - plotis / 2, E + h / 2, 3.5 + gyl); box(3, h, plotis, 446.5 - gyl, E + h / 2, plotis / 2);
     box(900, 3, plotis, 0, E + 1.2, 900 - plotis / 2); box(plotis, 3, 900, -450 + plotis / 2, E + 1.8, 450);
     return o;
   };
   const sand = dalis((s) => [s.misinys && s.sand && !s.plyt, s.nuol, s.aukst], (s) => s.misinys && s.sand && !s.plyt && grupe(sandurai(s, 56, sandM, 1.5, virsY(s)), ...[-75, 75].map((x) => tinkl(new THREE.CircleGeometry(72, 32), sandM, { x, y: LY, z: 2, seselis: false })), tinkl(new THREE.RingGeometry(70, 160, 4, 1), sandM, { y: 106.5, z: CZ, rx: -T2, rz: T2 / 2, seselis: false })));
-  const juosta = dalis((s) => [s.juosta, s.nuol, s.aukst, !!s.plyt], (s) => {
+  const juosta = dalis((s) => [s.juosta, s.nuol, s.aukst, !!s.plyt, !!s.hi], (s) => {
     if (s.juosta === null || s.plyt) return null;
-    const o = sandurai(s, 46, juostM, 3, virsY(s), s.juosta === 0 ? 70 : 0), E = krastas(s) + 3;
-    for (const [y, z] of [[1.6, 46], [46, 4.5]]) o.add(tinkl(deze(900, 3, 4, 0.6), kraM, { y: E + y, z, seselis: false }));
+    const o = sandurai(s, 46, juostM, 4, virsY(s), s.juosta === 0 ? 70 : 0, 3), E = krastas(s) + 4;
+    if (!s.hi) for (const [y, z] of [[1.6, 46], [46, 7.5]]) o.add(tinkl(deze(900, 3, 4, 0.6), kraM, { y: E + y, z, seselis: false }));
     // persidengimas kampe
-    if (s.juosta) { const w = s.juosta * 14; o.add(tinkl(deze(w, 4, 56, 0.6), std({ color: '#aab6c0', roughness: 0.6 }), { x: 450 - w / 2, y: E + 4, z: 28, seselis: false }), tinkl(deze(w, 56, 4, 0.6), std({ color: '#aab6c0', roughness: 0.6 }), { x: 450 - w / 2, y: E + 28, z: 7, seselis: false })); }
+    if (s.juosta && !s.hi) { const w = s.juosta * 14; o.add(tinkl(deze(w, 4, 56, 0.6), std({ color: '#aab6c0', roughness: 0.6 }), { x: 450 - w / 2, y: E + 4, z: 28, seselis: false }), tinkl(deze(w, 56, 4, 0.6), std({ color: '#aab6c0', roughness: 0.6 }), { x: 450 - w / 2, y: E + 28, z: 10, seselis: false })); }
     return o;
   });
   const manz = dalis((s) => [s.manz, s.manzT, !!s.plyt], (s) => {
     if (s.plyt) return null;
     const o = new THREE.Group();
     if (s.manz) for (const x of [-75, 75]) o.add(padek(D.manzete(s.manz === 'sava' ? '#c7ced3' : '#3a3a3a'), x, LY, 6));
-    if (s.manzT) o.add(tinkl(new THREE.RingGeometry(80, 190, 4, 1), juostM, { y: 107.5, z: CZ, rx: -T2, rz: T2 / 2, seselis: false }));
+    if (s.manzT) o.add(tinkl(new THREE.RingGeometry(80, 190, 4, 1), juostM, { y: 110, z: CZ, rx: -T2, rz: T2 / 2, seselis: false }));
     return o;
   });
   const h1 = pm(std({ color: '#86cdbd', roughness: 0.5 }), 0.8), h2 = pm(std({ color: '#3f9c8c', roughness: 0.6 }), 0.93);
   const danga = dalis((s) => [s.hi, s.aukst, s.nuol, s.kryptisBloga, !!s.plyt], (s) => {
     if (!s.hi || s.plyt || !s.misinys) return null;
-    const mt = s.hi > 1 ? h2 : h1, E = krastas(s), y1 = FT + s.aukst * 10, h = y1 - E, o = grupe(tinkl(dugnas(s, 70, s.hi > 1 ? 5.5 : 5), mt), plokstuma(900, h, mt, 0, E + h / 2, 5 + (s.hi > 1 ? 0.5 : 0)), plokstuma(900, h, mt, 444.5 - (s.hi > 1 ? 0.5 : 0), E + h / 2, 450, 0, -T2));
-    const e = D.uzrasas(150, 40, `danga iki ${s.aukst} cm`, { spalva: '#14406f', dydis: 21 }); e.position.set(300, y1 + 26, 6); o.add(e);
-    if (s.kryptisBloga) for (let x = -380; x < 420; x += 170) o.add(tinkl(deze(9, h * 0.7, 1, 0.3), h1, { x, y: E + h * 0.4, z: 7, seselis: false }));
+    const mt = s.hi > 1 ? h2 : h1, E = krastas(s), y1 = FT + s.aukst * 10, h = y1 - E, o = grupe(tinkl(dugnas(s, 70, s.hi > 1 ? 8.5 : 8), mt), plokstuma(900, h, mt, 0, E + h / 2, 9 + (s.hi > 1 ? 0.3 : 0)), plokstuma(900, h, mt, 441 - (s.hi > 1 ? 0.3 : 0), E + h / 2, 450, 0, -T2));
+    const e = D.uzrasas(150, 40, `danga iki ${s.aukst} cm`, { spalva: '#14406f', dydis: 21 }); e.position.set(300, y1 + 26, 11); o.add(e);
+    if (s.kryptisBloga) for (let x = -380; x < 420; x += 170) o.add(tinkl(deze(9, h * 0.7, 1, 0.3), h1, { x, y: E + h * 0.4, z: 10.5, seselis: false }));
     return o;
   });
   // ---- aklė, vanduo, žyma ----
@@ -161,7 +171,7 @@ export function kurti(sc) {
   const vanduo = tinkl(new THREE.PlaneGeometry(896, 896), fiz({ color: '#1f6fd0', roughness: 0.03, transparent: true, opacity: 0.55, clearcoat: 1, depthWrite: false }), { y: 121, z: CZ, rx: -T2, seselis: false }); vanduo.visible = false; g.add(vanduo);
   const vandR = new Reiksme(sc, (y) => { vanduo.position.y = y; }, 121);
   const zymaG = new THREE.Group(); g.add(zymaG);
-  zymaG.add(tinkl(deze(3, 5, 130, 0.6), M.raudona, { x: 443, y: 122, z: 210, seselis: false })); const ez = D.uzrasas(80, 34, 'žyma', { spalva: '#8c2318', dydis: 22 }); ez.position.set(442, 150, 210); ez.rotation.y = -T2; zymaG.add(ez);
+  zymaG.add(tinkl(deze(3, 5, 130, 0.6), M.raudona, { x: 443, y: 122, z: 210, seselis: false })); const ez = D.uzrasas(150, 56, 'žyma', { spalva: '#8c2318', dydis: 40 }); ez.position.set(360, 185, 230); ez.rotation.order = 'YXZ'; ez.rotation.set(-0.6, -0.55, 0); zymaG.add(ez);
   // ---- plytelės ----
   const tex = (siule, spalva, bl) => { const t = plyteles(600, 600, 300, 300, { spalva, siule, blizgus: bl }); return pm(t); };
   const wT = [tex('#4f4a42', '#dfe4e2', 0.18), tex('#f2efe6', '#dfe4e2', 0.18)], fT = [tex('#3f3b35', '#9aa19f', 0.45), tex('#d8d3c6', '#9aa19f', 0.45)];
@@ -181,7 +191,7 @@ export function kurti(sc) {
   });
   // ---- grotelės, įdėklas, kvapas, balos ----
   const grot = D.groteles(); g.add(grot);
-  const idkl = dalis((s) => [s.atidar && s.idk, s.plauk, s.atidar && virsus(s, -230, 760)], (s) => s.atidar && s.idk && padek(D.idklas(s.plauk), -230, virsus(s, -230, 760), 760));
+  const idkl = dalis((s) => [s.atidar && s.idk, s.plauk, s.isplauta, s.atidar && virsus(s, -230, 760)], (s) => s.atidar && s.idk && padek(D.idklas(s.plauk ? 9 : s.isplauta ? 0 : 4), -230, virsus(s, -230, 760), 760));
   const kvapas = dalis((s) => [!!s.plyt && !s.idk && !s.atidar], (s) => {
     if (!(s.plyt && !s.idk && !s.atidar)) return null;
     const mt = new THREE.MeshBasicMaterial({ color: '#7f8a2c', transparent: true, opacity: 0.6, depthWrite: false }), o = new THREE.Group();
@@ -191,8 +201,8 @@ export function kurti(sc) {
   });
   const bloga = (s) => ({ grot: s.grot > SK.grotMax, nuol: s.nuol !== null && (s.nuol < SK.nuolMin || s.nuol > SK.nuolMax) });
   const balosM = fiz({ color: '#4f93b8', roughness: 0.02, transparent: true, opacity: 0.55, clearcoat: 1, depthWrite: false });
-  const bala = dalis((s) => { const b = bloga(s); return [!!s.plyt && (s.bala || (s.teka && (s.plauk || b.grot || b.nuol))), s.plauk, s.grot, s.nuol]; }, (s) => {
-    const b = bloga(s); if (!(s.plyt && (s.bala || (s.teka && (s.plauk || b.grot || b.nuol))))) return null;
+  const bala = dalis((s) => { const b = bloga(s); return [!!s.plyt && !s.atidar && (s.bala || (s.teka && (s.plauk || b.grot || b.nuol))), s.plauk, s.grot, s.nuol]; }, (s) => {
+    const b = bloga(s); if (!(s.plyt && !s.atidar && (s.bala || (s.teka && (s.plauk || b.grot || b.nuol))))) return null;
     const kraste = b.nuol && s.nuol < SK.nuolMin, o = new THREE.Group();
     const d = (x, z, rx, rz, vid = 0) => { const q = tinkl(vid ? new THREE.RingGeometry(vid, 1, 48) : new THREE.CircleGeometry(1, 48), balosM, { x, y: virsus(s, x, z) + 5, z, rx: -T2, seselis: false }); q.scale.set(rx, rz, 1); o.add(q); };
     if (kraste) { d(-300, 640, 120, 170); d(250, 780, 150, 90); } else d(0, CZ, 210, 180, b.grot && !s.plauk ? 0.4 : 0);
@@ -221,9 +231,9 @@ export function kurti(sc) {
   const skaidrink = () => { for (const mt of permat) { const op = rent ? 0.2 : mt.userData.op; mt.transparent = op < 1; mt.opacity = op; mt.depthWrite = op >= 1; mt.needsUpdate = true; } };
 
   function atnaujink(s, { anim = true } = {}) {
-    ventR.dek(s.iv ? 1 : 0, { anim, ms: 700 }); langR.dek(s.langas ? 1 : 0, { anim, ms: 800 });
+    ventR.dek(s.iv ? 1 : 0, { anim, ms: 700 }); ciaupR.dek(s.isl && !s.iv ? 1 : 0, { anim, ms: 500 }); langR.dek(s.langas ? 1 : 0, { anim, ms: 800 });
     apsauga.visible = !s.pirst;
-    for (const d of [lizdas, matmenys, lygisG, trapas, vamzdis, misinys, dulkes, sand, juosta, manz, danga, plyt, siule, idkl, kvapas, bala, ivadai, zarna, skyles, pert]) d(s);
+    for (const d of [lizdas, matmenys, lygisG, trapas, vamzdis, misinys, dulkes, gruntS, sand, juosta, manz, danga, plyt, siule, idkl, kvapas, bala, ivadai, zarna, skyles, pert]) d(s);
     spalvink(s);
     h1.roughness = h2.roughness = s.lauk ? 0.75 : 0.08;
     const ay = 114; akleD.dek(s.akle, [0, ay, CZ], [0, 0, 0], { anim });
@@ -251,7 +261,7 @@ export function kurti(sc) {
       jungtisT: () => [-130, 80, CZ], jungtisS: () => [ATS[0] + 20, 70, ATS[1] + 16],
       grindys: () => [-170, y(-170, 690), 690], nuolydisL: () => [-310, y(-310, CZ), CZ], nuolydisP: () => [0, y(0, 760), 760], zyma: () => [440, 126, 210], salia: () => [-540, RF + (s.plyt ? 20 : 5), 700],
       sanduros: () => [200, E + 40, 40], sienos: () => [-220, 1050, 20], virsus: () => [120, FT + (s.aukst || 0) * 10 - 130, 20], plytelesT: () => [-220, 900, 20], siules: () => [-150, 600, 14], kampaiP: () => [436, E + 30, 240],
-      ivadai: () => [95, LY + 10, 30], akles: () => [-75, LY, 60], ivadaiM: () => [-112, LY + 6, 90], maisytuvasT: () => [0, LY + 40, s.maisyt ? 170 : 40], laikiklisV: () => [HX, 1420, s.laik ? 75 : 20], pertvaraV: () => [-452, s.pertv ? 320 : 170, 800],
+      ivadai: () => [95, LY + 10, 30], akles: () => [-75, LY, 60], ivadaiM: () => [-112, LY + 6, 90], maisytuvasT: () => [0, LY + 40, s.maisyt ? 170 : 40], laikiklisV: () => [HX, s.gr && !s.laik ? HY + 110 : 1420, s.laik ? 75 : 20], pertvaraV: () => [-452, s.pertv ? 320 : 170, 800],
     }[t];
     return V ? v3(...V()) : null;
   }
@@ -304,7 +314,7 @@ export function kurti(sc) {
       trapas: { is: [-230, 780, 1150], i: [-40, 110, 520], plotis: 700, aukstis: 560 },
       nuotakas: { is: [-500, 1500, 1500], i: [-760, 40, 350], plotis: 1600, aukstis: 800 },
       sienos: { is: [-1100, 1600, 2500], i: [0, 1080, 150], plotis: 1150, aukstis: 2350 },
-      maisytuvas: { is: [-350, 1500, 1750], i: [60, 1290, 40], plotis: 760, aukstis: 760 },
+      maisytuvas: { is: [-350, 1700, 2500], i: [60, 1530, 40], plotis: 760, aukstis: 1100 },
     },
   };
 }
