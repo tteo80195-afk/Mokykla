@@ -13,6 +13,7 @@ export default {
     'Grindys nešildomos. Šildomoms galioja mažesnė pagrindo drėgmė ir atskira šildymo tvarka.',
     'Laukimas – 48 valandos, mišinio džiūvimas ir metai – parodyti iš karto.',
     'Grindų pailgėjimas skaičiuojamas pagal gamintojo tarpo taisyklę – 1,5 mm vienam metrui (tikslinama). Kauburio aukštis apytikslis, o pakilusios briaunos parodytos ryškiau nei tikrovėje.',
+    'Mažiausias kraštinės eilės plotis – 50 mm, mažiausias gabalas – 30 cm (tikslinama): tikras ribas rasi savo lentų instrukcijoje.',
     'Rodoma viena anga vamzdžiui ir viena stakta. Tikrame kambaryje taip apeinamas kiekvienas kietas daiktas.',
   ],
 };
