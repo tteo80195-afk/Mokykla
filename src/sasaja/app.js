@@ -125,7 +125,7 @@ function pieskLenta() {
   const bus = (eiga.stabdo && eiga.istorija.at(-1)) || eiga.s, nrB = eiga.zingsniai.findIndex((z) => !z.atlikta(bus)), zg = nrB < 0 ? null : { nr: nrB, z: eiga.zingsniai[nrB] }; const aktyvus = document.activeElement?.id;
   if (etapas === 'pagalba') { if (!zg) { P.irasyk(pam.kodas, { pagalba: true }); etapuJuosta(); virs.push(h('h2', {}, 'Viskas padaryta'), h('p', {}, 'Perėjai visą darbą. Dabar tas pats be užuominų – ten jau skaičiuojamas balas.'), h('button.pag', { type: 'button', id: 'toliau', onclick: () => eik('pats') }, 'Daryti pačiam')); } else virs.push(h('p.nr', {}, `${zg.nr + 1} žingsnis iš ${viso}`), eiga.zingsniai.slice(zg.nr + 1).some((z) => z.atlikta(bus) && !z.atlikta(L.pradine())) && h('p.liko', {}, 'Čia reikia grįžti. Vėliau padarytas darbas išliko.'), h('div.juosta', {}, Object.assign(h('i'), { style: `width:${(100 * zg.nr) / viso}%` })), h('h2', {}, zg.z.pav), zg.z.dabar?.(bus) && h('p.liko', {}, zg.z.dabar(bus)), h('p', {}, zg.z.ka), h('p.kodel', {}, h('strong', {}, 'Kodėl. '), zg.z.kodel), h('p', {}, h('strong', {}, 'Kaip patikrinti. '), zg.z.tikrinti)); }
   if (etapas === 'pats') virs.push(h('h2', {}, 'Padaryk pats'), h('p', {}, `${pam.duom.tikslas} Kai manysi, kad viskas atlikta, spausk „Baigiau“.`));
-  if (etapas === 'gedimas') virs.push(h('p.nr', {}, 'Rask gedimą'), h('h2', {}, eiga.gedimas.pozymis), h('p', {}, 'Rask priežastį, pataisyk ir išbandyk. Saugos eilė galioja ir čia.'));
+  if (etapas === 'gedimas') virs.push(h('p.nr', {}, 'Rask gedimą'), h('h2', {}, eiga.gedimas.pozymis), h('p', {}, 'Rask priežastį, pataisyk ir išbandyk. Pabaigoje darbą užbaik: viskas uždaryta ir veikia. Saugos eilė galioja ir čia.'));
   if (uzuom) virs.push(h('p.kodel', { id: 'uzuominosTekstas' }, h('strong', {}, `Užuomina: ${uzuom.z.pav.toLowerCase()}. `), uzuom.z.dabar?.(eiga.s) || uzuom.z.ka));
   const veiksm = Object.entries(L.mygtukai || {}).filter(([t]) => L.galimi(eiga.s, 'rankos').includes(t)), imk = k && !eiga.stabdo && !L.mygtukai?.[k.v.t] ? k.v.d : null, gr = (det) => L.daiktai.filter((d) => !!d.detale === det && (det || true)).map((d) => daiktas(d, imk));
   const yraDet = L.daiktai.some((d) => d.detale);
@@ -168,7 +168,7 @@ function kurSpausti() {
   const L = pam.logika, v = `„${L.daiktai.find((d) => d.id === ranka).pav}“`, sar = (pirmas ? L.antri(eiga.s, ranka, pirmas) : L.galimi(eiga.s, ranka)).filter((t) => vaizdas.taskas(t, eiga.s));
   if (!sar.length) return `${v} dabar niekur netinka. Pasirink kitą daiktą.`;
   if (zona === 'visas' || sar.some((t) => kurZona(t) === zona)) return `Rankoje – ${v}. Spausk vieną iš pažymėtų taškų arba pasirink kitą daiktą.`;
-  const z = [...new Set(sar.map((t) => kurZona(t)))].map((q) => `„${L.zonos[q] || 'Visas vaizdas'}“`); return `Čia ${v} nepanaudosi. Viršuje pasirink vaizdą ${z.join(' arba ')}.`;
+  const z = [...new Set(sar.map((t) => kurZona(t)))].map((q) => `„${L.zonos[q] || 'Visas vaizdas'}“`); return `Čia ${v} dabar nepanaudosi: gal reikia kito daikto? ${v} dabar tinka tik vaizde ${z.join(' arba ')}.`;
 }
 // Spaudžiama tiesiai į vaizdą: tuščios rankos ima tai, ką pasiekia; kitu atveju pasakoma, ko trūksta
 function spaustaScena(x, y) {
@@ -289,6 +289,8 @@ function daryk(v) {
   piesk(); if (document.activeElement === document.body) document.getElementById('d-' + v.d)?.focus({ preventScroll: true });
   if (eiga.stabdo) { const kl = eiga.stabdo; setTimeout(() => stabdyk(kl), kl.efektas === 'potvynis' || kl.efektas === 'lasa' ? 1100 : 350); }
   if (etapas === 'pagalba' && !eiga.stabdo) { const z = eiga.zingsnis(); if (!z) { if (!ivykiai.some((i) => i.tipas === 'rodmuo')) iZona('visas', 1200); } else if (ranka && (z.v.d === ranka || (zona !== 'visas' && !pam.logika.galimi(eiga.s, ranka).some((t) => kurZona(t) === zona)))) { const kz = kurZona(z.v.t); if (kz !== zona) veluok = setTimeout(() => { if (etapas === 'pagalba' && eiga?.zingsnis() && ranka && !pirmas) iZona(kz); }, 900); } }
+  // Vaizde nebeliko ką daryti jokiu daiktu (pvz., nuimta pompa) – grįžtama į bendrą
+  else if (!eiga.stabdo && zona !== 'visas' && !pam.logika.daiktai.some((d) => pam.logika.galimi(eiga.s, d.id).some((t) => kurZona(t) === zona))) iZona('visas');
 }
 function rodykZinia() {
   const el = []; for (const i of zinute) {

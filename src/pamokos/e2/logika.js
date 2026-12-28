@@ -131,7 +131,7 @@ export function parametras(s, v) {
   if (v.d === 'kabelis') return pas('Kuris kabelis tinka iki kito lizdo?', [['075', '3 × 0,75 mm²', 'lankstus, trys gyslos'], ['2x', '2 × 2,5 mm²', 'varinis, ruda ir mėlyna'], ['3x', '3 × 2,5 mm²', 'varinis, ruda, mėlyna, geltonai žalia']]);
   if (v.d === 'peilis') return pas('Kaip nukirpsi gyslas nuėmęs apvalkalą?', [['lygios', 'Visas vienodo ilgio', ''], ['pe', 'Geltonai žalią paliksi ilgesnę', '']]);
   if (v.d === 'zniples') return { tipas: 'slankiklis', pav: 'Kiek izoliacijos nuvalyti', min: 4, max: 20, zingsnis: 1, pradzia: 4, vnt: 'mm', apie: 'Šio lizdo mechanizmo šone pažymėta 11 mm. Kito gamintojo ilgis gali skirtis.', mygtukas: 'Nuvalyti' };
-  if (v.d === 'atsuktuvas' && v.t === 'mech' && !s.prisukta) return null;
+  if (v.d === 'atsuktuvas' && v.t === 'mech' && !s.prisukta && !s.lygu) return pas('Ką darysi su mechanizmu?', [['prisukti', 'Prisuksiu', ''], ['traukti', 'Ištrauksiu iš dėžutės', '']]);
   if (v.d === 'rankos' && v.t === 'mech') return pas('Kaip sudėsi gyslas į dėžutę?', [['prispausta', 'Įstumsiu mechanizmu, kaip telpa', ''], ['lankais', 'Sulenksiu lankais dėžutės gale', 'tada įstatysiu mechanizmą']]);
   return null;
 }
@@ -176,7 +176,7 @@ export function atlikti(sena, v) {
     if (t === 'remN') { if (sargas(true)) return ok(); s.remelis = false; keista(); info('Rėmelis nuimtas.'); return ok(); }
     if (t === 'mech') {
       if (sargas()) return ok(); if (!s.liz.L || !s.liz.N) return ne('Prie lizdo dar neprijungti L ir N laidai.');
-      s.idetas = true; s.sudeta = kiek; s.lygu = s.prisukta = false; keista(); info(kiek === 'lankais' ? 'Gyslos sulenktos lankais, mechanizmas įstatytas.' : 'Mechanizmas įstumtas, bet ėjo sunkiai.'); return ok();
+      s.idetas = true; s.sudeta = kiek; s.lygu = s.prisukta = false; keista(); info(kiek === 'lankais' ? 'Gyslos sulenktos lankais, mechanizmas įstatytas. Dabar jį išlygink gulsčiuku ir prisuk.' : 'Mechanizmas įstumtas, bet ėjo sunkiai.'); return ok();
     }
     if (['gL', 'gN', 'gPE'].includes(t) || (t === 'oPE' && (t2 || s.liz.PE === 'oPE'))) {
       const w = t === 'oPE' ? 'oPE' : lizGalas(t), kur = P.find((k) => s.liz[k] === w); if (sargas()) return ok();
@@ -214,7 +214,8 @@ export function atlikti(sena, v) {
   if (d === 'laidelis') { if (sargas()) return ok(); s.tilt = true; keista(); klaida('tiltelis'); return ok(); }
   if (d === 'atsuktuvas') {
     if (t === 'varztai') { if (sargas()) return ok(); s.sukta = !s.sukta; isirutula(); info(s.sukta ? 'Varžtai priveržti: spaudžia varį, ne izoliaciją.' : 'Varžtai atsukti.'); return ok(); }
-    if (s.prisukta || !s.lygu) { if (sargas(true)) return ok(); if (!s.prisukta) { s.idetas = false; s.sudeta = null; keista(); info('Mechanizmas ištrauktas iš dėžutės.'); return ok(); } s.prisukta = s.lygu = false; keista(); info('Mechanizmo varžtai atsukti.'); return ok(); }
+    if (!s.prisukta && !s.lygu && kiek === 'prisukti') return ne('Mechanizmas dar neišlygintas. Pirma pridėk gulsčiuką, tada prisuk.');
+    if (s.prisukta || !s.lygu) { if (sargas(true)) return ok(); if (!s.prisukta) { s.idetas = false; s.sudeta = null; keista(); info('Mechanizmas ištrauktas iš dėžutės.'); return ok(); } s.prisukta = s.lygu = false; keista(); info('Mechanizmo varžtai atsukti. Dabar atsuktuvu jį gali ištraukti.'); return ok(); }
     if (sargas()) return ok(); s.prisukta = true; info('Mechanizmas prisuktas, nejuda.'); return ok();
   }
   if (d === 'gulsciukas') { if (sargas()) return ok(); if (s.prisukta) return ne('Mechanizmas jau prisuktas.'); s.lygu = true; info('Burbuliukas viduryje: lizdas lygus.'); return ok(); }
@@ -286,7 +287,7 @@ export const klaidos = {
 const V = (d, t, kiek, t2) => ({ d, t, ...(t2 && { t2 }), ...(kiek !== undefined && { kiek }) });
 const gerai = (s) => s.galai >= SK.galasMin && s.galai <= SK.galasMax;
 // Kelias iki dėžutės vidaus: nuimti rėmelį, atsukti ir ištraukti mechanizmą
-const atidaryk = (s) => (s.remelis ? V('rankos', 'remN') : V('atsuktuvas', 'mech'));
+const atidaryk = (s) => (s.remelis ? V('rankos', 'remN') : s.prisukta || s.lygu ? V('atsuktuvas', 'mech') : V('atsuktuvas', 'mech', 'traukti'));
 const VIDUS = new Set([...Object.keys(LAIDAI), 'dezute', 'gL', 'gN', 'gPE', 'varztai', 'patL', 'tilt']);
 const laisvaLizde = (s) => { const k = lizLaidai(s)[0]; return k && V('rankos', s.liz[k] === 'oPE' ? 'oPE' : 'g' + s.liz[k].slice(1)); };
 // Jei darbo eigoje grandinė vėl įjungta ar atrakinta – pirma sauga

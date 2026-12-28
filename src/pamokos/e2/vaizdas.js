@@ -35,7 +35,7 @@ export function kurti(sc) {
   const sk = D.skydelis([{ id: 'S', o: aut.S, w: 18, uzr: ['Rūsys'] }, { id: 'rele', o: rele, w: 35.8, uzr: ['Nuotėkio', 'relė'] }, { id: 'A', o: aut.A, w: 18, uzr: ['Šviesa'] }, { id: 'B', o: aut.B, w: 18, uzr: ['Lizdai'] }, { id: 'C', o: aut.C, w: 18, uzr: ['Virtuvė'] }]);
   g.add(padek(sk, SKY.x, SKY.y, 0), padek(D.lizdas(), LIZ.x, LIZ.y, 0), padek(D.lizdas(), KIT.x, KIT.y, 0));
   const pad = { rele: new Reiksme(sc, (k) => rele.padetis(k), 1) }; for (const k of ['S', 'A', 'B', 'C']) pad[k] = new Reiksme(sc, (q) => aut[k].padetis(q), 1);
-  const uzr = new Detale(sc, D.uzraktas('lizdai'), { nuo: [0, -40, 160] }); g.add(uzr.o);
+  const uzrK = { S: D.uzraktas('rūsys'), A: D.uzraktas('šviesa'), B: D.uzraktas('lizdai'), C: D.uzraktas('virtuvė') }, uzr = new Detale(sc, new THREE.Group().add(...Object.values(uzrK)), { nuo: [0, -40, 160] }); g.add(uzr.o);
   // dėžutės ir dangteliai
   const gal = std({ color: '#e7e6e1', roughness: 0.55 });
   for (const k of ['a', 'b', 'c']) g.add(padek(D.dezute(34, 50), VT[k].x, VT[k].y, 0)); for (const k of ['a', 'c']) g.add(padek(D.dezutesDangtis(44), VT[k].x, VT[k].y, 0.5));
@@ -67,7 +67,8 @@ export function kurti(sc) {
 
   function atnaujink(s, { anim = true } = {}) {
     const o = { anim }; for (const k of ['S', 'A', 'B', 'C']) pad[k].dek(s['aut' + k] ? 1 : 0, { ...o, ms: 180 }); pad.rele.dek(s.rele ? 1 : 0, { ...o, ms: 180 });
-    const pA = sk.vietos[s.uzraktas || 'B']; uzr.dek(!!s.uzraktas, [SKY.x + pA.x, SKY.y + pA.y, 0], [0, 0, 0], o);
+    const pA = sk.vietos[s.uzraktas || 'B']; if (s.uzraktas) for (const q in uzrK) uzrK[q].visible = q === s.uzraktas; // kortelėje – tas automatas, kuris užrakintas
+    uzr.dek(!!s.uzraktas, [SKY.x + pA.x, SKY.y + pA.y, 0], [0, 0, 0], o);
     const at = !!s.vieta && !s.idetas, kr = s.idetas && !s.lygu ? 0.05 : 0, pr = s.sudeta === 'prispausta' && !s.prisukta ? 1 : 0;
     dang.dek(!s.vieta, [B.x, B.y, 0.5], [0, 0, 0], o); galO.visible = !!s.kab;
     mech.dek(!!s.vieta, s.idetas ? [B.x + pr * 2, B.y, 1.4 + pr * 4] : [B.x + NUL.x, B.y + NUL.y, NUL.z], s.idetas ? [pr * 0.05, pr * 0.05, kr] : [PASUK.x, PASUK.y, PASUK.z], o); mech.o.degesiai.visible = s.mech === 'apdeges'; vz.dek(s.sukta ? 1 : 0, { ...o, ms: 420 });

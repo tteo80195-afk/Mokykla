@@ -42,7 +42,7 @@ export function kurti(sc) {
   const pl = { aklina: det(D.plokste1(false), [0, 0, 260]), dureles: det(D.plokste1(true), [0, 0, 260]) };
   // vanduo
   const srove = (x, y0, y1, z, r) => { const o = tinkl(cil(r * 0.86, y0 - y1, 24, r), M.vanduo, { x, y: (y0 + y1) / 2, z, seselis: false }); o.visible = false; g.add(o); return o; };
-  const sr1 = srove(KX, VY + 12, 20, Z + 67, 5.4), sr1s = srove(KX, VY + 12, 20, Z + 67, 2.4), sr2 = srove(TX, Y0 - 262, 20, Z + 54, 4.6);
+  const sr1 = srove(KX, VY + 30, 20, Z + 67, 5.4), sr1s = srove(KX, VY + 30, 20, Z + 67, 2.4), sr2 = srove(TX, Y0 - 262, 20, Z + 54, 4.6);
   const bala = new THREE.Mesh(new THREE.CircleGeometry(1, 64), new THREE.MeshPhysicalMaterial({ color: '#7f8f96', roughness: 0.02, transparent: true, opacity: 0.45, clearcoat: 1, depthWrite: false })); bala.rotation.x = -T2; bala.position.set(-60, 1.2, 260); bala.visible = false; g.add(bala);
   const balaR = new Reiksme(sc, (k) => { bala.visible = k > 0.01; bala.scale.set(430 * k, 300 * k, 1); }), lasai = new Lasai(sc, g);
   // įrankiai pasirodo tik darbo metu
@@ -68,7 +68,7 @@ export function kurti(sc) {
     nv.sand.visible = s.srieg; nv.sriegis.rotation.y = s.srieg ? 0 : 0.6;
     for (const l of ['l1', 'l2']) lk[l].dek(!!s.laik[l], l === 'l1' ? [-60, Y0, Z] : [KX, Y0 + 130, Z], [0, 0, l === 'l1' ? 0 : T2], o);
     pm.dek(s.pomp, [PD.x, PD.y, PD.z], [0, 0, 0], o); zar.visible = s.pomp; rod.dek(s.pomp ? s.bar : 0, { ...o, ms: 1100 }); ovr.dek(s.pomp && !s.oras ? 1 : 0, o); if (b4 && s.pomp && s.bar > b4.bar && anim) sv.dek((pump += 4), { ms: 1500 });
-    kib2.visible = !s.pomp && !!s.B; for (const k of ['aklina', 'dureles']) pl[k].dek(s.apd === k, [KX - 144, VY - 173, 92], [0, 0, 0], o); if (pl.dureles.o.dureles) pl.dureles.o.dureles.rotation.y = -1.9;
+    kib2.visible = !s.pomp && !!s.B; for (const k of ['aklina', 'dureles']) pl[k].dek(s.apd === k, [KX - 144, VY - 164, 92], [0, 0, 0], o); if (pl.dureles.o.dureles) pl.dureles.o.dureles.rotation.y = -1.9;
     const teka = s.iv && !!s.B && s.bandyta; nvR.dek(teka ? 1 : 0, o); sr1.visible = teka && !n.luzes; sr1s.visible = teka && !!n.luzes; sr2.visible = false;
     // nuotėkiai
     lasai.saltiniai.clear(); const nt = nuotekiai(s), mp = MX, VT = { K: [mp - 26, Y0 - 9, Z + 6], D: [mp + 28, Y0 - 9, Z + 6], B: [KX + 6, VY - 18, Z + 9], sriegis: [KX + 9, VY + 18, Z + 11] };
@@ -111,7 +111,7 @@ export function kurti(sc) {
       case 'trasa': return v3(KX, Y0 + 20, Z);
       case 'l1': return v3(-60, Y0, Z + 10); case 'l2': return v3(KX, Y0 + 130, Z + 10);
       case 'atvamzdis': return v3(KX, VY - 14, Z + 8); case 'verzleB': return v3(KX, VY - 3, Z + 14); case 'sriegis': return v3(KX, VY + 23, Z + 14);
-      case 'ventN': return v3(KX, VY + 52, Z + 40);
+      case 'ventN': return v3(KX, VY + 70, Z + 40);
       case 'pompaS': return v3(PD.x - 100, 210, PD.z + 10); case 'orlaidis': return v3(PD.x + 90, 150, PD.z + 34); case 'manometras': return v3(PD.x + 30, 208, PD.z + 92); case 'pompaZ': return v3(PD.x + 42, 142, PD.z + 120);
       case 'siena': return v3(KX - 220, VY - 180, 104);
       default: return null;
@@ -131,7 +131,7 @@ export function kurti(sc) {
       ivadas: { is: [-250, 660, 900], i: [-310, 455, 70], plotis: 420, aukstis: 380 },
       stalas: { is: [ST.x + 30, ST.y + 620, ST.z + 520], i: [ST.x - 5, ST.y, ST.z + 10], plotis: 700, aukstis: 420 },
       mova: { is: [-110, 640, 420], i: [MX, Y0, Z], plotis: 170, aukstis: 120 },
-      ventilis: { is: [KX + 150, VY + 22, 465], i: [KX, VY + 10, 70], plotis: 190, aukstis: 170 },
+      ventilis: { is: [KX + 150, VY + 22, 465], i: [KX, VY + 16, 70], plotis: 190, aukstis: 190 },
       pompa: { is: [PD.x + 210, 520, 1050], i: [PD.x + 10, 140, PD.z], plotis: 420, aukstis: 300 },
     },
   };

@@ -53,18 +53,19 @@ export function mova() {
 // Užveržiama jungtis: ašis Y, vamzdis ateina iš apačios; 0 – vamzdžio atrama. Naujas ventilis virš jos.
 export const verzleB = () => grupe(tinkl(verzleSesiakampe(25, 15, 11), M.chromas), tinkl(lenktas([[8.3, 0], [11, 0], [11.5, -4, 1.5], [9.4, -7, 1], [8.3, -7], [8.3, 0]], 56), M.chromas));
 export function ziedas() { const s = new THREE.Shape(), a = 0.13; s.absarc(0, 0, 10.4, a, TAU - a, false); s.absarc(0, 0, 8.1, TAU - a, a, true); s.closePath(); return grupe(tinkl(new THREE.ExtrudeGeometry(s, { depth: 6, bevelEnabled: true, bevelSize: 0.6, bevelThickness: 0.9, bevelOffset: -0.6, bevelSegments: 3, curveSegments: 40 }), M.zalvaris, { rx: -T2 })); }
+const KAKL = 18;
 export function ventilis() {
   const g = new THREE.Group();
   g.add(tinkl(lenktas([[4.2, -22], [5.2, -22, 0.6], [5.9, -20], [5.9, -13], [5.2, -13], [5.2, -11], [5.9, -11], [5.9, -7], [5.2, -7], [5.2, -5], [5.9, -5], [5.9, 0], [4.2, 0], [4.2, -22]], 40), M.zalvaris), tinkl(new THREE.TorusGeometry(5.35, 0.85, 10, 36), M.guma, { y: -12, rx: T2 }), tinkl(new THREE.TorusGeometry(5.35, 0.85, 10, 36), M.guma, { y: -6, rx: T2 }));
   g.add(tinkl(sriegis(10.6, 12, 1.4, 0.8), M.zalvaris, { y: -4 }), tinkl(verzleSesiakampe(24, 11, 8), M.zalvaris, { y: 8.4 }));
   g.sriegis = grupe(tinkl(sriegis(9.6, 9, 1.8, 0.8), M.zalvaris, { y: 19 })); g.sand = grupe(...[20.2, 22, 23.8].map((y, i) => tinkl(new THREE.TorusGeometry(9.7, 0.75, 7, 40), std({ color: '#f7f5ef', roughness: 0.95 }), { y, rx: T2 + (i - 1) * 0.07 }))); g.add(g.sriegis, g.sand);
-  const k = new THREE.Group(); k.position.y = 27; g.add(k); // korpusas: ašis Y, snapas į priekį
+  const k = new THREE.Group(); k.position.y = 27 + KAKL; g.add(k, tinkl(lenktas([[8, 26], [12.5, 26, 0.8], [12.5, 29, 0.8], [10.8, 30.5], [10.8, 27 + KAKL + 1], [8, 27 + KAKL + 1], [8, 26]], 48), M.chromas)); // kaklelis: prie veržlės telpa du raktai; korpusas: ašis Y, snapas į priekį
   k.add(tinkl(lenktas([[8, 0], [14, 0, 1], [14, 10, 2], [12, 13, 1], [12, 34, 2], [15, 38, 2], [15, 46, 2], [9, 50, 2], [0, 50]], 56), M.chromas));
   k.add(tinkl(lenktas([[0, -45], [27, -45], [27, -43.5, 1], [23, -39, 4], [11, -36, 2], [9, -30, 2], [9, 0], [0, 0]], 56), M.chromas, { y: 24, rx: T2 }));
   const sn = new THREE.CatmullRomCurve3([v3(0, 24, 6), v3(0, 25, 34), v3(0, 21, 56), v3(0, 6, 66), v3(0, -6, 67)]); k.add(tinkl(new THREE.TubeGeometry(sn, 60, 8.4, 28), M.chromas), tinkl(lenktas([[6.5, -9], [10, -9, 0.8], [10, 3, 1], [6.5, 4], [6.5, -9]], 48), M.chromas, { y: -6, z: 67, seselis: true }), tinkl(cil(6.6, 0.5, 28), M.juoda, { y: -14, z: 67, seselis: false }));
   const r = grupe(tinkl(cil(7, 10, 32), M.chromas, { y: 5 }), tinkl(deze(12, 7, 46, 3), M.chromas, { y: 12, z: 16 })); r.position.y = 50; k.add(r); g.rankena = r; g.add(k); return g;
 }
-export const SNAPAS = { y: 27 - 15, z: 67 };
+export const SNAPAS = { y: 27 + KAKL - 15, z: 67 };
 // Linijos rutulinis ventilis: ašis X
 export function rutulinis() {
   const g = grupe(tinkl(verzleSesiakampe(26, 13, 8), M.chromasM, { x: -33, rz: -T2 }), tinkl(verzleSesiakampe(26, 13, 8), M.chromasM, { x: 20, rz: -T2 }), tinkl(lenktas([[8, -21], [12, -21], [17, -12, 5], [17, 12, 5], [12, 21], [8, 21], [8, -21]], 56), M.chromasM, { rz: -T2 }), tinkl(cil(6, 14, 28), M.chromasM, { z: 20, rx: T2 }));
@@ -112,7 +113,7 @@ export function pompa() {
   g.varztas = grupe(tinkl(cil(5, 12, 24), M.zalvaris, { y: 6 }), tinkl(deze(22, 7, 4, 1.6), M.chromas, { y: 15 })); g.varztas.position.set(86, 134, 30); g.add(g.varztas); g.zarna = v3(30, 142, 82); return g;
 }
 export const rodyklesKampas = (bar) => (-(135 + (Math.min(20, bar) / 20) * 270 - 90) * Math.PI) / 180 - Math.PI * 0; // 0 bar – kairėje apačioje
-export const plokste1 = (dureles) => { const m = mat(), g = new THREE.Group(), W = 560, H = 490; // kraštas su briaunomis, skylė snapui, durelės ties veržle
-  g.add(tinkl(plokste(W, H, 10, 4, [{ x: 144, y: 222, r: 11 }, ...(dureles ? [{ x: 144, y: 128, w: 104, h: 104 }] : [])], 1.2), m.gipsas), ...[[-W / 2 + 6, 0, 12, H], [W / 2 - 6, 0, 12, H], [0, H / 2 - 6, W, 12], [0, -H / 2 + 6, W, 12]].map(([x, y, w, h]) => tinkl(deze(w, h, 86, 2), m.gipsas, { x, y, z: -42 })));
-  if (dureles) { const d = new THREE.Group(); d.position.set(94, 128, 9); d.add(tinkl(deze(100, 100, 4, 1.5), M.plastikas, { x: 50 }), tinkl(cil(5, 3, 24), M.plastikasPilkas, { x: 90, z: 3, rx: T2 })); g.add(tinkl(plokste(112, 112, 3, 4, [{ x: 0, y: 0, w: 102, h: 102 }], 0.8), M.plastikas, { x: 144, y: 128, z: 9 }), d); g.dureles = d; } return g; };
+export const plokste1 = (dureles) => { const m = mat(), g = new THREE.Group(), W = 560, H = 508; // kraštas su briaunomis, skylė snapui, durelės ties veržle
+  g.add(tinkl(plokste(W, H, 10, 4, [{ x: 144, y: 232, r: 11 }, ...(dureles ? [{ x: 144, y: 137, w: 104, h: 104 }] : [])], 1.2), m.gipsas), ...[[-W / 2 + 6, 0, 12, H], [W / 2 - 6, 0, 12, H], [0, H / 2 - 6, W, 12], [0, -H / 2 + 6, W, 12]].map(([x, y, w, h]) => tinkl(deze(w, h, 86, 2), m.gipsas, { x, y, z: -42 })));
+  if (dureles) { const d = new THREE.Group(); d.position.set(94, 137, 9); d.add(tinkl(deze(100, 100, 4, 1.5), M.plastikas, { x: 50 }), tinkl(cil(5, 3, 24), M.plastikasPilkas, { x: 90, z: 3, rx: T2 })); g.add(tinkl(plokste(112, 112, 3, 4, [{ x: 0, y: 0, w: 102, h: 102 }], 0.8), M.plastikas, { x: 144, y: 137, z: 9 }), d); g.dureles = d; } return g; };
 void mm;
