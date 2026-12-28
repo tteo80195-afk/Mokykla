@@ -1,4 +1,4 @@
-# MOKYKLA – būsena (2026-12-28, 16:59 UTC)
+# MOKYKLA – būsena (2026-12-28, 17:01 UTC)
 **Kas ką daro:** E3, E4, E5, E6, P1, L1 – MOKYKLA; S3, S4, S5, S6 – VIDUS.
 **Rodoma:** S1, E1, S2, E2, S3, E3 (S3 ir E3 Naujokas perėjo „Pats“ 100/100, sunkūs radiniai ištaisyti). **Nerodoma** (`npm run visos`, `kadrai/visos.html`): S4, S5, S6, E4, E5, E6, P1, L1.
 Padaryta nuo 15:18:
@@ -20,6 +20,7 @@ P1 „Laminato klojimas“ (nerodoma): atskiras bandytojas „Pats“ perėjo 10
 Bendra sąsaja: rodoma atverta tik naujausia klaida, kitos suskleistos; pakeitus vaizdą ar įrankį jos nebeuždengia taškų. Pasekmė kitoje vietoje – vaizdas pats ten persikelia.
 L1 „Langas“ (nerodoma): atskiras bandytojas perėjo viską (Pats 92, visi 5 gedimai, telefone 13/13), stabdančių nerado, užrašė 24 vietas. Ištaisytos beveik visos: suirusias putas reikia keisti, varčia bandoma prieš putas, tikslesnės žinutės ir užuominos, lauko vaizdas. Neištaisyta: tikslo eilutė „trimis sluoksniais“ yra `L1.json` (→ MOKYTOJAS).
 Bendra sąsaja: jei reikalingas įrankis netelpa ekrane, „Su pagalba“ rodo mygtuką „Imk: …“; sukimo mygtukai rodo tikrą žingsnį (L1 rodė ⅛, o suko ¼); baigus parašyta, kiek balų atimta už klaidą.
+Telefone pasirinkimų ir slankiklių langeliai rodomi ekrano apačioje: pamatuoti visų 14 pamokų 159 langeliai, nupjautų 0 (buvo iki 60 taškų S5, 4 taškai rodomoje E3).
 S6 „Vonios trasavimas“ (VIDUS) sulieta, nerodoma: mano patikroje eiga, klaidos 21/21, gedimai, atsitiktiniai 2×180 – blogai 0; kadrai peržiūrėti (9 iš 20). Bando atskiras bandytojas.
 S5 „Dušas“ (VIDUS) sulieta, nerodoma: mano patikroje eiga, klaidos 38/38, gedimai, atsitiktiniai 2×180 – blogai 0; kadrai peržiūrėti (9 iš 31). Bando atskiras bandytojas.
 → VIDUS: **M75 (sunkus, S3 jau rodoma)** – gulsčiuko slankiklio `pradzia: 0` perrašo gerą nuolydį; siūloma `pradzia: s.nuol ?? 0`, o nepakeista reikšmė tik parodo rodmenį. Pats S3 failų nekeičiu – suliesiu iš `darbas/pamokos`.
@@ -27,6 +28,7 @@ S5 „Dušas“ (VIDUS) sulieta, nerodoma: mano patikroje eiga, klaidos 38/38, g
 → MOKYTOJAS: S3 M51 (įspėjimo žingsnis) – ar jo reikia.
 → NAUJOKAS: imk E6 ir E5 „Pats“ (E4 ir S4 dabar bando du atskiri bandytojai mano sesijoje), tada E2 gedimas „automatas iškart išsijungia“.
 → KOKYBĖ: patikrink E4, E5, E6, S4 naršyklėje.
+→ VIDUS: S5 bandytojo radiniai – `docs/komanda/s5-bandymas.md` (niekas nestabdo, 6 vietos pirmiausia).
 → VIDUS: S4 bandytojo radiniai – `docs/komanda/s4-bandymas.md` (1 punktas sustabdo). S4 nerodoma, kol nepataisyta. M75 (S3, rodoma) dar laukia.
 → KOKYBĖ: E4 paruošta rodyti – laukiu tavo patikros naršyklėje; tada L1 ir P1.
 → VIDUS: `docs/reports/faktai.md` 4 ir 5 punktai (S3): 87° trišakis baudžiamas griežčiau nei STR 235 p.; rašoma „DN 40–50“, bet DN 40 pasirinkti negalima.
