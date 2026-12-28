@@ -83,3 +83,10 @@ test('kiekvienam niekur netinkančiam daiktui pasakoma, kodėl; spaudžiant atsi
   }
 });
 test('baigta būsena: išbandyta, nufotografuota, uždengta, vanduo atsuktas', () => { const s = baigtaBusena(L); assert.ok(s.uzd && s.vanduo && s.ciaupas && slegisGerai(s) && nuotekosGerai(s) && s.foto === 'gerai' && s.dur && s.schema === 'kol'); });
+test('gedime kažką išardžius, „su pagalba“ kelias vis tiek pasiekia pabaigą', () => {
+  for (const g of L.gedimai) {
+    const e = new Eiga(L, 'gedimas', { gedimas: g }); let n = 0;
+    for (const t of ['ventiliai', 'danga', 'linijos', 'atvP', 'atvT']) if (L.galimi(e.s, 'rankos').includes(t)) { if (t === 'linijos' && e.s.vanduo) e.daryk({ d: 'rankos', t: 'ventiliai' }); e.daryk({ d: 'rankos', t }); if (e.stabdo) e.atgal(); }
+    while (e.zingsnis()) { const v = e.zingsnis().v; assert.ok(L.galimi(e.s, v.d).includes(v.t), g.id + JSON.stringify(v)); e.daryk(v); assert.equal(e.stabdo, null, g.id + JSON.stringify(v)); assert.ok(++n < 80, g.id); }
+  }
+});

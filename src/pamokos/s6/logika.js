@@ -339,7 +339,7 @@ function rankos(s, v, { iv, info, klaida, ok, rodmuo, vandensKeit, nuotKeit, sle
   if (t === 'kolVieta') { slegyje('kolVieta'); s.kol = false; s.dur = false; vandensKeit(); info('Kolektorius ar ventiliai nuimti.'); return ok(); }
   if (t === 'sankirta') { s.tris = null; s.movos = false; info('Trišakis išimtas.'); return ok(); }
   if (t.startsWith('atv')) {
-    const x = t.slice(3); s.klota[x] = null; s.lyg[x] = false; nuotKeit(x);
+    const x = t.slice(3); s.klota[x] = null; s.lyg[x] = false; nuotKeit(x); if (x === 'P') s.kamstis = false;
     if (s.klota.T === null && s.klota.P === null) s.tris = null; if (s.klota.P === null) s.prav = false;
     info(`${didz(PRIET[x])}: atvadas išimtas.`); return ok();
   }
@@ -413,20 +413,18 @@ export const zingsniai = [
   zg('patikrinti', [], 'Atsuk vandenį ir patikrink', 'vanduo', 'Atsuk buto ventilius, tada maišytuve patikrink abu vandenis.', 'Sukeistas puses ar silpną srautą geriau pamatyti iškart.', 'Iš maišytuvo bėga vanduo: karštas kairėje, šaltas dešinėje.', (s) => s.ciaupas, (s) => (!s.vanduo ? rk('ventiliai') : !s.ventP ? rk('ventKol') : rk('maisytuvas'))),
 ];
 
-// Gedimai
+// Gedimai. Po gedimo žingsnių eina visas pamokos kelias: ką mokinys išardė ieškodamas, tą ir sudės.
 const g = (id, pozymis, priezastis, taisymas, kur, keisti, zingsniaiG, uzduotis) => ({ id, pozymis, priezastis, taisymas, kur, zingsniai: zingsniaiG, uzduotis, paruosti: (s) => { s.ciaupas = false; keisti(s); return s; } });
-const Z = (id) => zingsniai.find((z) => z.id === id);
 export const gedimai = [
   g('letai', 'Praustuvas lėtai nuteka, dušo trape burbuliuoja.', 'Praustuvo atvado nuolydis per mažas.', 'Atverti grindis, perkloti vamzdį su nuolydžiu, išbandyti vandeniu ir uždengti.', 'planas', (s) => { s.nuol.P = 0.5; s.klota.P = 0.5; s.lyg.P = false; s.pilta.P = false; s.movos = false; },
-    [zg('suplanuoti', [], 'Ištaisyk nuolydį', 'planas', 'Atverk grindis, išimk praustuvo atvadą ir plane užrašyk tinkamą nuolydį.', 'Per mažo nuolydžio vamzdis nuosėdų nenuplauna.', 'Plane nuolydis tarp leistinų ribų.', (s) => planasTinka(s, 'P'), (s) => atverti(s) || (s.klota.P !== null ? rk('atvP') : V('planas', 'atvP', 2))), Z('nuotekos'), Z('lygis'), Z('nuotBandymas'), Z('foto'), Z('uzdengti')], 'Pirma patikrink gulsčiuku, tada pataisyk ir išbandyk. Pabaigoje grindis vėl uždenk.'),
+    [zg('suplanuoti', [], 'Ištaisyk nuolydį', 'planas', 'Atverk grindis, išimk praustuvo atvadą ir plane užrašyk tinkamą nuolydį.', 'Per mažo nuolydžio vamzdis nuosėdų nenuplauna.', 'Plane nuolydis tarp leistinų ribų.', (s) => !s.viet.P || planasTinka(s, 'P'), (s) => atverti(s) || (s.klota.P !== null ? rk('atvP') : V('planas', 'atvP', 2))), ...zingsniai], 'Pirma patikrink gulsčiuku, tada pataisyk ir išbandyk. Pabaigoje grindis vėl uždenk.'),
   g('trapas', 'Leidžiant vandenį į praustuvą, dušo trape kyla vanduo.', 'Užsikimšimas atvade žemiau sujungimo.', 'Išvalyti per pravalą; jei kamštis stove – kviesti namo valdytoją.', 'planas', (s) => { s.kamstis = true; s.pilta.P = false; },
     [zg('valyti', [], 'Išvalyk atvadą', 'planas', 'Valymo trosu per pravalą išvalyk atvadą.', 'Grindų dėl kamščio ardyti nereikia – tam ir yra pravala.', 'Vanduo trape nebekyla.', (s) => !s.kamstis, () => V('valiklis', 'pradzia')),
-      zg('patikra', [], 'Išbandyk', 'planas', 'Įpilk vandens į praustuvą.', 'Tik bandymas parodo, kad kamščio nebėra.', 'Vanduo nubėga, trape nekyla.', (s) => s.pilta.P, () => V('kibiras', 'ivadP'))]),
+      zg('patikra', [], 'Išbandyk', 'planas', 'Įpilk vandens į praustuvą.', 'Tik bandymas parodo, kad kamščio nebėra.', 'Vanduo nubėga, trape nekyla.', (s) => s.pilta.P || !klotaTinka(s, 'P'), () => V('kibiras', 'ivadP')), ...zingsniai]),
   g('manometras', 'Slėgio bandymo metu manometro slėgis krenta.', 'Nesandarus sujungimas grindyse.', 'Rasti šlapią vietą, perdaryti jungtį ir bandyti iš naujo.', 'vanduo', (s) => { s.uzd = false; s.jung = 'nepresuota'; s.vanduo = false; s.slegis = 6; s.lauk = true; s.sausa = false; s.rasta = false; },
-    [zg('rasti', [], 'Rask šlapią vietą', 'vanduo', 'Sausa servetėle patikrink sujungimą.', 'Perdaryti reikia tik tai, kas nesandaru.', 'Servetėlė šlapia.', (s) => s.rasta || s.jung !== 'nepresuota', (s) => atverti(s) || (s.slegis === null ? uzsukti(s) || V('siurblys', 'manometras', 6) : V('servetele', 'sujungimas'))), Z('jungtys'), Z('slegis'), Z('foto'), Z('uzdengti')], 'Rask, kur nesandaru, perdaryk, išbandyk iš naujo ir uždenk.'),
+    [zg('rasti', [], 'Rask šlapią vietą', 'vanduo', 'Sausa servetėle patikrink sujungimą.', 'Perdaryti reikia tik tai, kas nesandaru.', 'Servetėlė šlapia.', (s) => s.rasta || s.jung !== 'nepresuota', (s) => atverti(s) || (s.slegis === null ? uzsukti(s) || V('siurblys', 'manometras', 6) : V('servetele', 'sujungimas'))), ...zingsniai], 'Rask, kur nesandaru, perdaryk, išbandyk iš naujo ir uždenk.'),
   g('silpnai', 'Iš praustuvo karštas vanduo bėga labai silpnai.', 'Praustuvo karšto vandens ventilis kolektoriuje neatsuktas.', 'Patikrinti ventilį, filtrą ir lankus; atsukti ventilį iki galo.', 'vanduo', (s) => { s.ventP = false; },
-    [zg('ventilis', [], 'Patikrink ventilį', 'vanduo', 'Pro revizines dureles patikrink praustuvo karšto vandens ventilį.', 'Ventilį patikrinti paprasčiausia ir ardyti nieko nereikia.', 'Ventilio rankenėlė išilgai vamzdžio.', (s) => s.ventP, () => rk('ventKol')),
-      zg('patikra', [], 'Patikrink srautą', 'vanduo', 'Atsuk maišytuvą ir patikrink srautą.', 'Tik bėgantis vanduo parodo, ar gedimas pašalintas.', 'Abu srautai stiprūs.', (s) => s.ciaupas, (s) => (!s.vanduo ? rk('ventiliai') : rk('maisytuvas')))]),
+    [zg('ventilis', [], 'Patikrink ventilį', 'vanduo', 'Pro revizines dureles patikrink praustuvo karšto vandens ventilį.', 'Ventilį patikrinti paprasčiausia ir ardyti nieko nereikia.', 'Ventilio rankenėlė išilgai vamzdžio.', (s) => s.ventP || !s.kol, () => rk('ventKol')), ...zingsniai]),
   g('deme', 'Galinėje sienoje atsirado drėgmės dėmė.', 'Paslėptas nuotėkis.', 'Užsukti vandenį ir kviesti meistrą.', 'vanduo', (s) => { s.deme = true; },
     [zg('uzsuktiG', [], 'Sustabdyk vandenį', 'stovas', 'Užsuk buto ventilius.', 'Kuo ilgiau bėga, tuo didesnė žala ir tau, ir kaimynams.', 'Ventilių rankenėlės skersai.', (s) => !s.vanduo, () => rk('ventiliai')),
       zg('kviesti', [], 'Kviesk meistrą', 'vanduo', 'Paspausk „Kviesti meistrą“.', 'Paslėpto nuotėkio vietą randa meistras su įranga; aklai ardyti neverta.', 'Meistras iškviestas, vanduo užsuktas.', (s) => s.meistras, () => rk('meistras'))], 'Sustabdyk žalą ir pasirūpink, kas taisys.'),
