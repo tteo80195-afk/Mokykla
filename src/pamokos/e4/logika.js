@@ -247,10 +247,10 @@ export function atlikti(sena, v) {
   if (d === 'kab1' || d === 'kab2') {
     const i = d === 'kab1' ? 0 : 1, g = s.g[i], K = i ? 'Lizdų' : 'Apšvietimo';
     if (t === 'rOut') { if (kiek !== 'L') return ne('Prie šio relės gnybto eina tik fazė – ruda gysla.'); klaida('beautomato'); return ok(); }
-    if (t[0] === 'G') { if (kiek !== 'L') return ne(kiek === 'N' ? 'Mėlyna gysla – nulis. Pro šį automatą eina tik fazė, tai yra ruda gysla.' : 'Žaliai geltona gysla – apsauginė. Jos negalima vesti pro jokį jungtuvą ar automatą.'); if (g.L) return ne('Ruda gysla čia jau prijungta.'); g.L = true; perjungta('aut'); info(`${K} linijos fazė eina per savo automatą.`); return ok(); }
+    if (t[0] === 'G') { if (kiek !== 'L') return ne(kiek === 'N' ? 'Mėlyna gysla – nulis. Pro šį automatą eina tik fazė, tai yra ruda gysla.' : 'Geltonai žalia gysla – apsauginė. Jos negalima vesti pro jokį jungtuvą ar automatą.'); if (g.L) return ne('Ruda gysla čia jau prijungta.'); g.L = true; perjungta('aut'); info(`${K} linijos fazė eina per savo automatą.`); return ok(); }
     if (kiek === 'L') return ne('Ruda gysla – fazė. Šynoje ji sukeltų trumpąjį jungimą. Jos vieta – automato apačioje.');
     if (g[kiek] === t) return ne('Ši gysla čia jau prijungta.');
-    g[kiek] = t; perjungta('syn'); info(`${K} kabelio ${kiek === 'N' ? 'mėlyna' : 'žaliai geltona'} gysla – ${t === 'PE' ? 'PE šynoje' : t === 'N1' ? 'N šynoje po relės' : 'N šynoje prieš relę'}, atskirame gnybte.`); return ok();
+    g[kiek] = t; perjungta('syn'); info(`${K} kabelio ${kiek === 'N' ? 'mėlyna' : 'geltonai žalia'} gysla – ${t === 'PE' ? 'PE šynoje' : t === 'N1' ? 'N šynoje po relės' : 'N šynoje prieš relę'}, atskirame gnybte.`); return ok();
   }
   if (d === 'dinam') {
     const k = { vApar: 'apar', vAut: 'aut', vSyn: 'syn' }[t]; if (s.sv[k] === 'mom' && kiek === 'mom') return ne('Šie gnybtai jau priveržti pagal duomenis.');
@@ -286,7 +286,7 @@ export function atlikti(sena, v) {
       NPE: () => 'Multimetras pypsi tarp N ir PE šynų. Jos turi būti atskirtos.' } : {
       perdidelis: () => `Automatas leistų tekėti 25 A. ${s.a1 === 'B25' ? 'Apšvietimo kabeliui, 1,5 mm², tai per daug.' : 'Kištukiniai lizdai skirti 16 A.'}`,
       nuliai: () => `Per relę ištekėjo ${sk(q.L)} A, o grįžo tik ${sk(q.N)} A. Relei tai atrodo kaip nuotėkis, todėl ji išjungė.`,
-      NPE: () => 'Mėlynas ir žaliai geltonas laidai susijungę. Relė išjungė.', laisvas: () => 'Vienas gnybtas liko laisvas: jis kaista.', perverzta: () => 'Vienas gnybtas perveržtas, gysla suspausta.' };
+      NPE: () => 'Mėlynas ir geltonai žalias laidai susijungę. Relė išjungė.', laisvas: () => 'Vienas gnybtas liko laisvas: jis kaista.', perverzta: () => 'Vienas gnybtas perveržtas, gysla suspausta.' };
     for (const id of b) klaida(id, { rodmuo: R[id](), ...(!matuoklis && ['nuliai', 'NPE'].includes(id) && { efektas: 'nuot' }) });
   }
   function skambinti() {
@@ -310,7 +310,7 @@ export const klaidos = {
   bereles: { pav: 'Automatai prijungti be nuotėkio relės', kritine: true, pasekme: 'Palietus sugedusį prietaisą automatas neišsijungia.', kodel: 'Automatas saugo kabelį. Žmogui pavojinga srovė šimtus kartų mažesnė, ją pastebi tik nuotėkio relė.', taisyti: 'Tarp jungtuvo ir automatų uždėk 30 mA nuotėkio relę.' },
   beautomato: { pav: 'Linija prijungta be automato', kritine: true, pasekme: 'Perkrautas kabelis kaista, ir niekas jo neišjungia. Gali kilti gaisras.', kodel: 'Nuotėkio relė per didelės srovės nejaučia: kiek išteka, tiek ir grįžta.', taisyti: 'Kiekvienos linijos rudą gyslą junk per jos automatą.' },
   nuliai: { pav: 'Grupės nulis aplenkia relę', pasekme: 'Relė išjungia vos įjungus prietaisą, nors nieko nesugedo.', kodel: 'Relė lygina, kiek srovės ištekėjo ir kiek grįžo. Jei nulis grįžta ne per ją, ji mato skirtumą.', taisyti: 'Grupės mėlyną gyslą junk į tą N šyną, kuri eina po relės.' },
-  NPE: { pav: 'N ir PE sujungti po relės', kritine: true, pasekme: 'Relė išsijungia, o ant prietaisų korpusų gali atsirasti įtampa.', kodel: 'Nuliu teka srovė, o PE turi likti be jos: jis sujungtas su metaliniais korpusais.', taisyti: 'Mėlynas gyslas laikyk N šynoje, žaliai geltonas – PE šynoje.' },
+  NPE: { pav: 'N ir PE sujungti po relės', kritine: true, pasekme: 'Relė išsijungia, o ant prietaisų korpusų gali atsirasti įtampa.', kodel: 'Nuliu teka srovė, o PE turi likti be jos: jis sujungtas su metaliniais korpusais.', taisyti: 'Mėlynas gyslas laikyk N šynoje, geltonai žalias – PE šynoje.' },
   bePE: { pav: 'Neprijungtas apsauginis laidas', kritine: true, pasekme: 'Sugedus prietaisui jo korpuse lieka įtampa.', kodel: 'PE nuveda gedimo srovę, todėl apsauga spėja išjungti dar prieš žmogui prisiliečiant.', taisyti: 'Kiekvieno kabelio žaliai geltoną gyslą junk į atskirą PE šynos gnybtą.' },
   perdidelis: { pav: 'Per didelis automatas', kritine: true, pasekme: 'Kabelis ar lizdai perkaista, o automatas neišjungia. Gali kilti gaisras.', kodel: 'Automatas turi išjungti anksčiau, nei perkaista silpniausia linijos vieta.', taisyti: 'Apšvietimo linijai dėk B10, lizdų linijai – B16.' },
   laisvas: { pav: 'Nepriveržtas gnybtas', kritine: true, pasekme: 'Laisvas kontaktas kaista, apdega izoliacija, gali kilti gaisras.', kodel: 'Kur laidas vos liečiasi, ten didelė varža, todėl išsiskiria daug šilumos.', taisyti: 'Veržk dinamometriniu atsuktuvu pagal aparato duomenis, tada kiekvieną laidą švelniai patrauk.' },

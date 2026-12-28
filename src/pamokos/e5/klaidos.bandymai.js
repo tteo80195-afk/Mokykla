@@ -20,6 +20,7 @@ export default [
   ['trumpas', 'elektrikas', kviesti, { jungtys: [['tN', 'sN', 'aj'], ['tPE', 'sPE', 'ag', 'bg'], ['tL', 'ar'], ['ap', 'bp'], ['br', 'sL']] }],
   ['peSuDarbiniu', 'elektrikas', kviesti, { jungtys: [['tN', 'sN'], ['tPE', 'sPE', 'ag', 'bg', 'bj'], ['tL', 'ar'], ['ap', 'bp'], ['br', 'sL']] }],
   ['bePE', 'elektrikas', kviesti, { jungtys: [['tN', 'sN'], ['tPE', 'ag', 'bg'], ...GERAI] }],
+  ['peNebaigtas', 'elektrikas', kviesti, { jungtys: [['tN', 'sN'], ['tPE', 'sPE', 'ag'], ...GERAI] }],
   ['apeita', 'elektrikas', kviesti, { jungtys: jungta(['tL', 'ar', 'sL'], ['aj', 'bj'], ['ap', 'bp']) }],
   ['suJuosta', 'nulis', [['juosta', 'tN', N, 'sN']]],
 ];
