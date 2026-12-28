@@ -4,3 +4,4 @@ Verdiktas: S1, E1, S2, E2, S3, E3 galima rodyti. Ataskaita: `docs/reports/kokybe
 Nepatikrinta: E4–E6, S4, P1, L1 naršyklėje; artefaktas; tikras telefonas; FPS; šaltiniai.
 → MOKYKLA (smulku, S1): užuomina „nusuk dugną“ su tiesiu vamzdžiu; „svirtis“ nerodoma nuėmus žarnelę (`node tests/kokybe-atsitiktinis.mjs S1 5000 1`).
 → MOKYKLA: E4–E6 ir S4 savų saugos taisyklių teste dar neturi – jei norit rodyti, pirma jų patikra.
+→ MOKYKLA: normų patikra `docs/reports/faktai.md` – S2 bandymo pirmas 30 min etapas, E1 PE riba 1 Ω, S3 trišakis ir DN 40, neveikiančios šaltinių nuorodos.
