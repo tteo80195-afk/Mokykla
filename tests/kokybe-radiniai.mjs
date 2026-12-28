@@ -1,4 +1,4 @@
-// KOKYBĖ: rasti gedimai kaip trumpi atkartojimai (dabar krenta; pataisius turi praeiti). node tests/kokybe-radiniai.mjs
+// KOKYBĖ: rasti gedimai kaip trumpi atkartojimai (KRENTA – dar nepataisyta; pataisius turi praeiti). node tests/kokybe-radiniai.mjs
 import { Eiga, kelias } from '../src/variklis/variklis.js';
 const S1 = (await import('../src/pamokos/s1/logika.js')).default, E1 = (await import('../src/pamokos/e1/logika.js')).default;
 let ok = 0, n = 0;
@@ -24,5 +24,42 @@ const galima = (L, s, zs = L.zingsniai) => { try { kelias(L, s, zs); return ''; 
 { let s = iki(S1, 'pilnas'); if (s.svirtis) s = daryk(S1, s, V('rankos', 'svirtis')); s = daryk(S1, s, V('rankos', 'kamstis'), V('rankos', 'svirtis')); const pilnas = s.dubuo, kl = [];
   for (const v of [V('rankos', 'sifVerzle'), V('rankos', 'skyleAp'), V('rankos', 'skyle')]) { const r = S1.atlikti(s, v); kl.push(...r.ivykiai.filter((i) => i.tipas === 'klaida').map((i) => i.id)); s = r.s; }
   chk(pilnas > 0 && kl.some((id) => id !== 'beKibiro'), 'S1: ardant dugno vožtuvą su pilnu praustuvu yra pasekmė', `praustuve ${pilnas} l, klaidos: ${kl.join(',') || 'jokios'}`); }
+// --- 2026-12-28 (kurimas eaa3bf9): S2, E2, S3 ir likę S1 / E1 radiniai ---
+const S2 = (await import('../src/pamokos/s2/logika.js')).default, E2 = (await import('../src/pamokos/e2/logika.js')).default, S3 = (await import('../src/pamokos/s3/logika.js')).default;
+// kaip Eiga.zingsnis(): pirmas neatliktas žingsnis; siūlomą veiksmą sąsaja turi leisti ir jis neturi būti klaida
+const veda = (L, s, zs = L.zingsniai) => { for (let i = 0; i < 300; i++) { const z = zs.find((q) => !q.atlikta(s)); if (!z) return ''; const v = z.kitas(s), a = L.antri?.(s, v.d, v.t);
+  if (!L.mygtukai?.[v.t] && (!L.galimi(s, v.d).includes(v.t) || (a && !a.includes(v.t2)))) return `„${z.id}“ siūlo ${v.d}→${v.t}${v.t2 ? '+' + v.t2 : ''}, o sąsaja to neleidžia`;
+  const r = L.atlikti(s, v), k = r.ivykiai.find((q) => q.tipas === 'klaida' || q.tipas === 'negalima'); if (k) return `„${z.id}“ siūlo ${v.d}→${v.t} → ${k.id || k.tekstas}`; s = r.s; } return 'ratas'; };
+// veiksmai per Eiga; grąžina klaidų kodus
+const eik = (e, ...vv) => vv.flatMap((v) => { const r = e.daryk(v); e.tesk?.(); return r.ivykiai.filter((q) => q.tipas === 'klaida' || q.tipas === 'negalima').map((q) => q.id || q.tekstas); });
+const veskIki = (e, id) => { while (e.zingsnis() && e.zingsnis().z.id !== id) eik(e, e.zingsnis().v); return e; };
+const baik = (e) => { const kl = []; for (let i = 0; i < 200 && e.zingsnis(); i++) kl.push(...eik(e, e.zingsnis().v)); return kl; };
+// 6 (SAUGA, E1 ir E2): įtampos nebuvimas „patikrintas“ dar neužrakinus – įskaitoma 100/100
+for (const [kod, L, aut, ind, pr] of [['E1', E1, 'autA', 'lizdas', [V('rankos', 'autA')]], ['E2', E2, 'autB', 'veikia', [V('rankos', 'zymos', 'B'), V('rankos', 'autB'), V('rulete', 'vb'), V('uzraktas', 'autB'), V('rankos', 'vb'), V('rankos', 'uzr')]]]) {
+  const e = new Eiga(L, 'pats'), m = (a, b) => ({ d: 'indikatorius', t: a, ...(b && { t2: b }) });
+  const kl = [...eik(e, ...pr, m(ind), m('tL', 'tN'), m('tL', 'tPE'), m('tN', 'tPE'), m(ind), V('uzraktas', aut)), ...baik(e)], r = e.vertinti();
+  chk(kl.length || !r.iskaityta, `${kod}: matavimai neužrakinus automato neįskaitomi`, `iskaityta, balas ${r.balas}, klaidų nėra`); }
+// 7 (E2 „su pagalba“): PE laidas įkištas į lizdą anksčiau nei sujungtas dėžutėje – pagalba nebeįvykdoma
+{ const e = veskIki(new Eiga(E2, 'pagalba'), 'dezute'); const kl = eik(e, { d: 'rankos', t: 'gPE', t2: 'lPE' }); const k = kl.length ? '' : veda(E2, e.s); chk(!k, 'E2 „su pagalba“: po ankstyvo PE įkišimo į lizdą pagalba įvykdoma', k); }
+// 8 (S2 „su pagalba“): žiedas uždėtas anksčiau už veržlę, kai vamzdis jau movoje
+{ const e = veskIki(new Eiga(S2, 'pagalba'), 'uzmauti'); const kl = eik(e, V('rankos', 'mova', 100), V('rankos', 'galasA', 100), V('ziedas', 'galasB', 1)); const k = kl.length ? '' : veda(S2, e.s); chk(!k, 'S2 „su pagalba“: po ankstyvo žiedo pagalba įvykdoma', k); }
+// 9 (KRITINĖ, S2): atsukta veržlė (galas atviras), o slėgio bandymas „išlaikomas“ ir vamzdis maunamas su slėgiu be klaidos
+{ const e = veskIki(new Eiga(S2, 'pats'), 'bandyti'); for (let i = 0; i < 20 && !(e.zingsnis().v.d === 'pompa' && e.zingsnis().v.t === 'pompaS'); i++) eik(e, e.zingsnis().v);
+  eik(e, V('rankos', 'verzleB'), V('pompa', 'pompaS', 9), V('rankos', 'manometras'), V('rankos', 'manometras'));
+  chk(!(e.s.band.s30 && e.s.band.s120), 'S2: bandymas neišlaikomas, kai užveržiama jungtis atjungta', `B=${JSON.stringify(e.s.B)}, slėgis ${e.s.bar?.toFixed(1)} bar, bandymas išlaikytas`);
+  const bar = e.s.bar; const kl = eik(e, V('ziedas', 'galasB', 1), V('rankos', 'atvamzdis', 100));
+  chk(!(bar > 0 && !kl.length && e.s.B), 'S2: vamzdžio jungti su slėgiu linijoje be klaidos negalima', `prijungta su ${bar?.toFixed(1)} bar`); }
+// 10 (E1 „su pagalba“): nuėmus spynelę prie uždarytų, bet nebaigtų darbų, pagalba veda į kritinę klaidą
+{ const e = veskIki(new Eiga(E1, 'pagalba'), 'uzdaryti'); const kl = eik(e, V('atsuktuvas', 'svVarztai'), V('dangtis', 'dezute'), V('atsuktuvas', 'jungiklis'), V('remelis', 'jungiklis'), V('gaubtas', 'sviestuvas'), V('rankos', 'uzr'));
+  const k = kl.length ? '' : veda(E1, e.s); chk(!k, 'E1 „su pagalba“: nuėmus spynelę pagalba neveda į klaidą', k); }
+// 11 (S1 „Gedimas“ letaiBega): nusukus visą sifoną užuomina siūlo nebesantį dugną
+{ const g = S1.gedimai.find((x) => x.id === 'letaiBega'), e = new Eiga(S1, 'gedimas', { gedimas: g }); eik(e, V('kibiras', 'grindys'), V('rankos', 'sifVerzle')); const k = veda(S1, e.s, g.zingsniai); chk(!k, 'S1 gedimas „lėtai bėga“: nuėmus sifoną užuomina įvykdoma', k); }
+// 12 (S1): pamiršus apatinę tarpinę ir pripylus praustuvą, užuomina liepia atsukti dugno vožtuvą neišleidus vandens
+{ const e = veskIki(new Eiga(S1, 'pats'), 'voztuvas'); eik(e, V('vtarpine', 'skyle'), V('voztuvas', 'skyle'), V('vverzle', 'skyleAp', 0.25));
+  for (const id of ['sifonas', 'slegisBand', 'purkstukas', 'pilnas']) { const z = S1.zingsniai.find((q) => q.id === id); for (let i = 0; i < 25 && !z.atlikta(e.s) && !(id === 'pilnas' && e.s.dubuo); i++) eik(e, z.kitas(e.s)); }
+  const pilnas = e.s.dubuo; let kl = []; for (let i = 0; i < 8 && !kl.length && e.zingsnis(); i++) kl = eik(e, e.zingsnis().v);
+  chk(pilnas > 0 && !kl.includes('pilnasArdomas'), 'S1: užuomina pilno praustuvo neliepia ardyti', `praustuve ${pilnas} l, užuomina → ${kl.join(',')}`); }
+// 13 (S3 gedimas „dangtelis“): pravala nuimama neužsukus vandens – jokios pasekmės
+{ const g = S3.gedimai.find((x) => x.id === 'dangtelis'), e = new Eiga(S3, 'gedimas', { gedimas: g }), iv = e.s.iv; const kl = eik(e, V('rankos', 'pradzia')); chk(!iv || kl.length > 0, 'S3: pravalos nuėmimas neužsukus vandens turi pasekmę', 'klaidų nėra'); }
 console.log(`KOKYBĖ radiniai: ${ok}/${n}`);
 process.exit(ok === n ? 0 : 1);

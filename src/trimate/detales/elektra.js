@@ -157,7 +157,7 @@ export function jungiklioMechanizmas() {
   g.add(tinkl(plokste(71, 71, 1.6, 9, [{ x: 0, y: 0, w: 43, h: 43 }, ...s], 0.3), M.plienas));
   const k = std({ color: '#e9e9e4', roughness: 0.45 }), kt = std({ color: '#cfd2cf', roughness: 0.5 });
   g.add(tinkl(deze(43, 43, 9, 1.4), k, { z: 2 }), tinkl(deze(41, 40, 19, 1.8), k, { z: -10 }));
-  g.klav = tinkl(deze(24, 32, 5, 1.2), kt, { z: 8 }); g.add(g.klav);
+  g.klav = tinkl(deze(24, 32, 4, 1.2), kt, { z: 6.4 }); g.add(g.klav);
   // galas (žiūrint iš nugaros)
   for (const [x, t] of [[10, 'L'], [-10, '1']]) {
     g.add(tinkl(deze(12, 9, 4, 0.8), kt, { x, y: -11, z: -20 }), tinkl(cil(2, 0.5, 20), M.juoda, { x, y: -11, z: -22.1, rx: T2, seselis: false }), tinkl(deze(8, 6, 3, 0.8), M.oranzine, { x, y: 1, z: -20.4 }));
@@ -165,6 +165,22 @@ export function jungiklioMechanizmas() {
   }
   for (const x of [-26, 26]) g.add(tinkl(deze(6, 12, 9, 1), M.chromasM, { x, y: 0, z: -8 }), varztas(2.8, x, 14, 1.4));
   g.vieta = { L: v3(10, -11, -22), 1: v3(-10, -11, -22) };
+  return g;
+}
+// Perjungiklis: trys gnybtai nugarėlėje, pažymėti tik skaičiais. gn – kurie gnybtai yra (paprastas jungiklis – ['1', '3']).
+export function perjungiklioMechanizmas({ gn = ['1', '2', '3'], spalva = '#e9e9e4', lempute = false } = {}) {
+  const g = new THREE.Group(), s = [-30, 30].map((x) => ({ x, y: 0, w: 3.6, h: 9 })).concat([-30, 30].map((y) => ({ x: 0, y, w: 9, h: 3.6 })));
+  g.add(tinkl(plokste(71, 71, 1.6, 9, [{ x: 0, y: 0, w: 43, h: 43 }, ...s], 0.3), M.plienas));
+  const k = std({ color: spalva, roughness: 0.45 }), kt = std({ color: '#cfd2cf', roughness: 0.5 });
+  g.add(tinkl(deze(43, 43, 9, 1.4), k, { z: 2 }), tinkl(deze(42, 40, 19, 1.8), k, { z: -10 }), tinkl(deze(24, 32, 4, 1.2), kt, { z: 6.4 }));
+  if (lempute) g.add(tinkl(deze(7, 4, 3, 1), std({ color: '#ff9a3c', emissive: '#ff7a1c', emissiveIntensity: 0.9 }), { y: -13, z: -20.5 }), tinkl(deze(6, 3, 2, 0.8), std({ color: '#ff9a3c', emissive: '#ff7a1c', emissiveIntensity: 0.9 }), { y: 10, z: 8.6 }));
+  g.vieta = {};
+  ['1', '2', '3'].forEach((t, i) => {
+    const x = 13.4 - 13.4 * i; g.vieta[t] = v3(x, -11, -22); if (!gn.includes(t)) return;
+    g.add(tinkl(deze(11, 9, 4, 0.8), kt, { x, y: -11, z: -20 }), tinkl(cil(2, 0.5, 20), M.juoda, { x, y: -11, z: -22.1, rx: T2, seselis: false }), tinkl(deze(7.4, 6, 3, 0.8), M.oranzine, { x, y: 0, z: -20.4 }));
+    const e = rasyk(8, 8, [[t, 4, 4.2, 6.6, '#17191a', '700']], { px: 22 }); e.rotation.y = Math.PI; e.position.set(x, 11, -19.65); g.add(e);
+  });
+  for (const x of [-26, 26]) g.add(tinkl(deze(6, 12, 9, 1), M.chromasM, { x, y: 0, z: -8 }), varztas(2.8, x, 14, 1.4));
   return g;
 }
 export function jungiklioRemelis() {
