@@ -50,8 +50,9 @@ export function kurti(sc) {
   let irNr = 0; const irankis = (dal, ms, zg) => { const nr = ++irNr; for (const o of Object.values(ir)) o.visible = false; for (const o of dal) o.visible = true; zg(0); sc.judink(ms, (k) => { if (nr !== irNr) return; zg(k); if (k >= 1) for (const o of dal) o.visible = false; }); };
   let rent = false, pask = null;
   const ist = (x) => (x === undefined ? 0 : (100 - x) * 0.26); // kiek mm trūksta iki atramos
-  const nPoza = (s) => (s.jung?.D ? { p: [PX + ist(s.jung.D.ist) * 1, Y0, Z], r: [s.B ? 0 : 0.2, 0, 0] } : { p: [ST.x - 262, ST.y + 8.2, ST.z + 120], r: [-T2, 0, 0] });
-  const pas = (v, s) => { naujG.updateMatrixWorld(true); void s; return naujG.localToWorld(v); };
+  const nPoza = (s) => (s.jung?.D ? { p: [PX + ist(s.jung.D.ist) + (s.jung.K ? ist(s.jung.K.ist) : 0), Y0, Z], r: [s.B ? 0 : 0.2, 0, 0] } : { p: [ST.x - 262, ST.y + 8.2, ST.z + 120], r: [-T2, 0, 0] });
+  // Vamzdžio taškas pagal būseną, o ne pagal tai, kur jis dabar juda: kitaip žymeklis liktų senoje vietoje
+  const pas = (v, s) => { const q = nPoza(s); return v.applyEuler(new THREE.Euler(...q.r)).add(v3(...q.p)); };
   const galas = (n, k) => { const [x, y, kr] = ax.f(n.pj === null ? 540 : k === 'A' ? 0 : ax.L); return { x, y, kr }; };
 
   function atnaujink(s, { anim = true } = {}) {
@@ -60,7 +61,7 @@ export function kurti(sc) {
     // mova: ant stalo, ant seno vamzdžio
     const mK = dalis('K'); mov.dek(!!s.jung, mK ? [MX - ist(mK.ist) * -1, Y0, Z] : [ST.x - 180, ST.y + 10.7, ST.z - 90], [0, 0, 0], o);
     for (const k of ['K', 'D']) mov.o.busena(k, dalis(k)?.n ? dalis(k).ziaunos : null); mov.o.skaidri(rent);
-    const p = nPoza(s); if (dalis('D') && mK) p.p[0] += ist(mK.ist); nd.dek(true, p.p, p.r, { ...o, nuo: [0, 160, 60] });
+    const p = nPoza(s); nd.dek(true, p.p, p.r, { ...o, nuo: [0, 160, 60] });
     const q = galas(n, 'B'), dir = v3(Math.cos(q.kr), Math.sin(q.kr), 0), at = (m) => [q.x + dir.x * m, q.y + dir.y * m, 0], rz = q.kr - T2, B = s.B;
     const gS = n.zied === null ? 0 : n.zied; zd.dek(n.zied !== null, at(-gS - 6 + (B?.sukta >= 0.75 ? 1.4 : 0)), [0, 0, rz], o);
     vz.dek(n.verz || !!B, at(B ? -9 + Math.min(B.sukta, 2) * 2.6 : -46), [0, 0, rz], { ...o, sukti: 0 }); vz.o.rotation.set(0, 0, rz); if (B) vz.o.rotateY(-B.sukta * Math.PI * 2);
@@ -130,7 +131,7 @@ export function kurti(sc) {
       ivadas: { is: [-250, 660, 900], i: [-310, 455, 70], plotis: 420, aukstis: 380 },
       stalas: { is: [ST.x + 30, ST.y + 620, ST.z + 520], i: [ST.x - 5, ST.y, ST.z + 10], plotis: 700, aukstis: 420 },
       mova: { is: [-110, 640, 420], i: [MX, Y0, Z], plotis: 170, aukstis: 120 },
-      ventilis: { is: [KX + 170, VY + 60, 460], i: [KX, VY + 10, 70], plotis: 190, aukstis: 170 },
+      ventilis: { is: [KX + 150, VY + 22, 465], i: [KX, VY + 10, 70], plotis: 190, aukstis: 170 },
       pompa: { is: [PD.x + 210, 520, 1050], i: [PD.x + 10, 140, PD.z], plotis: 420, aukstis: 300 },
     },
   };

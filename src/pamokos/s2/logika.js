@@ -76,6 +76,8 @@ export const taikiniai = {
   pompaS: ['Pompos svirtis', 'pompa'], orlaidis: ['Oro išleidimo varžtas', 'pompa'], manometras: ['Manometras', 'pompa'], pompaZ: ['Pompos žarna', 'pompa'],
   siena: ['Siena su jungtimis', 'visas'],
 };
+// Prie movos prijungto vamzdžio galas jau yra prie ventilio, ne ant stalo
+export const zona = (t, s) => (t === 'galasB' && s?.jung?.D ? 'ventilis' : null);
 export const zonos = { ivadas: 'Linija', stalas: 'Stalas', mova: 'Mova', ventilis: 'Ventilis', pompa: 'Pompa' };
 
 const antStalo = (s) => !s.jung?.D; // naujas vamzdis dar ant stalo
@@ -206,7 +208,7 @@ export function atlikti(sena, v) {
     }
   }
   if (d === 'spyruokle') return lenkti(true);
-  if (d === 'kalibratorius') { if (t === 'galasB' && (n.verz || n.zied !== null)) return ne('Kalibratoriui trukdo veržlė ar žiedas. Rankomis juos nuimk, kalibruok galą ir vėl užmauk.'); if (t === 'senas') s.sen.kal = true; else n[t === 'galasA' ? 'kalA' : 'kalB'] = true; info('Galas apvalus, briauna nusklembta, drožlės išvalytos.'); return ok(); }
+  if (d === 'kalibratorius') { if (t === 'galasB' && (n.verz || n.zied !== null)) return ne('Kalibratoriui trukdo veržlė ar žiedas. Rankomis juos nuimk, kalibruok galą ir vėl užmauk.'); const jau = t === 'senas' ? s.sen.kal : t === 'galasA' ? n.kalA : n.kalB; if (t === 'senas') s.sen.kal = true; else n[t === 'galasA' ? 'kalA' : 'kalB'] = true; const G = [['seno vamzdžio galas', s.sen.kal], ['galas prie movos', n.kalA], ['galas prie ventilio', n.kalB]], liko = G.filter((g) => !g[1]).map((g) => g[0]); info(`${jau ? 'Šis galas jau buvo kalibruotas.' : 'Galas apvalus, briauna nusklembta, drožlės išvalytos.'} Kalibruota ${3 - liko.length} iš 3${liko.length ? `, liko: ${liko.join(', ')}` : ''}.`); return ok(); }
   if (d === 'presas') {
     if (sargas()) return ok(); const g = s.jung[t === 'ivoreK' ? 'K' : 'D']; g.n++; g.ziaunos = g.n > 1 && g.ziaunos !== 'U16' ? g.ziaunos : kiek; keista();
     if (g.n > 1) { klaida('dukart'); return ok(); } info(`Presas užsidarė iki galo ir atsileido. Ant įvorės – ${kiek === 'U16' ? 'du lygūs įspaudai' : 'nelygus įspaudas'}.`); return ok();
@@ -300,4 +302,4 @@ export const gedimai = [
   g('ilusis', 'Iš naujo ventilio bėga silpna srovė, nors linijos ventilis atsuktas iki galo.', 'Posūkyje vamzdis įlūžęs: sulenktas per aštriai.', 'Atkarpą pakeisti, lenkti su spyruokle ne siauriau kaip 64 mm spinduliu.', 'visas', (s) => { s.n.R = 40; s.n.luzes = true; }),
   g('braska', 'Leidžiant karštą vandenį vamzdis braška.', 'Laikikliai vamzdį prispaudė kietai, šildamas jis neturi kur ilgėti.', 'Laikiklius atsegti ir prisegti taip, kad vamzdis galėtų slysti.', 'visas', (s) => { s.laik = { l1: 'kietai', l2: 'kietai' }; }),
 ];
-export default { kodas: 'S2', pradine, daiktai, taikiniai, zonos, galimi, antri, parametras, atlikti, bukle, ispejimai, klaidos, zingsniai, gedimai };
+export default { kodas: 'S2', pradine, daiktai, taikiniai, zonos, zona, galimi, antri, parametras, atlikti, bukle, ispejimai, klaidos, zingsniai, gedimai };

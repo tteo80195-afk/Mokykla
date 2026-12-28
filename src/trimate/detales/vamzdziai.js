@@ -112,7 +112,7 @@ export function pompa() {
   g.varztas = grupe(tinkl(cil(5, 12, 24), M.zalvaris, { y: 6 }), tinkl(deze(22, 7, 4, 1.6), M.chromas, { y: 15 })); g.varztas.position.set(86, 134, 30); g.add(g.varztas); g.zarna = v3(30, 142, 82); return g;
 }
 export const rodyklesKampas = (bar) => (-(135 + (Math.min(20, bar) / 20) * 270 - 90) * Math.PI) / 180 - Math.PI * 0; // 0 bar – kairėje apačioje
-export const plokste1 = (dureles) => { const m = mat(), g = new THREE.Group(), W = 560, H = 470; // kraštas su briaunomis, skylė snapui, durelės ties veržle
-  g.add(tinkl(plokste(W, H, 10, 4, [{ x: 144, y: 187, r: 17 }, ...(dureles ? [{ x: 144, y: 112, w: 104, h: 104 }] : [])], 1.2), m.gipsas), ...[[-W / 2 + 6, 0, 12, H], [W / 2 - 6, 0, 12, H], [0, H / 2 - 6, W, 12], [0, -H / 2 + 6, W, 12]].map(([x, y, w, h]) => tinkl(deze(w, h, 86, 2), m.gipsas, { x, y, z: -42 })));
-  if (dureles) { const d = new THREE.Group(); d.position.set(94, 112, 9); d.add(tinkl(deze(100, 100, 4, 1.5), M.plastikas, { x: 50 }), tinkl(cil(5, 3, 24), M.plastikasPilkas, { x: 90, z: 3, rx: T2 })); g.add(tinkl(plokste(120, 120, 3, 5, [{ x: 0, y: 0, w: 102, h: 102 }], 0.8), M.plastikas, { x: 144, y: 112, z: 9 }), d); g.dureles = d; } return g; };
+export const plokste1 = (dureles) => { const m = mat(), g = new THREE.Group(), W = 560, H = 490; // kraštas su briaunomis, skylė snapui, durelės ties veržle
+  g.add(tinkl(plokste(W, H, 10, 4, [{ x: 144, y: 222, r: 11 }, ...(dureles ? [{ x: 144, y: 128, w: 104, h: 104 }] : [])], 1.2), m.gipsas), ...[[-W / 2 + 6, 0, 12, H], [W / 2 - 6, 0, 12, H], [0, H / 2 - 6, W, 12], [0, -H / 2 + 6, W, 12]].map(([x, y, w, h]) => tinkl(deze(w, h, 86, 2), m.gipsas, { x, y, z: -42 })));
+  if (dureles) { const d = new THREE.Group(); d.position.set(94, 128, 9); d.add(tinkl(deze(100, 100, 4, 1.5), M.plastikas, { x: 50 }), tinkl(cil(5, 3, 24), M.plastikasPilkas, { x: 90, z: 3, rx: T2 })); g.add(tinkl(plokste(112, 112, 3, 4, [{ x: 0, y: 0, w: 102, h: 102 }], 0.8), M.plastikas, { x: 144, y: 128, z: 9 }), d); g.dureles = d; } return g; };
 void mm;
