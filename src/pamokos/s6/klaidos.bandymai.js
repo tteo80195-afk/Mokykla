@@ -7,7 +7,7 @@ export default [
   ['netelpa', 'nuotekos', [['planas', 'atvT', 4.5], ['nuotakas', 'atvT']]],
   ['ilga', 'atsakos', [['rankos', 'vC'], ['praustuvas', 'vD'], ['planas', 'atvP', 2], ['nuotakas', 'atvP']]],
   ['status', 'nuotekos', [['nuotakas', 'atvT'], ['trisakis', 'sankirta', '87']]],
-  ['sukeisti', 'ivadai', [['zymeklis', 'ivP', 'sukeista']]],
+  ['sukeisti', 'vamzdziai', [['vamzdis', 'linijos', 100]], { iv: { P: 'sukeista', D: 'gerai' } }],
   ['beVentiliu', 'schema', [['planas', 'schema', 'be']]],
   ['neuzsukta', 'kolektorius', [['rankos', 'ventiliai'], ['kolektorius', 'kolVieta']]],
   ['sulenktas', 'vamzdziai', [['vamzdis', 'linijos', 50]]],

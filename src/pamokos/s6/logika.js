@@ -52,7 +52,7 @@ export function bukle(s) {
     else if (x === 'T' && SK.trapas + Math.round(10 * VIETOS[s.viet.T].L * i) > SK.atsaka) k.add('netelpa');
   }
   if (s.tris === '87') k.add('status');
-  if (s.iv.P === 'sukeista' || s.iv.D === 'sukeista') k.add('sukeisti');
+  if (s.lin !== null && (s.iv.P === 'sukeista' || s.iv.D === 'sukeista')) k.add('sukeisti');
   if (s.schema === 'be') k.add('beVentiliu');
   if (s.jung === 'sriegis' || (s.uzd && s.kol && !s.dur)) k.add('sriegine');
   if (s.lin !== null && s.lin < SK.lankas) k.add('sulenktas');
@@ -247,7 +247,7 @@ export function atlikti(sena, v) {
     info(tinka ? `${didz(PRIET[x])}: ${sk(q.L)} m, ${sk(kiek)} cm metrui, alkūnių ${q.alk} – užrašyta, telpa į ribas.` : x === 'P' && (q.L > SK.ilgisMax || q.alk > SK.alkunesMax) ? `${sk(q.L)} m ir ${q.alk} alkūnės – netelpa į nevėdinamo atvado ribas (${sk(SK.ilgisMax)} m, ${SK.alkunesMax}). Perkelk praustuvą arčiau.` : `Užrašyta ${sk(kiek)} cm metrui – netelpa į ribas. Prieš klodamas vamzdį pataisyk.`);
     return ok();
   }
-  if (d === 'zymeklis') { const x = t === 'ivP' ? 'P' : 'D'; s.iv[x] = kiek; if (kiek === 'sukeista') klaida('sukeisti', { rodmuo: 'Ant sienos: šaltas kairėje, karštas dešinėje.' }); else info('Pažymėta: karštas kairėje, šaltas dešinėje, viename aukštyje.'); return ok(); }
+  if (d === 'zymeklis') { const x = t === 'ivP' ? 'P' : 'D'; s.iv[x] = kiek; if (kiek === 'sukeista') info('Pažymėta: šaltas kairėje, karštas dešinėje. Patikrink, ar taip turi būti – kol linijos nenutiestos, žymas gali perbraižyti.'); else info('Pažymėta: karštas kairėje, šaltas dešinėje, viename aukštyje.'); return ok(); }
   if (d === 'greztuvas' || d === 'pjuklas') {
     if (t === 'stovas') { klaida('stovas', { rodmuo: 'Stovas pažeistas: iš jo bėga kaimynų nuotekos.', efektas: 'potvynis', vieta: 'stovas' }); return ok(); }
     if (!s.iesk) klaida('grezta', { rodmuo: 'Gręžta aklai: kas po grąžtu, nežinia.' }); else info('Laikiklių skylės išgręžtos patikrintose vietose.');
@@ -257,7 +257,7 @@ export function atlikti(sena, v) {
   if (d === 'gulsciukas') {
     const x = t.slice(3), i = s.klota[x];
     s.lyg[x] = nuolTinka(x, i);
-    rodmuo('Gulsčiukas', i === 'be' ? 'vamzdis kreivas' : i < 0 ? 'aukštesnis stovo galas' : i === 0 ? 'guli gulsčiai' : 'aukštesnis prietaiso galas', t);
+    rodmuo('Gulsčiukas', i === 'be' ? 'vamzdis kreivas' : i < 0 ? 'aukštesnis stovo galas' : i === 0 ? 'guli gulsčiai' : i < SK.nuolMin ? 'nuolydis per mažas' : x !== 'T' && i > SK.nuolMax ? 'nuolydis per didelis' : 'aukštesnis prietaiso galas', t);
     if (!nuolTinka(x, i)) klaida(i === 'be' ? 'beplano' : 'nuolydis', { rodmuo: 'Vanduo šiame vamzdyje nenutekės kaip reikia.' }); else info(`${didz(PRIET[x])}: burbuliukas pasislinkęs į prietaiso pusę – nuolydis į stovą.`);
     return ok();
   }
@@ -265,7 +265,7 @@ export function atlikti(sena, v) {
     const x = t.slice(3); nuotKeit(x); s.lyg[x] = false;
     const truksta = [!s.mat.siena && 'sienos neišmatuotos rulete', !s.mat.stovas && 'stovo atšakos aukštis neišmatuotas nivelyru', s.nuol[x] === null && 'šio atvado nuolydis neužrašytas plane'].filter(Boolean);
     if (truksta.length) { s.klota[x] = 'be'; klaida('beplano', { rodmuo: `Vamzdis netelpa ir kertasi su kitais. Plane trūksta: ${truksta.join('; ')}. Papildęs planą, šį vamzdį išimk ir paklok iš naujo.` }); return ok(); }
-    s.klota[x] = s.nuol[x]; info(`${didz(PRIET[x])}: vamzdis DN ${x === 'W' ? 110 : 50} paklotas, nuolydis ${sk(s.nuol[x])} cm metrui, kaip plane.`); return ok();
+    s.klota[x] = s.nuol[x]; info(`${didz(PRIET[x])}: vamzdis DN ${x === 'W' ? 110 : 50} paklotas, nuolydis ${sk(s.nuol[x])} cm metrui, kaip plane.${nuolTinka(x, s.nuol[x]) ? '' : ' Bet plane užrašytas nuolydis netelpa į ribas: išimk vamzdį, pataisyk planą ir paklok iš naujo.'}`); return ok();
   }
   if (d === 'trisakis') { s.tris = kiek; s.movos = false; if (kiek === '87') klaida('status', { rodmuo: 'Trišakis stovi statmenai srovei.' }); else info('Atvadai sujungti 45° trišakiu ir 45° alkūne, srovės kryptimi.'); return ok(); }
   if (d === 'pravala') { s.prav = true; s.movos = false; info('Pravala įdėta atvado pradžioje, jos dangtelis liks pasiekiamas.'); return ok(); }
@@ -277,6 +277,7 @@ export function atlikti(sena, v) {
   if (d === 'vamzdis') {
     slegyje('kolVieta'); s.lin = kiek; s.linBe = !s.iv.P || !s.iv.D; vandensKeit();
     if (kiek < SK.lankas) klaida('sulenktas', { rodmuo: 'Lankas suplokštėjo ir pabalo.' });
+    if (s.iv.P === 'sukeista' || s.iv.D === 'sukeista') klaida('sukeisti', { rodmuo: 'Linijos nutiestos pagal sukeistas žymas: šaltas kairėje, karštas dešinėje.' });
     if (s.linBe) klaida('beplano', { rodmuo: 'Įvadų vietos nepažymėtos: linijos baigiasi ne ten.' });
     if (kiek >= SK.lankas) info(`Vandens linijos nutiestos tiesiomis atkarpomis, lankų spindulys ${kiek} mm.`); return ok();
   }
@@ -328,7 +329,7 @@ function rankos(s, v, { iv, info, klaida, ok, rodmuo, vandensKeit, nuotKeit, sle
   const { t } = v;
   if (t === 'ventiliai') { s.vanduo = !s.vanduo; s.ciaupas = false; if (s.vanduo && s.lin !== null && !s.jung) { klaida('neuzsukta', { rodmuo: 'Atsukta, kol linijos sujungimas nebaigtas: vanduo veržiasi grindyse.', efektas: 'potvynis', vieta: 'sujungimas' }); return ok(); } info(s.vanduo ? 'Buto šalto ir karšto vandens ventiliai atsukti.' : 'Buto šalto ir karšto vandens ventiliai užsukti. Stovo ventilių ir skaitiklių plombų neliesk.'); return ok(); }
   if (t === 'ispeti') { s.ispeta = true; info('Namiškiai įspėti: kurį laiką vandens nebus.'); return ok(); }
-  if (t === 'meistras') { s.meistras = true; info('Meistras iškviestas. Iki jo atvykimo vandens neatsuk ir nieko neardyk.'); return ok(); }
+  if (t === 'meistras') { s.meistras = true; info(s.vanduo ? 'Meistras iškviestas. Iki jo atvykimo užsuk buto ventilius ir nieko neardyk.' : 'Meistras iškviestas. Iki jo atvykimo vandens neatsuk ir nieko neardyk.'); return ok(); }
   if (t === 'danga') { s.uzd = false; s.ciaupas = false; info('Danga atverta – vamzdžiai vėl pasiekiami.'); return ok(); }
   if (t === 'ventKol') { s.ventP = !s.ventP; s.ciaupas = false; info(s.ventP ? 'Praustuvo karšto vandens ventilis atsuktas iki galo.' : 'Praustuvo karšto vandens ventilis užsuktas.'); return ok(); }
   if (t === 'maisytuvas') {
@@ -415,23 +416,24 @@ export const zingsniai = [
   zg('nuotBandymas', [10], 'Išbandyk nuotekas', 'planas', 'Įpilk vandens į kiekvieną atvadą, tada servetėle patikrink movas.', 'Nuotekų nesandarumas paslėptas lieka ilgai ir pridaro daugiausia žalos.', 'Vanduo nubėga be gurguliavimo, movos sausos.', (s) => nuotekosGerai(s), (s) => { const x = K.find((q) => !s.pilta[q]); return x ? V('kibiras', 'ivad' + x) : atverti(s) || V('servetele', 'movos'); }),
   zg('foto', [11], 'Nufotografuok trasas', 'planas', 'Fotografuok visas trasas su rulete kadre ir išsaugok planą.', 'Po metų niekas neatsimins, kur galima gręžti.', 'Grindyse prie trasų guli ištiesta ruletė nuo kampo.', (s) => s.foto === 'gerai', (s) => atverti(s) || V('telefonas', 'trasos', 'gerai')),
   zg('uzdengti', [], 'Uždenk grindis', 'planas', 'Dabar, kai viskas išbandyta ir nufotografuota, uždenk grindis.', 'Uždengus vamzdžių nebematyti.', 'Vamzdžiai po plytelėmis, pravalos dangtelis matomas.', (s) => s.uzd, () => V('apdaila', 'danga')),
-  zg('patikrinti', [], 'Atsuk vandenį ir patikrink', 'vanduo', 'Atsuk buto ventilius, tada maišytuve patikrink abu vandenis.', 'Sukeistas puses ar silpną srautą geriau pamatyti iškart.', 'Iš maišytuvo bėga vanduo: karštas kairėje, šaltas dešinėje.', (s) => s.ciaupas, (s) => (!s.vanduo ? rk('ventiliai') : !s.ventP ? rk('ventKol') : rk('maisytuvas'))),
+  zg('patikrinti', [], 'Paleisk vandenį ir patikrink', 'vanduo', 'Jei buto ventiliai užsukti, atsuk juos. Tada rankomis paleisk praustuvo maišytuvą ir patikrink abu vandenis.', 'Sukeistas puses ar silpną srautą geriau pamatyti iškart.', 'Iš maišytuvo bėga vanduo: karštas kairėje, šaltas dešinėje.', (s) => s.ciaupas, (s) => (!s.vanduo ? rk('ventiliai') : !s.ventP ? rk('ventKol') : rk('maisytuvas'))),
 ];
 
 // Gedimai. Po gedimo žingsnių eina visas pamokos kelias: ką mokinys išardė ieškodamas, tą ir sudės.
-const g = (id, pozymis, priezastis, taisymas, kur, keisti, zingsniaiG, uzduotis) => ({ id, pozymis, priezastis, taisymas, kur, zingsniai: zingsniaiG, uzduotis, paruosti: (s) => { s.ciaupas = false; keisti(s); return s; } });
+const PABAIGA = 'Pabaigoje grindys turi būti uždengtos, o praustuvo maišytuvas paleistas ir patikrintas.';
+const g = (id, pozymis, priezastis, taisymas, kur, keisti, zingsniaiG, uzduotis) => ({ id, pozymis, priezastis, taisymas, kur, zingsniai: zingsniaiG, uzduotis: uzduotis || `Rask priežastį, pataisyk ir išbandyk. ${PABAIGA}`, paruosti: (s) => { s.ciaupas = false; keisti(s); return s; } });
 export const gedimai = [
   g('letai', 'Praustuvas lėtai nuteka, dušo trape burbuliuoja.', 'Praustuvo atvado nuolydis per mažas.', 'Atverti grindis, perkloti vamzdį su nuolydžiu, išbandyti vandeniu ir uždengti.', 'planas', (s) => { s.nuol.P = 0.5; s.klota.P = 0.5; s.lyg.P = false; s.pilta.P = false; s.movos = false; },
-    [zg('suplanuoti', [], 'Ištaisyk nuolydį', 'planas', 'Atverk grindis, išimk praustuvo atvadą ir plane užrašyk tinkamą nuolydį.', 'Per mažo nuolydžio vamzdis nuosėdų nenuplauna.', 'Plane nuolydis tarp leistinų ribų.', (s) => !s.viet.P || planasTinka(s, 'P'), (s) => atverti(s) || (s.klota.P !== null ? rk('atvP') : V('planas', 'atvP', 2))), ...zingsniai], 'Pirma patikrink gulsčiuku, tada pataisyk ir išbandyk. Pabaigoje grindis vėl uždenk.'),
+    [zg('suplanuoti', [], 'Ištaisyk nuolydį', 'planas', 'Atverk grindis, išimk praustuvo atvadą ir plane užrašyk tinkamą nuolydį.', 'Per mažo nuolydžio vamzdis nuosėdų nenuplauna.', 'Plane nuolydis tarp leistinų ribų.', (s) => !s.viet.P || planasTinka(s, 'P'), (s) => atverti(s) || (s.klota.P !== null ? rk('atvP') : V('planas', 'atvP', 2))), ...zingsniai], `Atverk grindis, patikrink nuolydį gulsčiuku, tada pataisyk ir išbandyk. ${PABAIGA}`),
   g('trapas', 'Leidžiant vandenį į praustuvą, dušo trape kyla vanduo.', 'Užsikimšimas atvade žemiau sujungimo.', 'Išvalyti per pravalą; jei kamštis stove – kviesti namo valdytoją.', 'planas', (s) => { s.kamstis = true; s.pilta.P = false; },
     [zg('valyti', [], 'Išvalyk atvadą', 'planas', 'Valymo trosu per pravalą išvalyk atvadą.', 'Grindų dėl kamščio ardyti nereikia – tam ir yra pravala.', 'Vanduo trape nebekyla.', (s) => !s.kamstis, () => V('valiklis', 'pradzia')),
       zg('patikra', [], 'Išbandyk', 'planas', 'Įpilk vandens į praustuvą.', 'Tik bandymas parodo, kad kamščio nebėra.', 'Vanduo nubėga, trape nekyla.', (s) => s.pilta.P || !klotaTinka(s, 'P'), () => V('kibiras', 'ivadP')), ...zingsniai]),
   g('manometras', 'Slėgio bandymo metu manometro slėgis krenta.', 'Nesandarus sujungimas grindyse.', 'Rasti šlapią vietą, perdaryti jungtį ir bandyti iš naujo.', 'vanduo', (s) => { s.uzd = false; s.jung = 'nepresuota'; s.vanduo = false; s.slegis = 6; s.lauk = true; s.sausa = false; s.rasta = false; },
-    [zg('rasti', [], 'Rask šlapią vietą', 'vanduo', 'Sausa servetėle patikrink sujungimą.', 'Perdaryti reikia tik tai, kas nesandaru.', 'Servetėlė šlapia.', (s) => s.rasta || s.jung !== 'nepresuota', (s) => atverti(s) || (s.slegis === null ? uzsukti(s) || V('siurblys', 'manometras', 6) : V('servetele', 'sujungimas'))), ...zingsniai], 'Rask, kur nesandaru, perdaryk, išbandyk iš naujo ir uždenk.'),
+    [zg('rasti', [], 'Rask šlapią vietą', 'vanduo', 'Sausa servetėle patikrink sujungimą.', 'Perdaryti reikia tik tai, kas nesandaru.', 'Servetėlė šlapia.', (s) => s.rasta || s.jung !== 'nepresuota', (s) => atverti(s) || (s.slegis === null ? uzsukti(s) || V('siurblys', 'manometras', 6) : V('servetele', 'sujungimas'))), ...zingsniai], `Rask, kur nesandaru, perdaryk ir išbandyk iš naujo. ${PABAIGA}`),
   g('silpnai', 'Iš praustuvo karštas vanduo bėga labai silpnai.', 'Praustuvo karšto vandens ventilis kolektoriuje neatsuktas.', 'Patikrinti ventilį, filtrą ir lankus; atsukti ventilį iki galo.', 'vanduo', (s) => { s.ventP = false; },
     [zg('ventilis', [], 'Patikrink ventilį', 'vanduo', 'Pro revizines dureles patikrink praustuvo karšto vandens ventilį.', 'Ventilį patikrinti paprasčiausia ir ardyti nieko nereikia.', 'Ventilio rankenėlė išilgai vamzdžio.', (s) => s.ventP || !s.kol, () => rk('ventKol')), ...zingsniai]),
-  g('deme', 'Galinėje sienoje atsirado drėgmės dėmė.', 'Paslėptas nuotėkis.', 'Užsukti vandenį ir kviesti meistrą.', 'vanduo', (s) => { s.deme = true; },
+  { ...g('deme', 'Galinėje sienoje atsirado drėgmės dėmė.', 'Paslėptas nuotėkis.', 'Užsukti vandenį ir kviesti meistrą.', 'vanduo', (s) => { s.deme = true; },
     [zg('uzsuktiG', [], 'Sustabdyk vandenį', 'stovas', 'Užsuk buto ventilius.', 'Kuo ilgiau bėga, tuo didesnė žala ir tau, ir kaimynams.', 'Ventilių rankenėlės skersai.', (s) => !s.vanduo, () => rk('ventiliai')),
-      zg('kviesti', [], 'Kviesk meistrą', 'vanduo', 'Paspausk „Kviesti meistrą“.', 'Paslėpto nuotėkio vietą randa meistras su įranga; aklai ardyti neverta.', 'Meistras iškviestas, vanduo užsuktas.', (s) => s.meistras, () => rk('meistras'))], 'Sustabdyk žalą ir pasirūpink, kas taisys.'),
+      zg('kviesti', [], 'Kviesk meistrą', 'vanduo', 'Paspausk „Kviesti meistrą“.', 'Paslėpto nuotėkio vietą randa meistras su įranga; aklai ardyti neverta.', 'Meistras iškviestas, vanduo užsuktas.', (s) => s.meistras, () => rk('meistras'))], 'Sustabdyk žalą ir pasirūpink, kas taisys.'), pabaiga: ['Padarei viską, ką gali pats', 'Vanduo užsuktas, meistras iškviestas. Nuotėkis dar nepašalintas: vandens neatsuk, kol meistras neras vietos ir nesutaisys.'] },
 ];
 export default { kodas: 'S6', pradine, daiktai, taikiniai, zonos, mygtukai, galimi, kodelNe, antri, parametras, atlikti, bukle, ispejimai, klaidos, zingsniai, gedimai };
