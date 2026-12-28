@@ -54,7 +54,9 @@ export class Eiga {
   // „Baigiau“: kas dar neatlikta ir kokios paslėptos klaidos liko
   vertinti() {
     const truksta = this.zingsniai.filter((z) => !z.atlikta(this.s)), liko = this.logika.bukle(this.s).filter((id) => !this.logika.ispejimai?.includes(id));
-    for (const id of liko) if (!this.paveldetos.has(id)) this.uzrasyk({ id });
+    // pavojus, kurį pamoka paliko pradžioje ir kurio mokinys dar neištaisė, yra neatliktas darbas, ne jo klaida
+    const nuoPradziu = new Set(this.gedimas ? [] : this.logika.bukle(this.logika.pradine())), buvo = [...this.istorija, this.s].map((q) => (nuoPradziu.size ? this.logika.bukle(q) : []));
+    for (const id of liko) if (!this.paveldetos.has(id) && !(nuoPradziu.has(id) && !this.klaidos.has(id) && buvo.every((b) => b.includes(id)))) this.uzrasyk({ id });
     const balas = this.balas(); this.baigta = !truksta.length && !liko.length;
     return { balas, truksta, liko, kritine: this.kritine, iskaityta: this.baigta && !this.kritine && balas >= BALAI.iskaita, klaidos: [...this.klaidos.keys()], uzuominos: this.uzuominos };
   }
