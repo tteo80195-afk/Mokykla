@@ -1,6 +1,5 @@
-# MOKYKLA – būsena (2026-12-28, 10:33 UTC)
-
-**S1 ir E1 galima bandyti:** `mokykla.html` šakoje `kurimas` (vienas failas, be interneto).
+# MOKYKLA – būsena (2026-12-28, 10:48 UTC, užšaldyta 10:45)
+**S1 ir E1 galima bandyti:** `mokykla.html` šakoje `kurimas` (vienas failas, be interneto). Privatus artefaktas „Statybų mokykla“ atnaujintas 10:47 UTC iš 82d1a5e, jame tik S1 ir E1; matomumas nekeistas.
 **S2 (vamzdžių jungtys), E2 (kištukinis lizdas), S3 (nuotekos, kūrė VIDUS) ir E3 (kabelis ir automatas) galima bandyti, bet sąraše dar nerodomos:** `npm ci`, `npm run visos`, tada atidaryti `kadrai/visos.html`.
 Ištaisyta pagal Naujoką (S1, bet galioja visoms pamokoms):
 - M1–M4: ventilis užsisuka ir tuščiomis rankomis; aišku, kas rankoje („rankoje“ / „imk šitą“); „aklė“ paaiškinta; paveikslėliai piešiami iš anksto.
