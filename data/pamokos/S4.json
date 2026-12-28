@@ -121,9 +121,9 @@
       "skaiciai": [
         {
           "reiksme": "0,40",
-          "vienetas": "m (įprastas suaugusiųjų klozeto viršaus aukštis)",
-          "saltinis": "STR 2.07.01:2003 „Vandentiekis ir nuotekų šalintuvas“ (aplinkos ministro 2003-07-21 įsak. Nr. 390), suvestinė redakcija",
-          "punktas": "227 p. aplinka; punktas tikrintinas",
+          "vienetas": "m (įprastas suaugusiųjų klozeto viršaus aukštis; normos šiam aukščiui neradome)",
+          "saltinis": "praktika",
+          "punktas": "-",
           "data": "2026-12-28",
           "patikrinta": "ne"
         }
@@ -225,11 +225,11 @@
       "skaiciai": [
         {
           "reiksme": "2 x 12,5",
-          "vienetas": "mm (įprasta dvigubos apkalos storių sudėtis)",
-          "saltinis": "montavimo praktika, gamintojo punktas neperskaitytas",
-          "punktas": "-",
+          "vienetas": "mm (apkala dviem standartinės gipso plokštės sluoksniais; alternatyva – 1 x 12,5 mm drėgmei ir ugniai atspari)",
+          "saltinis": "Geberit montavimo sistemų gidas (JK leidimas, kopija scribd.com); skaityta paieškos ištrauka",
+          "punktas": "skyrius apie apkalą (gamintojo gido kopija)",
           "data": "2026-12-28",
-          "patikrinta": "ne"
+          "patikrinta": "taip"
         }
       ]
     },
@@ -359,6 +359,11 @@
     "Po nuleidimo vanduo nebėga ir po puodu sausa."
   ],
   "saltiniai": [
+    {
+      "pavadinimas": "Geberit montavimo sistemų gidas (JK leidimas, kopija scribd.com); skaityta paieškos ištrauka",
+      "url": "https://www.scribd.com/document/41602069/GeberitInstallationGuide",
+      "data": "2026-12-28"
+    },
     {
       "pavadinimas": "STR 2.07.01:2003 „Vandentiekis ir nuotekų šalintuvas“ (aplinkos ministro 2003-07-21 įsak. Nr. 390), suvestinė redakcija",
       "url": "https://e-seimas.lrs.lt/rs/actualedition/TAIS.216857/RRhjoAPTEP/",

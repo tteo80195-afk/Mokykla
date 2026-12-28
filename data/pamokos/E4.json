@@ -43,6 +43,7 @@
     "Tikro skydelio gaubto neatidaryk: net išjungus įvadinį jungtuvą, jo įėjimo gnybtuose lieka įtampa.",
     "Skydelio montavimo ir keitimo darbus turi atlikti ar patikrinti atestuotas elektrikas.",
     "Surinkimo pratimas daromas tik stende, kurio kištukas fiziškai neprijungtas ir matomas.",
+    "Ištraukus stendo kištuką, prieš liečiant laidus dviejų polių indikatoriumi patikrinti, kad stende įtampos nėra; indikatorių patikrinti ten, kur įtampa yra, prieš ir po.",
     "Įvado, skaitiklio ir plombų neliesti.",
     "Uždarytame skydelyje naudotojas gali tik įjungti ar išjungti rankenėles ir paspausti bandymo mygtuką."
   ],
@@ -146,7 +147,7 @@
       "nr": 6,
       "veiksmas": "Stende, neprijungtame prie tinklo, pritvirtink aparatus ant bėgelio eile: jungtuvas, relė, automatai.",
       "kodel": "Aiški tvarka mažina klaidų tikimybę ir palengvina patikrą.",
-      "kaip_patikrinti": "Stendo kištukas guli matomoje vietoje, neįjungtas.",
+      "kaip_patikrinti": "Stendo kištukas guli matomoje vietoje, neįjungtas, o dviejų polių indikatorius (patikrintas prieš ir po) stende įtampos nerodo.",
       "skaiciai": []
     },
     {

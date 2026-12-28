@@ -221,7 +221,7 @@ Lentelės sudarytos iš `data/pamokos/*.json`.
 | 1 | 62 | cm (didžiausias puodo išsikišimas) | Geberit 111.300.00.5 duomenų lapas | duomenų lapas | taip |
 | 2 | 180 arba 230 | mm (tvirtinimo smeigių atstumas) | Geberit Duofix montavimo instrukcijos brėžiniai | montavimo brėžiniai (modelis pagal instrukcijos numerį) | taip |
 | 3 | 0-20 | cm (grindų konstrukcijos aukštis, kurį leidžia reguliuoti kojos) | Geberit 111.300.00.5 duomenų lapas | duomenų lapas | taip |
-| 4 | 0,40 | m (įprastas suaugusiųjų klozeto viršaus aukštis) | STR 2.07.01:2003 „Vandentiekis ir nuotekų šalintuvas“ | 227 p. aplinka; punktas tikrintinas | ne |
+| 4 | 0,40 | m (įprastas suaugusiųjų klozeto viršaus aukštis; normos šiam aukščiui neradome) | praktika | - | ne |
 | 5 | 400 | kg (apkrova, kurią, gamintojo teigimu, rėmas išbandytas atlaikyti) | Geberit Duofix rėmų katalogo ištrauka | katalogo ištrauka apie rėmų apkrovą | taip |
 | 6 | 90 | mm (rėmo komplekto alkūnės skersmuo) | Geberit katalogas: Duofix elementas pakabinamam WC, 112 cm, su Sigma 12 cm bakeliu | komplektacija | taip |
 | 6 | 90/110 | mm (perėjimas į atvadą) | Geberit katalogas: Duofix elementas pakabinamam WC, 112 cm, su Sigma 12 cm bakeliu | komplektacija | taip |
@@ -229,7 +229,7 @@ Lentelės sudarytos iš `data/pamokos/*.json`.
 | 7 | 0,1-10 | bar (bakelio pripildymo vožtuvo darbinis slėgis) | Geberit Duofix montavimo vadovo | techniniai duomenys | taip |
 | 8 | 6/3 | l (gamyklinis didysis ir mažasis nuleidimas) | Geberit katalogas: Duofix elementas pakabinamam WC, 112 cm, su Sigma 12 cm bakeliu | gaminio aprašas | taip |
 | 8 | 15 | min (stebėjimo trukmė mokymui) | mokymo praktika, ne norma | - | ne |
-| 9 | 2 x 12,5 | mm (įprasta dvigubos apkalos storių sudėtis) | montavimo praktika, gamintojo punktas neperskaitytas | - | ne |
+| 9 | 2 x 12,5 | mm (apkala dviem standartinės gipso plokštės sluoksniais; alternatyva – 1 x 12,5 mm drėgmei ir ugniai atspari) | Geberit montavimo sistemų gidas | skyrius apie apkalą (gamintojo gido kopija) | taip |
 
 ### E4 Skydelis: automatai, srovės nuotėkio relė, grupės
 
@@ -265,6 +265,7 @@ Lentelės sudarytos iš `data/pamokos/*.json`.
 - Geberit Duofix montavimo vadovo (anglų k.) kopija su bakelio duomenimis: <https://tooaleta.co.uk/fileuploader/download/download/?d=0&file=custom%2Fupload%2FGeberit_Duofix_Technical_information-1456581960.pdf>
 - Geberit Duofix rėmų katalogo ištrauka (gamintojas, anglų k.): <https://pdf.archiexpo.com/pdf/geberit/geberit-duofix-frames/132-207381.html>
 - Geberit katalogas: Duofix elementas pakabinamam WC, 112 cm, su Sigma 12 cm bakeliu (gamintojas): <https://catalog.geberit.lt/lt-LT/product/PRO_3933392>
+- Geberit montavimo sistemų gidas (JK leidimas, kopija scribd.com); skaityta paieškos ištrauka: <https://www.scribd.com/document/41602069/GeberitInstallationGuide>
 - HN 136:2023 „Karšto vandens visuomenės sveikatos saugos reikalavimai“: <https://e-seimas.lrs.lt/rs/legalact/TAD/8be6a0520fa211ee9ac6bb8cb9c06455/format/OO3_ODT/>
 - Hansgrohe praustuvo maišytuvo montavimo instrukcija (Mediano S): <https://assets.hansgrohe.com/mam/celum/celum_assets/16__hrgh0422_pdf.pdf>
 - Helukabel techninis priedas: laidininkų varža pagal IEC 60228 (gamintojas): <https://www.helu.com/helu/publikationen/allgemeine-dokumente/document-technical-appendix-en.pdf>
