@@ -153,7 +153,8 @@ export function kurti(sc) {
     rentgenas: { pav: 'Kabeliai sienoje', f: (v) => { kab.visible = v; siena.material.transparent = v; siena.material.opacity = v ? 0.3 : 1; siena.material.needsUpdate = true; sc.reikia(true); } },
     zonos: {
       visas: { is: [-420, 1350, 4700], i: [-200, 1720, 200], plotis: 1900, aukstis: 2350 },
-      skydelis: { is: [SKY.x + 170, SKY.y + 70, 560], i: [SKY.x + 110, SKY.y + 6, 0], plotis: 430, aukstis: 280 },
+      skydelis: { is: [SKY.x + 60, SKY.y + 50, 420], i: [SKY.x + 14, SKY.y - 52, 0], plotis: 240, aukstis: 200 },
+      veikia: { is: [LIZ.x + 70, LIZ.y + 60, 460], i: [LIZ.x, LIZ.y + 78, 0], plotis: 220, aukstis: 270 },
       planas: { is: [PL.x + 30, PL.y - 20, 600], i: [PL.x, PL.y, 0], plotis: 350, aukstis: 270 },
       dezute: { is: [DEZ.x + 30, DEZ.y - 60, 600], i: [DEZ.x, DEZ.y, 20], plotis: 290, aukstis: 280 },
       ...Object.fromEntries(K2.map((k) => [k, { is: [JP[k].x + 50, JP[k].y + 40, 560], i: [JP[k].x, JP[k].y - 40, 20], plotis: 210, aukstis: 240 }])),

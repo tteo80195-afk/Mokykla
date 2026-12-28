@@ -154,6 +154,14 @@
           "punktas": "punkto numeris nenustatytas",
           "data": "2026-12-28",
           "patikrinta": "ne"
+        },
+        {
+          "reiksme": "0,7",
+          "vienetas": "m/s (tekėjimo greitis, kuriam esant mažo skersmens nuotakas išsiplauna; ar taikoma pastato atvadui, nepatikrinta)",
+          "saltinis": "STR 2.07.01:2003 (e-seimas spausdinimo versijos paieškos ištraukos)",
+          "punktas": "punkto numeris nenustatytas",
+          "data": "2026-12-28",
+          "patikrinta": "ne"
         }
       ]
     },
@@ -425,9 +433,10 @@
   ],
   "kontrolinis_sarasas": [
     "Vandens niekas neleidžia, kol vamzdis atviras.",
-    "Atvado ilgis ir alkūnių skaičius neviršija ribų.",
+    "Praustuvo nevėdinamas atvadas ne ilgesnis kaip 3 m ir turi ne daugiau kaip 2 alkūnes.",
+    "Jo sifono užtvara ne seklesnė kaip 75 mm; jei netelpa į šias ribas, atvadą reikia vėdinti.",
     "Skersmuo pasrovėje nesiaurėja.",
-    "Nuolydis stovo link ir vienodas per visą ilgį.",
+    "Nuolydis stovo link ir vienodas per visą ilgį: praustuvo nevėdinamam atvadui 1,8–4,4 cm metrui.",
     "Galai nusklembti, žiedai vietoje, movos atgręžtos prieš srovę.",
     "Atšakos įjungtos 45° srovės kryptimi.",
     "Pravala pasiekiama.",

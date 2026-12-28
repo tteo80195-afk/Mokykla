@@ -77,6 +77,7 @@ export function kurti(sc) {
     const o = new THREE.Group(), m = pilka();
     if (s.ivest) {
       const galas = v3(MX + 30 - (s.tarp ?? 10), YT, Z), pr = v3(PX, yS(s), Z);
+      o.add(tinkl(new THREE.TorusGeometry(R(s.dn) + 1.5, 4, 10, 40), std({ color: '#1f63b5', roughness: 0.5 }), { x: MX - 12 - (s.tarp ?? 10), y: YT, z: Z, ry: T2 })); // atitraukimo žyma
       o.add(s.trasa === 'aplinkui' ? lauzte([pr, v3(PX, yS(s), 430), v3(-200, yx(s, -200), 430), v3(-200, yx(s, -200), Z), galas], R(s.dn), m) : atk(pr, galas, R(s.dn), m));
     }
     if (s.wcd) o.add(lauzte([v3(WX, 250, 140), v3(WX, 215, Z), v3(SX + 50, 180, Z)], R(s.wcd), m), movaG(v3(SX + 45, 180, Z), v3(SX + 80, 184, Z), R(s.wcd), movos));

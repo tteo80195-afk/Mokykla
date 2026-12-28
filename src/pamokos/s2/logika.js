@@ -154,7 +154,7 @@ export function atlikti(sena, v) {
   const sargas = (pjauna) => {
     if (s.bar <= 0) return false;
     if (s.pomp) klaida('verztaSuSlegiu', { rodmuo: `Manometras rodo ${sk(s.bar)} bar.` });
-    else klaida('pjautaSuSlegiu', { efektas: 'potvynis', vieta: pjauna ? 'senas' : 'ventilis', rodmuo: `Linijoje ${sk(s.bar)} bar: pro perpjautą vamzdį per minutę ištekėtų apie ${Math.round(W.istekejimas(113, s.bar))} l.` });
+    else klaida('pjautaSuSlegiu', { efektas: 'potvynis', vieta: pjauna ? 'senas' : 'ventilis', rodmuo: `Linijoje ${sk(s.bar)} bar: pro ${pjauna ? 'perpjautą vamzdį' : 'atsivėrusią jungtį'} per minutę ištekėtų apie ${Math.round(W.istekejimas(113, s.bar))} l.` });
     return true;
   };
   const PRIEZ = { K: () => presoKl(s.jung.K), D: () => presoKl(s.jung.D), B: () => (s.B.ist < 90 ? 'neistumta' : s.B.zal ? 'nekalibruota' : s.B.sukta > SK.verMax ? 'perverzta' : s.B.sukta < SK.verMin ? 'neuzverzta' : 'ziedas'), sriegis: () => 'vienuRaktu' };
@@ -204,7 +204,7 @@ export function atlikti(sena, v) {
       if (plysys(s) > 0) teka(); s.bar = p1; iv.push({ tipas: 'rodmuo', prietaisas: `Po ${nuo ? '2 valandų' : '30 minučių'}`, tekstas: `${sk(p1)} bar`, taskai: ['manometras'] });
       if (plysys(s) > 0) return ok();
       if (s.oras) { iv.push({ tipas: s.paveldeta ? 'pasekme' : 'klaida', id: 'oras', rodmuo: `Slėgis nukrito ${sk(kr)} bar, leidžiama iki ${sk(rib)} bar, o jungtys sausos.` }); return ok(); }
-      s.band[nuo ? 's120' : 's30'] = true; info(`Slėgis nukrito ${sk(kr, 2)} bar, leidžiama iki ${sk(rib)} bar. Jungtys sausos.${nuo ? ' Bandymas išlaikytas.' : ' Stebėk dar dvi valandas.'}`); return ok();
+      s.band[nuo ? 's120' : 's30'] = true; info(`Slėgis nukrito ${sk(kr, 2)} bar, leidžiama iki ${sk(rib)} bar. Jungtys sausos.${nuo ? ' Bandymas išlaikytas. Dabar nuleisk slėgį: nuimk pompos žarną.' : ' Stebėk dar dvi valandas.'}`); return ok();
     }
     if (t === 'ventN') {
       if (!s.iv) { info('Vanduo nebėga: linijos ventilis užsuktas.'); return ok(); }
@@ -214,7 +214,7 @@ export function atlikti(sena, v) {
     }
     if (t === 'siena') { s.apd = null; info('Apdailos plokštė nuimta, jungtys vėl matomos.'); return ok(); }
   }
-  if (d === 'rulete') { n.matuota = true; iv.push({ tipas: 'rodmuo', prietaisas: 'Ruletė', tekstas: `${ILGIS} mm`, taskai: ['trasa'] }); info(`${SK.a} mm iki posūkio, lankas ${Math.round(W.lankas(SK.R))} mm ir ${SK.b} mm už jo. Ilgis ir posūkio vieta pažymėti ant vamzdžio.`); return ok(); }
+  if (d === 'rulete') { n.matuota = true; iv.push({ tipas: 'rodmuo', prietaisas: 'Ruletė', tekstas: `${ILGIS} mm`, taskai: ['trasa'] }); info(`${SK.a} mm iki posūkio, pats posūkis (lankas ${SK.R} mm spinduliu) – ${Math.round(W.lankas(SK.R))} mm ir ${SK.b} mm už jo. Ilgis ir posūkio vieta pažymėti ant vamzdžio.`); return ok(); }
   if (d === 'zirkles') {
     if (t === 'senas') { if (sargas(true)) return ok(); s.sen = { pj: kiek, kal: false }; info(Math.abs(kiek) <= SK.kampas ? 'Senas vamzdis nupjautas statmenai.' : 'Senas vamzdis nupjautas.'); return ok(); }
     if (t === 'naujas') { if (!n.matuota) return ne('Pirma išmatuok atstumą rulete – kitaip nežinai, kur pjauti.'); if (n.verz || n.zied !== null) return ne('Pirma nuimk veržlę ir žiedą.'); if (n.R !== null) return ne('Vamzdis jau sulenktas: nupjautas jis būtų per trumpas. Jei galas netinka, imk naują vamzdį.'); n.pj = kiek; n.kalA = n.kalB = false; info(Math.abs(kiek) <= SK.kampas ? 'Vamzdis nupjautas statmenai.' : 'Vamzdis nupjautas.'); return ok(); }
@@ -256,12 +256,12 @@ export function atlikti(sena, v) {
   return ne('Su šiuo daiktu čia nieko nepadarysi.');
 
   function lenkti(sp) {
-    n.R = kiek; n.luzes = kiek < riba(sp); if (n.luzes) klaida('lenkimas', { rodmuo: `Spindulys ${kiek} mm, o mažiausias ${sp ? 'su spyruokle' : 'lenkiant ranka'} – ${riba(sp)} mm.` }); else info(`Lankas tolygus, spindulys ${kiek} mm, vamzdis neapsiplojęs.`); return ok();
+    n.R = kiek; n.luzes = kiek < riba(sp); if (n.luzes) klaida('lenkimas', { rodmuo: `Spindulys ${kiek} mm, o mažiausias ${sp ? 'su spyruokle' : 'lenkiant ranka'} – ${riba(sp)} mm.` }); else info(`Lankas tolygus, spindulys ${kiek} mm, skerspjūvis liko apvalus.`); return ok();
   }
 }
 
 export const klaidos = {
-  pjautaSuSlegiu: { pav: 'Jungtis ardoma, kai linijoje slėgis', kritine: true, pasekme: 'Trykšta stipri srovė, užliejamas butas, o karštas vanduo nuplikytų.', kodel: 'Užsuktas ventilis sulaiko naują vandenį, bet vamzdyje lieka suslėgtas senasis. Jį išleidžia tik atidarytas žemiausias čiaupas.', taisyti: 'Užsuk linijos ventilį, atidaryk žemiausią čiaupą ir palauk, kol nustos bėgti.' },
+  pjautaSuSlegiu: { pav: 'Jungtis ardoma ar veržiama, kai linijoje slėgis', kritine: true, pasekme: 'Trykšta stipri srovė, užliejamas butas, o karštas vanduo nuplikytų.', kodel: 'Užsuktas ventilis sulaiko naują vandenį, bet vamzdyje lieka suslėgtas senasis. Jį išleidžia tik atidarytas žemiausias čiaupas.', taisyti: 'Užsuk linijos ventilį, atidaryk žemiausią čiaupą ir palauk, kol nustos bėgti.' },
   verztaSuSlegiu: { pav: 'Jungtis liečiama per slėgio bandymą', kritine: true, pasekme: 'Jungtis gali iššokti ir sužaloti – vanduo ar aklė lekia tiesiai į veidą.', kodel: 'Bandymo slėgis tris kartus didesnis už įprastą. Per bandymą jungtys tik apžiūrimos.', taisyti: 'Pirma nuleisk slėgį žemiausiu čiaupu, tada taisyk ir bandyk iš naujo.' },
   atviraLinija: { pav: 'Vanduo atsuktas į nebaigtą liniją', kritine: true, pasekme: 'Pilna srovė bėga ant grindų.', kodel: 'Ventilį atsukti galima tik tada, kai visas kelias iki naujo ventilio surinktas.', taisyti: 'Užsuk ventilį ir baik jungtis.' },
   kreivai: { pav: 'Vamzdis nupjautas įstrižai', pasekme: 'Viena galo pusė nepasiekia sandariklių, jungtis laša.', kodel: 'Įstrižas galas vienoje pusėje remiasi, o kitoje lieka pleišto formos tarpas.', taisyti: 'Nupjauk dar kartą, žirkles laikydamas statmenai vamzdžiui.' },
@@ -307,7 +307,7 @@ export const zingsniai = [
   { id: 'atvamzdis', nr: [9], pav: 'Užmauk vamzdį ant ventilio', zona: 'ventilis', ka: 'Vamzdį užmauk ant atvamzdžio iki atramos, be tepalų, ir veržlę užsuk ranka.', kodel: 'Tepalas ardo sandariklius, o ne iki galo užmautas vamzdis išslysta.', tikrinti: 'Vamzdis atsirėmė, veržlė sukasi lengvai.', atlikta: (s) => !!s.B, kitas: (s) => (s.srieg ? V('rankos', 'atvamzdis', 100) : beSl(s, V('sandariklis', 'sriegis'))) },
   { id: 'verzti', nr: [10], pav: 'Priveržk dviem raktais', zona: 'ventilis', ka: 'Vienu raktu laikyk korpusą, kitu suk veržlę apie vieną apsisukimą. Tikrą veržimą nurodo jungties gamintojas.', kodel: 'Be antro rakto sukasi visa jungtis ir atsilaisvina kita jos pusė.', tikrinti: 'Korpusas nepasisuko, veržlė tvirta.', atlikta: (s) => jungtisB(s) && s.B.sukta >= SK.verMin && s.srieg, kitas: (s) => (!s.srieg ? beSl(s, V('rankos', 'verzleB')) : beSl(s, V('raktai', 'verzleB', 1 - s.B.sukta))) },
   { id: 'laikikliai', nr: [11], pav: 'Prisek laikiklius', zona: 'visas', ka: 'Prisek vamzdį prieš posūkį ir už jo. Vamzdis turi galėti slysti išilgai.', kodel: 'Neprilaikomas vamzdis linksta, o kietai įtemptas šildamas braška ir tampo jungtis.', tikrinti: 'Vamzdis nejuda į šonus, bet neįtemptas.', atlikta: (s) => s.laik.l1 === 'laisvai' && s.laik.l2 === 'laisvai', kitas: (s) => { const l = s.laik.l1 === 'laisvai' ? 'l2' : 'l1'; return s.apd ? V('rankos', 'siena') : s.laik[l] ? V('rankos', l) : V('laikiklis', l, 'laisvai'); } },
-  { id: 'bandyti', nr: [12], pav: 'Išbandyk slėgiu', zona: 'pompa', ka: `Uždaryk žemiausią čiaupą, prijunk pompą, išleisk orą ir pakelk slėgį iki ${SK.bandymo} bar. Stebėk manometrą 30 minučių ir dar dvi valandas.`, kodel: 'Paslėpta nesandari jungtis išryškėja po mėnesių, kai jau sugadinta siena. Bandymas ją parodo dabar.', tikrinti: 'Per 30 minučių slėgis krinta ne daugiau kaip 0,6 bar, per kitas dvi valandas – ne daugiau kaip 0,2 bar. Jungtys sausos.', atlikta: (s) => isbandyta(s) && !s.pomp, kitas: (s) => (isbandyta(s) ? V('rankos', 'pompaZ') : s.apd ? V('rankos', 'siena') : s.iv ? V('rankos', 'ivadas') : !s.pomp ? (s.cia ? V('rankos', 'ciaupas') : V('pompa', 'ventN')) : s.oras ? (s.bar > 1 ? V('rankos', 'ciaupas') : V('rankos', 'orlaidis')) : s.cia ? V('rankos', 'ciaupas') : !(s.bar0 >= SK.bandymo && s.bar > 5) ? V('pompa', 'pompaS', SK.bandymo) : V('rankos', 'manometras')) },
+  { id: 'bandyti', nr: [12], pav: 'Išbandyk slėgiu', zona: 'pompa', ka: `Uždaryk žemiausią čiaupą, prijunk pompą, išleisk orą ir pakelk slėgį iki ${SK.bandymo} bar. Stebėk manometrą 30 minučių ir dar dvi valandas, tada nuimk pompos žarną.`, kodel: 'Paslėpta nesandari jungtis išryškėja po mėnesių, kai jau sugadinta siena. Bandymas ją parodo dabar.', tikrinti: 'Per 30 minučių slėgis krinta ne daugiau kaip 0,6 bar, per kitas dvi valandas – ne daugiau kaip 0,2 bar. Jungtys sausos.', atlikta: (s) => isbandyta(s) && !s.pomp, kitas: (s) => (isbandyta(s) ? V('rankos', 'pompaZ') : s.apd ? V('rankos', 'siena') : s.iv ? V('rankos', 'ivadas') : !s.pomp ? (s.cia ? V('rankos', 'ciaupas') : V('pompa', 'ventN')) : s.oras ? (s.bar > 1 ? V('rankos', 'ciaupas') : V('rankos', 'orlaidis')) : s.cia ? V('rankos', 'ciaupas') : !(s.bar0 >= SK.bandymo && s.bar > 5) ? V('pompa', 'pompaS', SK.bandymo) : V('rankos', 'manometras')) },
   { id: 'uzdengti', nr: [13], pav: 'Uždenk, bet palik prieigą', zona: 'visas', ka: 'Jungtis uždenk plokšte su revizijos durelėmis ties užveržiama jungtimi.', kodel: 'Srieginę jungtį kada nors gali tekti paveržti. Po ištisa plokšte jos nepasieksi.', tikrinti: 'Durelės atsidaro, pro jas matyti veržlė.', atlikta: (s) => s.apd === 'dureles', kitas: (s) => (s.apd ? V('rankos', 'siena') : V('apdaila', 'siena', 'dureles')) },
   { id: 'atsukti', nr: [13], pav: 'Atsuk vandenį', zona: 'visas', ka: 'Iš lėto atsuk linijos ventilį ir paleisk vandenį pro naują ventilį.', kodel: 'Paskutinis patikrinimas įprastu slėgiu: ar srovė lygi ir ar vamzdis tylus.', tikrinti: 'Srovė lygi, vamzdis nebraška.', atlikta: (s) => s.iv && s.bandyta, kitas: (s) => (s.iv ? V('rankos', 'ventN') : s.cia ? V('rankos', 'ciaupas') : V('rankos', 'ivadas')) },
 ];

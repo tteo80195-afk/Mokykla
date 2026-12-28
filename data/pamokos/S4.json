@@ -195,9 +195,9 @@
     },
     {
       "nr": 8,
-      "veiksmas": "Atsuk ventilį, pripildyk bakelį, kelis kartus nuleisk vandenį ir apžiūrėk visas jungtis.",
+      "veiksmas": "Laikinai sujunk nuleidimo vamzdį su nuotekų alkūne (puodo dar nėra), atsuk ventilį, pripildyk bakelį, kelis kartus nuleisk vandenį ir apžiūrėk visas jungtis. Po bandymo laikiną jungtį nuimk.",
       "kodel": "Tai paskutinė proga rasti nesandarumą be ardymo.",
-      "kaip_patikrinti": "Servetėlės prie jungčių sausos po 15 minučių; vanduo bakelyje sustoja ties žyma.",
+      "kaip_patikrinti": "Vanduo nubėga į nuotekas, o ne ant grindų; servetėlės prie jungčių sausos po 15 minučių; vanduo bakelyje sustoja ties žyma.",
       "skaiciai": [
         {
           "reiksme": "6/3",
@@ -304,6 +304,13 @@
       "kaip_atpazinti": "Drėgmė ir kvapas už apdailos.",
       "kaip_taisyti": "Išardyti, pakeisti žiedą, surinkti iki galo.",
       "kritine": true
+    },
+    {
+      "klaida": "Nuleistas vanduo be puodo ir be laikinos jungties",
+      "pasekme": "Vanduo išsilieja sienos nišoje ir ant grindų",
+      "kaip_atpazinti": "Po mygtuko paspaudimo šlapia po rėmu",
+      "kaip_taisyti": "Užsukti ventilį, išvalyti vandenį, sujungti nuleidimo vamzdį su alkūne ir bandyti iš naujo",
+      "kritine": false
     },
     {
       "klaida": "Ventilis paliktas pusiau užsuktas",

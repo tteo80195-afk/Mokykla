@@ -148,7 +148,8 @@ export function kurti(sc) {
     rentgenas: { pav: 'Kabeliai sienoje', f: (v) => { rent = v; kab.visible = v; siena.material.transparent = v; siena.material.opacity = v ? 0.3 : 1; siena.material.needsUpdate = true; sc.reikia(true); if (pask) void rent; } },
     zonos: {
       visas: { is: [-420, 1350, 4700], i: [-60, 1730, 200], plotis: 1700, aukstis: 2350 },
-      skydelis: { is: [SKY.x + 150, SKY.y + 70, 560], i: [SKY.x + 88, SKY.y - 16, 0], plotis: 400, aukstis: 270 },
+      skydelis: { is: [SKY.x + 60, SKY.y + 50, 420], i: [SKY.x + 14, SKY.y - 52, 0], plotis: 240, aukstis: 200 },
+      veikia: { is: [LIZ.x + 70, LIZ.y + 60, 460], i: [LIZ.x, LIZ.y, 0], plotis: 220, aukstis: 170 },
       dezute: { is: [DEZ.x + 40, DEZ.y - 60, 560], i: [DEZ.x, DEZ.y, 20], plotis: 250, aukstis: 240 },
       jungiklis: { is: [JUN.x + 50, JUN.y + 40, 560], i: [JUN.x, JUN.y - 40, 20], plotis: 210, aukstis: 230 },
       sviestuvas: { is: [LEM.x + 60, LUB - 470, LEM.z + 190], i: [LEM.x, LUB - 20, LEM.z - 26], plotis: 270, aukstis: 250 },
