@@ -9,7 +9,7 @@ export default {
   paruosta: 'Mokomojo stendo siena pirmame aukšte. Senas langas jau išimtas. Anga neparuošta, o langas dar neužsakytas.',
   atsargiai: 'Mokykis tik pirmame aukšte ir dviese. Aukščiau langus stato montuotojai su apsauga nuo kritimo. Sąramos, sienos ir angos dydžio be projekto nekeisk.',
   prielaidos: [
-    'Angos matmenys mokomieji. Rodomas vienos varčios langas be imposto.',
+    'Angos matmenys mokomieji. Rodomas vienos varčios langas, be vidurinio statramsčio.',
     'Tikslų montažinį tarpą, tvirtinimo schemą ir sraigtus nurodo lango gamintojas pagal profilį, spalvą ir sieną.',
     'Laukimas – atsakymas raštu, lango gamyba, mišinio ir putų kietėjimas, metai – parodytas iš karto.',
     'Rėmo pasvirimas vaizde parodytas ryškiau nei tikrovėje. Skaičius prie gulsčiuko tikras.',
