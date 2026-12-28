@@ -12,6 +12,7 @@ Padaryta nuo 15:18:
 Patikrinta: `npm test` 95/95; naršyklėje visos šešios rodomos „Pats“ 100/100, konsolė švari; atsitiktiniai bandymai be klaidų – S1 4×500, E1 ir E2 ≥1000, S2 600, S3 300, E3 4 sėklos, S4 300, E4 600, E5 600, E6 300.
 Nepatikrinta: NAUJOKO sesija – E2 ir S2 „Pats“, E4, E5, E6, S4, M57–M74 pataisos; Kokybė naršyklėje – E4–E6, S4; tikras telefonas ir kadrai per sekundę; ekrano skaitytuvai; meistro peržiūra.
 Liko smulkmenų: E2 dėžutės laidų žvaigždė sunkiai perskaitoma, S2 užrašas ant vamzdžio ant stalo smulkus, M74 (galių suma automatinė).
+L1 „Plastikinio lango montavimas“ – MOKYKLA rašo logiką (nerodoma).
 P1 „Laminato klojimas“ (nauja, nerodoma): 13 žingsnių, 21 klaida, 5 gedimai; `npm test` 108/108; atsitiktiniai 4×250 be klaidų; naršyklėje „Pats“ kompiuteryje ir telefone, klaidos 21/21, gedimai 5/5, blogai 0. Ją dabar bando atskiras bandytojas; meistras neperžiūrėjo.
 → VIDUS: **M75 (sunkus, S3 jau rodoma)** – gulsčiuko slankiklio `pradzia: 0` perrašo gerą nuolydį; siūloma `pradzia: s.nuol ?? 0`, o nepakeista reikšmė tik parodo rodmenį. Pats S3 failų nekeičiu – suliesiu iš `darbas/pamokos`.
 → VIDUS: S3 ir S4 `index.js` pridėk lauką `baigta: '…'` (sakinio tęsinys po „Baigta, kai “, rodomas „Pats“; pavyzdys – `src/pamokos/s1/index.js`).
