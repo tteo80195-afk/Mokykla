@@ -226,6 +226,7 @@ export function kodelNe(s, d) {
 
 export function parametras(s, v) {
   const { d, t } = v, pas = (pav, variantai) => ({ tipas: 'pasirinkimas', pav, variantai });
+  const gyvai = (p) => ({ ...p, gyvai: true }); // detalė vaizde juda kartu su slankikliu
   const sl = (pav, min, max, zingsnis, pradzia, vnt, rodyti, piesinys, apie, mygtukas = 'Palikti taip') => ({ tipas: 'slankiklis', pav, min, max, zingsnis, pradzia, vnt, rodyti, piesinys, apie, mygtukas });
   if (d === 'trapas') return pas(`Grindims yra ${SK.grindys} cm, nuotakas iki stovo ${sk(SK.trasa)} m. Kurį trapą įstatysi?`, [
     { v: 'A', pav: `Aukštas trapas: ${SK.trapai.A.h} cm, vandens užtvara ${SK.trapai.A.u} mm`, apie: 'patogu valyti, didelis pralaidumas' },
@@ -233,10 +234,10 @@ export function parametras(s, v) {
     { v: 'C', pav: `Labai žemas trapas: ${SK.trapai.C.h} cm, vandens užtvara ${SK.trapai.C.u} mm`, apie: 'telpa beveik visur' }]);
   if (d === 'gulsciukas' && (t === 'lygisX' || t === 'lygisZ')) {
     const X = t === 'lygisX';
-    return { ...sl(X ? 'Trapo kojeles sureguliuok: kairė–dešinė' : 'Trapo kojeles sureguliuok: galas–priekis', -3, 3, 1, X ? s.tx : s.tz, 'padalų', (x) => (x === 0 ? 'burbuliukas viduryje' : `burbuliukas pasislinkęs į ${x > 0 ? (X ? 'dešinį galą: ten aukščiau' : 'priekį: ten aukščiau') : X ? 'kairį galą: ten aukščiau' : 'galą (prie sienos): ten aukščiau'}`), (x) => PZ.gulsciukas(x, X ? 'kairė' : 'galas (siena)', X ? 'dešinė' : 'priekis'), 'Burbuliukas visada eina į aukštesnį galą. Suk kojeles, kol jis atsidurs viduryje.'), beSkaiciaus: true };
+    return { gyvai: true, ...sl(X ? 'Trapo kojeles sureguliuok: kairė–dešinė' : 'Trapo kojeles sureguliuok: galas–priekis', -3, 3, 1, X ? s.tx : s.tz, 'padalų', (x) => (x === 0 ? 'burbuliukas viduryje' : `burbuliukas pasislinkęs į ${x > 0 ? (X ? 'dešinį galą: ten aukščiau' : 'priekį: ten aukščiau') : X ? 'kairį galą: ten aukščiau' : 'galą (prie sienos): ten aukščiau'}`), (x) => PZ.gulsciukas(x, X ? 'kairė' : 'galas (siena)', X ? 'dešinė' : 'priekis'), 'Burbuliukas visada eina į aukštesnį galą. Suk kojeles, kol jis atsidurs viduryje.'), beSkaiciaus: true };
   }
-  if (d === 'vamzdis') return sl('Kiek žemiau bus vamzdžio galas prie stovo nei prie trapo?', -1, SK.kritimoRiba, 0.5, 0, 'cm', (x) => (x <= 0 ? 'vanduo netekės į stovą' : `${sk(x)} cm per ${sk(SK.trasa)} m – ${pr(x / SK.trasa)} cm metrui (${pr(nuotakoProc(x))} %)`), PZ.nuotakas, `Mažiausias nuolydis – ${sk(SK.nuotMin)} cm kiekvienam metrui (STR 2.07.01:2003).`, 'Nutiesti');
-  if (d === 'rankos' && (t === 'jungtisT' || t === 'jungtisS')) return sl(t === 'jungtisT' ? 'Kiek įstumsi vamzdį į trapo atvamzdžio movą?' : 'Kiek įstumsi vamzdį į stovo atšakos movą?', 40, 100, 10, (t === 'jungtisT' ? s.jT : s.jS) ?? 40, '%', (x) => (x === 100 ? 'įstumta iki galo' : 'dar ne iki galo'), PZ.istumta);
+  if (d === 'vamzdis') return gyvai(sl('Kiek žemiau bus vamzdžio galas prie stovo nei prie trapo?', -1, SK.kritimoRiba, 0.5, 0, 'cm', (x) => (x <= 0 ? 'vanduo netekės į stovą' : `${sk(x)} cm per ${sk(SK.trasa)} m – ${pr(x / SK.trasa)} cm metrui (${pr(nuotakoProc(x))} %)`), PZ.nuotakas, `Mažiausias nuolydis – ${sk(SK.nuotMin)} cm kiekvienam metrui (STR 2.07.01:2003).`, 'Nutiesti'));
+  if (d === 'rankos' && (t === 'jungtisT' || t === 'jungtisS')) return gyvai(sl(t === 'jungtisT' ? 'Kiek įstumsi vamzdį į trapo atvamzdžio movą?' : 'Kiek įstumsi vamzdį į stovo atšakos movą?', 40, 100, 10, (t === 'jungtisT' ? s.jT : s.jS) ?? 40, '%', (x) => (x === 100 ? 'įstumta iki galo' : 'dar ne iki galo'), PZ.istumta));
   if (d === 'liniuote') return sl('Kiek mm aukščiau trapo jungės bus dušo kraštas?', -4, 14, 1, s.nuol ?? 0, 'mm', (x) => (x < 0 ? 'kraštas žemiau: vanduo bėgs iš dušo' : x === 0 ? 'be nuolydžio: vanduo stovės' : `${x} mm per ${SK.krastas} mm – nuolydis ${pr(grinduProc(x))} %`), PZ.nuolydis, `Nuo trapo vidurio iki krašto – ${SK.krastas} mm. Reikia 1–2 %.`, 'Išlyginti');
   if (d === 'juosta') return sl('Kiek persidengs juostos galai kampe?', 0, 10, 1, 0, 'cm', (x) => (x ? `persidengia ${x} cm` : 'galai tik suglausti'), PZ.perdanga, 'Juostą įspausk į šviežią sandariklį ir išlygink be pūslių.', 'Įklijuoti');
   if (d === 'manzetes') return pas('Kurias manžetes uždėsi ant vamzdžių įvadų?', [
