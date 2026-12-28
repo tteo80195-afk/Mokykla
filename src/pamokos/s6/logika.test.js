@@ -54,8 +54,8 @@ test('kiekvienos klaidos pasekmė parodoma', () => {
   assert.deepEqual(Object.keys(L.klaidos).filter((k) => !rasta.has(k)), []);
 });
 test('su pagalba kiekviena klaida pasirodo iš karto', () => {
-  for (const [id, z, v] of bandymai) {
-    const e = new Eiga(L, 'pagalba', { pradine: iki(z) }), m = [];
+  for (const [id, z, v, pat] of bandymai) {
+    const e = new Eiga(L, 'pagalba', { pradine: { ...iki(z), ...pat } }), m = [];
     for (const [d, t, k] of v) { const r = e.daryk({ d, t, ...(k !== undefined && { kiek: k }) }); m.push(...ids(r)); if (e.stabdo) break; }
     assert.ok(m.includes(id), id + ' ' + JSON.stringify(m)); assert.ok(e.stabdo, id);
   }

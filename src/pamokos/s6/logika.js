@@ -167,7 +167,7 @@ export const antri = () => null;
 export function kodelNe(s, d) {
   if (galimi(s, d).length) return null;
   if (s.uzd && d !== 'dureles' && d !== 'valiklis') return 'Grindys jau uždengtos. Kad prieitum prie vamzdžių, pirma atverk dangą rankomis.';
-  if (d in RAIDE) return s.viet[RAIDE[d]] ? `${PRIET[RAIDE[d]]} jau pastatytas. Kad perkeltum, pirma išimk rankomis.` : 'Laisvų vietų nėra.';
+  if (d in RAIDE) return s.viet[RAIDE[d]] ? `${didz(PRIET[RAIDE[d]])} jau pastatytas. Kad perkeltum, pirma išimk rankomis.` : 'Laisvų vietų nėra.';
   return ({
     planas: 'Skaičiuoti dar nėra ko: pirma pastatyk prietaisus.',
     zymeklis: s.lin !== null ? 'Vandens linijos jau nutiestos: kad keistum įvadus, pirma išimk linijas rankomis.' : 'Pirma pastatyk praustuvą ar dušo trapą – įvadai žymimi prie jų.',
@@ -226,7 +226,7 @@ export function atlikti(sena, v) {
   if (d === 'rulete') {
     s.mat[t] = true;
     if (t === 'siena') { rodmuo('Ruletė', '2,6 × 1,9 m', 'siena'); info('Išmatuota: vonia 2,6 × 1,9 m, langas galinėje sienoje, durys kairėje. Stovas – dešiniajame kampe.'); }
-    else { rodmuo('Nivelyras', `${SK.atsaka} mm žemiau gatavų grindų`, 'stovas'); info(`Stovo atšakos ašis – ${SK.atsaka} mm žemiau būsimų gatavų grindų (prielaida – tikslinama). Žemiau šio taško nuotako neprijungsi.`); }
+    else { rodmuo('Nivelyras', `${SK.atsaka} mm`, 'stovas'); info(`Stovo atšakos ašis – ${SK.atsaka} mm žemiau būsimų gatavų grindų (prielaida – tikslinama). Žemiau šio taško nuotako neprijungsi.`); }
     return ok();
   }
   if (d in RAIDE) {
@@ -306,6 +306,7 @@ export function atlikti(sena, v) {
     const x = t.slice(4), i = s.klota[x];
     if (s.kamstis) { iv.push({ tipas: 'info', tekstas: 'Vanduo nenubėga ir kyla dušo trape: atvadas užsikimšęs žemiau sujungimo.', efektas: 'kyla' }); return ok(); }
     if (!nuolTinka(x, i)) { klaida('nuolydis', { rodmuo: 'Vanduo vamzdyje stovi.', efektas: 'stovi', vieta: 'atv' + x }); return ok(); }
+    if (x === 'T' && SK.trapas + Math.round(10 * VIETOS[s.viet.T].L * i) > SK.atsaka) { klaida('netelpa', { rodmuo: 'Vanduo iki stovo nenubėga ir lieka trape: aukščio nepakanka.', efektas: 'kyla' }); return ok(); }
     if (x === 'P' && s.viet.P === 'D') { klaida('ilga', { rodmuo: 'Gurgia: sifoną ištraukia.', efektas: 'kyla' }); return ok(); }
     s.pilta[x] = true; iv.push({ tipas: 'info', tekstas: `${didz(PRIET[x])}: vanduo nubėgo į stovą be gurguliavimo.`, efektas: 'pila', vieta: t }); return ok();
   }

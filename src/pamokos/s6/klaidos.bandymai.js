@@ -19,6 +19,6 @@ export default [
   ['foto', 'foto', [['telefonas', 'trasos', 'arti']]],
   ['beSlegio', 'slegis', [['apdaila', 'danga']]],
   ['beNuoteku', 'nuotBandymas', [['apdaila', 'danga']]],
-  ['beGofros', 'vamzdziai', [['vamzdis', 'linijos', 80], ['apdaila', 'danga']]],
+  ['beGofros', 'uzdengti', [['apdaila', 'danga']], { gofra: false }],
   ['bePravalos', 'nuotekos', [['nuotakas', 'atvP'], ['apdaila', 'danga']]],
 ];

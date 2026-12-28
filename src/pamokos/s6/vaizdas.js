@@ -43,7 +43,7 @@ export function kurti(sc) {
   g.add(tinkl(deze(16, 1900, 60, 4), durys, { x: -1292, y: 950, z: 960 }), tinkl(deze(16, 1900, 60, 4), durys, { x: -1292, y: 950, z: 1760 }), tinkl(deze(16, 70, 860, 4), durys, { x: -1292, y: 1920, z: 1360 }));
   // gatavų grindų linija ant sienų
   for (let x = -1280; x < 1060; x += 80) g.add(tinkl(deze(46, 7, 2, 0.5), mm.s, { x, y: FG, z: 0, seselis: false }));
-  const gr = uzrasas(['gatavos grindys'], { w: 360 }); gr.position.set(1000, FG + 62, 4); g.add(gr);
+  const gr = uzrasas(['gatavos grindys'], { w: 360 }); gr.position.set(-1070, FG + 62, 4); g.add(gr);
   // stovas su atšaka
   g.add(atk(v3(ST.x, 0, ST.z), v3(ST.x, 2300, ST.z), 55, mm.st), atk(v3(ST.x, YST, ST.z), v3(ST.x - 110, YST, ST.z), 56, mm.st));
   for (const y of [190, 900, 2100]) g.add(tinkl(cil(62, 44, 36), mm.st, { x: ST.x, y, z: ST.z }));
@@ -53,10 +53,11 @@ export function kurti(sc) {
   const ventR = new Reiksme(sc, (k) => { for (const h of vent) h.rotation.z = T2 * (1 - k); }, 1);
 
   // ---- matavimai ----
-  const matai = dalis((s) => [s.mat.siena, s.mat.stovas], (s) => {
+  const matai = dalis((s) => [s.mat.siena, s.mat.stovas, s.aukstis, s.viet.T, s.nuol.T], (s) => {
     const o = new THREE.Group();
-    if (s.mat.siena) { o.add(tinkl(deze(2420, 9, 3, 1), mm.zyma, { x: -80, y: 430, z: 3, seselis: false })); for (const x of [-1290, 1130]) o.add(tinkl(deze(8, 60, 4, 1), M.juodasPl, { x, y: 430, z: 4 })); const e = uzrasas(['2,6 × 1,9 m'], { w: 300 }); e.position.set(200, 480, 5); o.add(e); }
+    if (s.mat.siena) { o.add(tinkl(deze(2420, 9, 3, 1), mm.zyma, { x: -80, y: 650, z: 3, seselis: false })); for (const x of [-1290, 1130]) o.add(tinkl(deze(8, 60, 4, 1), M.juodasPl, { x, y: 650, z: 4 })); const e = uzrasas(['2,6 × 1,9 m'], { w: 300 }); e.position.set(-150, 705, 5); o.add(e); }
     if (s.mat.stovas) { o.add(tinkl(new THREE.TorusGeometry(62, 9, 10, 40), mm.k, { x: ST.x - 105, y: YST, z: ST.z, ry: T2 })); const e = uzrasas([`atšaka: ${SK.atsaka} mm`, 'žemiau grindų'], { w: 250, dydis: 28, spalva: '#8a1d16' }); e.position.set(ST.x + 10, 470, ST.z + 64); o.add(e); }
+    if (s.aukstis && s.viet.T) { const e = uzrasas([`trapui reikia ${SK.trapas + Math.round(10 * VIETOS[s.viet.T].L * s.nuol.T)} mm`, `yra ${SK.atsaka} mm – telpa`], { w: 320, dydis: 28, spalva: '#1d5c2f' }); e.position.set(ST.x + 10, 660, ST.z + 64); o.add(e); }
     return o;
   });
   // ---- prietaisai ----
@@ -94,7 +95,7 @@ export function kurti(sc) {
       let t = kelias(s, k); const r = k === 'W' ? 55 : 25;
       // trapo atvadas baigiasi trišakyje, jei toliau eina praustuvo vamzdis
       if (k === 'T' && s.klota.P !== null && s.klota.T !== 'be' && s.viet.T !== 'D' && X[s.viet.P || 'C'] < Jx(s)) t = t.slice(0, -2);
-      o.add(trasa(t, r, s.klota[k] === 'be' ? std({ color: '#c9722f', roughness: 0.6 }) : mm.nuot, 90));
+      o.add(trasa(t, r, s.klota[k] === 'be' || (k === 'T' && SK.trapas + drop(s, k) > SK.atsaka) ? std({ color: '#c9722f', roughness: 0.6 }) : mm.nuot, 90));
       if (k === 'T' && s.klota.T !== 'be' && SK.trapas + drop(s, k) > SK.atsaka) o.add(tinkl(new THREE.TorusGeometry(48, 10, 10, 40), mm.k, { x: ST.x - 200, y: YTR - drop(s, k), z: 100, ry: T2 }));
     }
     if (s.tris) { const x = Jx(s), m = mm.st; o.add(atk(v3(x - 60, 92, 105), v3(x + 60, 92, 105), 34, m)); o.add(s.tris === '45' ? atk(v3(x - 90, 98, 190), v3(x, 92, 105), 32, m) : atk(v3(x, 98, 230), v3(x, 92, 105), 32, m)); }
@@ -118,7 +119,7 @@ export function kurti(sc) {
     for (const [k, v, y] of [['P', s.viet.P, FG + 560], ['D', s.viet.T, FG + 1100]]) {
       if (!v || v === 'D' || !s.iv[k]) continue;
       const kair = s.iv[k] === 'gerai';
-      for (const [dx, karstas] of [[-80, kair], [80, !kair]]) { const e = uzrasas([karstas ? 'K' : 'Š'], { w: 90, dydis: 60, spalva: '#fff', fonas: karstas ? '#b3231c' : '#1a559c' }); e.position.set(X[v] + dx, y + 70, 6); o.add(e, tinkl(cil(16, 10, 20), M.zalvaris, { x: X[v] + dx, y, z: 6, rx: T2 })); }
+      for (const [dx, karstas] of [[-80, kair], [80, !kair]]) { const e = uzrasas([karstas ? 'K' : 'Š'], { w: 90, dydis: 60, spalva: '#fff', fonas: karstas ? '#b3231c' : '#1a559c' }); e.position.set(X[v] + dx, k === 'P' ? FG + 990 : y + 70, 6); o.add(e, tinkl(cil(16, 10, 20), M.zalvaris, { x: X[v] + dx, y, z: 6, rx: T2 })); }
     }
     if (s.schema) { const e = uzrasas(['schema:', { kol: 'kolektorius', tris: 'trišakiai su ventiliais', be: 'be ventilių' }[s.schema]], { w: 440 }); e.position.set(300, 900, 5); o.add(e); }
     return o;
@@ -159,9 +160,10 @@ export function kurti(sc) {
     if (s.jung) { const q = vandKeliai(s).find((x) => x.k === 'P' && x.karstas); if (q) { const x = jx(s); if (s.jung === 'presas') o.add(atk(v3(x - 40, 30, q.zf), v3(x + 40, 30, q.zf), 19, M.chromas)); else o.add(tinkl(verzleSesiakampe(48, 44, 0, true), M.zalvaris, { x, y: 30, z: q.zf, rz: T2 }), tinkl(verzleSesiakampe(40, 26, 0, true), M.zalvaris, { x: x + 38, y: 30, z: q.zf, rz: T2 })); } }
     return o;
   });
+  const skyles = dalis((s) => [s.skyles, s.uzd], (s) => s.skyles && !s.uzd && grupe(...[-800, -520, -240, 40, 320].flatMap((x) => [tinkl(cil(16, 3, 20), M.juoda, { x, y: 2, z: 585, seselis: false }), tinkl(new THREE.RingGeometry(16, 34, 24), mm.zyma, { x, y: 4, z: 585, rx: -T2, seselis: false })])));
   // ---- manometras ir siurblys ----
-  const mano = dalis((s) => [s.slegis, s.lauk, s.jung], (s) => {
-    if (s.slegis === null) return null;
+  const mano = dalis((s) => [s.slegis, s.lauk, s.jung, s.uzd], (s) => {
+    if (s.slegis === null || s.uzd) return null;
     const bar = Math.max(0, s.slegis - (s.lauk ? (s.jung === 'presas' ? 0.2 : 1.8) : 0)), a = (-135 + (Math.min(16, bar) / 16) * 270) * Math.PI / 180;
     const o = grupe(tinkl(cil(74, 30, 40), M.chromasM, { x: 300, y: 720, z: 45, rx: T2 }), tinkl(new THREE.CircleGeometry(66, 40), mm.balta, { x: 300, y: 720, z: 61 }), atk(v3(300, 720, 64), v3(300 + 54 * Math.sin(a), 720 + 54 * Math.cos(a), 64), 4, mm.k), atk(v3(300, KY, 40), v3(300, 650, 45), 7, M.guma), tinkl(deze(150, 180, 120, 16), M.oranzine, { x: 120, y: 90, z: 300 }), atk(v3(120, 180, 300), v3(180, SY, 45), 8, M.guma));
     const e = uzrasas([`${sk(Math.round(bar * 10) / 10)} bar`], { w: 200 }); e.position.set(470, 720, 50); o.add(e);
@@ -189,7 +191,7 @@ export function kurti(sc) {
 
   function atnaujink(s, { anim = true } = {}) {
     ventR.dek(s.vanduo ? 1 : 0, { anim }); kvR.dek(s.ventP ? 1 : 0, { anim }); kvG.visible = s.kol && s.schema !== 'be';
-    for (const d of [matai, prietaisai, nuot, lygiai, zymos, kol, linijos, mano, fotoD, demeD, sroveD]) d(s);
+    for (const d of [matai, prietaisai, nuot, lygiai, skyles, zymos, kol, linijos, mano, fotoD, demeD, sroveD]) d(s);
     dengta.visible = s.uzd;
     pask = structuredClone(s); sc.reikia(true);
   }
@@ -206,7 +208,7 @@ export function kurti(sc) {
     if (t.startsWith('atv')) { const k = t[3], v = s.viet[k]; if (!v) return null; if (v === 'D') return v3(-1180, 140, k === 'W' ? 800 : k === 'P' ? 600 : 1000); if (k === 'W') return v === 'A' ? v3(900, 140, 210) : v3(X[v] + 180, 140, 210); if (k === 'T') return v3(X[v] + 180, 135, 320); return v3(X[v] + 240, 150, 90); }
     if (t.startsWith('ivad')) { const k = t[4], v = s.viet[k]; if (!v) return null; return k === 'W' ? v3(X[v], FG + 400, Z[v] + 30) : k === 'T' ? v3(X[v], FG + 8, v === 'D' ? 1460 : 420) : v3(X[v], FG + 805, v === 'D' ? 1670 : 235); }
     const V = {
-      siena: [-850, 430, 8], aukstis: [ST.x - 130, 260, ST.z + 60], sankirta: [Jx(s), 110, 130], pradzia: [X[P] - 90, FG + 16, P === 'D' ? 1560 : 120], movos: [ST.x - 180, 110, 140],
+      siena: [-850, 650, 8], aukstis: [ST.x - 130, 260, ST.z + 60], sankirta: [Jx(s), 110, 130], pradzia: [X[P] - 90, FG + 16, P === 'D' ? 1560 : 120], movos: [ST.x - 180, 110, 140],
       grindys: [-450, 4, 1000], laikVieta: [-300, 40, 610], linijos: [180, 40, 660], trasos: [250, 40, 950], danga: [200, FG, 1250],
     }[t] || vieta(t, s);
     return V ? v3(...V) : null;
