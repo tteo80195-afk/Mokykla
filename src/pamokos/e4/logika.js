@@ -155,7 +155,7 @@ export function atlikti(sena, v) {
   if (d === 'indikatorius') {
     const rod = (tekstas) => iv.push({ tipas: 'rodmuo', prietaisas: 'Indikatorius', tekstas, taskai: [t] });
     if (t === 'lizS') {
-      if (!gyva(s, 3)) { rod('0 V'); info('Šis lizdas dabar be įtampos: jis – kambario lizdų grandinėje. Todėl nežinia, ar indikatorius veikia. Pirma skydelyje įjunk svirteles.'); return ok(); }
+      if (!gyva(s, 3)) { rod('0 V'); if (s.z.tinklas) { info('Šiame lizde įtampos nėra, nors svirtelės pakeltos: elektra į butą neateina.'); return ok(); } info('Šis lizdas dabar be įtampos: jis – kambario lizdų grandinėje. Todėl nežinia, ar indikatorius veikia. Pirma skydelyje įjunk svirteles.'); return ok(); }
       rod('230 V'); if (s.ind.st) { s.ind.po = true; info('Indikatorius tebeveikia – vadinasi, 0 V stende buvo tikri.'); } else { s.ind.pries = true; info('Indikatorius veikia: rodo žinomą įtampą.'); } return ok();
     }
     if (s.kist && gyva(s, 3)) { rod('230 V'); info('Stende yra įtampa! Kištukas dar lizde – pirma jį ištrauk.'); return ok(); }
@@ -177,7 +177,6 @@ export function atlikti(sena, v) {
       const i = +t[2]; s.n.a[i] = !s.n.a[i];
       if (!s.n.a[i]) { if (s.n.iv && s.n.rele && !s.z.tinklas) { s.z.matyta = { ...s.z.matyta, [i]: true }; const gedes = i === 3 && !s.sild; pasek(`${i + 1} automatas išjungtas. ${gedes ? 'Šildytuvas ir taip ištrauktas.' : `Nustojo veikti: ${VEIKIA[i]}.${i === 3 ? ' Jis įjungtas į lizdą su užrašu „Kambario lizdas“.' : ''}`}`); } else info(`${i + 1} automatas išjungtas.`); return ok(); }
       if (s.z.trump === i && s.sild && gyva(s, i)) { s.n.a[i] = false; s.z.kelta = (s.z.kelta || 0) + 1; pasek(s.z.kelta > 1 ? 'Automatas vėl iššoko. Daugiau nebekelk: kiekvienas trumpasis jungimas kaitina laidus. Pirma ištrauk prietaisus.' : 'Automatas iššoko tą pačią akimirką.', 'nA' + i); return ok(); }
-      if (s.z.trump === i && !s.sild) { s.z.rasta = true; jungti('Automatas laikosi. Vadinasi, linija sveika, o sugedo šildytuvas. Jo nebejunk.'); return ok(); }
       if (!s.n.iv || !s.n.rele) { info(`${i + 1} automatas pakeltas, bet srovės jame nėra: išjungt${s.n.iv ? 'a nuotėkio relė' : 'as įvadinis jungtuvas'}. Ar grandinė sveika, dar nežinia.`); return ok(); }
       jungti(`${i + 1} automatas įjungtas ir laikosi.`, i); return ok();
     }
@@ -185,7 +184,7 @@ export function atlikti(sena, v) {
       if (!s.n.rele) return ne('Relė išjungta, todėl mygtukas nieko neparodys. Pirma pakelk jos svirtelę.');
       if (!s.n.iv || s.z.tinklas) return ne('Relė negauna įtampos, todėl mygtukas neveikia. Tai nereiškia, kad ji sugedusi.');
       if (s.z.uzstrigo) { s.z.bandyta = true; pasek('Paspaudei T, bet relė neiššoko. Šviesa dega, vadinasi, įtampa yra, o relė sugedusi.'); return ok(); }
-      s.T = true; s.n.rele = false; pasek('Relė iššoko iš karto – jos mechanizmas veikia. Dabar pakelk svirtelę.', 'T'); return ok();
+      s.T = true; s.n.rele = false; pasek('Relė iššoko iš karto – jos mechanizmas veikia. ' + (s.z.kvapas ? 'Svirtelės nebekelk: skydelyje kaista gnybtas. Išjunk įvadinį jungtuvą.' : 'Dabar pakelk svirtelę.'), 'T'); return ok();
     }
     if (t === 'prSild') {
       if (s.sild) { s.sild = false; info('Šildytuvas ištrauktas iš lizdo.'); return ok(); }
@@ -273,6 +272,8 @@ export function atlikti(sena, v) {
     const q = s.z.nuotekis;
     if (q !== undefined && gyva(s, q)) { s.n.rele = false; if (i === q) s.z.rasta = true; pasek(i === q ? `Vos įjungus ${q + 1} automatą, iššoko nuotėkio relė. Nuotėkis – šioje grandinėje.` : 'Nuotėkio relė vėl iššoko. Kuri grandinė kalta? Išjunk visus automatus ir junk po vieną.', 'nRele'); return; }
     info(tekstas);
+    // linija sveika tik tada, kai automatas laikosi su įtampa ir be prietaiso
+    if (s.z.trump !== undefined && !s.sild && !s.z.rasta && gyva(s, s.z.trump)) { s.z.rasta = true; info(`${s.z.trump + 1} automatas laikosi be šildytuvo. Vadinasi, linija sveika, o sugedo šildytuvas. Jo nebejunk.`); }
   }
   function truksta() {
     if (!s.L1) return 'Schema nebaigta: fazė iš jungtuvo dar neateina į relę.'; if (!s.L2) return 'Schema nebaigta: fazė iš relės dar neateina į automatus.';
@@ -337,7 +338,7 @@ const Z = {
   grupes: { id: 'grupes', nr: [7, 8], pav: 'Prijunk abu kabelius', zona: 'stendas', ka: 'Kiekvieno kabelio rudą gyslą junk po savo automatu, mėlyną – į N šyną po relės, žaliai geltoną – į PE šyną.', kodel: 'Apsauginis laidas eina tiesiai į PE šyną: jo niekas neturi nutraukti.', tikrinti: 'Kiekviena gysla – atskirame gnybte. Mėlynos ir žaliai geltonos nesusimaišė.', atlikta: (s) => s.g.every((g) => g.L && g.N === 'N1' && g.PE === 'PE'), kitas: (s) => { const i = s.g.findIndex((g) => !g.L || g.N !== 'N1' || g.PE !== 'PE'), g = s.g[i], k = 'kab' + (i + 1); return !g.L ? V(k, 'G' + (i + 1), 'L') : g.N !== 'N1' ? V(k, 'N1', 'N') : V(k, 'PE', 'PE'); } },
   verzti: { id: 'verzti', nr: [9], pav: 'Priveržk gnybtus ir patrauk laidus', zona: 'stendas', ka: 'Dinamometriniu atsuktuvu priveržk aparatų ir šynų gnybtus. Tada rankomis patrauk laidus.', kodel: 'Laisvas gnybtas kaista, perveržtas pažeidžia gyslą.', tikrinti: 'Atsuktuvas spragteli, patraukti laidai nejuda.', atlikta: (s) => Object.values(s.sv).every((x) => x === 'mom') && s.trauk, kitas: (s) => { const t = [['apar', 'vApar'], ['aut', 'vAut'], ['syn', 'vSyn']].find(([k]) => s.sv[k] !== 'mom'); return t ? V('dinam', t[1], 'mom') : V('rankos', 'laidai'); } },
   matuoti: { id: 'matuoti', nr: [7, 8], pav: 'Patikrink sujungimus', zona: 'stendas', ka: 'Multimetru patikrink N šyną po relės ir PE šyną.', kodel: 'Sumaišyti laidai iš akies atrodo tvarkingi, o prietaisas juos randa.', tikrinti: 'Multimetras pypsi tik ten, kur laidai turi būti sujungti.', atlikta: (s) => s.mat.N && s.mat.PE, kitas: (s) => V('multimetras', s.mat.N ? 'PE' : 'N1') },
-  skirtumas: { id: 'skirtumas', nr: [4], pav: 'Pamatyk, kas nuo ko saugo', zona: 'bandymas', ka: 'Bandymo dėžutėje paspausk „Apkrova“ – taip veikia sveika linija. Spausdamas „Perkrova“ ir „Nuotėkis“ pasakyk, kas išjungs.', kodel: 'Automatas saugo kabelį, o relė – žmogų. Vienas kito jie nepakeičia.', tikrinti: 'Perkrovą išjungia automatas, nuotėkį – relė.', atlikta: (s) => s.band.apkr && s.band.perk && s.band.nuot, kitas: (s) => (!s.band.apkr ? V('rankos', 'bApkr') : !s.band.perk ? V('rankos', 'bPerk', 'aut') : V('rankos', 'bNuot', 'rele')) },
+  skirtumas: { id: 'skirtumas', nr: [4], pav: 'Pamatyk, kas nuo ko saugo', zona: 'bandymas', ka: 'Bandymo dėžutė gedimus tik imituoja, į tinklą ji nejungta. Joje paspausk „Apkrova“ – taip veikia sveika linija. Spausdamas „Perkrova“ ir „Nuotėkis“ pasakyk, kas išjungs.', kodel: 'Automatas saugo kabelį, o relė – žmogų. Vienas kito jie nepakeičia.', tikrinti: 'Perkrovą išjungia automatas, nuotėkį – relė.', atlikta: (s) => s.band.apkr && s.band.perk && s.band.nuot, kitas: (s) => (!s.band.apkr ? V('rankos', 'bApkr') : !s.band.perk ? V('rankos', 'bPerk', 'aut') : V('rankos', 'bNuot', 'rele')) },
   bandyti: { id: 'bandyti', nr: [10], pav: 'Išbandyk buto relę', zona: 'namai', ka: 'Grįžk prie buto skydelio. Paspausk mygtuką T, vėl įjunk relę ir užrašyk datą.', kodel: 'Relė gali užstrigti, ir iš išorės to nematyti.', tikrinti: 'Paspaudus T relė iššoka iš karto. Jei ne – kviesk elektriką.', atlikta: (s) => s.T && s.data && visiN(s), kitas: (s) => (!s.n.iv ? V('rankos', 'nIv') : !s.n.rele ? V('rankos', 'nRele') : !s.T ? V('rankos', 'nT') : !visiN(s) ? V('rankos', 'nA' + s.n.a.indexOf(false)) : V('piestukas', 'data')) },
   dujos: { id: 'dujos', nr: [11], pav: 'Patikrink atstumą iki dujų', zona: 'butas', ka: 'Rulete išmatuok, kiek yra nuo dujų vamzdžio iki skydelio.', kodel: 'Išjungiant aparatą jame gali šokti kibirkštis. Šalia dujų nuotėkio ji sukeltų sprogimą.', tikrinti: 'Atstumas – bent 0,5 m.', atlikta: (s) => s.dujos, kitas: () => V('rulete', 'dujos', 'taip') },
 };
