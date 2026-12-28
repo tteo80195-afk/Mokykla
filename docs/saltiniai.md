@@ -45,6 +45,10 @@ Parduotuvių ir elektrikų svetainės teigia, kad pats gali pakeisti lemputę, l
 - S3 atvado ilgio ir alkūnių ribos imtos iš griežtesnės III sistemos (joje praustuvo užtvara ne mažesnė kaip 75 mm, bendras minimumas – 50 mm); kurią sistemą turi konkretus namas, nurodo jo projektas.
 
 **Pastaba apie 1-309 taikymą:** 2017 m. pakeitimo tekste (2 p.) rašoma, kad taisyklės privalomos ir elektros vartotojams, įrengiantiems naujus ar rekonstruojantiems įrenginius. Tai pareiga laikytis reikalavimų, ne leidimas dirbti be atestato.
+- **P1 (laminatas):** gamintojų (Quick-Step, EGGER) skaičiai skaityti paieškos ištraukomis, ne visu dokumentu. STR 2.05.13:2004 pagrindo lygumo riba (2 mm po 2 m liniuote) – tik iš ją cituojančių projektų dokumentų, punktas nenustatytas. HN 42:2009 reikšmės – paieškos ištrauka.
+- **L1 (langas):** ST 2491109.01:2015 yra asociacijos statybos taisyklės, skaityta kopija; ar tai naujausia redakcija, nepatikrinta. Lentelės 5.2.4-1 (mažiausi siūlių pločiai) teksto išgauti nepavyko. Lauko palangės nuolydis – praktika. STR reikalavimų lango šilumos perdavimo koeficientui netikrinau. Sutikimų ir leidimų tvarka paimta iš VTPSI išaiškinimo ir antrinio straipsnio, ne iš teisės akto teksto.
+- **S5 (dušas):** dušo grindų nuolydis (1–2 %) – tiekėjų nurodymai; hidroizoliacijos aukščio sienose ir užleidimo ant sienų Lietuvos normos punkto neradau (STR 2.05.13 punktų perskaityti nepavyko); DIN 18534 – tik antrinis aprašas. Mapei ir Ceresit laikai galioja tik tiems gaminiams. STR 2.07.01 trapo eilutė – iš paieškos ištraukos.
+- **E5 (perjungikliai):** atskirų normų perjungikliams neieškojau; taikomos tos pačios taisyklės kaip E1. Gyslų skaičius ir gnybtų išdėstymas – schemos logika ir gamintojo schema.
 
 ## Skaičiai pagal pamokas
 
@@ -249,10 +253,98 @@ Lentelės sudarytos iš `data/pamokos/*.json`.
 | 10 | 1 | mėnuo (dažnai gamintojų rekomenduojamas bandymo periodas; žiūrėk savo relės instrukciją) | antriniai šaltiniai, gamintojo instrukcija neperskaityta | - | ne |
 | 11 | 0,5 | m (mažiausias atstumas nuo dujų vamzdžių iki jungiklių, lizdų ir elektros įrenginių elementų) | Specialiųjų patalpų ir technologinių procesų elektros įrenginių įrengimo taisyklės | 38 p. | taip |
 
+### S5 Dušas: trapas, nuolydis ir hidroizoliacija
+
+| Žingsnis | Reikšmė | Kas tai | Šaltinis | Punktas | Patikrinta |
+|---|---|---|---|---|---|
+| 1 | 50 | mm DN (dušo trapo nuotako skersmuo) | STR 2.07.01:2003 nevėdinamų nuotakų įrengimo lentelė | nevėdinamų nuotakų lentelė, „Trapas“ | taip |
+| 1 | 0,018 | m/m (mažiausias nevėdinamo trapo nuotako nuolydis, 1,8 cm metrui) | STR 2.07.01:2003 nevėdinamų nuotakų įrengimo lentelė | nevėdinamų nuotakų lentelė, „Trapas“ | taip |
+| 2 | 50 | mm (mažiausia trapo hidraulinės užtvaros aukščio reikšmė) | STR 2.07.01:2003 nevėdinamų nuotakų įrengimo lentelė | nevėdinamų nuotakų lentelė, „Trapas“ | taip |
+| 4 | 1–2 | % (dušo grindų nuolydis į trapą) | UAB „Dahlgera“ HL trapų montavimo nurodymai | montavimo nurodymai | ne |
+| 6 | 5 | cm (juostos galų persidengimas) | praktika | - | ne |
+| 7 | 2 | sluoksniai | Mapei „Mapegum WPS“ techninių duomenų lapas | sąnaudos ir naudojimas | taip |
+| 7 | 0,5 | mm (mažiausias išdžiūvusios dangos storis) | Mapei „Mapegum WPS“ techninių duomenų lapas | naudojimas | taip |
+| 7 | apie 60 | min (pertrauka tarp sluoksnių esant +23 °C, Mapegum WPS) | Mapei „Mapegum WPS“ techninių duomenų lapas | techniniai duomenys | taip |
+| 8 | 2,0 | m (dažnai naudojamas hidroizoliacijos aukštis duše, ne mažiau kaip 20 cm virš galvutės) | praktika | - | ne |
+| 8 | W2-I | vandens poveikio klasė dušo grindų lygyje grindims (reikia ištisos hidroizoliacijos) | DIN 18534 vandens poveikio klasių aprašymas | klasių lentelė | ne |
+| 9 | 12–24 | h po paskutinio sluoksnio iki plytelių (Mapegum WPS, įgeriantis pagrindas) | Mapei „Mapegum WPS“ techninių duomenų lapas | plytelių klojimas | taip |
+| 9 | 4 | h po antro sluoksnio iki plytelių (Ceresit CL 51 Express) | Ceresit CL 51 Express gamintojo aprašas | produkto aprašas | taip |
+| 9 | 24 | h (užpylimo bandymo trukmė) | praktika | - | ne |
+| 12 | 10 | min (bandymo bėgančiu vandeniu trukmė) | praktika | - | ne |
+
+### E5 Perjungikliai: du jungikliai vienam šviestuvui
+
+| Žingsnis | Reikšmė | Kas tai | Šaltinis | Punktas | Patikrinta |
+|---|---|---|---|---|---|
+| 1 | atjungti, neleisti įjungti, iškabinti ženklą, patikrinti, ar nėra įtampos | darbų eiliškumas | Saugos eksploatuojant elektros įrenginius taisyklės | 80 p. | taip |
+| 2 | prieš tikrinant įtampos nebuvimą | indikatoriaus patikros laikas | Saugos eksploatuojant elektros įrenginius taisyklės | 84 p. | taip |
+| 3 | fazinio laidininko grandinėje | vienpoliai jungikliai | Apšvietimo elektros įrenginių įrengimo taisyklės | 164 p. | taip |
+| 4 | 3 | gnybtai (bendrasis ir du tarpiniai) | praktika | - | ne |
+| 5 | mėlyna | tik nuliui; fazei ir tarpinėms nenaudojama | Elektros įrenginių įrengimo bendrosios taisyklės | 240 p. | taip |
+| 5 | žalia-geltona | tik apsauginiam laidininkui | Elektros įrenginių įrengimo bendrosios taisyklės | 240 p. | taip |
+| 6 | varžtiniai ar spyruokliniai gnybtai, presavimas, virinimas, litavimas | leidžiami sujungimo būdai | Elektros linijų ir instaliacijos įrengimo taisyklės | 13 p. | taip |
+| 9 | tik dėžutėse, gnybtų korpusuose, nišose ar aparatų korpusuose | sujungimų vieta | Elektros linijų ir instaliacijos įrengimo taisyklės | 18 p. | taip |
+| 10 | 0,8-1,7 | m (bendrojo apšvietimo jungiklio aukštis nuo grindų) | Apšvietimo elektros įrenginių įrengimo taisyklės | 165 p. | taip |
+| 10 | dėžutės uždengiamos dangteliais | reikalavimas | Elektros linijų ir instaliacijos įrengimo taisyklės | 19 p. | taip |
+| 11 | 4 | klavišų padėčių deriniai, kuriuos reikia išbandyti | schemos logika | - | ne |
+| 11 | 0,5 | MΩ (mažiausia izoliacijos varža instaliacijai, matuojant 1000 V) | Elektros įrenginių bandymų normų ir apimties aprašas | 36 lentelė | taip |
+
+### P1 Laminato klojimas plaukiojančiu būdu
+
+| Žingsnis | Reikšmė | Kas tai | Šaltinis | Punktas | Patikrinta |
+|---|---|---|---|---|---|
+| 2 | 18–22 | °C (gyvenamųjų patalpų temperatūra šaltuoju metų laiku) | HN 42:2009 „Gyvenamųjų ir visuomeninių pastatų patalpų mikroklimatas“ | mikroklimato ribų lentelė | ne |
+| 2 | 15–25 | °C (patalpos temperatūra aklimatizuojant ir klojant; Quick-Step) | Quick-Step laminato klojimo vadovas, 07.2026 redakcija | sąlygų lentelė | taip |
+| 2 | 30–85 | % santykinė oro drėgmė (Quick-Step) | Quick-Step laminato klojimo vadovas, 07.2026 redakcija | sąlygų lentelė | taip |
+| 2 | 40–70 | % santykinė oro drėgmė (EGGER, griežtesnė riba) | EGGER grindų klojimo instrukcija, „Flooring Collection 25+“ | lentų laikymas prieš klojimą | ne |
+| 3 | 48 | h prieš klojant (aklimatizacija) | Quick-Step laminato klojimo vadovas, 07.2026 redakcija | sąlygų lentelė | taip |
+| 3 | 50 | cm (pakų atstumas nuo sienų) | EGGER grindų klojimo instrukcija, „Flooring Collection 25+“ | lentų laikymas prieš klojimą | ne |
+| 4 | 2,0 | % CM (didžiausia cementinio pagrindo drėgmė; griežtesnė gamintojo riba, kitas leidžia 2,5 %) | EGGER grindų klojimo instrukcija, „Flooring Collection 25+“ | pagrindo drėgmės tikrinimas | taip |
+| 4 | 1,5 | % CM (cementinis pagrindas su šildymu; Quick-Step) | Quick-Step laminato klojimo instrukcija „LMP Hydroseal“, V07.2025 | pagrindo drėgmė | taip |
+| 4 | 0,5 | % CM (anhidritinis pagrindas be šildymo) | EGGER grindų klojimo instrukcija, „Flooring Collection 25+“ | pagrindo drėgmės tikrinimas | taip |
+| 4 | 0,3 | % CM (anhidritinis pagrindas su šildymu) | EGGER grindų klojimo instrukcija, „Flooring Collection 25+“ | pagrindo drėgmės tikrinimas | taip |
+| 5 | 2 | mm po 2 m liniuote (pagrindas po parketu ir kitomis dangomis; griežčiausia rasta riba) | STR 2.05.13:2004 „Statinių konstrukcijos. Grindys“ – reikalavimas skaitytas tik iš projektų dokumentų, kurie jį cituoja | lentelė apie pagrindų nuokrypius, punktas nenustatytas | ne |
+| 5 | 4 | mm 2 m ilgyje (gamintojo riba) | Quick-Step laminato klojimo vadovas, 07.2026 redakcija | pagrindo lygumas | taip |
+| 5 | 1 | mm 20 cm ilgyje (vietinis nelygumas) | Quick-Step laminato klojimo vadovas, 07.2026 redakcija | pagrindo lygumas | taip |
+| 6 | 75 | m (mažiausia plėvelės garų varžos SD reikšmė) | EGGER grindų klojimo instrukcija, „Flooring Collection 25+“ | mineraliniai pagrindai | taip |
+| 7 | 50 | mm (mažiausias paskutinės eilės plotis; siauresnei – siaurinti pirmą eilę) | EGGER grindų klojimo instrukcija, „Flooring Collection 25+“ | eilių planavimas | ne |
+| 8 | 10 | mm (kompensacinis tarpas; gamintojai nurodo 8–10 mm) | EGGER grindų klojimo instrukcija, „Flooring Collection 25+“ | atstumas iki sienų ir plėtimosi tarpai | taip |
+| 8 | 1,5 | mm vienam grindų pločio ar ilgio metrui (dideliame kambaryje tarpas didesnis, pvz., 10 m – 15 mm) | EGGER grindų klojimo instrukcija, „Flooring Collection 25+“ | atstumas iki sienų ir plėtimosi tarpai | ne |
+| 9 | 30 | cm (mažiausias galinių siūlių perstūmimas) | Quick-Step laminato klojimo instrukcija „LMP Hydroseal“, V07.2025 | klojimas | taip |
+| 9 | 30 | cm (mažiausias lentos gabalo ilgis) | Quick-Step laminato klojimo instrukcija „LMP Hydroseal“, V07.2025 | bendrosios klojimo taisyklės | ne |
+| 9 | 20–30 | ° (lentos kampas jungiant) | Quick-Step laminato klojimo instrukcija „LMP Hydroseal“, V07.2025 | klojimas | ne |
+| 10 | 8–10 | mm (tarpas aplink vamzdžius, staktas, kolonas) | EGGER grindų klojimo instrukcija, „Flooring Collection 25+“ | atstumas iki sienų ir plėtimosi tarpai | taip |
+| 11 | 10 | m (didžiausias ilgis ar plotis be skiriamosios siūlės; EGGER) | EGGER grindų klojimo instrukcija, „Flooring Collection 25+“ | judėjimo siūlės | taip |
+| 11 | 13 × 13 | m (didžiausias plaukiojančių grindų plotas be siūlės; Quick-Step) | Quick-Step laminato klojimo vadovas, 07.2026 redakcija | bendrosios klojimo taisyklės | taip |
+| 12 | 24 | h (per tiek laiko išimami visi tarpikliai) | Quick-Step laminato klojimo vadovas, 07.2026 redakcija | bendrosios klojimo taisyklės | taip |
+| 13 | 27 | °C (didžiausia leistina grindų paviršiaus temperatūra) | Quick-Step laminato klojimo instrukcija, V07.2025, bendra laida | šildomos grindys | taip |
+
+### L1 Plastikinio lango montavimas
+
+| Žingsnis | Reikšmė | Kas tai | Šaltinis | Punktas | Patikrinta |
+|---|---|---|---|---|---|
+| 2 | 3 | matavimai kiekvienam matmeniui (kairė, vidurys, dešinė; viršus, vidurys, apačia) | Statybos taisyklės ST 2491109.01:2015 „Langų, durų ir jų konstrukcijų montavimas“ | 5.2.1 | taip |
+| 2 | ±12 | mm (leistina angos iki 3 m nuokrypa) | Statybos taisyklės ST 2491109.01:2015 „Langų, durų ir jų konstrukcijų montavimas“ | 5.3.3, lentelė 5.3.3-1 | taip |
+| 3 | 10–30 | mm (rekomenduojamas montažinės siūlės plotis; tikslų minimumą lemia profilis, spalva ir matmenys) | „Doleta“ langų ir durų montavimo instrukcija | 10 skyrius | taip |
+| 5 | 2 | m (vidinės juostos garų varža Sd – ne mažiau) | Statybos taisyklės ST 2491109.01:2015 „Langų, durų ir jų konstrukcijų montavimas“ | sandarinimo juostų aprašas | taip |
+| 5 | 2 | m (išorinės juostos garų varža Sd – ne daugiau) | Statybos taisyklės ST 2491109.01:2015 „Langų, durų ir jų konstrukcijų montavimas“ | sandarinimo juostų aprašas | taip |
+| 6 | 1,5 | mm/m (leistinas sumontuoto gaminio nuokrypis) | „Doleta“ langų ir durų montavimo instrukcija | 14 skyrius | taip |
+| 6 | 3 | mm (didžiausias nuokrypis visam gaminiui) | „Doleta“ langų ir durų montavimo instrukcija | 14 skyrius | taip |
+| 7 | 700 | mm (didžiausias atstumas tarp tvirtinimo taškų) | Statybos taisyklės ST 2491109.01:2015 „Langų, durų ir jų konstrukcijų montavimas“ | 5.4.1, pav. 5.4.1-1 | taip |
+| 7 | 150–200 | mm (atstumas nuo lango kampo ar imposto iki tvirtinimo) | Statybos taisyklės ST 2491109.01:2015 „Langų, durų ir jų konstrukcijų montavimas“ | 5.4.1, pav. 5.4.1-1 | taip |
+| 7 | 30 | mm (mažiausias varžto ar mūrvinės įsitvirtinimo gylis) | Statybos taisyklės ST 2491109.01:2015 „Langų, durų ir jų konstrukcijų montavimas“ | 5.4.1 | taip |
+| 9 | 300 | mm (nuo kampų spalvotų 2,5–3 m elementų siūlėse vietoje putų naudoti kitą izoliaciją) | Statybos taisyklės ST 2491109.01:2015 „Langų, durų ir jų konstrukcijų montavimas“ | 5.6.2 | taip |
+| 10 | 3 | sluoksniai (išorinė, šilumos ir vidinė zonos) | Statybos taisyklės ST 2491109.01:2015 „Langų, durų ir jų konstrukcijų montavimas“ | 6.1 | taip |
+| 11 | 5–10 | % lauko palangės nuolydis | praktika | punktas nenustatytas | ne |
+| 11 | 2 | ° (vidaus palangės nuolydis į patalpą) | Statybos taisyklės ST 2491109.01:2015 „Langų, durų ir jų konstrukcijų montavimas“ | palangių aprašas | ne |
+
 ## Šaltinių adresai (žiūrėta 2026-12-28)
 
 - Apšvietimo elektros įrenginių įrengimo taisyklės (energetikos ministro 2011-02-03 įsak. Nr. 1-28); skaityta temidy.lt kopija: <https://www.temidy.lt/teises-aktas/303406>
 - Aquasanita maišytuvo Eko 2561 montavimo instrukcija: <https://www.aquasanita.com/uploads/Products/product_137/Montavimas_(LT)_Eko2561_NEW.pdf>
+- Ceresit CL 51 Express gamintojo aprašas (ceresit.lt); skaityta paieškos ištrauka: <https://www.ceresit.lt/produktai/plyteliu-klojimo-sprendimai/produktai.html/ceresit-cl-51/SAP_0201SKC013R0.html>
+- DIN 18534 vandens poveikio klasių aprašymas (Dallmer, antrinis šaltinis; pats standartas neskaitytas): <https://www.dallmer.de/en/themen/neue-din-norm-18534.php>
+- EGGER grindų klojimo instrukcija, „Flooring Collection 25+“ (gamintojas); skaityta paieškos ištraukomis: <https://downloads.egger-cdn.com/c1b26f5a-6813-486b-9d16-617dd00aaad0/ea8276c2-134c-4fc4-8876-c19864e95443>
 - ETI automatinių jungiklių ir skirtuminės srovės įtaisų katalogas (gamintojas, nurodo EN 60898): <https://www.etibaltus.lt/images/userfiles/lt-LT/documents/Catalog/asti.pdf>
 - EUPEN žemos įtampos kabelių techniniai duomenys (gamintojas, 2022), 4.2.2 lentelė pagal IEC 60364-5-52: <https://www.eupen.com/cable/wp-content/uploads/sites/2/EUPEN_Technical_Data_for_Low_Voltage_Power_and_Control_cable_06-1kV_Ed_05_2022.pdf>
 - Eland Cables, BS 7671 4D2A lentelės atgaminimas (kabelių tiekėjas): <https://elandcables.com/media/ek1mri4h/table-4d2a-and-4d2b.pdf>
@@ -267,6 +359,7 @@ Lentelės sudarytos iš `data/pamokos/*.json`.
 - Geberit katalogas: Duofix elementas pakabinamam WC, 112 cm, su Sigma 12 cm bakeliu (gamintojas): <https://catalog.geberit.lt/lt-LT/product/PRO_3933392>
 - Geberit montavimo sistemų gidas (JK leidimas, kopija scribd.com); skaityta paieškos ištrauka: <https://www.scribd.com/document/41602069/GeberitInstallationGuide>
 - HN 136:2023 „Karšto vandens visuomenės sveikatos saugos reikalavimai“: <https://e-seimas.lrs.lt/rs/legalact/TAD/8be6a0520fa211ee9ac6bb8cb9c06455/format/OO3_ODT/>
+- HN 42:2009 „Gyvenamųjų ir visuomeninių pastatų patalpų mikroklimatas“ (sveikatos apsaugos ministro 2009-12-29 įsak. V-1081); skaityta paieškos ištrauka: <https://www.infolex.lt/ta/128106>
 - Hansgrohe praustuvo maišytuvo montavimo instrukcija (Mediano S): <https://assets.hansgrohe.com/mam/celum/celum_assets/16__hrgh0422_pdf.pdf>
 - Helukabel techninis priedas: laidininkų varža pagal IEC 60228 (gamintojas): <https://www.helu.com/helu/publikationen/allgemeine-dokumente/document-technical-appendix-en.pdf>
 - IEC 60364-6 izoliacijos varžos ribos (antrinis šaltinis, pats standartas neskaitytas): <https://nen.sulerr.com/en/guides/nen-3140/isolatieweerstandsmeting>
@@ -274,15 +367,26 @@ Lentelės sudarytos iš `data/pamokos/*.json`.
 - KAN-therm puslapis „Jungimo technika“ (gamintojas): <https://lt.kan-therm.com/about/technika_laczenia.html>
 - Kauno butų ūkio įmonės vandentiekio ir nuotekų sistemų įrengimo tvarka (įmonės dokumentas, remiasi STR 2.07.01): <https://kbu.lt/wp-content/uploads/2018/08/Statinio-vandentiekio-ir-nuoteku-salinimo-sistemu-irengimas_v01_130514-1.pdf>
 - Lietuvos Respublikos energetikos įstatymas, 2 ir 22 str. (infolex.lt): <https://www.infolex.lt/ta/78701:str22>
+- Mapei „Mapegum WPS“ techninių duomenų lapas (gamintojas); skaityta paieškos ištraukomis: <https://cdnmedia.mapei.com/docs/librariesprovider12/products-documents/1_02014_mapegum-wps_en-gb_194b3b9ba85f4438bdf98815517c8db7.pdf?sfvrsn=ed3add45_0>
+- Quick-Step laminato klojimo instrukcija „LMP Hydroseal“, V07.2025 (gamintojas); skaityta paieškos ištraukomis: <https://int.quick-step.com/-/media/imported%20assets/flooring/0/6/2/qsinstallationlmphydrosealenpdf222056.ashx?rev=f92918c183cd458caa53c6d1dabd2978&type=original&filename=Installation+instructions+Quick-Step+Laminate+-+LMP+Hydroseal.pdf>
+- Quick-Step laminato klojimo instrukcija, V07.2025, bendra laida (gamintojas); skaityta paieškos ištraukomis: <https://files.plytix.com/api/v1.1/file/public_files/pim/assets/8b/bd/6d/64/646dbd8bd4b79d00019ed843/texts/25/e9/1e/69/691ee925c736736a0261c4c2/Installation%20instructions%20Quick-Step%20Laminate.pdf>
+- Quick-Step laminato klojimo vadovas, 07.2026 redakcija (gamintojas); skaityta paieškos ištraukomis: <https://cdn3.quick-step.com/-/media/imported%20assets/flooring/8/c/5/qsinstallationlmpenpdf293099.ashx?rev=b489506658d84875b6b7429d8b7efee3&hash=CBE0680EBE0756EEBC555EC4A8188349>
+- Realu.lt straipsnis su VTPSI atsakymu apie langų keitimo sutikimus (antrinis šaltinis): <https://www.realu.lt/ar-keisti-langui-daugiabutyje-butinas-statybos-leidimas-atsako-statybos-inspekcija>
+- STR 2.05.13:2004 „Statinių konstrukcijos. Grindys“ – reikalavimas skaitytas tik iš projektų dokumentų, kurie jį cituoja: <https://pertvarka.lt/wp-content/uploads/2021/11/2_architekturos-dalis-compressed.pdf>
 - STR 2.07.01:2003 (aplinkos ministro 2003-07-21 įsak. Nr. 390), e-seimas pradinis tekstas; skaityta paieškos ištraukomis: <https://e-seimas.lrs.lt/rs/legalact/TAD/TAIS.216857/>
 - STR 2.07.01:2003 (e-seimas spausdinimo versijos paieškos ištraukos): <https://e-seimas.lrs.lt/portal/legalActPrint/lt?jfwid=32wf948v&documentId=TAIS.216857&category=TAD>
+- STR 2.07.01:2003 nevėdinamų nuotakų įrengimo lentelė (e-tar paieškos ištrauka): <https://www.e-tar.lt/portal/lt/legalActPrint?documentId=TAR.EFD8078E42A8>
 - STR 2.07.01:2003 „Vandentiekis ir nuotekų šalintuvas“ (aplinkos ministro 2003-07-21 įsak. Nr. 390), suvestinė redakcija: <https://e-seimas.lrs.lt/rs/actualedition/TAIS.216857/RRhjoAPTEP/>
 - Saugos eksploatuojant elektros įrenginius taisyklės (energetikos ministro 2010-03-30 įsak. Nr. 1-100); skaityta suvestinės nuo 2021-07-20 kopija: <https://suvirinimopasaulis.lt/wp-content/uploads/2022/04/SAUGOS-EKSPLOATUOJANT-ELEKTROS-IRENGINIUS-TAISYKLES2021-07-20.pdf>
 - Schneider Electric „Electrical Installation Guide“: apsaugos ir kabelio derinimas: <https://www.electrical-installation.org/enwiki/Practical_values_for_a_protective_scheme>
 - Schneider Electric „Electrical Installation Guide“: didžiausias įtampos kritimas (IEC 60364-5-52 G.52.1 lentelė): <https://www.electrical-installation.org/enwiki/Maximum_voltage_drop_limit>
 - Specialiųjų patalpų ir technologinių procesų elektros įrenginių įrengimo taisyklės (energetikos ministro 2013-03-05 įsak. Nr. 1-52); skaityta temidy.lt kopija: <https://www.temidy.lt/teises-aktas/331801>
+- Statybos taisyklės ST 2491109.01:2015 „Langų, durų ir jų konstrukcijų montavimas“ (Respublikinė langų ir durų gamintojų asociacija); skaityta termolangai.lt kopija: <https://www.termolangai.lt/images/termolangai/pdf/MontavimoVadovas.pdf>
 - Straipsnis apie alsuoklius su nuorodomis į STR 2.07.01 punktus (antrinis šaltinis): <https://rasksantechnika.lt/patarimai/kanalizacijos-alsuoklis/>
+- UAB „Dahlgera“ HL trapų montavimo nurodymai (tiekėjas): <https://www.dahlgera.lt/katalogas/nuoteku-sistemos/priedai/hl-trapai-sifonai/>
 - Uponor PEX vamzdynų sistemos techninė informacija (gamintojas): <https://www.uponor.com/getmedia/6616ccf4-03aa-4d20-a9df-242d635ed5c7/uponor-pex-vamzdynu-sistemos-technine-informa?sitename=Lithuania&disposition=attachment>
 - Uponor daugiasluoksnių (MLC) vamzdžių sistemos projektavimo ir montavimo taisyklės (gamintojas): <https://www.uponor.com/getmedia/45abc8fd-6917-4653-b836-ea928753d462/mlc-projektavimo-ir-montavimo-taisyklespdf?sitename=Lithuania>
+- VTPSI išaiškinimas „Langų keitimas daugiabučiame name“, 2023-01-17 (ne teisės aktas); skaityta paieškos ištrauka: <https://vtpsi.lrv.lt/lt/konsultacijos/klausimai-ir-atsakymai/archyvas-viesintos-konsultacijos-iki-2023-06-30/nuo-2018-metu/ii-statybos-valstybine-prieziura-reglamentuojanciu-ir-su-jais-susijusiu-teises-aktu-nuostatu-taikymas-1/18-daugiabuciu-namu-statyba-rekonstravimas-ir-remontas/inspekcijos-isaiskinimai-76/langu-keitimas-daugiabuciame-name-2023-01-17/>
 - Viega „Techninis pritaikymas“, II tomas (sifonai ir hidraulinė užtvara): <https://www.viega.com/content/dam/viega/aem_online_assets/download_assets/com/643997_awt_band_2_2017_lt_net.pdf>
 - WAGO 221 serijos jungties su svirtelėmis duomenys (gamintojas): <https://wago.com/lt/installation-terminal-blocks-and-connectors/splicing-connector-with-levers/p/221-423>
+- „Doleta“ langų ir durų montavimo instrukcija (gamintojas): <https://www.doleta.lt/files/Main/files/Gaminiu_montavimo_instrukcija.pdf>

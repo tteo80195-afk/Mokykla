@@ -1,0 +1,448 @@
+{
+  "kodas": "S5",
+  "pavadinimas": "Dušas: trapas, nuolydis ir hidroizoliacija",
+  "tikslas": "Įrengti dušą grindų lygyje: prijungti trapą, suformuoti nuolydį, padaryti ištisą hidroizoliaciją ir patikrinti, kad niekur neteka.",
+  "trukme_min": 55,
+  "irankiai": [
+    "ruletė ir gulsčiukas (geriausia su nuolydžio žyma) ar nivelyras",
+    "liniuotė nuolydžiui traukti",
+    "teptukas ir volelis",
+    "mentelė ir dantyta mentė",
+    "peilis juostoms ir manžetėms",
+    "kibiras ir trapo aklė bandymui",
+    "pirštinės, akiniai, antkeliai"
+  ],
+  "medziagos": [
+    {
+      "pavadinimas": "dušo trapas ar latakas su hidroizoliacijos junge",
+      "matmenys": "DN 50, pagal grindų aukštį",
+      "kiekis": 1
+    },
+    {
+      "pavadinimas": "vidaus nuotekų vamzdis",
+      "matmenys": "DN 50",
+      "kiekis": "pagal trasą"
+    },
+    {
+      "pavadinimas": "nuolydžio mišinys",
+      "matmenys": "cementinis",
+      "kiekis": "pagal plotą"
+    },
+    {
+      "pavadinimas": "gruntas",
+      "matmenys": "pagal pagrindą",
+      "kiekis": "pagal plotą"
+    },
+    {
+      "pavadinimas": "teptinė hidroizoliacija",
+      "matmenys": "drėgnoms patalpoms po plytelėmis",
+      "kiekis": "2 sluoksniams"
+    },
+    {
+      "pavadinimas": "sandarinimo juosta, kampai ir manžetės",
+      "matmenys": "tos pačios sistemos",
+      "kiekis": "perimetras ir įvadai"
+    },
+    {
+      "pavadinimas": "elastingi plytelių klijai ir siūlių glaistas, sanitarinis silikonas",
+      "matmenys": "drėgnoms patalpoms",
+      "kiekis": "pagal plotą"
+    }
+  ],
+  "sauga": [
+    "Simuliatorius nesuteikia meistro kvalifikacijos.",
+    "Dirbant su gruntu, mišiniais ir sandarikliais vėdinti, mūvėti pirštines ir akinius; cementas ėsdina odą.",
+    "Dušo zonose elektros lizdų ir jungiklių neįrengti; elektrinį grindų šildymą jungia atestuotas elektrikas.",
+    "Prieš gręžiant sienoje patikrinti, kur vamzdžiai ir laidai.",
+    "Stovo ir perdangos negalima kirsti ar ploninti be specialisto."
+  ],
+  "zingsniai": [
+    {
+      "nr": 1,
+      "veiksmas": "Patikrink, ar grindų aukščio užtenka trapui ir nuotakui su nuolydžiu iki stovo.",
+      "kodel": "Jei aukščio trūksta, vanduo nenutekės – geriau dušo padėklas nei duobė be nuolydžio.",
+      "kaip_patikrinti": "Suskaičiuotas trapo aukštis, nuotako kritimas ir plytelės telpa į grindų konstrukciją.",
+      "skaiciai": [
+        {
+          "reiksme": "50",
+          "vienetas": "mm DN (dušo trapo nuotako skersmuo)",
+          "saltinis": "STR 2.07.01:2003 nevėdinamų nuotakų įrengimo lentelė (e-tar paieškos ištrauka)",
+          "punktas": "nevėdinamų nuotakų lentelė, „Trapas“",
+          "data": "2026-12-28",
+          "patikrinta": "taip"
+        },
+        {
+          "reiksme": "0,018",
+          "vienetas": "m/m (mažiausias nevėdinamo trapo nuotako nuolydis, 1,8 cm metrui)",
+          "saltinis": "STR 2.07.01:2003 nevėdinamų nuotakų įrengimo lentelė (e-tar paieškos ištrauka)",
+          "punktas": "nevėdinamų nuotakų lentelė, „Trapas“",
+          "data": "2026-12-28",
+          "patikrinta": "taip"
+        }
+      ]
+    },
+    {
+      "nr": 2,
+      "veiksmas": "Įstatyk trapą į vietą, išlygink ir prijunk prie nuotako.",
+      "kodel": "Sifone likęs vanduo neleidžia kvapui; pakreiptas trapas sausėja ar neišleidžia vandens.",
+      "kaip_patikrinti": "Trapo flanšas gulsčias, sifonas išimamas valymui, jungtys įstumtos iki galo.",
+      "skaiciai": [
+        {
+          "reiksme": "50",
+          "vienetas": "mm (mažiausia trapo hidraulinės užtvaros aukščio reikšmė)",
+          "saltinis": "STR 2.07.01:2003 nevėdinamų nuotakų įrengimo lentelė (e-tar paieškos ištrauka)",
+          "punktas": "nevėdinamų nuotakų lentelė, „Trapas“",
+          "data": "2026-12-28",
+          "patikrinta": "taip"
+        }
+      ]
+    },
+    {
+      "nr": 3,
+      "veiksmas": "Prieš liejant grindis išbandyk nuotaką: pilk vandenį ir apžiūrėk jungtis.",
+      "kodel": "Po mišiniu nesandarumo nebepasieksi.",
+      "kaip_patikrinti": "Visos jungtys sausos, vanduo nubėga be gurguliavimo.",
+      "skaiciai": []
+    },
+    {
+      "nr": 4,
+      "veiksmas": "Suformuok grindų nuolydį į trapą iš visų pusių.",
+      "kodel": "Be nuolydžio vanduo telkšo ir prasiskverbia į siūles.",
+      "kaip_patikrinti": "Užpiltas vanduo suteka į trapą, balų nelieka; dušo plotas žemesnis už likusias grindis.",
+      "skaiciai": [
+        {
+          "reiksme": "1–2",
+          "vienetas": "% (dušo grindų nuolydis į trapą)",
+          "saltinis": "UAB „Dahlgera“ HL trapų montavimo nurodymai (tiekėjas)",
+          "punktas": "montavimo nurodymai",
+          "data": "2026-12-28",
+          "patikrinta": "ne"
+        }
+      ]
+    },
+    {
+      "nr": 5,
+      "veiksmas": "Palauk, kol pagrindas sukietės ir išdžius, nuvalyk ir nugruntuok.",
+      "kodel": "Ant drėgno ar dulkėto pagrindo hidroizoliacija atsilupa.",
+      "kaip_patikrinti": "Pagrindas tvirtas, sausas, be dulkių; gruntas nebelipnus.",
+      "skaiciai": []
+    },
+    {
+      "nr": 6,
+      "veiksmas": "Kampus, sienų ir grindų sandūras, vamzdžių įvadus ir trapo jungę apklijuok juosta ir manžetėmis, įspaudęs į šviežią sandariklį.",
+      "kodel": "Daugiausia nuotėkių atsiranda būtent sandūrose, o ne lygiame plote.",
+      "kaip_patikrinti": "Juosta be oro pūslių ir raukšlių, galai persidengia, manžetė apgaubia kiekvieną vamzdį.",
+      "skaiciai": [
+        {
+          "reiksme": "5",
+          "vienetas": "cm (juostos galų persidengimas)",
+          "saltinis": "praktika; žiūrėk juostos gamintojo instrukciją",
+          "punktas": "-",
+          "data": "2026-12-28",
+          "patikrinta": "ne"
+        }
+      ]
+    },
+    {
+      "nr": 7,
+      "veiksmas": "Tepk pirmą hidroizoliacijos sluoksnį ant visų grindų ir dušo sienų, po džiūvimo – antrą statmena kryptimi.",
+      "kodel": "Vienas storas sluoksnis trūkinėja, du ploni uždengia vienas kito praleidimus.",
+      "kaip_patikrinti": "Abu sluoksniai ištisi, be praleidimų; išdžiūvęs storis ne mažesnis už gamintojo nurodytą.",
+      "skaiciai": [
+        {
+          "reiksme": "2",
+          "vienetas": "sluoksniai",
+          "saltinis": "Mapei „Mapegum WPS“ techninių duomenų lapas (gamintojas); skaityta paieškos ištraukomis",
+          "punktas": "sąnaudos ir naudojimas",
+          "data": "2026-12-28",
+          "patikrinta": "taip"
+        },
+        {
+          "reiksme": "0,5",
+          "vienetas": "mm (mažiausias išdžiūvusios dangos storis)",
+          "saltinis": "Mapei „Mapegum WPS“ techninių duomenų lapas (gamintojas); skaityta paieškos ištraukomis",
+          "punktas": "naudojimas",
+          "data": "2026-12-28",
+          "patikrinta": "taip"
+        },
+        {
+          "reiksme": "apie 60",
+          "vienetas": "min (pertrauka tarp sluoksnių esant +23 °C, Mapegum WPS)",
+          "saltinis": "Mapei „Mapegum WPS“ techninių duomenų lapas (gamintojas); skaityta paieškos ištraukomis",
+          "punktas": "techniniai duomenys",
+          "data": "2026-12-28",
+          "patikrinta": "taip"
+        }
+      ]
+    },
+    {
+      "nr": 8,
+      "veiksmas": "Sienas hidroizoliuok pakankamai aukštai, ne tik ties kojomis.",
+      "kodel": "Purslai pasiekia sieną virš dušo galvutės.",
+      "kaip_patikrinti": "Danga siekia aukščiau dušo galvutės ir apima visas šlapias sienas.",
+      "skaiciai": [
+        {
+          "reiksme": "2,0",
+          "vienetas": "m (dažnai naudojamas hidroizoliacijos aukštis duše, ne mažiau kaip 20 cm virš galvutės)",
+          "saltinis": "praktika; Lietuvos normos punkto neradome",
+          "punktas": "-",
+          "data": "2026-12-28",
+          "patikrinta": "ne"
+        },
+        {
+          "reiksme": "W2-I",
+          "vienetas": "vandens poveikio klasė dušo grindų lygyje grindims (reikia ištisos hidroizoliacijos)",
+          "saltinis": "DIN 18534 vandens poveikio klasių aprašymas (Dallmer, antrinis šaltinis; pats standartas neskaitytas)",
+          "punktas": "klasių lentelė",
+          "data": "2026-12-28",
+          "patikrinta": "ne"
+        }
+      ]
+    },
+    {
+      "nr": 9,
+      "veiksmas": "Prieš klijuodamas plyteles palauk nurodytą laiką ir, jei sistema leidžia, atlik užpylimo bandymą.",
+      "kodel": "Po plytelėmis skylės rasti beveik neįmanoma.",
+      "kaip_patikrinti": "Užkimštame trape užpiltas vanduo nesenka, apačioje ar už sienos nėra drėgmės.",
+      "skaiciai": [
+        {
+          "reiksme": "12–24",
+          "vienetas": "h po paskutinio sluoksnio iki plytelių (Mapegum WPS, įgeriantis pagrindas)",
+          "saltinis": "Mapei „Mapegum WPS“ techninių duomenų lapas (gamintojas); skaityta paieškos ištraukomis",
+          "punktas": "plytelių klojimas",
+          "data": "2026-12-28",
+          "patikrinta": "taip"
+        },
+        {
+          "reiksme": "4",
+          "vienetas": "h po antro sluoksnio iki plytelių (Ceresit CL 51 Express)",
+          "saltinis": "Ceresit CL 51 Express gamintojo aprašas (ceresit.lt); skaityta paieškos ištrauka",
+          "punktas": "produkto aprašas",
+          "data": "2026-12-28",
+          "patikrinta": "taip"
+        },
+        {
+          "reiksme": "24",
+          "vienetas": "h (užpylimo bandymo trukmė)",
+          "saltinis": "praktika",
+          "punktas": "-",
+          "data": "2026-12-28",
+          "patikrinta": "ne"
+        }
+      ]
+    },
+    {
+      "nr": 10,
+      "veiksmas": "Klijuok plyteles elastingais klijais, palik tarpą kampuose ir prie trapo, hidroizoliacijos nepraduršk.",
+      "kodel": "Plytelės ir siūlės nėra sandarios, bet saugo dangą nuo pažeidimų.",
+      "kaip_patikrinti": "Nuolydis išliko, plytelės nepaskendusios tuščiose vietose, laikikliai netvirtinti per grindų dangą.",
+      "skaiciai": []
+    },
+    {
+      "nr": 11,
+      "veiksmas": "Glaistyk siūles, o kampus ir sandūras užpildyk sanitariniu silikonu.",
+      "kodel": "Kietas glaistas kampuose suskyla nuo judėjimo.",
+      "kaip_patikrinti": "Silikono siūlė ištisa, be plyšių; po džiūvimo vanduo nuteka į trapą.",
+      "skaiciai": []
+    },
+    {
+      "nr": 12,
+      "veiksmas": "Pritvirtink maišytuvą ir dušo laikiklį, išbandyk ir parodyk, kaip išvalyti trapą.",
+      "kodel": "Skylės laikikliams praduria hidroizoliaciją, todėl jas reikia užsandarinti.",
+      "kaip_patikrinti": "Jungtys sausos po 10 minučių bėgimo; sifono įdėklas išsiima.",
+      "skaiciai": [
+        {
+          "reiksme": "10",
+          "vienetas": "min (bandymo bėgančiu vandeniu trukmė)",
+          "saltinis": "praktika",
+          "punktas": "-",
+          "data": "2026-12-28",
+          "patikrinta": "ne"
+        }
+      ]
+    }
+  ],
+  "klaidos": [
+    {
+      "klaida": "Trapas parinktas netelpantis į grindų aukštį",
+      "pasekme": "Nuotakas be nuolydžio, vanduo stovi ir smirda",
+      "kaip_atpazinti": "Lėtai nubėga, burbuliuoja",
+      "kaip_taisyti": "Keisti trapą ar aukštį prieš liejimą; kitaip – padėklas",
+      "kritine": false
+    },
+    {
+      "klaida": "Nuotakas neišbandytas prieš liejant",
+      "pasekme": "Nesandari jungtis lieka po grindimis ir užlieja kaimynus",
+      "kaip_atpazinti": "Drėgmė lubose apačioje",
+      "kaip_taisyti": "Išardyti grindis ir sujungti iš naujo",
+      "kritine": true
+    },
+    {
+      "klaida": "Grindų nuolydis į priešingą pusę ar jo nėra",
+      "pasekme": "Balos, vanduo bėga už dušo ribų",
+      "kaip_atpazinti": "Užpylus vanduo telkšo",
+      "kaip_taisyti": "Perdaryti išlyginamąjį sluoksnį prieš hidroizoliaciją",
+      "kritine": false
+    },
+    {
+      "klaida": "Hidroizoliacija ant drėgno ar dulkėto pagrindo",
+      "pasekme": "Danga atšoka ir praleidžia vandenį",
+      "kaip_atpazinti": "Lengvai nusiplėšia",
+      "kaip_taisyti": "Pašalinti, išdžiovinti, nugruntuoti, tepti iš naujo",
+      "kritine": true
+    },
+    {
+      "klaida": "Kampai ir sandūros be juostos",
+      "pasekme": "Judant konstrukcijai danga plyšta kampe",
+      "kaip_atpazinti": "Drėgmės dėmės palei kampą",
+      "kaip_taisyti": "Įklijuoti juostą į sandariklį ir padengti iš viršaus",
+      "kritine": true
+    },
+    {
+      "klaida": "Vamzdžių įvadai be manžečių",
+      "pasekme": "Vanduo patenka į sieną palei vamzdį",
+      "kaip_atpazinti": "Drėgna siena už maišytuvo",
+      "kaip_taisyti": "Uždėti manžetes ir padengti",
+      "kritine": true
+    },
+    {
+      "klaida": "Trapo jungė nesujungta su hidroizoliacija",
+      "pasekme": "Vanduo po plytelėmis nueina šalia trapo",
+      "kaip_atpazinti": "Drėgmė apačioje aplink trapą",
+      "kaip_taisyti": "Įklijuoti manžetę į junges pagal gamintoją",
+      "kritine": true
+    },
+    {
+      "klaida": "Vienas sluoksnis arba per plonas",
+      "pasekme": "Lieka skylutės",
+      "kaip_atpazinti": "Permatyti pagrindas, sąnaudos mažesnės už nurodytas",
+      "kaip_taisyti": "Tepti antrą sluoksnį statmenai",
+      "kritine": true
+    },
+    {
+      "klaida": "Neišlaukta tarp sluoksnių ar prieš plyteles",
+      "pasekme": "Danga neišdžiūsta, klijai blogai limpa",
+      "kaip_atpazinti": "Danga minkšta, plytelės juda",
+      "kaip_taisyti": "Palaukti pagal gamintoją",
+      "kritine": false
+    },
+    {
+      "klaida": "Sumaišytos skirtingų gamintojų sistemos dalys be patvirtinto suderinamumo",
+      "pasekme": "Juosta ar klijai neprikimba",
+      "kaip_atpazinti": "Atsilupimas",
+      "kaip_taisyti": "Naudoti vienos sistemos medžiagas",
+      "kritine": false
+    },
+    {
+      "klaida": "Sienos hidroizoliuotos tik iki pusės",
+      "pasekme": "Purslai drėkina sieną virš dangos",
+      "kaip_atpazinti": "Pelėsis ir atšokusios plytelės aukštai",
+      "kaip_taisyti": "Padengti iki reikiamo aukščio",
+      "kritine": false
+    },
+    {
+      "klaida": "Dušo laikikliai ar kabina pragręžti per grindų hidroizoliaciją",
+      "pasekme": "Vanduo teka per skylę į perdangą",
+      "kaip_atpazinti": "Drėgmė apačioje ties tvirtinimu",
+      "kaip_taisyti": "Skyles užsandarinti, tvirtinti klijais ar į sieną su sandarikliu",
+      "kritine": true
+    },
+    {
+      "klaida": "Kampuose kietas glaistas vietoj silikono",
+      "pasekme": "Siūlė suskyla",
+      "kaip_atpazinti": "Plyšys kampe",
+      "kaip_taisyti": "Išpjauti ir užpildyti silikonu",
+      "kritine": false
+    },
+    {
+      "klaida": "Elektros lizdas ar jungiklis dušo zonoje",
+      "pasekme": "Mirtinas elektros smūgis",
+      "kaip_atpazinti": "Įtaisas pasiekiamas iš dušo",
+      "kaip_taisyti": "Atjungti ir perkelti; dirba atestuotas elektrikas",
+      "kritine": true
+    },
+    {
+      "klaida": "Trapas niekada nevalomas",
+      "pasekme": "Užsikimšimas ir užliejimas",
+      "kaip_atpazinti": "Vanduo lėtai nubėga",
+      "kaip_taisyti": "Reguliariai išimti ir išvalyti įdėklą",
+      "kritine": false
+    }
+  ],
+  "gedimai": [
+    {
+      "pozymis": "Vanduo lėtai nubėga",
+      "priezastis": "Užsikimšęs sifonas ar per mažas nuotako nuolydis",
+      "taisymas": "Išvalyti įdėklą; jei nepadeda – tikrinti vamzdį"
+    },
+    {
+      "pozymis": "Iš trapo sklinda kvapas",
+      "priezastis": "Išdžiūvęs ar ištrauktas sifonas, sifoną ištraukia nevėdinamas nuotakas",
+      "taisymas": "Įpilti vandens, įstatyti įdėklą, patikrinti vėdinimą"
+    },
+    {
+      "pozymis": "Balos lieka po dušo",
+      "priezastis": "Netinkamas nuolydis ar pakeltas trapas",
+      "taisymas": "Sureguliuoti groteles; kitaip perkloti plytelių nuolydį"
+    },
+    {
+      "pozymis": "Drėgmės dėmė kaimyno lubose",
+      "priezastis": "Nesandari hidroizoliacija ar nuotako jungtis",
+      "taisymas": "Nebenaudoti dušo ir kviesti meistrą rasti vietą"
+    },
+    {
+      "pozymis": "Siūlės kampuose pajuodo ar suskilo",
+      "priezastis": "Pelėsis ar kieto glaisto trūkimas",
+      "taisymas": "Išpjauti, išdžiovinti, naujas sanitarinis silikonas; vėdinti"
+    },
+    {
+      "pozymis": "Plytelės „bumbsi“",
+      "priezastis": "Atšokusios nuo pagrindo, po jomis gali būti vandens",
+      "taisymas": "Kviesti meistrą; nuimant saugoti hidroizoliaciją"
+    }
+  ],
+  "kada_kviesti_meistra": [
+    "Reikia ploninti perdangą, kirsti stovą ar keisti bendrus vamzdžius.",
+    "Butas virš kaimynų ir neįmanoma išbandyti sandarumo.",
+    "Po dušu atsirado drėgmė ar pelėsis.",
+    "Medinė perdanga ar karkasinės grindys.",
+    "Elektrinis grindų šildymas ar bet koks elektros darbas vonioje."
+  ],
+  "kontrolinis_sarasas": [
+    "Trapas telpa į grindų aukštį, nuotakas su nuolydžiu išbandytas.",
+    "Grindų nuolydis į trapą, vanduo nesitelkia.",
+    "Pagrindas sausas, švarus, nugruntuotas.",
+    "Juostos ir manžetės visose sandūrose, įvaduose ir ant trapo.",
+    "Du hidroizoliacijos sluoksniai, išlaukta.",
+    "Sienos padengtos aukščiau dušo galvutės.",
+    "Kampai silikonu.",
+    "Trapas išsivalo, jungtys sausos."
+  ],
+  "saltiniai": [
+    {
+      "pavadinimas": "STR 2.07.01:2003 nevėdinamų nuotakų įrengimo lentelė (e-tar paieškos ištrauka)",
+      "url": "https://www.e-tar.lt/portal/lt/legalActPrint?documentId=TAR.EFD8078E42A8",
+      "data": "2026-12-28"
+    },
+    {
+      "pavadinimas": "UAB „Dahlgera“ HL trapų montavimo nurodymai (tiekėjas)",
+      "url": "https://www.dahlgera.lt/katalogas/nuoteku-sistemos/priedai/hl-trapai-sifonai/",
+      "data": "2026-12-28"
+    },
+    {
+      "pavadinimas": "Mapei „Mapegum WPS“ techninių duomenų lapas (gamintojas); skaityta paieškos ištraukomis",
+      "url": "https://cdnmedia.mapei.com/docs/librariesprovider12/products-documents/1_02014_mapegum-wps_en-gb_194b3b9ba85f4438bdf98815517c8db7.pdf?sfvrsn=ed3add45_0",
+      "data": "2026-12-28"
+    },
+    {
+      "pavadinimas": "Ceresit CL 51 Express gamintojo aprašas (ceresit.lt); skaityta paieškos ištrauka",
+      "url": "https://www.ceresit.lt/produktai/plyteliu-klojimo-sprendimai/produktai.html/ceresit-cl-51/SAP_0201SKC013R0.html",
+      "data": "2026-12-28"
+    },
+    {
+      "pavadinimas": "DIN 18534 vandens poveikio klasių aprašymas (Dallmer, antrinis šaltinis; pats standartas neskaitytas)",
+      "url": "https://www.dallmer.de/en/themen/neue-din-norm-18534.php",
+      "data": "2026-12-28"
+    }
+  ]
+}

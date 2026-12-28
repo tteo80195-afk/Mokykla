@@ -1,0 +1,469 @@
+{
+  "kodas": "L1",
+  "pavadinimas": "Plastikinio lango montavimas",
+  "tikslas": "Mokomajame stende pirmame aukšte išmatuoti angą, įstatyti, išlyginti, pritvirtinti ir trimis sluoksniais užsandarinti langą ir atpažinti blogo montavimo požymius.",
+  "trukme_min": 60,
+  "irankiai": [
+    "ruletė (geriausia ir lazerinis matuoklis)",
+    "gulsčiukas ir 2 m liniuotė arba lazerinis nivelyras",
+    "pleištai ir atraminės kaladėlės",
+    "gręžtuvas-perforatorius, grąžtai, atsuktuvas-suktuvas",
+    "peilis juostoms ir putoms",
+    "montažinių putų pistoletas",
+    "stiklo siurbtukai",
+    "apsauginiai akiniai, pirštinės, respiratorius, batai su apsaugine nosimi"
+  ],
+  "medziagos": [
+    {
+      "pavadinimas": "langas su varčiomis ir palanginiu profiliu",
+      "matmenys": "pagal išmatuotą angą minus montažinis tarpas",
+      "kiekis": 1
+    },
+    {
+      "pavadinimas": "rėminiai tvirtinimo sraigtai arba inkarinės plokštelės",
+      "matmenys": "pagal sienos medžiagą",
+      "kiekis": "pagal tvirtinimo taškus"
+    },
+    {
+      "pavadinimas": "atraminės kaladėlės (nepūvančios, nesusispaudžiančios)",
+      "matmenys": "pagal tarpą",
+      "kiekis": "pagal schemą"
+    },
+    {
+      "pavadinimas": "vidinė garo izoliacinė juosta",
+      "matmenys": "pagal siūlės plotį",
+      "kiekis": "perimetras"
+    },
+    {
+      "pavadinimas": "išorinė garams laidi, lietui atspari juosta",
+      "matmenys": "pagal siūlės plotį",
+      "kiekis": "perimetras"
+    },
+    {
+      "pavadinimas": "montažinės poliuretano putos",
+      "matmenys": "pagal metų laiką",
+      "kiekis": "pagal siūlę"
+    },
+    {
+      "pavadinimas": "vidaus ir lauko palangės",
+      "matmenys": "pagal angą",
+      "kiekis": "po 1"
+    }
+  ],
+  "sauga": [
+    "Langą kelti ir statyti bent dviese: stiklo paketas sunkus, rėmas krypsta; varčias nuimti prieš statant rėmą.",
+    "Aukščiau pirmo aukšto neiti ant palangės ir nesvirti pro angą be apsaugos nuo kritimo – šie darbai skirti montuotojams.",
+    "Po anga lauke aptverti zoną: krintantis stiklas, įrankis ar senas rėmas gali užmušti.",
+    "Ardant seną langą stiklą užklijuoti juosta, dėvėti pirštines ir akinius; senų dažų ir sandariklių dulkėms naudoti respiratorių.",
+    "Prieš gręžiant patikrinti ieškikliu laidus ir vamzdžius šalia angos.",
+    "Sąramos, laikančios sienos ir angos dydžio nekeisti be projekto.",
+    "Dirbant su putomis vėdinti, nerūkyti, saugoti odą ir akis."
+  ],
+  "zingsniai": [
+    {
+      "nr": 1,
+      "veiksmas": "Prieš užsakydamas išsiaiškink, ar keitimui reikia bendraturčių sutikimo ar leidimo.",
+      "kodel": "Daugiabutyje keičiant lango spalvą, matmenis ar padalijimą keičiasi fasadas; paveldo pastatuose reikalavimai griežtesni.",
+      "kaip_patikrinti": "Turi bendrijos ar savivaldybės atsakymą raštu, jei keičiasi išvaizda arba pastatas saugomas.",
+      "skaiciai": []
+    },
+    {
+      "nr": 2,
+      "veiksmas": "Išmatuok angą plotyje ir aukštyje po tris kartus, patikrink įstrižaines.",
+      "kodel": "Anga retai būna taisyklinga; langas užsakomas pagal mažiausią matmenį.",
+      "kaip_patikrinti": "Trys pločiai, trys aukščiai ir abi įstrižainės užrašyti.",
+      "skaiciai": [
+        {
+          "reiksme": "3",
+          "vienetas": "matavimai kiekvienam matmeniui (kairė, vidurys, dešinė; viršus, vidurys, apačia)",
+          "saltinis": "Statybos taisyklės ST 2491109.01:2015 „Langų, durų ir jų konstrukcijų montavimas“ (Respublikinė langų ir durų gamintojų asociacija); skaityta termolangai.lt kopija",
+          "punktas": "5.2.1",
+          "data": "2026-12-28",
+          "patikrinta": "taip"
+        },
+        {
+          "reiksme": "±12",
+          "vienetas": "mm (leistina angos iki 3 m nuokrypa)",
+          "saltinis": "Statybos taisyklės ST 2491109.01:2015 „Langų, durų ir jų konstrukcijų montavimas“ (Respublikinė langų ir durų gamintojų asociacija); skaityta termolangai.lt kopija",
+          "punktas": "5.3.3, lentelė 5.3.3-1",
+          "data": "2026-12-28",
+          "patikrinta": "taip"
+        }
+      ]
+    },
+    {
+      "nr": 3,
+      "veiksmas": "Nustatyk lango matmenis palikdamas montažinį tarpą iš visų pusių, o apačioje – vietos palangėms.",
+      "kodel": "Be tarpo langas neturi kur plėstis ir nėra kur dėti sandarinimo.",
+      "kaip_patikrinti": "Tarpas kiekvienoje pusėje ribose; didesniam ir spalvotam langui – didesnis.",
+      "skaiciai": [
+        {
+          "reiksme": "10–30",
+          "vienetas": "mm (rekomenduojamas montažinės siūlės plotis; tikslų minimumą lemia profilis, spalva ir matmenys)",
+          "saltinis": "„Doleta“ langų ir durų montavimo instrukcija (gamintojas)",
+          "punktas": "10 skyrius",
+          "data": "2026-12-28",
+          "patikrinta": "taip"
+        }
+      ]
+    },
+    {
+      "nr": 4,
+      "veiksmas": "Paruošk angą: išardyk seną langą, nuvalyk, išlygink byrančias vietas.",
+      "kodel": "Juostos ir putos nelimpa prie dulkėto, apledėjusio ar byrančio paviršiaus.",
+      "kaip_patikrinti": "Paviršiai tvirti, švarūs, sausi, be šerkšno.",
+      "skaiciai": []
+    },
+    {
+      "nr": 5,
+      "veiksmas": "Nuimk varčias, prieš statydamas priklijuok juostas ant rėmo (ar angokraščio) ir prisuk tvirtinimo plokšteles, jei jos naudojamos.",
+      "kodel": "Įstačius rėmą juostų iš nugaros nebepriklijuosi.",
+      "kaip_patikrinti": "Vidinė ir išorinė juostos ištisos, kampuose su užlaida, ne sukeistos.",
+      "skaiciai": [
+        {
+          "reiksme": "2",
+          "vienetas": "m (vidinės juostos garų varža Sd – ne mažiau)",
+          "saltinis": "Statybos taisyklės ST 2491109.01:2015 „Langų, durų ir jų konstrukcijų montavimas“ (Respublikinė langų ir durų gamintojų asociacija); skaityta termolangai.lt kopija",
+          "punktas": "sandarinimo juostų aprašas",
+          "data": "2026-12-28",
+          "patikrinta": "taip"
+        },
+        {
+          "reiksme": "2",
+          "vienetas": "m (išorinės juostos garų varža Sd – ne daugiau)",
+          "saltinis": "Statybos taisyklės ST 2491109.01:2015 „Langų, durų ir jų konstrukcijų montavimas“ (Respublikinė langų ir durų gamintojų asociacija); skaityta termolangai.lt kopija",
+          "punktas": "sandarinimo juostų aprašas",
+          "data": "2026-12-28",
+          "patikrinta": "taip"
+        }
+      ]
+    },
+    {
+      "nr": 6,
+      "veiksmas": "Pastatyk rėmą ant atraminių kaladėlių ir pleištais išlygink vertikaliai, horizontaliai ir plokštumoje.",
+      "kodel": "Kreivas rėmas reiškia savaime atsidarančias ar kliūvančias varčias.",
+      "kaip_patikrinti": "Gulsčiukas ir įstrižainės rodo ribose; kaladėlės po statramsčiais ir impostais.",
+      "skaiciai": [
+        {
+          "reiksme": "1,5",
+          "vienetas": "mm/m (leistinas sumontuoto gaminio nuokrypis)",
+          "saltinis": "„Doleta“ langų ir durų montavimo instrukcija (gamintojas)",
+          "punktas": "14 skyrius",
+          "data": "2026-12-28",
+          "patikrinta": "taip"
+        },
+        {
+          "reiksme": "3",
+          "vienetas": "mm (didžiausias nuokrypis visam gaminiui)",
+          "saltinis": "„Doleta“ langų ir durų montavimo instrukcija (gamintojas)",
+          "punktas": "14 skyrius",
+          "data": "2026-12-28",
+          "patikrinta": "taip"
+        }
+      ]
+    },
+    {
+      "nr": 7,
+      "veiksmas": "Pritvirtink rėmą sraigtais ar plokštelėmis pagal schemą.",
+      "kodel": "Vėjo ir varčių apkrovą į sieną turi perduoti tvirtinimai, ne putos.",
+      "kaip_patikrinti": "Taškai išdėstyti pagal atstumus, rėmas neišlenktas, varžtai laiko.",
+      "skaiciai": [
+        {
+          "reiksme": "700",
+          "vienetas": "mm (didžiausias atstumas tarp tvirtinimo taškų)",
+          "saltinis": "Statybos taisyklės ST 2491109.01:2015 „Langų, durų ir jų konstrukcijų montavimas“ (Respublikinė langų ir durų gamintojų asociacija); skaityta termolangai.lt kopija",
+          "punktas": "5.4.1, pav. 5.4.1-1",
+          "data": "2026-12-28",
+          "patikrinta": "taip"
+        },
+        {
+          "reiksme": "150–200",
+          "vienetas": "mm (atstumas nuo lango kampo ar imposto iki tvirtinimo)",
+          "saltinis": "Statybos taisyklės ST 2491109.01:2015 „Langų, durų ir jų konstrukcijų montavimas“ (Respublikinė langų ir durų gamintojų asociacija); skaityta termolangai.lt kopija",
+          "punktas": "5.4.1, pav. 5.4.1-1",
+          "data": "2026-12-28",
+          "patikrinta": "taip"
+        },
+        {
+          "reiksme": "30",
+          "vienetas": "mm (mažiausias varžto ar mūrvinės įsitvirtinimo gylis)",
+          "saltinis": "Statybos taisyklės ST 2491109.01:2015 „Langų, durų ir jų konstrukcijų montavimas“ (Respublikinė langų ir durų gamintojų asociacija); skaityta termolangai.lt kopija",
+          "punktas": "5.4.1",
+          "data": "2026-12-28",
+          "patikrinta": "taip"
+        }
+      ]
+    },
+    {
+      "nr": 8,
+      "veiksmas": "Išimk išlyginimo pleištus (atramines kaladėles palik), užkabink varčias ir patikrink, kaip jos varstosi.",
+      "kodel": "Kol neužpildyta putomis, klaidą dar lengva ištaisyti.",
+      "kaip_patikrinti": "Varčia niekur nekliūva, pravira lieka toje padėtyje, o rėmas nejuda.",
+      "skaiciai": []
+    },
+    {
+      "nr": 9,
+      "veiksmas": "Sudrėkink paviršius ir užpildyk siūlę putomis dalimis, ne per daug.",
+      "kodel": "Besiplečiančios putos gali išlenkti rėmą; neužpildytos ertmės praleidžia šaltį.",
+      "kaip_patikrinti": "Siūlė užpildyta ištisai, rėmas neįlinkęs, varčia vis dar varstosi laisvai.",
+      "skaiciai": [
+        {
+          "reiksme": "300",
+          "vienetas": "mm (nuo kampų spalvotų 2,5–3 m elementų siūlėse vietoje putų naudoti kitą izoliaciją)",
+          "saltinis": "Statybos taisyklės ST 2491109.01:2015 „Langų, durų ir jų konstrukcijų montavimas“ (Respublikinė langų ir durų gamintojų asociacija); skaityta termolangai.lt kopija",
+          "punktas": "5.6.2",
+          "data": "2026-12-28",
+          "patikrinta": "taip"
+        }
+      ]
+    },
+    {
+      "nr": 10,
+      "veiksmas": "Kai putos sukietėja, nupjauk perteklių ir uždaryk siūlę: viduje – garams nelaidžiai, lauke – lietui atspariai, bet garams laidžiai.",
+      "kodel": "Drėgmė turi nepatekti į siūlę iš vidaus ir galėti išeiti į lauką; putos nuo saulės suyra.",
+      "kaip_patikrinti": "Niekur nelieka atvirų putų; vidinė juosta priglausta be plyšių.",
+      "skaiciai": [
+        {
+          "reiksme": "3",
+          "vienetas": "sluoksniai (išorinė, šilumos ir vidinė zonos)",
+          "saltinis": "Statybos taisyklės ST 2491109.01:2015 „Langų, durų ir jų konstrukcijų montavimas“ (Respublikinė langų ir durų gamintojų asociacija); skaityta termolangai.lt kopija",
+          "punktas": "6.1",
+          "data": "2026-12-28",
+          "patikrinta": "taip"
+        }
+      ]
+    },
+    {
+      "nr": 11,
+      "veiksmas": "Įrenk lauko palangę su nuolydžiu į lauką ir vidaus palangę.",
+      "kodel": "Vanduo turi nutekėti nuo sienos, o ne į ją.",
+      "kaip_patikrinti": "Užpiltas vanduo nuteka į lauką ir laša toliau nuo fasado; po palange sandaru.",
+      "skaiciai": [
+        {
+          "reiksme": "5–10",
+          "vienetas": "% lauko palangės nuolydis",
+          "saltinis": "praktika",
+          "punktas": "punktas nenustatytas",
+          "data": "2026-12-28",
+          "patikrinta": "ne"
+        },
+        {
+          "reiksme": "2",
+          "vienetas": "° (vidaus palangės nuolydis į patalpą)",
+          "saltinis": "Statybos taisyklės ST 2491109.01:2015 „Langų, durų ir jų konstrukcijų montavimas“ (Respublikinė langų ir durų gamintojų asociacija); skaityta termolangai.lt kopija",
+          "punktas": "palangių aprašas",
+          "data": "2026-12-28",
+          "patikrinta": "ne"
+        }
+      ]
+    },
+    {
+      "nr": 12,
+      "veiksmas": "Nuimk apsaugines plėveles, sureguliuok furnitūrą ir priimk darbą pagal sąrašą.",
+      "kodel": "Ilgai palikta plėvelė prikepa; nesureguliuota varčia greičiau sugadina vyrius.",
+      "kaip_patikrinti": "Varstosi lengvai, tarpinės priglunda visu perimetru (popieriaus lapelis neišsitraukia laisvai).",
+      "skaiciai": []
+    }
+  ],
+  "klaidos": [
+    {
+      "klaida": "Langas keičiamas be bendraturčių sutikimo ar leidimo, kai jo reikia",
+      "pasekme": "Ginčas, bauda, gali tekti atkurti buvusią išvaizdą",
+      "kaip_atpazinti": "Pakeista spalva, dydis ar padalijimas be dokumentų",
+      "kaip_taisyti": "Prieš užsakant kreiptis į bendriją ar savivaldybę",
+      "kritine": false
+    },
+    {
+      "klaida": "Angą išmatavo vieną kartą",
+      "pasekme": "Langas netelpa arba siūlė per plati",
+      "kaip_atpazinti": "Netilpęs rėmas, plyšys vienoje pusėje",
+      "kaip_taisyti": "Matuoti trijose vietose ir įstrižaines, užsakyti pagal mažiausią",
+      "kritine": false
+    },
+    {
+      "klaida": "Nepaliktas montažinis tarpas",
+      "pasekme": "Rėmas deformuojasi šylant, nėra vietos izoliacijai",
+      "kaip_atpazinti": "Rėmas įspraustas, varčia stringa vasarą",
+      "kaip_taisyti": "Keisti langą arba platinti angos apdailą; laikančių dalių neliesti",
+      "kritine": false
+    },
+    {
+      "klaida": "Varčias paliko keliant rėmą",
+      "pasekme": "Sunkus gaminys išslysta, dūžta stiklas, sužeidžia žmones",
+      "kaip_atpazinti": "Vienas žmogus neša visą langą",
+      "kaip_taisyti": "Varčias nuimti, nešti dviese su siurbtukais",
+      "kritine": true
+    },
+    {
+      "klaida": "Dirbta pasvirus pro angą aukštai be apsaugos nuo kritimo",
+      "pasekme": "Kritimas iš aukščio",
+      "kaip_atpazinti": "Stovima ant palangės, nėra diržo ar aptvaro",
+      "kaip_taisyti": "Sustabdyti darbą; aukštyje dirba montuotojai su apsauga",
+      "kritine": true
+    },
+    {
+      "klaida": "Po anga neaptverta zona",
+      "pasekme": "Krintantys stiklai ir daiktai sužeidžia praeivius",
+      "kaip_atpazinti": "Lauke vaikšto žmonės",
+      "kaip_taisyti": "Aptverti, pastatyti stebėtoją, atliekas leisti, ne mesti",
+      "kritine": true
+    },
+    {
+      "klaida": "Sraigtus gręžė nepatikrinęs laidų šalia angos",
+      "pasekme": "Elektros smūgis ar gaisras",
+      "kaip_atpazinti": "Suveikia automatas, kibirkštis",
+      "kaip_taisyti": "Atjungti srovę, kviesti elektriką, kitą kartą tikrinti ieškikliu",
+      "kritine": true
+    },
+    {
+      "klaida": "Langas pastatytas tik ant putų, be atraminių kaladėlių",
+      "pasekme": "Rėmas nusėda, varčios ima kliūti",
+      "kaip_atpazinti": "Po metų varčia remiasi į apačią",
+      "kaip_taisyti": "Išardyti siūlę ir padėti kaladėles po apkraunamomis vietomis",
+      "kritine": false
+    },
+    {
+      "klaida": "Mediniai pleištai palikti kaip atramos ir šonuose",
+      "pasekme": "Mediena brinksta ar džiūsta, rėmas spaudžiamas, lieka šalčio tiltai",
+      "kaip_atpazinti": "Kyšo pleištų galai, rėmas išlinkęs",
+      "kaip_taisyti": "Išimti išlyginimo pleištus, ertmes užpildyti",
+      "kritine": false
+    },
+    {
+      "klaida": "Rėmas neišlygintas",
+      "pasekme": "Varčia pati atsidaro ar užsidaro, kliūva, praleidžia orą",
+      "kaip_atpazinti": "Gulsčiukas rodo nuokrypį, skirtingos įstrižainės",
+      "kaip_taisyti": "Atsukti tvirtinimus ir išlyginti iš naujo",
+      "kritine": false
+    },
+    {
+      "klaida": "Per mažai tvirtinimų arba jie per toli nuo kampų",
+      "pasekme": "Rėmas linksta nuo vėjo, atsiranda plyšiai",
+      "kaip_atpazinti": "Atidarant varčią rėmas juda",
+      "kaip_taisyti": "Pridėti taškus pagal atstumus",
+      "kritine": true
+    },
+    {
+      "klaida": "Manyta, kad putos laiko langą",
+      "pasekme": "Langas atsilaisvina ir gali iškristi",
+      "kaip_atpazinti": "Rėme nėra sraigtų ar plokštelių",
+      "kaip_taisyti": "Pritvirtinti mechaniškai",
+      "kritine": true
+    },
+    {
+      "klaida": "Sraigtus perveržė per tarpą be atramos",
+      "pasekme": "Rėmas įlinksta",
+      "kaip_atpazinti": "Ties sraigtu siauresnis tarpas tarp rėmo ir varčios",
+      "kaip_taisyti": "Atleisti, padėti kaladėlę tvirtinimo vietoje, priveržti saikingai",
+      "kritine": false
+    },
+    {
+      "klaida": "Putų pripildyta per daug ir iš karto",
+      "pasekme": "Rėmas išlenkiamas į vidų, varčia stringa",
+      "kaip_atpazinti": "Varčia trina rėmą po putų sukietėjimo",
+      "kaip_taisyti": "Išpjauti putas, rėmą ištiesinti, pildyti dalimis",
+      "kritine": false
+    },
+    {
+      "klaida": "Lauko pusėje putos paliktos saulėje",
+      "pasekme": "Putos suyra ir praleidžia vandenį bei šaltį",
+      "kaip_atpazinti": "Pageltusios, trupančios putos",
+      "kaip_taisyti": "Pašalinti suirusį sluoksnį ir uždengti juosta ar apdaila",
+      "kritine": false
+    },
+    {
+      "klaida": "Sukeistos vidinė ir išorinė juostos arba viduje sandarinimo nėra",
+      "pasekme": "Drėgmė kaupiasi siūlėje, pelyja angokraščiai",
+      "kaip_atpazinti": "Rasa ir pelėsis ant angokraščių žiemą",
+      "kaip_taisyti": "Atidengti siūlę ir sandarinti teisinga tvarka",
+      "kritine": false
+    },
+    {
+      "klaida": "Lauko palangė be nuolydžio ar su plyšiais galuose",
+      "pasekme": "Vanduo teka į sieną",
+      "kaip_atpazinti": "Dėmės po langu, drėgna apdaila",
+      "kaip_taisyti": "Permontuoti su nuolydžiu ir užsandarinti galus",
+      "kritine": false
+    },
+    {
+      "klaida": "Montuota ant drėgno, apšalusio ar dulkėto paviršiaus",
+      "pasekme": "Juostos atšoka, putos neprikimba",
+      "kaip_atpazinti": "Juosta lengvai nusiima ranka",
+      "kaip_taisyti": "Nuvalyti, pašildyti paviršių iki teigiamos temperatūros, klijuoti iš naujo",
+      "kritine": false
+    }
+  ],
+  "gedimai": [
+    {
+      "pozymis": "Varčia kliūva apačioje ar šone",
+      "priezastis": "Nusėdęs ar kreivas rėmas, nesureguliuoti vyriai",
+      "taisymas": "Patikrinti lygumą ir atramas; reguliuoti vyrius pagal gamintoją"
+    },
+    {
+      "pozymis": "Pro uždarytą langą jaučiamas vėjas",
+      "priezastis": "Nepriglunda tarpinė arba nesandari montažinė siūlė",
+      "taisymas": "Sureguliuoti prispaudimą; jei pučia palei rėmą – atidengti ir užsandarinti siūlę"
+    },
+    {
+      "pozymis": "Ant angokraščių rasa ir pelėsis",
+      "priezastis": "Šalčio tiltas, nėra vidinės garo izoliacijos ar blogas vėdinimas",
+      "taisymas": "Patikrinti siūlę, atkurti vidinį sandarinimą, vėdinti"
+    },
+    {
+      "pozymis": "Po lietaus drėgna po palange",
+      "priezastis": "Palangės nuolydis ar galai, užkimštos drenažo angos",
+      "taisymas": "Išvalyti rėmo drenažą, pataisyti palangę ir sandarinimą"
+    },
+    {
+      "pozymis": "Atidarant varčią juda visas rėmas",
+      "priezastis": "Nepakankami ar atsilaisvinę tvirtinimai",
+      "taisymas": "Pridėti ar priveržti tvirtinimus, atkurti siūlę"
+    },
+    {
+      "pozymis": "Trūko stiklo paketas",
+      "priezastis": "Stiklas įtemptas kreivo rėmo ar netinkamai paremtas",
+      "taisymas": "Kviesti gamintoją ar montuotoją; pašalinti rėmo įtempimą"
+    }
+  ],
+  "kada_kviesti_meistra": [
+    "Antras ir aukštesnis aukštas, didelis ar sunkus langas, vitrina.",
+    "Reikia keisti angos dydį, sąramą ar laikančią sieną – būtinas projektas ir specialistai.",
+    "Daugiabutis ar saugomas pastatas, kai keičiasi fasado išvaizda, – pirma sutikimai ir derinimas.",
+    "Sena anga byra, yra įtrūkimų ar supuvusios medienos.",
+    "Stiklo paketas įskilo ar lango garantija reikalauja sertifikuoto montuotojo."
+  ],
+  "kontrolinis_sarasas": [
+    "Sutikimai ir leidimai, jei reikia, gauti.",
+    "Anga išmatuota trijose vietose ir per įstrižaines.",
+    "Zona po langu aptverta, dirbame dviese.",
+    "Juostos priklijuotos prieš statant, vidinė ir išorinė nesukeistos.",
+    "Rėmas paremtas kaladėlėmis ir išlygintas.",
+    "Tvirtinimai pagal atstumus nuo kampų ir tarpusavyje.",
+    "Varčios varstosi prieš ir po putų.",
+    "Putos niekur neliko atviros.",
+    "Lauko palangė turi nuolydį į lauką.",
+    "Apsauginės plėvelės nuimtos, furnitūra sureguliuota."
+  ],
+  "saltiniai": [
+    {
+      "pavadinimas": "Statybos taisyklės ST 2491109.01:2015 „Langų, durų ir jų konstrukcijų montavimas“ (Respublikinė langų ir durų gamintojų asociacija); skaityta termolangai.lt kopija",
+      "url": "https://www.termolangai.lt/images/termolangai/pdf/MontavimoVadovas.pdf",
+      "data": "2026-12-28"
+    },
+    {
+      "pavadinimas": "„Doleta“ langų ir durų montavimo instrukcija (gamintojas)",
+      "url": "https://www.doleta.lt/files/Main/files/Gaminiu_montavimo_instrukcija.pdf",
+      "data": "2026-12-28"
+    },
+    {
+      "pavadinimas": "VTPSI išaiškinimas „Langų keitimas daugiabučiame name“, 2023-01-17 (ne teisės aktas); skaityta paieškos ištrauka",
+      "url": "https://vtpsi.lrv.lt/lt/konsultacijos/klausimai-ir-atsakymai/archyvas-viesintos-konsultacijos-iki-2023-06-30/nuo-2018-metu/ii-statybos-valstybine-prieziura-reglamentuojanciu-ir-su-jais-susijusiu-teises-aktu-nuostatu-taikymas-1/18-daugiabuciu-namu-statyba-rekonstravimas-ir-remontas/inspekcijos-isaiskinimai-76/langu-keitimas-daugiabuciame-name-2023-01-17/",
+      "data": "2026-12-28"
+    },
+    {
+      "pavadinimas": "Realu.lt straipsnis su VTPSI atsakymu apie langų keitimo sutikimus (antrinis šaltinis)",
+      "url": "https://www.realu.lt/ar-keisti-langui-daugiabutyje-butinas-statybos-leidimas-atsako-statybos-inspekcija",
+      "data": "2026-12-28"
+    }
+  ]
+}
