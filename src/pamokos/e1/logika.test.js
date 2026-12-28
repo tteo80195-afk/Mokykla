@@ -34,7 +34,7 @@ test('užrakinto automato pakelti negalima', () => { const { r } = daryk(iki('ne
 const jungta = (...poros) => { const s = iki('dezute'); return daryk(s, ...poros.map(([a, b]) => ['gnybtas', a, b])).e.s; };
 test('paslėptos klaidos dėžutėje', () => {
   const b = (...p) => L.bukle(jungta(...p)).sort();
-  assert.deepEqual(b(['tPE', 'sPE'], ['tN', 'sN'], ['tL', 'jL'], ['j1', 'sL']), []);
+  assert.deepEqual(b(['tPE', 'sPE'], ['tPE', 'jPE'], ['tN', 'sN'], ['tL', 'jL'], ['j1', 'sL']), []);
   assert.deepEqual(b(['tPE', 'sN']), ['peSuDarbiniu']);
   assert.deepEqual(b(['tL', 'sL']), ['apeitasJungiklis']);
   assert.deepEqual(b(['tL', 'sL'], ['tN', 'jL'], ['j1', 'sN']), ['apeitasJungiklis', 'jungiklisNulyje']);
@@ -54,6 +54,8 @@ test('įjungimas: atviri laidai, be PE, nematuota, nepatempta, neužveržta', ()
   assert.deepEqual(daryk(iki('uzdaryti'), ['rankos', 'uzr'], ['rankos', 'autA']).id, ['atviri']);
   const s = iki('ijungti'); s.uzraktas = false;
   assert.deepEqual(daryk({ ...s, svies: { ...s.svies, PE: null } }, ['rankos', 'autA']).id, ['beApsaugos']);
+  assert.deepEqual(daryk({ ...s, izol: {} }, ['rankos', 'autA']).id, ['laisvasGalas']);
+  assert.deepEqual(daryk({ ...s, galai: { ...s.galai, dezute: 18 } }, ['rankos', 'autA']).id, ['perIlgai']);
   assert.deepEqual(daryk({ ...s, matuota: {} }, ['rankos', 'autA']).id, ['nematuota']);
   assert.deepEqual(daryk({ ...s, patempta: {} }, ['rankos', 'autA']).id, ['nepatempta']);
   assert.deepEqual(daryk({ ...s, sukta: false }, ['rankos', 'autA']).id, ['neuzverzta']);
@@ -61,7 +63,7 @@ test('įjungimas: atviri laidai, be PE, nematuota, nepatempta, neužveržta', ()
 test('įjungus klaidą atlieka fizika', () => {
   const s = iki('ijungti'); s.uzraktas = false; s.on = false;
   const f = (k, ...v) => daryk({ ...s, ...k }, ['rankos', 'autA'], ...v);
-  let q = f({ jungtys: [['tL', 'jL'], ['tPE', 'sPE'], ['tN', 'sN', 'j1']] }, ['rankos', 'klavisas']); assert.deepEqual(q.id, ['fazeSuNuliu']); assert.equal(q.e.s.automatas, false);
+  let q = f({ jungtys: [['tL', 'jL'], ['tPE', 'sPE', 'jPE'], ['tN', 'sN', 'j1']] }, ['rankos', 'klavisas']); assert.deepEqual(q.id, ['fazeSuNuliu']); assert.equal(q.e.s.automatas, false);
   q = f({ svies: { L: 'svL', N: 'svPE', PE: 'svN' } }, ['rankos', 'klavisas']); assert.equal(q.e.s.rele, false);
   q = f({ jungtys: [['tN', 'sN'], ['tPE', 'sPE'], ['tL', 'jL', 'sL']] }); assert.deepEqual(q.id, ['apeitasJungiklis']);
 });
@@ -77,7 +79,7 @@ test('galimi taikiniai apima teisingą kelią, visi aprašyti', () => {
   let s = L.pradine(); const { veiksmai } = kelias(L, s);
   for (const { v } of veiksmai) { assert.ok(L.galimi(s, v.d).includes(v.t), JSON.stringify(v)); if (v.t2) assert.ok(L.antri(s, v.d, v.t).includes(v.t2)); else assert.equal(L.antri(s, v.d, v.t), null); s = L.atlikti(s, v).s; }
   for (const d of L.daiktai) for (const q of [L.pradine(), s]) for (const t of L.galimi(q, d.id)) assert.ok(L.taikiniai[t], t);
-  assert.equal(Object.keys(LAIDAI).length, 8);
+  assert.equal(Object.keys(LAIDAI).length, 10);
 });
 test('atsitiktinai spaudžiant neužstringama: bet kuri būsena taisoma', () => {
   let r = 12345; const ats = (n) => (r = (r * 48271) % 2147483647) % n;
@@ -91,3 +93,5 @@ test('atsitiktinai spaudžiant neužstringama: bet kuri būsena taisoma', () => 
     let n = 0; while (e.zingsnis()) { e.daryk(e.zingsnis().v); if (e.stabdo) e.tesk(); assert.ok(++n < 120, JSON.stringify(e.s) + JSON.stringify(e.zingsnis())); }
   }
 });
+
+test('kiekviena klaida turi paaiškinimą', () => { for (const [id, k] of Object.entries(L.klaidos)) for (const l of ['pav', 'pasekme', 'kodel', 'taisyti']) assert.ok(k[l]?.length > 5, id + l); });
