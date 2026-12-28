@@ -63,6 +63,7 @@ export function galimi(s, d) {
   return t;
 }
 export const antri = () => null;
+export const kodelNe = (s, d) => (d === 'rele' && s.rele ? 'Relė jau uždėta.' : null);
 const pas = (pav, variantai, apie) => ({ tipas: 'pasirinkimas', pav, variantai: variantai.map(([v, p, a = '']) => ({ v, pav: p, apie: a })), apie });
 export function parametras(s, v) {
   const { d, t } = v, W = galia(s), I = s.srove;
@@ -183,4 +184,4 @@ export const gedimai = [
   g('prigesta', 'Įjungus virdulį ir šildytuvą, lemputės prigęsta.', 'Ilga linija nutiesta per plonu 1,5 mm² kabeliu: per didelis įtampos kritimas.', 'Elektrikas išmatuoja kritimą ir liniją pakeičia 2,5 mm² kabeliu.', 'siena', [mazinti], (s) => { s.kab = '1.5'; s.autIj = true; }),
   g('siltas', 'Siena ties kabeliu šilta, skydelyje kvepia degėsiais, o automatas neišsijungia.', 'Kažkas įdėjo B20, nors kabelis tiek neatlaiko, ir įjungė per daug prietaisų.', 'Išjungti automatą, sumažinti apkrovą, grąžinti B16 ir kviesti elektriką.', 'skydelis', [mazinti], (s) => { s.aut = 'B20'; s.z.didinta = true; s.ij.p = true; s.ij.k = false; s.autIj = true; }),
 ];
-export default { kodas: 'E3', pradine, daiktai, taikiniai, zonos, galimi, antri, parametras, atlikti, bukle, ispejimai, klaidos, zingsniai, gedimai };
+export default { kodas: 'E3', pradine, daiktai, taikiniai, zonos, galimi, kodelNe, antri, parametras, atlikti, bukle, ispejimai, klaidos, zingsniai, gedimai };

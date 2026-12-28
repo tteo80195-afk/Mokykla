@@ -21,7 +21,7 @@ export function kurti(sc) {
   // prietaisai, lizdai virš stalo, laidai su kištukais
   const mod = { v: B.virdulys(), s: B.sildytuvas(), k: B.skrudintuvas(), p: B.kaitlente() }, kist = {}, gul = {}, lent = {};
   for (const k of Object.keys(PRIET)) {
-    const o = padek(mod[k], PX[k], ST, PZ), l = lent[k] = padek(B.lentele(...PRIET[k]), o.zyme.x, o.zyme.y, o.zyme.z + 1.2); if (k === 'v') { l.rotation.x = -0.1; l.position.z += 5; } o.add(l); g.add(o, padek(D.lizdas(), PX[k], LY, 0));
+    const o = padek(mod[k], PX[k], ST, PZ), l = lent[k] = padek(B.lentele(...PRIET[k]), o.zyme.x, o.zyme.y, o.zyme.z + 1.2); if (k === 'v') { l.rotation.x = -0.1; l.position.z += 5; } o.add(l); g.add(o, padek(D.lizdas({ sekli: true }), PX[k], LY, 0));
     const laid = (tt) => tinkl(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(tt), 70, 4, 12), M.juodasPl), gal = v3(PX[k] + (k === 'v' ? 40 : 70), ST + 14, PZ - 60);
     kist[k] = grupe(padek(B.kistukas(), PX[k], LY, 0), laid([v3(PX[k], LY - 30, 30), v3(PX[k], LY - 130, 34), v3(PX[k] + 30, ST + 90, 60), v3(PX[k] + 66, ST + 8, 120), gal]));
     gul[k] = grupe(padek(B.kistukas(), PX[k] + 148, ST + 20, PZ + 150, 0, Math.PI, 0), laid([v3(PX[k] + 148, ST + 6, PZ + 120), v3(PX[k] + 150, ST + 5, PZ + 40), v3(PX[k] + 120, ST + 5, PZ - 40), gal])); g.add(kist[k], gul[k]);
