@@ -179,7 +179,7 @@ function spaustaScena(x, y) {
   const k = kitas(), r = $('#scena').getBoundingClientRect(), o = {}; sc.kamera.updateMatrixWorld(); let art = null, m = 45;
   for (const t of pam.logika.galimi(eiga.s, 'rankos')) { const p = vaizdas.taskas(t, eiga.s); if (!p) continue; sc.ekrane(p, o); const s = Math.hypot(o.x - (x - r.left), o.y - (y - r.top)); if (o.matosi && s < m) { m = s; art = t; } }
   if (art && (!k || k.v.d === 'rankos')) { const z = zona; imti('rankos'); if (z !== zona) { clearTimeout(veluok); iZona(z, 0); } return spausk(art); }
-  const del = zona !== 'visas' && pam.logika.kodelNe?.(eiga.s, 'rankos', zona); if (del && !pam.logika.galimi(eiga.s, 'rankos').some((t) => kurZona(t) === zona)) return sakyk(del); // uždengta vieta: pasakoma, ką pirma nuimti
+  const del = zona !== 'visas' && pam.logika.kodelNe?.(eiga.s, 'rankos', zona); if (del) return sakyk(del); // uždengta vieta: pasakoma, ką pirma nuimti
   sakyk(k ? `Rankoje nieko nėra. Pirma paimk daiktą „${pav(k.v.d)}“.` : 'Rankoje nieko nėra. Pirma pasirink rankas, įrankį arba detalę.');
 }
 
