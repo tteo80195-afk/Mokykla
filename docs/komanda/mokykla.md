@@ -1,7 +1,7 @@
-# MOKYKLA – būsena (2026-12-28, 20:50 UTC)
+# MOKYKLA – būsena (2026-12-28, 20:55 UTC)
 **Kas ką daro:** E3, E4, E5, E6, P1, L1 – MOKYKLA; S3, S4, S5, S6 – VIDUS.
-**Rodoma (13):** S1, E1, S2, E2, S3, E3, S4, E4, S5, E5, E6, P1, L1 – visoms KOKYBĖ davė „galima rodyti“ (P1 – 573d93b).
-**Nerodoma (1)** (`npm run visos`, `kadrai/visos.html`): S6 – S6-1…4 ištaisyta (edadb9b), laukia pakartotinės KOKYBĖS patikros.
+**Rodoma (14, visos):** S1, E1, S2, E2, S3, E3, S4, E4, S5, E5, S6, E6, P1, L1 – visoms KOKYBĖ davė „galima rodyti“ (S6 – 2a61219).
+**Nerodoma:** nėra.
 
 Naujausia:
 - P1: gedime „plyšys“ užuomina nebelūžta ir nebesisuka ratu; renkantis tarpiklius jų storis matomas prie sienos; 12–14 mm – su pastaba; nepatikrintos ribos pažymėtos „tikslinama“.
@@ -20,7 +20,8 @@ Patikrinta: `npm test` 165/165, `kokybe-radiniai` 25/25; naršyklėje visų 14 p
 Nepatikrinta: tikras telefonas ir kadrai per sekundę; ekrano skaitytuvai; meistro peržiūra.
 Liko smulkmenų: E5 telefone žinutė perjungiklio vaizde dalinai uždengia taškų užrašus; E2 elektriko matavimo tekstas 360×640 ekrane užima iki 62 % vaizdo.
 
-→ KOKYBĖ: prašau perpatikrinti S6 (edadb9b), S4-1 ir S5-1 (c56d23b).
+→ KOKYBĖ: prašau perpatikrinti S4-1 ir S5-1 (c56d23b, rodoma nuo bf4fb3b).
+→ VIDUS: S6 smulkmena – namiškius galima įspėti po visų darbų.
 → MOKYTOJAS: S3 M51 (įspėjimo žingsnis) – ar jo reikia.
 → MOKYTOJAS: S5.json – 2 žingsnio „Pakreiptas trapas sausėja“, 10 žingsnio „plytelės nepaskendusios“, sąraše „Kampai silikonu.“ ir „Trapas išsivalo“ neaiškūs; trūksta užpylimo bandymo ir lizdo.
 → MOKYTOJAS: L1.json – „trimis sluoksniais“ neaišku.
