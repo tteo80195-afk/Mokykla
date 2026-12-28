@@ -57,3 +57,13 @@ test('faktai 4–5: DN 40 tinka, stačias trišakis į stovą virš grindų – 
   const k = L.bukle({ ...iki('bandyti'), tris: '87' });
   assert.ok(!k.includes('status') && !('status' in L.klaidos));
 });
+test('„Pats“ su DN 40 ir su stačiu trišakiu (87°) baigiamas 100 – žingsniai priima tą patį, ką leidžia tekstas', () => {
+  for (const [dn, tris] of [[40, '45'], [50, '87'], [40, '87']]) {
+    const e = new Eiga(L, 'pats'); let n = 0;
+    while (e.zingsnis()) {
+      let v = e.zingsnis().v; if (v.d === 'vamzdis' && v.t === 'atvadas') v = { ...v, kiek: dn }; if (v.d === 'trisakis') v = { ...v, kiek: tris };
+      const r = e.daryk(v); assert.deepEqual(r.ivykiai.filter((i) => ['klaida', 'negalima'].includes(i.tipas)), [], `${dn}/${tris} ${JSON.stringify(v)}`); assert.ok(++n < 80, `${dn}/${tris}: stringa ties ${e.zingsnis()?.z.id}`);
+    }
+    const x = e.vertinti(); assert.deepEqual([x.balas, x.iskaityta, e.s.dn, e.s.tris], [100, true, dn, tris]);
+  }
+});
