@@ -185,7 +185,7 @@ function spaustaScena(x, y) {
 
 /* ---------- Zonos ir taikiniai ---------- */
 let veluok = 0;
-function iZona(z, ms = 850) { clearTimeout(veluok); zona = z; arti = false; if (zinute.some((q) => q.tipas === 'rodmuo')) rodykZinia(); sc.krastas = 140; sc.iZona(vaizdas.zonos[z], ms).then(() => { if (pam && !demo) pastumk(); }); zonuMygtukai(); if (eiga && ranka !== null) taikiniai(); }
+function iZona(z, ms = 850) { clearTimeout(veluok); zona = z; arti = false; if (zinute.some((q) => q.tipas === 'rodmuo')) rodykZinia(); sc.krastas = 140; sc.iZona(vaizdas.zonos[z], ms); zonuMygtukai(); if (eiga && ranka !== null) taikiniai(); }
 function zonuMygtukai() {
   const L = pam.logika, yra = eiga && ranka ? new Set((pirmas ? L.antri(eiga.s, ranka, pirmas) : L.galimi(eiga.s, ranka)).map((t) => kurZona(t))) : new Set();
   $('#zonos').replaceChildren(...[['visas', 'Visas vaizdas'], ...Object.entries(L.zonos)].map(([id, pav]) => h('button' + (yra.has(id) ? '.cia' : ''), { type: 'button', 'data-zona': id, 'aria-pressed': String(zona === id), onclick: () => { iZona(id); suskleisk(); if (eiga) taikiniai(); if (zinute.some((z) => z.patarimas)) { zinute = zinute.filter((z) => !z.patarimas); rodykZinia(); } if (eiga && ranka && !eiga.stabdo && !laukia && !yra.has(id) && id !== 'visas') sakyk(kurSpausti()); } }, pav)), h('button.des', { type: 'button', id: 'rentgenas', 'aria-pressed': String(rent), onclick: () => { rent = !rent; vaizdas.rentgenas.f(rent); zonuMygtukai(); } }, vaizdas.rentgenas.pav));
@@ -196,7 +196,7 @@ function taikiniai() {
   const L = pam.logika, d = $('#taikiniai'); if (!ranka || laukia || eiga.stabdo) { d.replaceChildren(); return; }
   const k = kitas(), sar = pirmas ? [pirmas, ...L.antri(eiga.s, ranka, pirmas)] : L.galimi(eiga.s, ranka), nor = k && k.v.d === ranka ? (pirmas ? (k.v.t === pirmas ? k.v.t2 : k.v.t2 === pirmas ? k.v.t : null) : k.v.t) : null;
   const siuo = sar.filter((t) => zona === 'visas' || kurZona(t) === zona), el = siuo.map((t) => { const p = vaizdas.taskas(t, eiga.s); if (!p) return null; const sek = t === nor, e = h('button.tk' + (sek ? '.sek.rod' : '') + (t === pirmas ? '.imtas.rod' : '') + ((zona === 'visas' ? kurZona(t) === 'visas' || (pirmas && L.antriVisi) : siuo.length <= 12 || arti) ? '.rod' : ''), { type: 'button', 'data-t': t, 'aria-label': L.taikiniai[t][0], onclick: (q) => { const n = q.detail && q.clientX ? artimiausias(q.clientX, q.clientY, 40) || t : t; if (e.burys && zona === 'visas') { iZona(kurZona(t), q.detail ? undefined : 0); if (!q.detail) ($('.tk.sek') || $('.tk'))?.focus(); } else if (!q.detail || !priartinta(n)) paspausta(n, q.detail === 0); } }, h('span', {}, L.taikiniai[t][0])); e.p = p; return e; }).filter(Boolean);
-  const buvo = document.activeElement?.dataset?.t; d.replaceChildren(...el); vietos(); if (buvo) d.querySelector(`[data-t="${buvo}"]`)?.focus();
+  const buvo = document.activeElement?.dataset?.t; d.replaceChildren(...el); pastumk(); vietos(); if (buvo) d.querySelector(`[data-t="${buvo}"]`)?.focus();
 }
 // Apžvalgoje tos pačios vietos taškai, sulipę vienas ant kito, virsta vienu – su vietos pavadinimu
 function burkis() {
@@ -269,10 +269,20 @@ let zinDeze = null, posJud = 0;
 function pastumk() {
   const c = $('#scena').getBoundingClientRect(), z = $('#zinia').getBoundingClientRect(), par = $('#apacia .par'), n = ++posJud, buvo = sc._posl || 0; zinDeze = z.height ? { x: z.left - c.left, y: z.top - c.top, w: z.width, h: z.height } : null;
   if (par) { sc.poslink(Math.min(Math.max(0, c.bottom - par.getBoundingClientRect().top) * 0.45, sc.aukstis * 0.3)); return; }
-  const juo = $('#apacia').firstElementChild?.getBoundingClientRect(), dug = juo?.height ? juo.top - c.top : sc.aukstis;
-  let px = zinDeze && matchMedia('(max-width:860px)').matches ? Math.max(-sc.aukstis * 0.24, Math.min(0, (sc.aukstis - zinDeze.y - zinDeze.h - dug) / 2 - 14)) : 0;
-  if (px && !sc.kamJud) { const s = [...$('#taikiniai').children].find((e) => e.p && e.classList.contains('sek') && e.style.visibility !== 'hidden'); if (s) px = Math.max(-sc.aukstis * 0.4, buvo + s.Y - dug + 18, Math.min(px, buvo + s.Y - zinDeze.y - zinDeze.h - 18)); } // reikiamas taškas – tarp žinutės ir apatinės juostos
-  if (px !== buvo) sc.judink(220, (k) => { if (n === posJud) sc.poslink(buvo + (px - buvo) * k); }, { sesel: false });
+  if (sc.kamJud) return; // kamerai sustojus bus kviečiama dar kartą
+  let px = 0, m = 1; const mb = sc._mast || 1, H2 = sc.aukstis / 2;
+  if (matchMedia('(max-width:860px)').matches) {
+    const juo = $('#apacia').firstElementChild?.getBoundingClientRect(), dug = (juo?.height ? juo.top - c.top : sc.aukstis) - 16, mygt = $('#zonos').offsetTop + $('#zonos').offsetHeight + 14, virs = zinDeze ? zinDeze.y + zinDeze.h + 16 : mygt, tarp = (x, a, b) => Math.max(a, Math.min(b, x));
+    // taškų aukštis, koks būtų vaizdo nepastūmus
+    sc.kamera.updateMatrixWorld(); const o = {}, sek = [], ys = []; for (const e of $('#taikiniai').children) if (e.p) { sc.ekrane(e.p, o); const y = (o.y + buvo - H2) * mb + H2, x = (o.x - sc.plotis / 2) * mb + sc.plotis / 2; if (o.prieky && x > 0 && x < sc.plotis && y > 0 && y < sc.aukstis) { ys.push(y); if (e.classList.contains('sek')) sek.push(y); } }
+    if (zinDeze) px = tarp((sc.aukstis - virs - dug) / 2 - 14, -sc.aukstis * 0.24, 0);
+    // nė vienas taškas neturi atsidurti po apatine juosta; jei telpa – nė po žinute
+    const plotas = Math.max(...ys) - Math.min(...ys); if (!sek.length && plotas > dug - virs) { m = Math.min(1.5, plotas / Math.max(40, dug - virs)); ys.forEach((y, i) => { ys[i] = (y - H2) / m + H2; }); } // netelpa – vaizdas atitolinamas
+    if (ys.length) { const a = Math.max(...ys) - dug, b = Math.min(...ys) - virs, b2 = Math.min(...ys) - mygt; px = a <= b ? tarp(px, a, b) : a <= b2 ? a : (a + b2) / 2; }
+    if (sek.length) px = tarp(px, sek[0] - dug, Math.max(sek[0] - dug, sek[0] - virs));
+    px = tarp(px, -sc.aukstis * 0.4, sc.aukstis * 0.4);
+  }
+  if (Math.abs(px - buvo) > 0.5 || Math.abs(m - mb) > 0.005) sc.judink(220, (k) => { if (n === posJud) sc.poslink(buvo + (px - buvo) * k, mb + (m - mb) * k); }, { sesel: false });
 }
 function apaciosTurinys() {
   const L = pam.logika, a = $('#apacia'); if (eiga.stabdo || !ranka) { a.replaceChildren(); return; }
@@ -377,7 +387,7 @@ function start() {
 function startas3D() {
   try { sc = new Scena($('#drobe'), { ramu }); } catch (e) { $('#kraunama').textContent = 'Šis įrenginys nerodo 3D vaizdo (WebGL). Atnaujink naršyklę arba atidaryk kitame įrenginyje.'; console.info(String(e)); return; }
   { const dr = $('#drobe'); let x0, y0, t0; dr.addEventListener('pointerdown', (e) => { x0 = e.clientX; y0 = e.clientY; t0 = e.isPrimary && !e.button ? e.timeStamp : -1e9; }); dr.addEventListener('pointerup', (e) => { if (e.timeStamp - t0 < 500 && Math.hypot(e.clientX - x0, e.clientY - y0) < 7) spaustaScena(e.clientX, e.clientY); }); }
-  sc.klausytojai.add(vietos); if (!pam) { sc.krastas = 0; rodykScena(pamokos[0]); } $('#kraunama').remove();
+  sc.klausytojai.add(vietos); sc.poJudesio = () => { if (pam && eiga && !demo) pastumk(); }; if (!pam) { sc.krastas = 0; rodykScena(pamokos[0]); } $('#kraunama').remove();
   // bandymams: būsena ir valdymas iš testų
   window.mokykla = { kurZona, get eiga() { return eiga; }, get etapas() { return etapas; }, sc, pamokos, eik, imti, daryk, ruosk, vaizdas: () => vaizdas, get arti() { return arti; }, get zona() { return zona; }, get ranka() { return ranka; }, get pirmas() { return pirmas; }, get pam() { return pam; } };
 }

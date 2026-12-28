@@ -46,7 +46,7 @@ export class Scena {
   dydis() {
     const p = this.drobe.parentElement, w = Math.max(1, p.clientWidth), h = Math.max(1, p.clientHeight);
     this.r.setSize(w, h, false); this.kamera.aspect = w / h;
-    this.plotis = w; this.aukstis = h; this.poslink(this._posl || 0);
+    this.plotis = w; this.aukstis = h; this.poslink(this._posl || 0, this._mast);
     if (this.zona && !this.kamJud) this.iZona(this.zona, 0);
     this.reikia(true);
   }
@@ -66,7 +66,7 @@ export class Scena {
   kadras(t) {
     this.uzsakyta = false; this.kadrai++;
     const dt = Math.min(0.05, (t - (this.pask || t)) / 1000); this.pask = t;
-    let gyva = false;
+    let gyva = false, baigta = false;
     for (const j of [...this.judesiai]) {
       j.t0 ??= t; const k = j.ms ? Math.min(1, (t - j.t0) / j.ms) : 1;
       j.f(j.ease ? lengvai(k) : k); if (j.sesel !== false) this.r.shadowMap.needsUpdate = true;
@@ -75,11 +75,12 @@ export class Scena {
     if (this.kamJud) {
       const j = this.kamJud; j.t0 ??= t; const k = j.ms ? Math.min(1, (t - j.t0) / j.ms) : 1, e = lengvai(k);
       this.valdymas.target.lerpVectors(j.t1, j.t2, e); this.kamera.position.lerpVectors(j.p1, j.p2, e);
-      if (k >= 1) { this.kamJud = null; j.ok?.(); } else gyva = true;
+      if (k >= 1) { this.kamJud = null; baigta = true; j.ok?.(); } else gyva = true;
     }
     for (const f of this.nuolatiniai) { f(dt, t / 1000); gyva = true; }
     this.valdymas.maxPolarAngle = this.kamJud ? Math.PI : this.zemiausiai();
     if (this.valdymas.update()) gyva = true;
+    if (baigta) this.poJudesio?.();
     this.r.render(this.scena, this.kamera);
     for (const f of this.klausytojai) f();
     if (gyva) this.reikia();
@@ -97,18 +98,18 @@ export class Scena {
     let d = p2.distanceTo(t2);
     if (reikPl) d = Math.max(reikPl / (2 * k * this.kamera.aspect), reikAuk / (2 * k));
     p2.sub(t2).setLength(d).add(t2);
-    if (this.ramu || !ms) { this.kamJud = null; this.valdymas.target.copy(t2); this.kamera.position.copy(p2); this.valdymas.update(); this.reikia(); return Promise.resolve(); }
+    if (this.ramu || !ms) { this.kamJud = null; this.valdymas.target.copy(t2); this.kamera.position.copy(p2); this.valdymas.update(); this.reikia(); this.poJudesio?.(); return Promise.resolve(); }
     return new Promise((ok) => { this.kamJud = { ms, ok, p1: this.kamera.position.clone(), p2, t1: this.valdymas.target.clone(), t2 }; this.reikia(); });
   }
-  // Vaizdas pakeliamas, kad apatinis langelis neuždengtų darbo vietos
-  poslink(px) { this._posl = px; if (px) this.kamera.setViewOffset(this.plotis, this.aukstis, 0, px, this.plotis, this.aukstis); else this.kamera.clearViewOffset(); this.kamera.updateProjectionMatrix(); this.reikia(); }
+  // Vaizdas pakeliamas (px > 0) ar nuleidžiamas ir m kartų atitolinamas, kad langeliai neuždengtų darbo vietos
+  poslink(px, m = 1) { this._posl = px; this._mast = m; const w = this.plotis, h = this.aukstis; if (px || m !== 1) this.kamera.setViewOffset(w, h, (w - m * w) / 2, (h - m * h) / 2 + m * px, m * w, m * h); else this.kamera.clearViewOffset(); this.kamera.updateProjectionMatrix(); this.reikia(); }
   // Didžiausias posvyris, kad kamera nenulįstų po grindimis (y = 0), nebent pats pamokos vaizdas žiūri iš apačios
   zemiausiai() { const t = this.valdymas.target, d = this.kamera.position.distanceTo(t) || 1, riba = Math.min(40, this.zona?.is[1] ?? 40); return Math.acos(Math.max(-0.999, Math.min(0.999, (riba - t.y) / d))); }
   pasuk(a, b) { const o = this.kamera.position.clone().sub(this.valdymas.target), s = new THREE.Spherical().setFromVector3(o); s.theta += a; s.phi = Math.min(this.zemiausiai(), Math.max(0.05, s.phi + b)); this.kamJud = null; this.kamera.position.setFromSpherical(s).add(this.valdymas.target); this.reikia(); }
   artink(k) { const o = this.kamera.position.clone().sub(this.valdymas.target); o.setLength(Math.min(this.valdymas.maxDistance, Math.max(this.valdymas.minDistance, o.length() * k))); this.kamJud = null; this.kamera.position.copy(this.valdymas.target).add(o); this.reikia(); }
   ekrane(p, out = {}) {
     const v = (this._v ||= new THREE.Vector3()); v.copy(p).project(this.kamera);
-    out.x = (v.x * 0.5 + 0.5) * this.plotis; out.y = (-v.y * 0.5 + 0.5) * this.aukstis; out.matosi = v.z < 1 && Math.abs(v.x) < 1.02 && Math.abs(v.y) < 1.02;
+    out.x = (v.x * 0.5 + 0.5) * this.plotis; out.y = (-v.y * 0.5 + 0.5) * this.aukstis; out.prieky = v.z < 1; out.matosi = out.prieky && Math.abs(v.x) < 1.02 && Math.abs(v.y) < 1.02;
     return out;
   }
   // Daikto paveikslėlis juostai – iš tikro 3D modelio

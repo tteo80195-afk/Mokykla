@@ -204,7 +204,7 @@ export function atlikti(sena, v) {
       if (plysys(s) > 0) teka(); s.bar = p1; iv.push({ tipas: 'rodmuo', prietaisas: pr ? 'Per pirmas 30 minučių' : `Po ${nuo ? '2 valandų' : '30 minučių'}`, tekstas: `${sk(p1)} bar`, taskai: ['manometras'] });
       if (plysys(s) > 0) return ok();
       if (s.oras) { iv.push({ tipas: s.paveldeta ? 'pasekme' : 'klaida', id: 'oras', rodmuo: `Slėgis nukrito ${sk(kr)} bar, leidžiama iki ${sk(rib)} bar, o jungtys sausos.` }); return ok(); }
-      if (pr) { s.band.pr = true; s.bar = p0; info(`Vamzdis nuo slėgio išsiplėtė, todėl slėgis krito iki ${sk(p1)} bar. Per šias 30 minučių pompa jį du kartus vėl pakėlei iki ${sk(p0)} bar. Jungtys sausos. Dabar stebėk 30 minučių nebepildamas.`); return ok(); }
+      if (pr) { s.band.pr = true; s.bar = p0; info(`Vamzdis išsiplėtė, todėl slėgis krito. Du kartus vėl pakėlei iki ${sk(p0)} bar. Jungtys sausos. Dabar stebėk 30 minučių nepildamas.`); return ok(); }
       s.band[nuo ? 's120' : 's30'] = true; info(`Slėgis nukrito ${sk(kr, 2)} bar, leidžiama iki ${sk(rib)} bar. Jungtys sausos.${nuo ? ' Bandymas išlaikytas. Dabar nuleisk slėgį: nuimk pompos žarną.' : ' Stebėk dar dvi valandas.'}`); return ok();
     }
     if (t === 'ventN') {

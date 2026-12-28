@@ -1,14 +1,24 @@
-// Ar telefone (360×640) žinutė neuždengia taško, kurį reikia spausti. node scripts/narsykle/uzdengta.mjs E5 [aplankas kadrams]
+// Ar telefone (360×640) reikiamo taško neuždengia žinutė ar apatinė juosta ir ar jį galima paspausti.
+// JUDESIAI=1 – su kameros judesiais (lėčiau). Eina „Su pagalba“, „Pats“ ir visus gedimus. node scripts/narsykle/uzdengta.mjs E5 [aplankas kadrams]
 import { atidaryk } from './atidaryk.mjs'; const kod = process.argv[2], kur = process.argv[3];
-const { b, p } = await atidaryk({ mob: true }); await p.setViewportSize({ width: 360, height: 640 }); await p.click('#pam-' + kod); await p.waitForTimeout(300); await p.evaluate(() => mokykla.eik('pagalba'));
-let n = 0, blogai = 0, uzrasu = 0, dalis = 0;
-for (; n < 160; n++) {
-  const z = await p.evaluate(() => { const z = mokykla.eiga.zingsnis(); if (!z?.v) return null; if (mokykla.ranka !== z.v.d) mokykla.imti(z.v.d); mokykla.daryk(z.v); return z.z.id + ' ' + JSON.stringify(z.v); }); if (!z) break; await p.waitForTimeout(1300);
-  const m = await p.evaluate(() => {
-    const c = document.querySelector('#scena').getBoundingClientRect(), a = document.querySelector('#zinia').getBoundingClientRect(), t = [...document.querySelectorAll('#taikiniai .tk')].filter((e) => e.style.visibility !== 'hidden');
-    const po = (x1, y1, x2, y2) => a.height > 0 && y2 > a.top + 1 && y1 < a.bottom - 1 && x2 > a.left && x1 < a.right;
-    return { dalis: a.height / c.height, sek: t.filter((e) => e.classList.contains('sek') && po(c.left + e.X - 6, c.top + e.Y - 6, c.left + e.X + 6, c.top + e.Y + 6)).length, uzr: t.filter((e) => { const r = e.firstChild.getBoundingClientRect(), s = getComputedStyle(e.firstChild); return r.width && s.visibility !== 'hidden' && s.opacity !== '0' && po(r.left, r.top, r.right, r.bottom); }).length };
-  });
-  dalis = Math.max(dalis, m.dalis); uzrasu += m.uzr; if (m.sek) { blogai++; console.log('BLOGAI po veiksmo', n, z); if (kur) await p.screenshot({ path: `${kur}/uzdengta-${kod}-${n}.png` }); }
+const { b, p } = await atidaryk({ mob: true, greitai: true, ramu: !process.env.JUDESIAI }); await p.setViewportSize({ width: 360, height: 640 }); await p.click('#pam-' + kod); await p.waitForTimeout(300);
+let viso = 0, dengia = 0, nepasp = 0, kadru = 0; const rez = ['pagalba', 'pats', ...(await p.evaluate(() => mokykla.pam.logika.gedimai.map((g) => g.id)))];
+for (const r of rez) {
+  if (r === 'pagalba' || r === 'pats') await p.evaluate((r) => mokykla.eik(r), r);
+  else for (let i = 0, rastas = false; i < 200 && !rastas; i++) { await p.evaluate(() => mokykla.eik('gedimas')); rastas = await p.evaluate((id) => mokykla.eiga.gedimas.id === id, r); }
+  for (let n = 0; n < 160; n++) {
+    const z = await p.evaluate(() => { const z = mokykla.eiga.zingsnis(); if (!z?.v) return null; if (mokykla.ranka !== z.v.d) mokykla.imti(z.v.d); return { v: z.v, id: z.z.id, zona: mokykla.kurZona(z.v.t) }; }); if (!z) break;
+    // žinutė po ankstesnio veiksmo lieka, jei įrankis rankoje tas pats; vaizdas – to taško vieta arba bendras, kaip pasirinktų mokinys
+    if (!(await p.$('#v-' + z.v.t))) {
+      if ((await p.evaluate(() => mokykla.zona)) !== z.zona) await p.evaluate((q) => document.querySelector(`[data-zona="${q}"]`)?.click(), z.zona); await p.waitForTimeout(process.env.JUDESIAI ? 1300 : 110); viso++;
+      const m = await p.evaluate((t) => {
+        const e = document.querySelector(`#taikiniai .tk[data-t="${t}"]`); if (!e || e.style.visibility === 'hidden') return { nera: true };
+        const c = document.querySelector('#scena').getBoundingClientRect(), a = document.querySelector('#zinia').getBoundingClientRect(), x = c.left + e.X, y = c.top + e.Y, q = document.elementFromPoint(x, y);
+        return { zinute: a.height > 0 && y + 6 > a.top + 1 && y - 6 < a.bottom - 1 && x + 6 > a.left && x - 6 < a.right, blokas: !q || q.closest('#apacia,#zonos,#lenta,#virsus') ? (q?.closest('[id]')?.id || 'už krašto') : '' };
+      }, z.v.t);
+      if (m.zinute || m.blokas || m.nera) { if (m.blokas || m.nera) nepasp++; else dengia++; console.log(m.blokas || m.nera ? 'BLOGAI' : 'dengia', r, z.id, JSON.stringify(z.v), m.nera ? 'taško nėra' : m.blokas || 'žinutė'); if (kur && kadru++ < 4) await p.screenshot({ path: `${kur}/uzdengta-${kod}-${kadru}.png` }); }
+    }
+    await p.evaluate((v) => mokykla.daryk(v), z.v);
+  }
 }
-console.log(kod, 'veiksmų', n, 'užrašų ant žinutės', uzrasu, 'didžiausia žinutės dalis', dalis.toFixed(2), 'blogai:', blogai, 'konsolė:', p.kl.join('\n') || 'švari'); await b.close();
+console.log(kod, 'taškų', viso, 'po žinute:', dengia, 'blogai:', nepasp, 'konsolė:', p.kl.join('\n') || 'švari'); await b.close();

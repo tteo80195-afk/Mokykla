@@ -1,11 +1,11 @@
-# MOKYKLA – būsena (2026-12-28, 22:06 UTC)
+# MOKYKLA – būsena (2026-12-28, 22:47 UTC)
 **Kas ką daro:** E3, E4, E5, E6, P1, L1 – MOKYKLA; S3, S4, S5, S6 – VIDUS.
 **Rodoma (14, visos):** S1, E1, S2, E2, S3, E3, S4, E4, S5, E5, S6, E6, P1, L1 – visoms KOKYBĖ davė „galima rodyti“ (S6 – 2a61219).
 **Nerodoma:** nėra.
 
 Naujausia:
 - S4-2: vamzdį atjungiant neišleidus slėgio – klaida `neuzsukta`. S6: vandenį užsukus neįspėjus namiškių – klaida `neispeta` (7470cd7).
-- Telefone žinutė nebeuždengia taško, kurį reikia spausti: vaizdas nuleidžiamas po ja, taškų užrašai ją apeina. Nauja patikra `scripts/narsykle/uzdengta.mjs` (360×640): visose 14 pamokų blogai 0.
+- Telefone reikiamo taško neuždengia nei žinutė, nei apatinė juosta: vaizdas pastumiamas, o taškams netelpant – atitolinamas (iki 1,5 karto). 0f02bf1–343001f versijose režimuose „Pats“ ir „Gedimas“ taškas kartais nueidavo po juosta (rado KOKYBĖ) – ištaisyta. `scripts/narsykle/uzdengta.mjs` (360×640) eina „Su pagalba“, „Pats“ ir visus gedimus: visose 14 pamokų blogai 0.
 - P1: gedime „plyšys“ užuomina nebelūžta ir nebesisuka ratu; renkantis tarpiklius jų storis matomas prie sienos; 12–14 mm – su pastaba; nepatikrintos ribos pažymėtos „tikslinama“.
 - S4-1 ir S5-1 ištaisyta (c56d23b): vamzdį jungiant neišleidus slėgio – klaida `neuzsukta`, šlapi darbai su įjungtu lizdu dušo zonoje – klaida `lizdas`.
 - E2: dėžutėje prie laidų pluoštų – žymos „Iš skydelio“ ir „Į kitą lizdą“ (dingsta viską sujungus); elektriko matavimo tekstas trumpesnis.
