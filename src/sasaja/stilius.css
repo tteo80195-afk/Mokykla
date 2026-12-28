@@ -108,7 +108,7 @@ body.pradzia #lenta>p{max-width:46ch}
  .daiktai{display:flex;overflow-x:auto;gap:8px;margin:0 -14px;padding:14px 14px 4px;scrollbar-width:thin}.daiktai button{flex:0 0 88px}
  #lenta.dirba .irank{order:-1}
  #zonos{top:8px;left:8px;right:8px;gap:4px;flex-wrap:nowrap;overflow-x:auto;pointer-events:auto;scrollbar-width:none}#zonos button{padding:6px 10px;white-space:nowrap;flex:none}
- #zinia{top:60px;left:8px;max-width:calc(100% - 16px)} #zinia>div,#zinia .kl{font-size:14px;padding:7px 11px}#zinia .rod b{font-size:21px}
+ #zinia{top:60px;left:8px;max-width:calc(100% - 16px);gap:3px} #zinia>div,#zinia .kl{font-size:14px;padding:5px 10px;line-height:1.35}#zinia .rod b{font-size:20px}
  #zinia .kls:has(details[open]) .kl{background:#fffefb}
  #zinia .kls:has(details[open]){display:grid;gap:6px;position:fixed;z-index:30;left:8px;right:8px;bottom:8px;max-height:calc(100dvh - 70px);overflow-y:auto;overscroll-behavior:contain;pointer-events:auto}
  #apacia{left:8px;right:8px;bottom:3px}.par{padding:10px 12px;gap:6px}.suk{grid-template-columns:84px 1fr}.suk svg{width:84px;height:84px}
