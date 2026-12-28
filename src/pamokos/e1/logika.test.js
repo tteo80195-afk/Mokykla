@@ -70,8 +70,11 @@ test('įjungus klaidą atlieka fizika', () => {
 });
 test('kiekvienos klaidos pasekmė parodoma', () => {
   const rasta = new Set();
-  for (const [id, z, v, pat] of bandymai) { const e = new Eiga(L, 'pats', { pradine: { ...iki(z), ...pat } }), m = []; for (const [d, t, kiek, t2] of v) { m.push(...ids(e.daryk({ d, t, t2, kiek }))); if (e.stabdo) break; } assert.ok(m.includes(id), id + ' ' + JSON.stringify(m)); rasta.add(id); }
+  for (const [id, z, v, pat] of bandymai) { const e = new Eiga(L, 'pats', { pradine: { ...iki(z), ...pat } }), m = []; for (const [d, t, kiek, t2] of v) { m.push(...ids(e.daryk({ d, t, t2, kiek }))); if (e.stabdo) break; } if (!m.length) m.push(...e.vertinti().klaidos); assert.ok(m.includes(id), id + ' ' + JSON.stringify(m)); rasta.add(id); }
   assert.deepEqual(Object.keys(L.klaidos).filter((k) => !rasta.has(k)), []);
+});
+test('atkurti gedimo požymį – ne mokinio klaida', () => {
+  for (const g of L.gedimai) { const e = new Eiga(L, 'gedimas', { gedimas: g }); for (const t of ['rele', 'autA', 'klavisas', 'klavisas', 'rele', 'autA', 'klavisas', 'klavisas']) if (L.galimi(e.s, 'rankos').includes(t)) e.daryk({ d: 'rankos', t }); e.vertinti(); assert.deepEqual([[...e.klaidos.keys()], e.kritine, e.stabdo], [[], null, null], g.id); }
 });
 test('visi gedimai: požymis tikras ir pataisoma', () => {
   assert.ok(L.gedimai.length >= 4);

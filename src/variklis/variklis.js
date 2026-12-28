@@ -20,6 +20,8 @@ export class Eiga {
   constructor(logika, rezimas, { gedimas = null, pradine = null } = {}) {
     this.logika = logika; this.rezimas = rezimas; this.gedimas = gedimas;
     this.pirma = pradine || (gedimas ? gedimas.paruosti(klonas(baigtaBusena(logika))) : logika.pradine());
+    // gedimo, kurį paliko kitas, pasekmės mokiniui neskaičiuojamos kaip jo klaidos
+    this.paveldetos = new Set(gedimas ? logika.bukle(this.pirma) : []);
     this.isNaujo();
   }
   isNaujo() {
@@ -29,7 +31,7 @@ export class Eiga {
   zingsnis() { const nr = this.zingsniai.findIndex((z) => !z.atlikta(this.s)); return nr < 0 ? null : { nr, z: this.zingsniai[nr], v: this.zingsniai[nr].kitas(this.s) }; }
   daryk(v) {
     if (this.stabdo) return { ivykiai: [] };
-    const pries = new Set(this.logika.bukle(this.s)), r = this.logika.atlikti(this.s, v), ivykiai = [...r.ivykiai];
+    const pries = new Set(this.logika.bukle(this.s)), r = this.logika.atlikti(this.s, v), ivykiai = r.ivykiai.map((i) => (i.tipas === 'klaida' && this.paveldetos.has(i.id) && pries.has(i.id) ? { ...i, tipas: 'pasekme', tekstas: i.rodmuo || this.logika.klaidos[i.id].pasekme } : i));
     if (ivykiai.some((i) => i.tipas === 'negalima')) return { ivykiai: ivykiai.map((i) => ({ ...i })) };
     this.istorija.push(this.s); if (this.istorija.length > 400) this.istorija.shift();
     this.s = r.s; this.veiksmu++;
@@ -52,7 +54,7 @@ export class Eiga {
   // „Baigiau“: kas dar neatlikta ir kokios paslėptos klaidos liko
   vertinti() {
     const truksta = this.zingsniai.filter((z) => !z.atlikta(this.s)), liko = this.logika.bukle(this.s).filter((id) => !this.logika.ispejimai?.includes(id));
-    for (const id of liko) this.uzrasyk({ id });
+    for (const id of liko) if (!this.paveldetos.has(id)) this.uzrasyk({ id });
     const balas = this.balas(); this.baigta = !truksta.length && !liko.length;
     return { balas, truksta, liko, kritine: this.kritine, iskaityta: this.baigta && !this.kritine && balas >= BALAI.iskaita, klaidos: [...this.klaidos.keys()], uzuominos: this.uzuominos };
   }

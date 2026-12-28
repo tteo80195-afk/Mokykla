@@ -190,7 +190,7 @@ export function atlikti(sena, v) {
       if (s.zv.K && s.zv.K.kur !== 'K') { klaida('sukeistos', { rodmuo: `Svirtis kairėje („karštas“) – iš čiaupo ${SK.tS} °C, dešinėje („šaltas“) – ${SK.tK} °C.` }); return ok(); }
       const q = srautas(s);
       if (s.kamstis) { s.dubuo = SK.dubuo; info(`Praustuvas pripildytas: ${SK.dubuo} l per ${Math.round(W.pilnejimoLaikas(SK.dubuo, q))} s, maišytuvas uždarytas.`); const n = nuotekiai(s); if (n.vozt > 0) lasa(priezastis('vozt'), 'vozt', n.vozt); return ok(); }
-      s.svirtis = true; s.uztvara = SK.uztvara; if (s.purk === 'nuimtas') { s.z.nuplauta = true; if (s.nesvaru) s.nesvaru = 'purkstuke'; } else if (s.plauta.K && s.plauta.S && !s.z.nuplauta) { klaida('purkstukas'); }
+      s.svirtis = true; s.uztvara = SK.uztvara; if (s.purk === 'nuimtas') { s.z.nuplauta = true; if (s.nesvaru) s.nesvaru = 'purkstuke'; } else if (s.plauta.K && s.plauta.S && !s.z.nuplauta && !s.nesvaru) { klaida('purkstukas'); }
       if (!(s.plauta.K && s.plauta.S)) klaida('neplauta');
       if (s.purk === 'yra' && s.z.nuplauta) s.bandyta.srove = !s.nesvaru;
       info(`Teka ${sk(q)} l/min. Sifone susidarė ${SK.uztvara} mm vandens užtvara.`);

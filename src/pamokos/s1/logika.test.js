@@ -28,6 +28,9 @@ test('sutraiškytos tarpinės priveržimas nepadeda – reikia naujos', () => {
   const { e } = daryk(po('ventiliai'), ['raktas', 'jK', 1], ['rankos', 'ventK', 'letai'], ['raktas', 'jK', 0.25]); assert.ok(nuotekiai(e.s).ventK > 0); assert.ok(L.bukle(e.s).includes('perverzta'));
 });
 test('užtvara ne mažesnė kaip 50 mm', () => { assert.ok(SK.uztvara >= SK.uztvaraMin); assert.equal(baigtaBusena(L).uztvara, SK.uztvara); });
+test('atkurti gedimo požymį – ne mokinio klaida', () => {
+  for (const g of L.gedimai) { const e = new Eiga(L, 'gedimas', { gedimas: g }); e.daryk({ d: 'rankos', t: 'svirtis' }); for (const t of L.galimi(e.s, 'popierius')) e.daryk({ d: 'popierius', t }); e.vertinti(); assert.deepEqual([[...e.klaidos.keys()], e.kritine, e.stabdo], [[], null, null], g.id); }
+});
 test('visi gedimai pataisomi be naujų klaidų', () => {
   for (const g of L.gedimai) {
     const e = new Eiga(L, 'gedimas', { gedimas: g }); let n = 0; assert.ok(e.zingsnis());

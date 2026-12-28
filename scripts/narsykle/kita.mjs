@@ -1,0 +1,23 @@
+// Klaviatūra, tempimas, atkūrimas perkrovus, greitis. node scripts/narsykle/kita.mjs S1
+import { atidaryk } from './atidaryk.mjs'; const kod = process.argv[2]; let blogai = 0; const tik = (x, t) => { if (!x) { blogai++; console.log('BLOGAI', t); } };
+const { b, p } = await atidaryk({ greitai: true }); p.setDefaultTimeout(5000); const akt = () => p.evaluate(() => { const e = document.activeElement; return e.id || e.dataset.t || e.tagName; });
+// tik klaviatūra: pamoka pasirenkama Tab ir Enter
+for (let i = 0; i < 6 && (await akt()) !== 'pam-' + kod; i++) await p.keyboard.press('Tab'); tik((await akt()) === 'pam-' + kod, 'Tab nepasiekia pamokos'); await p.keyboard.press('Enter');
+await p.focus('[data-etapas=pagalba]'); await p.keyboard.press('Enter'); await p.waitForTimeout(200);
+for (let n = 0; n < 16; n++) {
+  const v = await p.evaluate(() => mokykla.eiga.zingsnis().v), nr = await p.evaluate(() => mokykla.eiga.veiksmu);
+  if (await p.evaluate(() => mokykla.ranka) === v.d) { await p.focus('#padeti'); await p.keyboard.press('Enter'); } await p.focus('#d-' + v.d); await p.keyboard.press('Enter'); tik((await akt()) === v.t, `fokusas po paėmimo: ${await akt()}, reikia ${v.t}`); await p.keyboard.press('Enter');
+  if (v.t2) { tik((await akt()) === v.t2, `antras taškas: ${await akt()}, reikia ${v.t2}`); await p.keyboard.press('Enter'); }
+  if (v.kiek !== undefined) { if (await p.$('#skale')) { tik((await akt()) !== 'BODY', 'skalė be fokuso'); await p.focus('#skale'); for (let i = 0; i < 40 && Math.abs(+(await p.getAttribute('#skale', 'aria-valuenow')) - v.kiek) > 0.01; i++) await p.keyboard.press(+(await p.getAttribute('#skale', 'aria-valuenow')) < v.kiek ? 'ArrowRight' : 'ArrowLeft'); await p.keyboard.press('Enter'); } else if (await p.$('#slank')) { tik((await akt()) === 'slank', 'slankiklis be fokuso'); for (let i = 0; i < 40 && +(await p.inputValue('#slank')) !== v.kiek; i++) await p.keyboard.press(+(await p.inputValue('#slank')) < v.kiek ? 'ArrowRight' : 'ArrowLeft'); await p.focus('#gerai'); await p.keyboard.press('Enter'); } else { await p.focus(`#apacia [data-v="${v.kiek}"]`); await p.keyboard.press('Enter'); } }
+  tik((await p.evaluate(() => mokykla.eiga.veiksmu)) === nr + 1, 'klaviatūra neatliko ' + JSON.stringify(v)); tik((await akt()) !== 'BODY', 'fokusas dingo po ' + JSON.stringify(v));
+}
+// Ctrl+Z ir Esc
+const pr = await p.evaluate(() => mokykla.eiga.istorija.length); await p.keyboard.press('Control+z'); tik((await p.evaluate(() => mokykla.eiga.istorija.length)) === pr - 1, 'Ctrl+Z'); await p.click('#d-rankos').catch(() => {}); if (!(await p.evaluate(() => mokykla.ranka))) await p.click('#d-rankos'); await p.keyboard.press('Escape'); tik((await p.evaluate(() => mokykla.ranka)) === null, 'Esc');
+// perkrovus tęsiama
+const s1 = await p.evaluate(() => JSON.stringify(mokykla.eiga.s)); await p.reload(); await p.waitForFunction(() => window.mokykla); await p.click('#pam-' + kod); tik((await p.evaluate(() => JSON.stringify(mokykla.eiga.s))) === s1, 'perkrovus būsena neatkurta');
+// tempimas pele iš juostos į tašką
+const v = await p.evaluate(() => mokykla.eiga.zingsnis().v); const q = await (await p.$('#d-' + v.d)).boundingBox(); await p.mouse.move(q.x + 30, q.y + 30); await p.mouse.down(); await p.mouse.move(q.x - 60, q.y + 10, { steps: 4 }); await p.waitForTimeout(400); const t = await p.evaluate((t) => { const e = document.querySelector(`.tk[data-t="${t}"]`), r = document.querySelector('#scena').getBoundingClientRect(); return e && [r.left + e.X, r.top + e.Y]; }, v.t); tik(t, 'tempiant nematomas taškas'); if (t) { await p.mouse.move(...t, { steps: 5 }); const n = await p.evaluate(() => mokykla.eiga.veiksmu); await p.mouse.up(); await p.waitForTimeout(100); tik((await p.evaluate(() => mokykla.eiga.veiksmu)) > n || (await p.$('#apacia .par')) || (await p.$('.tk.imtas')), 'tempimas nieko nepadarė'); }
+// užterštos ar uždarytos saugyklos
+for (const g of ['{"S1":5}', 'ne json', '{"S1":{"eiga":{"pagalba":{"s":null}},"etapas":"pagalba"},"E1":{"etapas":"xx"}}']) { await p.evaluate((g) => { for (const k of Object.keys(localStorage)) localStorage.setItem(k, g); }, g); await p.reload(); await p.waitForFunction(() => window.mokykla); await p.click('#pam-' + kod); tik((await p.textContent('#lenta')).length > 50, 'sugadinta saugykla: ' + g); }
+const geo = await p.evaluate(() => { const i = mokykla.sc.r.info; return { trikampiai: i.render.triangles, piesimai: i.render.calls, tekst: i.memory.textures }; });
+console.log(kod, 'blogai:', blogai, 'scena:', JSON.stringify(geo), 'konsolė:', p.kl.join('\n') || 'švari'); await b.close();

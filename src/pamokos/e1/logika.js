@@ -151,7 +151,7 @@ export function atlikti(sena, v) {
     const k = F.srovePerKuna(u);
     klaida(id, id === 'neatjungta' && k.pavojinga ? { rodmuo: `Laidas turi ${Math.round(u)} V. Per kūną (apie 1000 Ω) tekėtų ${Math.round(k.mA)} mA: ${k.poveikis}.`, efektas: 'smugis' } : {}); return true;
   };
-  const poPakeitimo = () => { s.matuota = {}; s.bandyta = {}; s.z.ijungta = false; };
+  const poPakeitimo = () => { s.matuota = {}; s.bandyta = {}; s.z.ijungta = false; s.z.palikta = false; };
   const { d, t, t2, kiek } = v;
 
   if (d === 'rankos') {
@@ -264,10 +264,11 @@ export function atlikti(sena, v) {
 
   function ijungti() {
     if (!visiUzdaryta(s)) { klaida('atviri', { efektas: 'smugis' }); return ok(); }
-    const pe = tinklas(s, { ijungta: false, matuoti: ['korpusas', 'PE'] }).omai; if (pe > 1) { klaida('beApsaugos'); return ok(); }
+    const pe = tinklas(s, { ijungta: false, matuoti: ['korpusas', 'PE'] }).omai; if (pe > 1 && !s.z.palikta) { klaida('beApsaugos'); return ok(); }
     if (!izoliuota(s)) { klaida('laisvasGalas'); return ok(); }
     if (bukle(s).includes('perIlgai')) { klaida('perIlgai'); return ok(); }
-    if (!matuota(s)) klaida('nematuota'); if (!(s.patempta.dezute && s.patempta.jungiklis && s.patempta.sviestuvas)) klaida('nepatempta');
+    // gedimo pamokoje dar nieko neišardžius matuoti nereikalaujama – mokinys tik atkuria požymį
+    if (!matuota(s) && !s.z.palikta) klaida('nematuota'); if (!s.z.palikta && !(s.patempta.dezute && s.patempta.jungiklis && s.patempta.sviestuvas)) klaida('nepatempta');
     if (!s.sukta) { klaida('neuzverzta'); }
     s.automatas = true; s.patikra = {}; s.z.ijungta = true; info('Automatas „Šviesa“ įjungtas.'); return paleisti();
   }
@@ -278,7 +279,7 @@ export function atlikti(sena, v) {
     const sv = n.sviesa > 0.5;
     if (s.on) { if (sv) { s.bandyta.sviecia = true; iv.push({ tipas: 'pasekme', efektas: 'sviesa', tekstas: `Šviečia. Grandinėje teka ${sk(n.iL, 3)} A (${Math.round(n.galia)} W).` }); } else info('Klavišas įjungtas, bet nešviečia.'); }
     else if (sv) { klaida('apeitasJungiklis', { rodmuo: 'Jungiklis išjungtas, o lempa vis tiek šviečia.' }); }
-    else if (d === 'rankos' && t === 'klavisas') { if (s.bandyta.sviecia) s.bandyta.gesta = true; const u = Math.max(Math.abs(n.v.SL || 0), Math.abs(n.v.SN || 0)); info(u > 50 ? `Užgeso, bet lempos kontaktuose liko ${Math.round(u)} V!` : 'Užgeso. Lempos kontaktuose įtampos nebėra.'); }
+    else if (d === 'rankos' && t === 'klavisas') { if (s.bandyta.sviecia) s.bandyta.gesta = true; const u = Math.max(Math.abs(n.v.SL || 0), Math.abs(n.v.SN || 0)); if (u > 50) klaida('jungiklisNulyje', { rodmuo: `Klavišas išjungtas ir lempa užgeso, bet jos kontaktuose liko ${Math.round(u)} V.` }); else info('Užgeso. Lempos kontaktuose įtampos nebėra.'); }
     return ok();
   }
 }
@@ -355,7 +356,7 @@ const atidaryti = (ka) => ({ id: 'atidaryti', pav: 'Atidaryk ir apžiūrėk', zo
   kitas: (s) => (ka.includes('dangtis') && s.dangtis ? V('atsuktuvas', 'dezute') : ka.includes('gaubtas') && s.gaubtas ? V('rankos', 'sviestuvas') : V('rankos', 'remN')) });
 const taisymas = (ka) => [Z.atjungti, Z.uzrakinti, Z.indPries, atidaryti(ka), Z.nera, Z.indPo, Z.valyti, Z.dezute, Z.jungiklis, Z.sviestuvas, Z.patempti, Z.matuoti, Z.uzdaryti, Z.ijungti, Z.bandyti];
 const g = (id, pozymis, priezastis, taisyti, keisti, ka = ['dangtis'], kur = 'dezute') => ({ id, pozymis, priezastis, taisymas: taisyti, kur, zingsniai: taisymas(ka),
-  paruosti: (s) => { s.matuota = {}; s.bandyta = {}; s.patikra = {}; s.z = {}; s.on = false; s.uzraktas = false; s.rele = true; s.automatas = true; s.patempta = { dezute: kur !== 'dezute', jungiklis: true, sviestuvas: kur !== 'sviestuvas' }; keisti(s); return s; } });
+  paruosti: (s) => { s.matuota = {}; s.bandyta = {}; s.patikra = {}; s.z = { palikta: true }; s.on = false; s.uzraktas = false; s.rele = true; s.automatas = true; s.patempta = { dezute: kur !== 'dezute', jungiklis: true, sviestuvas: kur !== 'sviestuvas' }; keisti(s); return s; } });
 export const gedimai = [
   g('nutrukesNulis', 'Klavišas įjungtas, automatas ir relė įjungti, bet šviestuvas nešviečia.', 'Dėžutėje mėlynas laidas į šviestuvą ištrūkęs iš gnybto – srovė neturi kur grįžti.', 'Mėlyną į šviestuvą vėl sujungti su tiekimo N ir patempti.', (s) => { s.on = true; s.jungtys = [['tL', 'jL'], ['tN'], ['tPE', 'sPE', 'jPE'], ['j1', 'sL']]; }),
   g('trumpasis', 'Vos paspaudus klavišą, iššoka automatas „Šviesa“.', 'Juodas laidas iš jungiklio dėžutėje sujungtas su nuliais, todėl įjungus fazė eina tiesiai į N.', 'Juodą atjungti nuo mėlynų ir sujungti su rudu į šviestuvą.', (s) => { s.automatas = false; s.jungtys = [['tL', 'jL'], ['tPE', 'sPE', 'jPE'], ['tN', 'sN', 'j1']]; }),

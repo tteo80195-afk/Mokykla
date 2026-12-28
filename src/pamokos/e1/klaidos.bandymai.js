@@ -7,7 +7,7 @@ export default [
   ['atviri', 'uzdaryti', [ij], nu],
   ['beApsaugos', 'ijungti', [ij], { ...nu, svies: { L: 'svL', N: 'svN', PE: null } }],
   ['peSuDarbiniu', 'ijungti', [ij, kl], { ...nu, jungtys: [['tL', 'jL'], ['j1', 'sL'], ['tPE', 'jPE', 'sN'], ['tN', 'sPE']] }],
-  ['jungiklisNulyje', 'ijungti', [ij, kl], { ...nu, jungtys: [['tL', 'sL'], ['tN', 'jL'], ['j1', 'sN'], ['tPE', 'sPE', 'jPE']] }],
+  ['jungiklisNulyje', 'ijungti', [ij, kl, kl], { ...nu, jungtys: [['tL', 'sL'], ['tN', 'jL'], ['j1', 'sN'], ['tPE', 'sPE', 'jPE']] }],
   ['fazeSuNuliu', 'ijungti', [ij, kl], { ...nu, jungtys: [['tL', 'jL'], ['tPE', 'sPE', 'jPE'], ['tN', 'sN', 'j1']] }],
   ['apeitasJungiklis', 'ijungti', [ij, kl], { ...nu, jungtys: [['tN', 'sN'], ['tPE', 'sPE', 'jPE'], ['tL', 'jL', 'sL']] }],
   ['sumaisytaSpalva', 'ijungti', [ij, kl], { ...nu, jungtys: [['tL', 'j1'], ['jL', 'sL'], ['tN', 'sN'], ['tPE', 'sPE', 'jPE']] }],
