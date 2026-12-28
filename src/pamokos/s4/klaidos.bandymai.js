@@ -23,5 +23,6 @@ export default [
   ['perverzta', 'priverzti', [['raktas', 'verzles', 1.5]]],
   ['laisvas', 'priverzti', [['raktas', 'verzles', 0.25], ['rankos', 'puodasT']]],
   ['atvamzdziai', 'atvamzdziai', [['rankos', 'atvamzdziai', 'sausos']]],
+  ['suVandeniu', 'priverzti', [['rankos', 'verzles', 'nukelti']]],
   ['strypeliai', 'plokstele', [['plokstele', 'anga', 'ilgi'], ['rankos', 'nuleidimas']]],
 ];

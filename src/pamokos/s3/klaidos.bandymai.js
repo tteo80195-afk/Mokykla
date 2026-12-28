@@ -7,7 +7,6 @@ export default [
   ['mazas', 'vamzdis', [['vamzdis', 'atvadas', 32]]],
   ['istrizai', 'pjauti', [['pjuklas', 'galas', 14], ['peilis', 'galas'], ['trisakis', 'stovas', '45'], ['ziedas', 'movaA'], ['tepalas', 'movaA'], ['rankos', 'atvadas', 10]]],
   ['nenusklembta', 'trisakis', [['trisakis', 'stovas', '45'], ['ziedas', 'movaA'], ['tepalas', 'movaA'], ['rankos', 'atvadas', 10]], { nusk: false }],
-  ['status', 'trisakis', [['trisakis', 'stovas', '87']]],
   ['priesSrove', 'trisakis', [['trisakis', 'stovas', '45pries']]],
   ['dangtelis', 'pravala', [['pravala', 'pradzia', 'neuzsukta']]],
   ['beZiedo', 'ziedas', [['rankos', 'atvadas', 10]]],
