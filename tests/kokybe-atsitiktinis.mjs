@@ -142,9 +142,9 @@ const TAISYKLES = {
       const o = [], n = s.nuol / 2;
       if (!(s.band.vanduo && s.band.wc && s.band.A && s.band.P)) o.push('pamoka baigta be viso sandarumo bandymo');
       if (s.apd !== 'dureles') o.push('pamoka baigta be revizijos durelių');
-      if (!(s.trasa === 'tiesi' && s.dn === 50 && s.wcd === 110)) o.push('pamoka baigta su bloga trasa ar skersmeniu');
+      if (!(s.trasa === 'tiesi' && (s.dn === 40 || s.dn === 50) && s.wcd === 110)) o.push('pamoka baigta su bloga trasa ar skersmeniu'); // DN 40 arba 50: STR 2.07.01, docs/reports/faktai.md 4–5 p.
       if (!(Math.abs(s.pj) <= 3 && s.nusk && s.ziedas && s.tepta && s.ivest && s.tarp >= 5 && s.tarp <= 20)) o.push('pamoka baigta su bloga mova');
-      if (!(s.tris === '45' && s.prav === 'uzsukta' && s.a1 === 'tvirta' && s.a2 === 'slanki')) o.push('pamoka baigta su blogu trišakiu, pravala ar apkabomis');
+      if (!((s.tris === '45' || s.tris === '87') && s.prav === 'uzsukta' && s.a1 === 'tvirta' && s.a2 === 'slanki')) o.push('pamoka baigta su blogu trišakiu, pravala ar apkabomis');
       if (!(n >= 1.8 && n <= 4.4)) o.push('pamoka baigta su blogu nuolydžiu');
       if (s.sif !== 75 || s.vozt !== 'stacias') o.push('pamoka baigta su blogu sifonu ar vėdinimu');
       return o;

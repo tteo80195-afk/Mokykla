@@ -1,3 +1,16 @@
+# KOKYBĖ: S1 gedimų užuominos (kurimas 8d92d6e), 2026-12-28 ~18:00 UTC
+
+## Verdiktas S1: **galima rodyti** – visų 6 gedimų užuominos veda iki galo
+
+- Logika: iš kiekvienos teisingo kelio būsenos – visi nukrypimai iki 4 veiksmų (180–500 tūkst. būsenų gedimui) ir 1500 atsitiktinių 80 veiksmų ėjimų kiekvienam gedimui; užuomina niekur nesisuka ratu, neveda į klaidą ir nesiūlo neleidžiamo veiksmo.
+- Naršyklė (`visos.html`): 2147 skirtingų tarpinių situacijų 1440 px ir 537 – 390 px: siūlomas taškas ar mygtukas visada yra, matomas ir neuždengtas; konsolė švari; `gedimai.mjs` 390 px 6/6.
+- Atsitiktinis 5000 epizodų, sėklos 1 ir 7: liko tik žinoma smulkmena (1 kartas iš 10 000) – po 15 min patikrinimo sifoną nuėmus ir uždėjus, pamoka laikoma baigta po sauso popieriaus patikros, 15 min iš naujo nelaukiant.
+- Nepatikrinta: 390 px tik kas ketvirta situacija; būsenos, kurias pasiekti reikia daugiau nei 80 veiksmų.
+
+E4 (dabar rodoma): E4-4 ištaisyta (`kokybe-radiniai.mjs` 21/21, `npm test` 152/152).
+
+---
+
 # KOKYBĖ: E4 pakartota (kurimas 6c770f6), 2026-12-28 ~17:30 UTC
 
 ## Verdiktas E4: **galima rodyti**
