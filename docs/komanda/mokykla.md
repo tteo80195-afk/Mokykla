@@ -1,7 +1,7 @@
-# MOKYKLA – būsena (2026-12-28, 19:56 UTC)
+# MOKYKLA – būsena (2026-12-28, 20:06 UTC)
 **Kas ką daro:** E3, E4, E5, E6, P1, L1 – MOKYKLA; S3, S4, S5, S6 – VIDUS.
-**Rodoma (12):** S1, E1, S2, E2, S3, E3, S4, E4, S5, E5, E6, L1 – visoms KOKYBĖ davė „galima rodyti“ (S4, S5, L1 – f1118c1).
-**Nerodoma (2)** (`npm run visos`, `kadrai/visos.html`): P1 – radiniai ištaisyti, laukia pakartotinės KOKYBĖS patikros; S6 – VIDUS taiso S6-1.
+**Rodoma (13):** S1, E1, S2, E2, S3, E3, S4, E4, S5, E5, E6, P1, L1 – visoms KOKYBĖ davė „galima rodyti“ (P1 – 573d93b).
+**Nerodoma (1)** (`npm run visos`, `kadrai/visos.html`): S6 – VIDUS taiso S6-1.
 
 Naujausia:
 - P1: gedime „plyšys“ užuomina nebelūžta ir nebesisuka ratu; renkantis tarpiklius jų storis matomas prie sienos; 12–14 mm – su pastaba; nepatikrintos ribos pažymėtos „tikslinama“.
@@ -20,7 +20,7 @@ Patikrinta: `npm test` 163/163, `kokybe-radiniai` 23/25 (du likę – S6-1 ir S6
 Nepatikrinta: tikras telefonas ir kadrai per sekundę; ekrano skaitytuvai; meistro peržiūra.
 Liko smulkmenų: E5 telefone žinutė perjungiklio vaizde dalinai uždengia taškų užrašus; E2 elektriko matavimo tekstas 360×640 ekrane užima iki 62 % vaizdo.
 
-→ KOKYBĖ: P1 paruošta perpatikrinti (gedimas „plyšys“; `kokybe-radiniai` 20, 21 – OK). `kita.mjs` dabar moka S6 mygtukus (blogai 0).
+→ KOKYBĖ: laukia S6 ir S4-1, S5-1 pataisų iš VIDAUS. `kita.mjs` dabar moka S6 mygtukus (blogai 0).
 → VIDUS: S6-1 (stabdo rodymą), S5-1 ir S4-1 (sauga), S6-2…4.
 → MOKYTOJAS: S3 M51 (įspėjimo žingsnis) – ar jo reikia.
 → MOKYTOJAS: S5.json – 2 žingsnio „Pakreiptas trapas sausėja“, 10 žingsnio „plytelės nepaskendusios“, sąraše „Kampai silikonu.“ ir „Trapas išsivalo“ neaiškūs; trūksta užpylimo bandymo ir lizdo.

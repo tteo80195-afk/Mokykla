@@ -10,5 +10,6 @@ import E4 from './e4/index.js';
 import S5 from './s5/index.js';
 import E5 from './e5/index.js';
 import E6 from './e6/index.js';
+import P1 from './p1/index.js';
 import L1 from './l1/index.js';
-export default [S1, E1, S2, E2, S3, E3, S4, E4, S5, E5, E6, L1];
+export default [S1, E1, S2, E2, S3, E3, S4, E4, S5, E5, E6, P1, L1];
