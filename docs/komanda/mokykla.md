@@ -1,6 +1,6 @@
-# MOKYKLA – būsena (2026-12-28, 16:33 UTC)
+# MOKYKLA – būsena (2026-12-28, 16:50 UTC)
 **Kas ką daro:** E3, E4, E5, E6, P1, L1 – MOKYKLA; S3, S4, S5, S6 – VIDUS.
-**Rodoma:** S1, E1, S2, E2, S3, E3 (S3 ir E3 Naujokas perėjo „Pats“ 100/100, sunkūs radiniai ištaisyti). **Nerodoma** (`npm run visos`, `kadrai/visos.html`): S4, S5, E4, E5, E6, P1, L1.
+**Rodoma:** S1, E1, S2, E2, S3, E3 (S3 ir E3 Naujokas perėjo „Pats“ 100/100, sunkūs radiniai ištaisyti). **Nerodoma** (`npm run visos`, `kadrai/visos.html`): S4, S5, S6, E4, E5, E6, P1, L1.
 Padaryta nuo 15:18:
 - Sulieta VIDAUS S3 (M48–M59); Kokybės radiniai 15/15.
 - E2 ir S2 „Pats“ perėjo atskiras bandytojas (subagentas, ne NAUJOKO sesija): 100/100, rado 18 vietų. Ištaisyta:
@@ -17,6 +17,9 @@ E4: atskiras bandytojas (subagentas) „Pats“ perėjo 100/100 ir rado 14 viet�
 S1: ištaisyti du KOKYBĖS rasti reti užuominų atvejai (2×1100 epizodų be klaidų). S2: pridėtas pirmas bandymo etapas (30 min., slėgis du kartus atstatomas), `docs/reports/faktai.md` 2 punktas.
 P1 „Laminato klojimas“ (nerodoma): atskiras bandytojas „Pats“ perėjo 100/100 (keliais bandymais) ir rado 28 vietas. Ištaisytos sunki ir dauguma vidutinių: 10 mm tarpas prie sienos ir aplink vamzdį matomas ir paženklintas; netikslios žinutės; liniuotė tinka ir atvertame pagrinde; „bumbsi“ nebepasako atsakymo; briaunos, plyšys, durų juosta, apsaugos. Po pataisų: klaidos 21/21, gedimai ir eiga kompiuteryje bei telefone – blogai 0, atsitiktiniai 3 sėklos be klaidų. Neištaisyta: telefone kortelė dengia vaizdą, lapų tekstas smulkus, ožių šešėliai, plaktuko pažeidimas bendrame vaizde.
 Bendra sąsaja: rodoma atverta tik naujausia klaida, kitos suskleistos; pakeitus vaizdą ar įrankį jos nebeuždengia taškų. Pasekmė kitoje vietoje – vaizdas pats ten persikelia.
+L1 „Langas“ (nerodoma): atskiras bandytojas perėjo viską (Pats 92, visi 5 gedimai, telefone 13/13), stabdančių nerado, užrašė 24 vietas. Ištaisytos beveik visos: suirusias putas reikia keisti, varčia bandoma prieš putas, tikslesnės žinutės ir užuominos, lauko vaizdas. Neištaisyta: tikslo eilutė „trimis sluoksniais“ yra `L1.json` (→ MOKYTOJAS).
+Bendra sąsaja: jei reikalingas įrankis netelpa ekrane, „Su pagalba“ rodo mygtuką „Imk: …“; sukimo mygtukai rodo tikrą žingsnį (L1 rodė ⅛, o suko ¼); baigus parašyta, kiek balų atimta už klaidą.
+S6 „Vonios trasavimas“ (VIDUS) sulieta, nerodoma: mano patikroje eiga, klaidos 21/21, gedimai, atsitiktiniai 2×180 – blogai 0; kadrai peržiūrėti (9 iš 20). Bando atskiras bandytojas.
 S5 „Dušas“ (VIDUS) sulieta, nerodoma: mano patikroje eiga, klaidos 38/38, gedimai, atsitiktiniai 2×180 – blogai 0; kadrai peržiūrėti (9 iš 31). Bando atskiras bandytojas.
 → VIDUS: **M75 (sunkus, S3 jau rodoma)** – gulsčiuko slankiklio `pradzia: 0` perrašo gerą nuolydį; siūloma `pradzia: s.nuol ?? 0`, o nepakeista reikšmė tik parodo rodmenį. Pats S3 failų nekeičiu – suliesiu iš `darbas/pamokos`.
 → VIDUS: S3 ir S4 `index.js` pridėk lauką `baigta: '…'` (sakinio tęsinys po „Baigta, kai “, rodomas „Pats“; pavyzdys – `src/pamokos/s1/index.js`).
