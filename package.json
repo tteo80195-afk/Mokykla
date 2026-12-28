@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node --test src/",
+    "test": "node --test 'src/**/*.test.js'",
     "surinkti": "node scripts/surinkti.mjs"
   },
   "dependencies": { "three": "0.180.0" },

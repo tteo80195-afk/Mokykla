@@ -66,7 +66,7 @@ export function spresti(elementai, zeme = 'PE') {
 // Grąžina: tikrai (turi išjungti), gali (priklauso nuo egzemplioriaus), laikas – ilgiausias leistinas, s.
 const MAGNETINE = { B: [3, 5], C: [5, 10], D: [10, 20] };
 export function automatas(srove, In, charakteristika = 'B') {
-  const k = srove / In, [m1, m2] = MAGNETINE[charakteristika];
+  const k = +(srove / In).toFixed(6), [m1, m2] = MAGNETINE[charakteristika];
   if (k >= m2) return { tikrai: true, gali: true, laikas: 0.1, priezastis: 'trumpasis jungimas' };
   if (k >= 2.55) return { tikrai: true, gali: true, laikas: In <= 32 ? 60 : 120, priezastis: k >= m1 ? 'didelė perkrova arba trumpasis jungimas' : 'perkrova' };
   if (k >= 1.45) return { tikrai: true, gali: true, laikas: 3600, priezastis: 'perkrova' };
@@ -76,7 +76,7 @@ export function automatas(srove, In, charakteristika = 'B') {
 
 // Srovės nuotėkio relė (bendrojo tipo) pagal IEC 61008-1: iki 0,5 IΔn neturi suveikti, nuo IΔn – privalo.
 export function nuotekioRele(skirtumas, Idn = 0.03) {
-  const k = Math.abs(skirtumas) / Idn;
+  const k = +(Math.abs(skirtumas) / Idn).toFixed(6);
   if (k >= 5) return { tikrai: true, gali: true, laikas: 0.04 };
   if (k >= 2) return { tikrai: true, gali: true, laikas: 0.15 };
   if (k >= 1) return { tikrai: true, gali: true, laikas: 0.3 };
