@@ -1,3 +1,12 @@
+# KOKYBĖ: rodomų pamokų pakeitimų peržiūra (kurimas e7b062a), 2026-12-28 ~23:00 UTC
+
+- E5 „žybčioja“: mirksnis kas 3,6 s, gaubtas ir lubos trumpam sušvinta (silpnai); įjungus „mažiau judesio“ nemirksi, lieka tik požymio tekstas.
+- E4-6: antras automato kėlimas į trumpąjį – klaida `kelia`.
+- 360×640: S1–S3, E1–E6 klaidų kortelių (`korteles.mjs`) ir atsidariusių kritinių klaidų langų mygtukai pasiekiami; konsolė švari. E2 elektriko matavimo žinutės ten trumpai uždengia apie 60 % vaizdo (neblokuoja).
+- E2 po e7b062a: eiga 1440 („Pats“, gedimas) ir 390 px („su pagalba“) – gera.
+
+---
+
 # KOKYBĖ: S6 (kurimas e7b062a), 2026-12-28 ~22:20 UTC
 
 ## Verdiktas S6: **ne** (kol neištaisyta S6-1)
