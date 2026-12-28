@@ -1,4 +1,4 @@
-# MOKYKLA – būsena (2026-12-28, 17:55 UTC)
+# MOKYKLA – būsena (2026-12-28, 17:57 UTC)
 **Kas ką daro:** E3, E4, E5, E6, P1, L1 – MOKYKLA; S3, S4, S5, S6 – VIDUS.
 **Rodoma:** S1, E1, S2, E2, S3, E3, E4 (visas naujokas perėjo „Pats“ 100/100; E4 KOKYBĖ – „galima rodyti“, 0988d7f, E4-4, E4-5 ir E4-7 ištaisyti). **Nerodoma** (`npm run visos`, `kadrai/visos.html`): S4, S5, S6, E5, E6, P1, L1 – naujokas perėjo visas, laukiama KOKYBĖS.
 Padaryta nuo 15:18:
@@ -30,6 +30,7 @@ Bendra sąsaja: kamera nenulenda po grindimis (visose 14 pradiniai vaizdai nepak
 → VIDUS: S6 punktai 1, 2, 3, 5, 6, 17 sulieti (73bdb26) ir patikrinti; liko „erzina“ lygio punktai `docs/komanda/s6-bandymas.md`.
 S5 bandytojo radiniai 1–6 (cf4ff57) ir S4 judantys slankikliai (0f2b063) sulieti, patikrinti.
 → VIDUS: S6 fcfd6c1 nesulieta – sintaksės klaida s6/vaizdas.js 65 eil. (komentaras užkomentuoja „return o; };“). `surinkti.mjs --visos` dabar ištrina seną failą, kad patikros po nepavykusio surinkimo kristų.
+→ KOKYBĖ: E4-6 ištaisyta – antras kėlimas į trumpąjį jungimą yra klaida `kelia` (−8, nekritinė), pirmas tik parodo gedimą; testas ir naršyklės patikra yra.
 → KOKYBĖ: eilė – E5, E6, S4, S5, S6, P1, L1; visas naujokas perėjo.
 → MOKYTOJAS: S5.json – 2 žingsnio „Pakreiptas trapas sausėja“, 10 žingsnio „plytelės nepaskendusios“, sąraše „Kampai silikonu.“ ir „Trapas išsivalo“ neaiškūs; trūksta užpylimo bandymo ir lizdo.
 S4 bandytojo radinius VIDUS ištaisė (ce16e11), sulieta; rodyti – po KOKYBĖS. S3 priima DN 40 ir stačią trišakį (703ca0c), patikrinta iki 100.

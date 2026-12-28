@@ -17,5 +17,6 @@ export default [
   ['laisvas', 'verzti', [['dinam', 'vApar', 'mom'], ['dinam', 'vAut', 'ranka'], ['dinam', 'vSyn', 'mom'], ['rankos', 'laidai']]],
   ['perverzta', 'verzti', [['dinam', 'vAut', 'per']]],
   ['kaista', 'zymos', [['rankos', 'nIv'], ['rankos', 'nIv']], { z: { kvapas: true } }],
+  ['kelia', 'planas', [['rankos', 'nA3'], ['rankos', 'nA3'], ['rankos', 'nA3']], { z: { trump: 3 }, sild: true }],
   ['nebandyta', 'bandyti', [['piestukas', 'data']]],
 ];
