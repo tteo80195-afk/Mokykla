@@ -100,5 +100,12 @@ const S6 = (await import('../src/pamokos/s6/logika.js')).default;
   for (let i = 0; i < 100; i++) { const z = S6.zingsniai.find((q) => !q.atlikta(e.s)); if (!z || z.id === 'foto') break; e.daryk(z.kitas(e.s)); }
   eik(e, V('rankos', 'sankirta'), V('trisakis', 'sankirta', '45'), V('servetele', 'movos'));
   chk(!e.s.movos, 'S6: perdarius trišakį movų patikra be naujo vandens neįskaitoma', 'movos pripažintos sausomis'); }
+// --- 2026-12-28 (kurimas abdc72e): S4 atjungimas ---
+// 26 (S4-2): užsukus ventilį, bet neišleidus slėgio, vamzdis atjungiamas be pasekmės (prijungimas – pataisytas, S4-1)
+{ const S4 = (await import('../src/pamokos/s4/logika.js')).default;
+  let s = kelias(S4, S4.pradine(), S4.zingsniai.slice(0, S4.zingsniai.findIndex((q) => q.id === 'vanduo') + 1)).s;
+  for (const v of [V('rankos', 'ventilis'), V('rankos', 'ventilis')]) s = S4.atlikti(s, v).s; // atsukta ir vėl užsukta, neišleista
+  const r = S4.atlikti(s, V('rankos', 'jungtisV'));
+  chk(r.ivykiai.some((q) => q.tipas === 'klaida'), 'S4: vamzdžio atjungimas neišleidus slėgio turi pasekmę', r.ivykiai.map((q) => q.tekstas || q.id).join('; ')); }
 console.log(`KOKYBĖ radiniai: ${ok}/${n}`);
 process.exit(ok === n ? 0 : 1);

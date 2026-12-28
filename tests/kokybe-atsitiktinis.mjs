@@ -283,7 +283,8 @@ const TAISYKLES = {
       for (const k of ['g', 's']) if (!a.gr[k] && b.gr[k] && !a.iesk[k] && !kl.length) o.push('gręžiama nepatikrinus ieškikliu – be klaidos');
       if (!a.plokste && b.plokste && !(a.band.nul >= 2 && a.band.lauk && a.band.J && a.band.M && a.band.A) && !kl.length) o.push('siena uždaroma be sandarumo bandymo – be klaidos');
       if (skiriasi(a, b, ['per', 'alk', 'vamzd', 'nusk', 'tepta']).length && (b.band.J || b.band.M || b.band.A || b.band.nul)) o.push('perdarius jungtį senas sandarumo bandymas tebegalioja');
-      if (skiriasi(a, b, ['vamzd']).length && a.iv && !kl.length) o.push('vandens vamzdis jungiamas ar atjungiamas su slėgiu – be klaidos');
+      if (!a.vamzd && b.vamzd && (a.iv || !a.isl) && !kl.length) o.push('vandens vamzdis prijungiamas neužsukus ar neišleidus slėgio – be klaidos');
+      if (a.vamzd && !b.vamzd && a.iv && !kl.length) o.push('vandens vamzdis atjungiamas su atsuktu ventiliu – be klaidos');
       if (a.puodas && !b.puodas && a.iv && a.kamp > 0 && !kl.length) o.push('puodas nukeliamas neužsukus vandens – be klaidos');
       return o;
     },
@@ -354,6 +355,7 @@ const TAISYKLES = {
       if (['misinys', 'gruntas', 'teptukas', 'volelis', 'silikonas'].includes(v.d) && !(a.pirst && a.langas) && JSON.stringify(a) !== JSON.stringify(b) && !kl.length) o.push(`${v.d} be pirštinių ar vėdinimo – be klaidos`);
       if (!a.plyt && b.plyt && !(a.hi >= 2 && a.testas && a.manz && a.aukst >= 200) && !kl.length) o.push('plytelės ant neišbandytos ar nebaigtos dangos – be klaidos');
       if (a.lizdas && !a.teka && b.teka && !kl.length) o.push('dušas paleistas, kai jo zonoje lizdas – be klaidos');
+      if (a.lizdas && ((!a.misinys && b.misinys) || (!a.band.p && b.band.p) || (!a.vanduo && b.vanduo)) && !kl.length) o.push(`šlapias darbas (${v.d}) su lizdu dušo zonoje – be klaidos`);
       if (a.lubos && a.plyt && !b.plyt && !kl.length) o.push('kaimyno lubų atveju plytelės plėšiamos – be klaidos');
       return o;
     },
