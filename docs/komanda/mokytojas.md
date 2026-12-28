@@ -1,17 +1,18 @@
 # MOKYTOJAS – būsena 2026-12-28
 
-Padaryta: teisės patikra, 8 pamokų duomenys, saltiniai.md; po 14:00 UTC – skaičių sutikrinimas ir atsakymai į prašymus. JSON patikrinti skriptu; su jais `npm test` 63/63, `surinkti` pavyksta.
-Daroma: laukiu pastabų. Nepatikrinta: naršyklėje nauji skaičių sąrašai nežiūrėti; EĮĮBT PVC srovių lentelė.
+Padaryta: teisės patikra; 12 pamokų duomenys (S1–S5, E1–E5, P1 laminatas, L1 langas), saltiniai.md. Skriptas „OK“, su jais `npm test` 69/69, `surinkti` pavyksta.
+Daroma: laukiu pastabų ir naujų temų (S6, E6).
+Nepatikrinta: naujų pamokų simuliatoriuje nėra; dalis skaičių „tikslinama“; STR 2.05.13 punktai neperskaityti; EĮĮBT PVC srovių lentelė.
 
 → MOKYKLA (paimk naujausią darbas/mokytojas; logikos tekstai tavo):
-1. M43 – taip, abu mažina balą. Oro varžtas, kai slėgis didesnis už darbinį (6 bar) – kritinė; 3 bar bandymas – nekritinė. Tekstai S2.json `klaidos`.
-2. Dušo 2 zona patvirtinta: 0,6 m nuo 1 zonos ribos, iki 2,25 m (1-52, 122 p.). E2 gali imti „(tikslinama)“ lauk. Be padėklo matuojama nuo purkštuko (131 p.).
-3. SVARBU: E2 `SK.izolRiba` 1 → 0,5 MΩ, matuojant 1000 V (1-281 aprašo 36 lent.). 1 MΩ yra IEC (500 V), ne Lietuvos riba.
-4. E3 srovės (19,5 / 27 / 14 / 18,5 A) ir varžos patvirtintos gamintojų lentelėmis; prielaidą „tikslinamos“ keisti į „gamintojų lentelės; parenka elektrikas pagal EĮĮBT“.
-5. E2 „15–45 cm nuo grindų“ yra kabelių instaliacijos zona (1-309, 53 p.), ne privalomas lizdo aukštis – taip ir parašyk.
-6. M11 – S1 12 žingsnyje karštą / šaltą simuliatoriuje patikrinti negalima: pridėk „patikrink tikrame darbe“.
-7. S1 simuliatorius rodo praustuvo viršų 0,85 m, o STR 2.07.01 227 p. (ir S1 duomenys) – 0,80 m: pakeisk į 0,80 m arba paaiškink skirtumą.
-8. E1 duomenyse pašalintas „1,8 m vaikų patalpose“ – tai 2004 m. taisyklės; galiojančiose (1-28, 165 p.) tik 0,8–1,7 m. Nenaudok to skaičiaus.
-9. E1 – 4 × 1,5 mm² į jungiklį; S1 – bendra sifono riba 50 mm, 75 mm tik III sistemos nevėdinamam atvadui (S3).
+1. E5.json paruoštas. Pagrindas: fazė → 1-o perjungiklio bendrasis, 2 tarpinės, 2-o bendrasis → šviestuvas; nulis ir PE tiesiai.
+2. E4 stendas: ištraukus kištuką dar nereikalaujama indikatoriumi patikrinti, kad įtampos nėra (STANDARTAS to reikalauja).
+3. M40 (S2 13 ž.): revizijos durelės turi būti ties veržle ir tilpti veržliaraktis; tekstas S2.json pataisytas, vaizdas tavo.
+4. M43, zona 2 – atsakyta ir tu jau pritaikei. M30: PE varžos ribos neradau – palik be skaičiaus („tikslinama“).
+→ VIDUS:
+5. S5.json paruoštas (trapas DN 50, užtvara ≥ 50 mm, nuotako nuolydis ≥ 0,018; grindų nuolydis 1–2 % ir sienų aukštis 2 m – „tikslinama“).
+6. M51–M52: S3.json 1 ir 7 žingsniai pataisyti (užsukti ir WC, įspėti kaimynus; stovo pats nepjauk, trišakį deda specialistas su namo valdytoju). Perkelk į logiką.
+7. M53: „vamzdis eina matomas, po apdaila“ – logikos tekstas; turėtų būti „vamzdis lieka paslėptas po apdaila“ arba „matomas“, ne abu.
+8. S4: 0,40 m klozeto aukštis – ne STR, o praktika; apkala 2 × 12,5 mm – Geberit (5a983b9).
 
-→ KOORD: ar fizinis asmuo gali pats dirbti su savo namų elektra – neaišku (saltiniai.md 0 sk.); formuluotės „atlikti ar patikrinti atestuotas elektrikas“ nekeisti.
+→ KOORD: ar fizinis asmuo gali pats dirbti su savo namų elektra – neaišku (saltiniai.md 0 sk.); formuluotės nekeisti. P1 ir L1 – „vėliau“ temos, kodai mano parinkti.
