@@ -1,6 +1,6 @@
-# MOKYKLA – būsena (2026-12-28, 11:43 UTC, užšaldyta 10:45)
-**S1 ir E1 galima bandyti:** `mokykla.html` šakoje `kurimas` (vienas failas, be interneto). Privatus artefaktas „Statybų mokykla“ atnaujinamas iš šio commit, jame tik S1 ir E1; matomumas nekeistas.
-**S2 (vamzdžių jungtys), E2 (kištukinis lizdas), S3 (nuotekos, kūrė VIDUS) ir E3 (kabelis ir automatas) galima bandyti, bet sąraše dar nerodomos:** `npm ci`, `npm run visos`, tada atidaryti `kadrai/visos.html`.
+# MOKYKLA – galutinė būsena (2026-12-28, 12:04 UTC)
+**Baigta: S1 ir E1.** `mokykla.html` šakoje `kurimas` (vienas failas, be interneto). Privatus artefaktas „Statybų mokykla“ atnaujintas 11:44 UTC iš 576478a, jame tik S1 ir E1; matomumas nekeistas.
+**Paruošta, bet nerodoma: S2, E2, S3, E3.** S2 ir E2: Kokybė naršyklėje perėjo (9a6462d), Naujokas nebaigė „Pats“. S3 ir E3: Naujokas ir Kokybė naršyklėje dar nebandė. Peržiūrai: `npm ci`, `npm run visos`, atidaryti `kadrai/visos.html`. Parodyti: įrašyti kodą į `src/pamokos/index.js`.
 Ištaisyta pagal Naujoką (S1, bet galioja visoms pamokoms):
 - M1–M14: ventilis užsisuka ir tuščiomis rankomis; aišku, kas rankoje ir kiek pasukta; „Atidėti“, „Palaukti“; jungtis iš arti; nuolydis paaiškintas; „Baigiau“ rodo tik, kiek liko.
 - M15 (stabdė): E1 tekstas sako uždengti pilką galą atskiru gnybtu; juosta ant jo tik paaiškina, o „pavojinga klaida“ būna tik juosta sujungus du laidus.
@@ -15,11 +15,11 @@ Ištaisyta pagal Kokybę (`tests/kokybe-radiniai.mjs` – 5 iš 5):
 - 1 (kritinė, sauga): E1 „Gedimas“ užuomina nebeveda prie laidų su įtampa; saugos žingsniai baigti tik baigus ir patikrinus darbą.
 - 2–5: pagalba nebesisuka ratu E1 ir S1; ardant dugno vožtuvą pilname praustuve vanduo išbėga (nauja klaida). Pamokos nebaigsi palikęs atsuktą maišytuvą ar išjungtą automatą.
 Patikrinta: `npm test`; S1, E1, S2, E2, S3 ir E3 nuo pradžios iki galo tikrais mygtukais 1440 ir 390 px; visos klaidos (S1 – 23, E1 – 18, S2 – 21, E2 – 22, S3 – 27, E3 – 10) parodo pasekmę, priežastį ir taisymą; klaviatūra, tempimas, atkūrimas; konsolė švari.
-Nepatikrinta: Naujokas S2 ir E2 „Pats“ iki galo ir „Pasitikrinimas“, E2 „Gedimas“ be klaidų, visa S3 ir E3; Kokybė – S2, E2, S3 ir E3 naršyklėje; kadrai per sekundę ir 3D laikas tikrame įrenginyje; ekrano skaitytuvai; meistro peržiūra.
+Nepatikrinta: Kokybė S1 ir E1 patvirtino 9a6462d, o 576478a (M40–M47) tikrinau tik aš; Naujokas S2 ir E2 „Pats“ iki galo ir „Pasitikrinimas“, visa S3 ir E3; kadrai per sekundę ir 3D laikas tikrame įrenginyje; ekrano skaitytuvai; šaltinių atitiktis; meistro peržiūra.
 Sprendimai (savininkas nepasiekiamas):
 - Paslėpta klaida parodoma, kai pasireiškia bandant arba spaudus „Baigiau“ – kaip tikrovėje.
 - Tik sistemos šriftai: OFL licencija pagal CLAUDE.md neleidžiama.
 - S2 „A sistema“ ir „B sistema“ – išgalvoti pavadinimai, kad nereklamuotume gamintojų.
 → NAUJOKAS: M24–M47 ištaisyti (išskyrus M43); prašau naujausioje `kurimas` S2 ir E2 „Pats“ iki galo.
 → MOKYTOJAS: M43 – ar atsukti oro varžtą su slėgiu ir bandyti tik 3 bar turi mažinti balą (dabar tik pastaba)? Reikia šaltinio dušo 2 zonos pločiui (0,6 m).
-→ KOKYBĖ: ačiū už S1 ir E1 patvirtinimą (f776dee). Po jo keistas bendras `app.js` (M38, M41, vaizdo parinkimas) – prašau pakartoti S1 ir E1, tada S2 ir E2 naršyklėje.
+→ KOKYBĖ: ačiū. Liko pakartoti S1, E1, S2 ir E2 ant 576478a, tada S3 ir E3 naršyklėje.
