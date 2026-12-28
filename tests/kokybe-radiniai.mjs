@@ -78,5 +78,14 @@ const g4 = (id) => new Eiga(E4, 'gedimas', { gedimas: E4.gedimai.find((x) => x.i
 // --- 2026-12-28 (kurimas 6c770f6): E4 pakartota ---
 // 19 (E4 gedimas „automatas“, fizika): išjungus įvadinį jungtuvą pakeltas automatas „laikosi“ ir gedimas laikomas nustatytu
 { const e = g4('automatas'); eik(e, V('rankos', 'nIv'), V('rankos', 'prSild'), V('rankos', 'nA3')); chk(!e.s.z.rasta, 'E4 gedimas „automatas“: be įtampos gedimas nenustatomas', 'rasta=true, rašoma „Automatas laikosi. Vadinasi, linija sveika“; toliau įjungus įvadinį – 100 iš 100'); }
+// --- 2026-12-28 (kurimas 7e65acc): P1 gedimas „plysys“ ---
+const P1 = (await import('../src/pamokos/p1/logika.js')).default;
+const p1 = () => { const e = new Eiga(P1, 'gedimas', { gedimas: P1.gedimai.find((x) => x.id === 'plysys') }); eik(e, V('rankos', 'apsaug'), V('rankos', 'apacia'), V('rankos', 'eL'), V('rankos', 'e3'), V('rankos', 'e2'), V('rankos', 'e1')); return e; };
+// 20: išrinkus visas eiles „Užuomina“ lūžta (TypeError), o balai nuskaičiuojami
+{ const e = p1(); let k = ''; try { if (!e.uzuomina()) k = 'užuominos nėra'; } catch (x) { k = x.message; } chk(!k, 'P1 gedimas „plysys“: išrinkus visas eiles užuomina veikia', k); }
+// 21: pirmą eilę paklojus su 16 mm tarpu, užuominos sukasi ratu (eilę klok – eilę išrink)
+{ const e = p1(); eik(e, V('tarpikliai', 'sienaT', 16), V('pjuklas', 'kozl'), V('lenta', 'e1')); let k = '';
+  try { const buvo = new Set(); for (let i = 0; i < 100; i++) { const z = e.zingsnis(); if (!z) break; const r = JSON.stringify(e.s); if (buvo.has(r)) { k = `ratas žingsnyje „${z.z.id}“`; break; } buvo.add(r); eik(e, z.v); } } catch (x) { k = x.message; }
+  chk(!k, 'P1 gedimas „plysys“: po blogo tarpo užuominos veda iki galo', k); }
 console.log(`KOKYBĖ radiniai: ${ok}/${n}`);
 process.exit(ok === n ? 0 : 1);

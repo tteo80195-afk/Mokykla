@@ -1,3 +1,24 @@
+# KOKYBĖ: S4 (kurimas 7e65acc) ir P1 pirmi radiniai, 2026-12-28 ~20:00 UTC
+
+## Verdiktas S4: **galima rodyti**
+
+- Logika: nauja nepriklausoma S4 saugos ir pabaigos taisyklė, 1500 + 2500 epizodų – pažeidimų nėra, 24/24 klaidų rūšys. Užuominos: visi 5 gedimai ir „pats“ (nukrypimai, atsitiktiniai ėjimai) niekur neužstringa.
+- Naršyklė 1440 ir 390 px: abi dalys („Pats“ 100), 24/24 klaidų, 5/5 gedimų, `kita.mjs`, konsolė švari; kadrai peržiūrėti.
+- Bandytojo radiniai (`docs/komanda/s4-bandymas.md`): aukščio klaida dabar pasirodo klojant plyteles, langelis rodo mokinio liniją, veržlių, vandens ir strypelių radiniai ištaisyti (patikrinta kode ir kadruose).
+- S4-1 (smulkmena): linijos ventilį užsukus, bet slėgio per čiaupą neišleidus, vandens vamzdį galima prijungti be jokios pasekmės, nors žingsnis reikalauja slėgį išleisti.
+- Nepatikrinta: du S4.json skaičiai `patikrinta: ne` ir veržimo, stebėjimo laiko prielaidos (tikrinti); tikras telefonas, FPS.
+
+## P1: **ne** (radiniai; likusios patikros dar daromos)
+
+Gedimas „Tarp lentų atsivėrė plyšys“:
+
+1. Rankomis: apsaugos, grindjuostė, visos eilės (eL, e3, e2, e1) → „Užuomina“. Niekas neparodoma, balai nuskaičiuojami, konsolėje `TypeError: Cannot read properties of null (reading 'st')` (p1/logika.js:231). Patikrinta tikrais mygtukais 1440 ir 390 px. Priežastis: `taisyti` kviečia `Z.eiles.kitas`, kuris tikisi, kad pirma eilė jau paklota.
+2. Tas pats pradinis veiksmų sąrašas, tada tarpikliai 16 mm, supjauti, pakloti pirmą eilę → sekant užuominas be galo: paklok ir suspausk e3 (`taisyti`) → nuimk e3 (`pirma`, nes tarpas blogas) → vėl e3.
+
+Kiti 4 gedimai ir „pats“: užuominos niekur neužstringa (nukrypimai iki 2–3 veiksmų, atsitiktiniai ėjimai); atsitiktinis testas 2000 epizodų – saugos taisyklės laikosi.
+
+---
+
 # KOKYBĖ: E6 (kurimas 7e65acc), 2026-12-28 ~19:00 UTC
 
 ## Verdiktas E6: **galima rodyti** (su viena taisytina smulkmena E6-1)

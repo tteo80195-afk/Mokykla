@@ -297,6 +297,32 @@ const TAISYKLES = {
     },
     keitimas: [], patikra: () => false,
   },
+  P1: {
+    // laminatas: apsaugos prieš įrankius, sieną patikrinti prieš varžtus, drėgmė ir plėvelė prieš paklotą
+    zingsnis(a, b, v, kl) {
+      const o = [];
+      if (['slif', 'pjuklas', 'karuna'].includes(v.d) && !a.apsaugos && !kl.length) o.push(`${v.d} naudojamas be apsaugų – be klaidos`);
+      if (!a.juoste && b.juoste && !a.ieskota && !kl.length) o.push('grindjuostė prisukta netikrinus sienos – be klaidos');
+      if (!a.plev && b.plev && !a.cm && !kl.length) o.push('plėvelė tiesiama nepamatavus drėgmės – be klaidos');
+      if (b.pakl > a.pakl && !a.plev && !kl.length) o.push('paklotas be plėvelės – be klaidos');
+      return o;
+    },
+    pabaiga(s) {
+      const o = [], e = s.eil;
+      if (!(s.laukta === '48' && s.cm && s.lyg === 'gerai' && !s.kaub && !s.duob)) o.push('pamoka baigta neparuošus lentų ar pagrindo');
+      if (!(s.plev === 'lovio' && s.siule && !s.trup && s.pakl === 1 && !s.atv)) o.push('pamoka baigta su blogu paklotu ar plėvele');
+      if (!(s.tarp === null && s.tarpas >= 8 && s.tarpas <= 14)) o.push('pamoka baigta su blogu tarpu ar paliktais tarpikliais');
+      const gab = (st) => { const r = [st]; let l = 2980 - st; while (l > 1200) { r.push(1200); l -= 1200; } if (l > 0) r.push(l); return r; };
+      const siul = (st) => { let x = 0; return gab(st).slice(0, -1).map((g) => (x += g)); };
+      for (const [a, b] of [['e1', 'e2'], ['e2', 'e3'], ['e3', 'e2']]) if (e[a] && e[b]) { if (Math.min(...gab(e[b].st)) < 300 || Math.min(...siul(e[a].st).flatMap((x) => siul(e[b].st).map((y) => Math.abs(x - y)))) < 300) o.push(`pamoka baigta su blogomis siūlėmis (${a}/${b})`); }
+      if (!['e1', 'e2', 'e3', 'eL'].every((k) => e[k] && e[k].k)) o.push('pamoka baigta nesuklojus ar nesuspaudus eilių');
+      const pask = (1640 - e.e1?.pl) % 200 || 200;
+      if (!(e.e1 && e.e1.pl >= 50 && pask >= 50)) o.push('pamoka baigta su per siaura kraštine eile');
+      if (!(s.skyle >= 38 && s.stakta === 'trumpinta' && s.durys === 'profilis' && s.ieskota && s.juoste === 'siena' && s.pereita && s.metai)) o.push('pamoka baigta su bloga apdaila ar neišbandžius');
+      return o;
+    },
+    keitimas: [], patikra: () => false,
+  },
 };
 // E6 zonos suskaičiuotos ranka iš taškų koordinačių (virš vonios – 1; 0,18–0,42 m nuo krašto – 2; 1,15–1,7 m – 3; palubė virš 2,25 m ir koridorius – už zonų)
 const E6_ZONA = { A: 1, B: 1, B2: 1, L1: 2, L2: 2, C: 2, H: null, M: 3, D: 3, K1: null, K2: null, K3: null };
