@@ -112,11 +112,11 @@
       "skaiciai": [
         {
           "reiksme": "1–2",
-          "vienetas": "% (dušo grindų nuolydis į trapą)",
-          "saltinis": "UAB „Dahlgera“ HL trapų montavimo nurodymai (tiekėjas)",
-          "punktas": "montavimo nurodymai",
+          "vienetas": "% (dušo grindų nuolydis į trapą; ne mažiau kaip 1 %)",
+          "saltinis": "TECE dušo profilio TECEdrainprofile techninė informacija (gamintojas, liet.)",
+          "punktas": "1-8 p.",
           "data": "2026-12-28",
-          "patikrinta": "ne"
+          "patikrinta": "taip"
         }
       ]
     },
@@ -135,11 +135,11 @@
       "skaiciai": [
         {
           "reiksme": "5",
-          "vienetas": "cm (juostos galų persidengimas)",
-          "saltinis": "praktika; žiūrėk juostos gamintojo instrukciją",
-          "punktas": "-",
+          "vienetas": "cm (mažiausias juostos ir kampų sandūrų persidengimas, Knauf sistema)",
+          "saltinis": "Knauf puslapis „Hidroizoliacija vidaus patalpose“ (gamintojas); skaityta paieškos ištrauka",
+          "punktas": "juostos klijavimo aprašas",
           "data": "2026-12-28",
-          "patikrinta": "ne"
+          "patikrinta": "taip"
         }
       ]
     },
@@ -422,6 +422,16 @@
     {
       "pavadinimas": "STR 2.07.01:2003 nevėdinamų nuotakų įrengimo lentelė (e-tar paieškos ištrauka)",
       "url": "https://www.e-tar.lt/portal/lt/legalActPrint?documentId=TAR.EFD8078E42A8",
+      "data": "2026-12-28"
+    },
+    {
+      "pavadinimas": "TECE dušo profilio TECEdrainprofile techninė informacija (gamintojas, liet.)",
+      "url": "https://www.tece.com/sites/default/files/media-documents/main/2022-09/TG_2020%20LT-IB%201-TECEdrainprofile_220818_low.pdf",
+      "data": "2026-12-28"
+    },
+    {
+      "pavadinimas": "Knauf puslapis „Hidroizoliacija vidaus patalpose“ (gamintojas); skaityta paieškos ištrauka",
+      "url": "https://knauf.com/lt-LT/kaip-atlikti-darbus/knauf-gypsum/plyteliu-klijavimas-hidroizoliacija/hidroizoliacijos-irengimas/hidroizoliacija-vidaus-patalpose",
       "data": "2026-12-28"
     },
     {

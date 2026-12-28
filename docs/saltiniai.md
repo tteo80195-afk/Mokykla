@@ -45,9 +45,9 @@ Parduotuvių ir elektrikų svetainės teigia, kad pats gali pakeisti lemputę, l
 - S3 atvado ilgio ir alkūnių ribos imtos iš griežtesnės III sistemos (joje praustuvo užtvara ne mažesnė kaip 75 mm, bendras minimumas – 50 mm); kurią sistemą turi konkretus namas, nurodo jo projektas.
 
 **Pastaba apie 1-309 taikymą:** 2017 m. pakeitimo tekste (2 p.) rašoma, kad taisyklės privalomos ir elektros vartotojams, įrengiantiems naujus ar rekonstruojantiems įrenginius. Tai pareiga laikytis reikalavimų, ne leidimas dirbti be atestato.
-- **P1 (laminatas):** gamintojų (Quick-Step, EGGER) skaičiai skaityti paieškos ištraukomis, ne visu dokumentu. STR 2.05.13:2004 pagrindo lygumo riba (2 mm po 2 m liniuote) – tik iš ją cituojančių projektų dokumentų, punktas nenustatytas. HN 42:2009 reikšmės – paieškos ištrauka.
+- **P1 (laminatas):** gamintojų (Quick-Step, EGGER) skaičiai skaityti paieškos ištraukomis, ne visu dokumentu. STR 2.05.13:2004 pagrindo lygumo riba (2 mm po 2 m liniuote) – tik iš ją cituojančių projektų dokumentų, punktas nenustatytas. HN 42:2009 reikšmės – e-seimas teksto paieškos ištrauka; ar redakcija galiojanti, nepatikrinta.
 - **L1 (langas):** ST 2491109.01:2015 yra asociacijos statybos taisyklės, skaityta kopija; ar tai naujausia redakcija, nepatikrinta. Lentelės 5.2.4-1 (mažiausi siūlių pločiai) teksto išgauti nepavyko. Lauko palangės nuolydis – praktika. STR reikalavimų lango šilumos perdavimo koeficientui netikrinau. Sutikimų ir leidimų tvarka paimta iš VTPSI išaiškinimo ir antrinio straipsnio, ne iš teisės akto teksto.
-- **S5 (dušas):** dušo grindų nuolydis (1–2 %) – tiekėjų nurodymai; hidroizoliacijos aukščio sienose ir užleidimo ant sienų Lietuvos normos punkto neradau (STR 2.05.13 punktų perskaityti nepavyko); DIN 18534 – tik antrinis aprašas. Mapei ir Ceresit laikai galioja tik tiems gaminiams. STR 2.07.01 trapo eilutė – iš paieškos ištraukos.
+- **S5 (dušas):** dušo grindų nuolydis (1–2 %) – gamintojo TECE ir tiekėjo nurodymai, ne norma; juostos persidengimas (5 cm) – Knauf sistemos; hidroizoliacijos aukščio sienose ir užleidimo ant sienų Lietuvos normos punkto neradau (STR 2.05.13 punktų perskaityti nepavyko); DIN 18534 – tik antrinis aprašas. Mapei ir Ceresit laikai galioja tik tiems gaminiams. STR 2.07.01 trapo eilutė – iš paieškos ištraukos.
 - **E5 (perjungikliai):** atskirų normų perjungikliams neieškojau; taikomos tos pačios taisyklės kaip E1. Gyslų skaičius ir gnybtų išdėstymas – schemos logika ir gamintojo schema.
 
 - **S6 (trasavimas):** WC atvado skersmuo (110 mm) – projektavimo praktika; trapo nevėdinamo atvado nuolydis 0,018 imtas iš STR 2.07.01 lentelės paieškos ištraukos. Kiti skaičiai – tie patys, kaip S1–S4.
@@ -263,8 +263,8 @@ Lentelės sudarytos iš `data/pamokos/*.json`.
 | 1 | 50 | mm DN (dušo trapo nuotako skersmuo) | STR 2.07.01:2003 nevėdinamų nuotakų įrengimo lentelė | nevėdinamų nuotakų lentelė, „Trapas“ | taip |
 | 1 | 0,018 | m/m (mažiausias nevėdinamo trapo nuotako nuolydis, 1,8 cm metrui) | STR 2.07.01:2003 nevėdinamų nuotakų įrengimo lentelė | nevėdinamų nuotakų lentelė, „Trapas“ | taip |
 | 2 | 50 | mm (mažiausia trapo hidraulinės užtvaros aukščio reikšmė) | STR 2.07.01:2003 nevėdinamų nuotakų įrengimo lentelė | nevėdinamų nuotakų lentelė, „Trapas“ | taip |
-| 4 | 1–2 | % (dušo grindų nuolydis į trapą) | UAB „Dahlgera“ HL trapų montavimo nurodymai | montavimo nurodymai | ne |
-| 6 | 5 | cm (juostos galų persidengimas) | praktika | - | ne |
+| 4 | 1–2 | % (dušo grindų nuolydis į trapą; ne mažiau kaip 1 %) | TECE dušo profilio TECEdrainprofile techninė informacija | 1-8 p. | taip |
+| 6 | 5 | cm (mažiausias juostos ir kampų sandūrų persidengimas, Knauf sistema) | Knauf puslapis „Hidroizoliacija vidaus patalpose“ | juostos klijavimo aprašas | taip |
 | 7 | 2 | sluoksniai | Mapei „Mapegum WPS“ techninių duomenų lapas | sąnaudos ir naudojimas | taip |
 | 7 | 0,5 | mm (mažiausias išdžiūvusios dangos storis) | Mapei „Mapegum WPS“ techninių duomenų lapas | naudojimas | taip |
 | 7 | apie 60 | min (pertrauka tarp sluoksnių esant +23 °C, Mapegum WPS) | Mapei „Mapegum WPS“ techninių duomenų lapas | techniniai duomenys | taip |
@@ -337,7 +337,8 @@ Lentelės sudarytos iš `data/pamokos/*.json`.
 
 | Žingsnis | Reikšmė | Kas tai | Šaltinis | Punktas | Patikrinta |
 |---|---|---|---|---|---|
-| 2 | 18–22 | °C (gyvenamųjų patalpų temperatūra šaltuoju metų laiku) | HN 42:2009 „Gyvenamųjų ir visuomeninių pastatų patalpų mikroklimatas“ | mikroklimato ribų lentelė | ne |
+| 2 | 18–22 | °C (gyvenamųjų patalpų temperatūra šaltuoju metų laiku) | HN 42:2009 „Gyvenamųjų ir visuomeninių pastatų patalpų mikroklimatas“ | 1 lentelė, 1 eil. | taip |
+| 2 | 35–60 | % santykinė oro drėgmė gyvenamosiose patalpose šaltuoju metų laiku (higienos norma, ne gamintojo klojimo sąlyga) | HN 42:2009 „Gyvenamųjų ir visuomeninių pastatų patalpų mikroklimatas“ | 1 lentelė, 3 eil. | taip |
 | 2 | 15–25 | °C (patalpos temperatūra aklimatizuojant ir klojant; Quick-Step) | Quick-Step laminato klojimo vadovas, 07.2026 redakcija | sąlygų lentelė | taip |
 | 2 | 30–85 | % santykinė oro drėgmė (Quick-Step) | Quick-Step laminato klojimo vadovas, 07.2026 redakcija | sąlygų lentelė | taip |
 | 2 | 40–70 | % santykinė oro drėgmė (EGGER, griežtesnė riba) | EGGER grindų klojimo instrukcija, „Flooring Collection 25+“ | lentų laikymas prieš klojimą | ne |
@@ -403,13 +404,14 @@ Lentelės sudarytos iš `data/pamokos/*.json`.
 - Geberit katalogas: Duofix elementas pakabinamam WC, 112 cm, su Sigma 12 cm bakeliu (gamintojas): <https://catalog.geberit.lt/lt-LT/product/PRO_3933392>
 - Geberit montavimo sistemų gidas (JK leidimas, kopija scribd.com); skaityta paieškos ištrauka: <https://www.scribd.com/document/41602069/GeberitInstallationGuide>
 - HN 136:2023 „Karšto vandens visuomenės sveikatos saugos reikalavimai“: <https://e-seimas.lrs.lt/rs/legalact/TAD/8be6a0520fa211ee9ac6bb8cb9c06455/format/OO3_ODT/>
-- HN 42:2009 „Gyvenamųjų ir visuomeninių pastatų patalpų mikroklimatas“ (sveikatos apsaugos ministro 2009-12-29 įsak. V-1081); skaityta paieškos ištrauka: <https://www.infolex.lt/ta/128106>
+- HN 42:2009 „Gyvenamųjų ir visuomeninių pastatų patalpų mikroklimatas“ (sveikatos apsaugos ministro 2009-12-29 įsak. V-1081); skaityta paieškos ištrauka: <https://e-seimas.lrs.lt/rs/legalact/TAD/TAIS.362676/format/OO3_ODT/>
 - Hansgrohe praustuvo maišytuvo montavimo instrukcija (Mediano S): <https://assets.hansgrohe.com/mam/celum/celum_assets/16__hrgh0422_pdf.pdf>
 - Helukabel techninis priedas: laidininkų varža pagal IEC 60228 (gamintojas): <https://www.helu.com/helu/publikationen/allgemeine-dokumente/document-technical-appendix-en.pdf>
 - IEC 60364-6 izoliacijos varžos ribos (antrinis šaltinis, pats standartas neskaitytas): <https://nen.sulerr.com/en/guides/nen-3140/isolatieweerstandsmeting>
 - KAN-therm projektuotojo ir montuotojo vadovas (gamintojas): <https://lt.kan-therm.com/resfile/open/1968/kan-therm-guidebook-designer&contractor-LT-2025-V2.pdf>
 - KAN-therm puslapis „Jungimo technika“ (gamintojas): <https://lt.kan-therm.com/about/technika_laczenia.html>
 - Kauno butų ūkio įmonės vandentiekio ir nuotekų sistemų įrengimo tvarka (įmonės dokumentas, remiasi STR 2.07.01): <https://kbu.lt/wp-content/uploads/2018/08/Statinio-vandentiekio-ir-nuoteku-salinimo-sistemu-irengimas_v01_130514-1.pdf>
+- Knauf puslapis „Hidroizoliacija vidaus patalpose“ (gamintojas); skaityta paieškos ištrauka: <https://knauf.com/lt-LT/kaip-atlikti-darbus/knauf-gypsum/plyteliu-klijavimas-hidroizoliacija/hidroizoliacijos-irengimas/hidroizoliacija-vidaus-patalpose>
 - Lietuvos Respublikos energetikos įstatymas, 2 ir 22 str. (infolex.lt): <https://www.infolex.lt/ta/78701:str22>
 - Mapei „Mapegum WPS“ techninių duomenų lapas (gamintojas); skaityta paieškos ištraukomis: <https://cdnmedia.mapei.com/docs/librariesprovider12/products-documents/1_02014_mapegum-wps_en-gb_194b3b9ba85f4438bdf98815517c8db7.pdf?sfvrsn=ed3add45_0>
 - Quick-Step laminato klojimo instrukcija „LMP Hydroseal“, V07.2025 (gamintojas); skaityta paieškos ištraukomis: <https://int.quick-step.com/-/media/imported%20assets/flooring/0/6/2/qsinstallationlmphydrosealenpdf222056.ashx?rev=f92918c183cd458caa53c6d1dabd2978&type=original&filename=Installation+instructions+Quick-Step+Laminate+-+LMP+Hydroseal.pdf>
@@ -427,6 +429,7 @@ Lentelės sudarytos iš `data/pamokos/*.json`.
 - Specialiųjų patalpų ir technologinių procesų elektros įrenginių įrengimo taisyklės (energetikos ministro 2013-03-05 įsak. Nr. 1-52); skaityta temidy.lt kopija: <https://www.temidy.lt/teises-aktas/331801>
 - Statybos taisyklės ST 2491109.01:2015 „Langų, durų ir jų konstrukcijų montavimas“ (Respublikinė langų ir durų gamintojų asociacija); skaityta termolangai.lt kopija: <https://www.termolangai.lt/images/termolangai/pdf/MontavimoVadovas.pdf>
 - Straipsnis apie alsuoklius su nuorodomis į STR 2.07.01 punktus (antrinis šaltinis): <https://rasksantechnika.lt/patarimai/kanalizacijos-alsuoklis/>
+- TECE dušo profilio TECEdrainprofile techninė informacija (gamintojas, liet.): <https://www.tece.com/sites/default/files/media-documents/main/2022-09/TG_2020%20LT-IB%201-TECEdrainprofile_220818_low.pdf>
 - UAB „Dahlgera“ HL trapų montavimo nurodymai (tiekėjas): <https://www.dahlgera.lt/katalogas/nuoteku-sistemos/priedai/hl-trapai-sifonai/>
 - Uponor PEX vamzdynų sistemos techninė informacija (gamintojas): <https://www.uponor.com/getmedia/6616ccf4-03aa-4d20-a9df-242d635ed5c7/uponor-pex-vamzdynu-sistemos-technine-informa?sitename=Lithuania&disposition=attachment>
 - Uponor daugiasluoksnių (MLC) vamzdžių sistemos projektavimo ir montavimo taisyklės (gamintojas): <https://www.uponor.com/getmedia/45abc8fd-6917-4653-b836-ea928753d462/mlc-projektavimo-ir-montavimo-taisyklespdf?sitename=Lithuania>
