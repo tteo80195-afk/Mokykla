@@ -102,3 +102,16 @@ test('naujoko radiniai 1, 2, 3, 5, 6, 17: žinutės sako tiesą ir ko trūksta',
   const l = { ...b, lin: null, iv: { P: null, D: null }, kol: true }; assert.equal(ids(t(l, 'vamzdis', 'linijos', 40))[0], 'sulenktas');
   const a = t({ ...L.pradine(), viet: { W: 'A', T: 'D', P: 'B' }, nuol: { W: 2, T: 2, P: 2 } }, 'planas', 'aukstis', 'gerai'); assert.doesNotMatch(inf(a), /mažink nuolydį/);
 });
+test('naujoko radiniai 18–21: žymėjimas nestabdo, rodmenys ir užduotys pasako, kas negerai', () => {
+  const e = new Eiga(L, 'pats', { pradine: iki('ivadai') }), r = e.daryk({ d: 'zymeklis', t: 'ivP', kiek: 'sukeista' });
+  assert.deepEqual([ids(r), e.stabdo, L.bukle(e.s).includes('sukeisti')], [[], null, false]);
+  const l = L.atlikti({ ...iki('vamzdziai'), iv: { P: 'sukeista', D: 'gerai' } }, { d: 'vamzdis', t: 'linijos', kiek: 100 }); assert.deepEqual(ids(l), ['sukeisti']); assert.ok(L.bukle(l.s).includes('sukeisti'));
+  const g = L.gedimai.find((x) => x.id === 'letai'), s = g.paruosti(structuredClone(baigtaBusena(L))); s.uzd = false;
+  assert.equal(L.atlikti(s, { d: 'gulsciukas', t: 'atvP' }).ivykiai.find((i) => i.tipas === 'rodmuo').tekstas, 'nuolydis per mažas');
+  const p = L.atlikti(L.atlikti(s, { d: 'rankos', t: 'atvP' }).s, { d: 'nuotakas', t: 'atvP' }); assert.match(p.ivykiai[0].tekstas, /netelpa į ribas/);
+  for (const x of L.gedimai.filter((q) => q.id !== 'deme')) assert.match(x.uzduotis, /maišytuvas paleistas/, x.id); // „deme“ baigiasi meistro iškvietimu
+});
+test('telefono radiniai: „dėmė“ nesako, kad gedimas pašalintas; meistro žinutė dera su vandeniu', () => {
+  const [a, b] = L.gedimai.find((x) => x.id === 'deme').pabaiga; assert.doesNotMatch(a + b, /Gedimas pašalintas/); assert.match(b, /dar nepašalintas/);
+  const s = { ...baigtaBusena(L), deme: true }; assert.ok(s.vanduo); assert.match(L.atlikti(s, { d: 'rankos', t: 'meistras' }).ivykiai[0].tekstas, /užsuk buto ventilius/);
+});
