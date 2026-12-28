@@ -122,6 +122,28 @@ export function galimi(s, d) {
   if ((d === 'sifonas' || d === 'tiesus') && s.vozt && !s.sif) t.push('voztGalas');
   return t;
 }
+// Kodėl daiktas dabar niekur netinka
+export function kodelNe(s, d) {
+  const yra = 'Tai jau padaryta: ';
+  switch (d) {
+    case 'kibiras': return yra + 'kibiras stovi po jungtimis.';
+    case 'raktas': return 'Raktui dar nėra veržlės: žarneles prie ventilių pirma prisuk ranka.';
+    case 'vraktas': return 'Vamzdinis raktas veržia maišytuvo veržlę iš apačios, o jos dar nėra. Pirma įstatyk maišytuvą ir užsuk veržlę.';
+    case 'plovimo': return 'Prie ventilių jau prijungtos žarnelės. Vamzdžius plauna prieš jas prijungiant.';
+    case 'popierius': return 'Tikrinti dar nėra ko: pirma prijunk žarneles prie ventilių.';
+    case 'zarnele': return s.ideta && !(s.ml.K && s.ml.S) ? 'Maišytuvas jau įstatytas, o žarneles į jį suka ant stalo.' : 'Abi žarnelės jau įsuktos į maišytuvą. Laisvus jų galus prie ventilių junk rankomis.';
+    case 'padas': return s.pad ? 'Tarpinė jau uždėta ant maišytuvo pagrindo.' : 'Maišytuvas jau įstatytas. Tarpinę po juo deda prieš įstatant.';
+    case 'maisytuvas': return 'Maišytuvas jau įstatytas į praustuvą.';
+    case 'tvirtinimas': return s.ideta ? 'Maišytuvo veržlė jau užsukta.' : 'Šita veržlė laiko maišytuvą iš apačios. Pirma įstatyk maišytuvą į praustuvo angą.';
+    case 'tarpine': return s.ideta ? 'Žarnelių veržlėse tarpinės jau yra.' : 'Tarpinės eina į žarnelių veržles prie ventilių. Pirma įstatyk maišytuvą su žarnelėmis į praustuvą.';
+    case 'vtarpine': return 'Dugno vožtuvo tarpinės jau vietoje. Pakeisti jas galima tik išardžius vožtuvą.';
+    case 'voztuvas': return 'Dugno vožtuvas jau įstatytas.';
+    case 'vverzle': return s.vozt ? 'Dugno vožtuvo veržlė jau užsukta.' : 'Ši veržlė laiko dugno vožtuvą iš apačios. Pirma įstatyk vožtuvą į praustuvo angą.';
+    case 'kugine': return s.sif ? 'Sifonas jau prisuktas. Kūginę tarpinę deda prieš prisukant.' : 'Kūginė tarpinė jau uždėta.';
+    case 'sifonas': case 'tiesus': return s.sif ? 'Prie dugno vožtuvo jau prijungta nuoteka.' : 'Nėra prie ko prisukti: pirma į praustuvą įstatyk dugno vožtuvą.';
+    default: return null;
+  }
+}
 export function antri(s, d, t) { return d === 'rankos' && (t === 'galasK' || t === 'galasS') ? ['ventK', 'ventS'].filter((v) => !kasVentilyje(s, v.slice(4))) : null; }
 const sukti = (o) => ({ tipas: 'sukti', zingsnis: 0.125, min: 0, max: 1.25, pradzia: 0, ...o });
 export function parametras(s, v) {
@@ -343,4 +365,4 @@ export const gedimai = [
 ];
 // Veiksmai be vietos vaizde: rodomi mygtuku šone
 export const mygtukai = { palauk: 'Palaukti 15 minučių' };
-export default { kodas: 'S1', mygtukai, pradine, daiktai, taikiniai, zonos, galimi, antri, parametras, atlikti, bukle, ispejimai, klaidos, zingsniai, gedimai };
+export default { kodas: 'S1', mygtukai, pradine, daiktai, taikiniai, zonos, galimi, kodelNe, antri, parametras, atlikti, bukle, ispejimai, klaidos, zingsniai, gedimai };

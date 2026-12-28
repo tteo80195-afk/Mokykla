@@ -107,7 +107,7 @@ export const antri = () => null;
 
 // Kodėl daiktas dabar niekur netinka
 export function kodelNe(s, d) {
-  if (d === 'dinam') return !uzdeta(s) ? 'Stende dar nėra ko veržti: pirma ant bėgelio uždėk aparatus ir prijunk laidus.' : 'Veržti dar anksti: pirma prijunk visus laidus. Buto skydelio varžtų nelieskime.';
+  if (d === 'dinam') return !uzdeta(s) ? 'Stende dar nėra ko veržti: pirma ant bėgelio uždėk aparatus ir prijunk laidus.' : 'Veržti dar anksti: pirma prijunk visus laidus. Buto skydelio varžtų neliesk.';
   if (d === 'multimetras') return 'Matuoti dar nėra ko: stendo laidai neprijungti. Buto skydelyje nematuojame.';
   if (d === 'jungtuvas') return 'Įvadinis jungtuvas stende jau uždėtas.';
   if (d === 'rele') return 'Relė stende jau uždėta.';
@@ -321,7 +321,7 @@ const palik = { id: 'palik', nr: [], pav: 'Kaltą palik išjungtą', zona: 'nama
 const atjunk = { id: 'atjunk', nr: [], pav: 'Rask, kas sugedo', zona: 'butas', ka: 'Iš kambario lizdo ištrauk šildytuvą ir vėl įjunk 4 automatą.', kodel: 'Jei be prietaisų automatas laikosi, sugedo prietaisas, o ne linija.', tikrinti: 'Automatas laikosi, šildytuvas ištrauktas. Jei iššoktų ir tuščia linija – kviesk elektriką.', atlikta: (s) => !s.sild && s.n.a[3] && !!s.z.rasta, kitas: (s) => (s.sild ? V('rankos', 'prSild') : !s.n.iv ? V('rankos', 'nIv') : !s.n.rele ? V('rankos', 'nRele') : V('rankos', 'nA3')) };
 const spausk = { id: 'spausk', nr: [10], pav: 'Paspausk mygtuką T', zona: 'namai', ka: 'Pažiūrėk, ar bute yra elektra, ir paspausk relės mygtuką T.', kodel: 'Be įtampos mygtukas neveikia ir sveikoje relėje, todėl pirma įsitikink, kad šviesa dega.', tikrinti: 'Šviesa dega, o relė neiššoka – ji sugedusi.', atlikta: (s) => !!s.z.bandyta, kitas: (s) => (!s.n.iv ? V('rankos', 'nIv') : !s.n.rele ? V('rankos', 'nRele') : V('rankos', 'nT')) };
 const isjunk = { id: 'isjunk', nr: [], pav: 'Išjunk visą butą', zona: 'namai', ka: 'Gaubto neatidaryk. Išjunk įvadinį jungtuvą.', kodel: 'Kai srovė neteka, laisvas kontaktas nebekaista.', tikrinti: 'Bute niekas neveikia, traškesys nutilo.', atlikta: (s) => !s.n.iv, kitas: () => V('rankos', 'nIv') };
-const g = (id, pozymis, priezastis, taisymas, kur, zingsniai, keisti) => ({ id, pozymis, priezastis, taisymas, kur, zingsniai, paruosti: (s) => { s.z = { zinoma: true, prietaisai: true }; keisti(s); return s; } });
+const g = (id, pozymis, priezastis, taisymas, kur, zingsniai, keisti) => ({ id, pozymis, priezastis, taisymas, kur, zingsniai, uzduotis: kur === 'stendas' ? 'Stendas be įtampos. Rask priežastį, pataisyk ir dar kartą išbandyk visais trim mygtukais.' : 'Daryk tik tai, ką galima neatidarant gaubto. Ko pats taisyti negali, tam paskambink.', paruosti: (s) => { s.z = { zinoma: true, prietaisai: true }; keisti(s); return s; } });
 export const gedimai = [
   g('rele', 'Išsijungė nuotėkio relė, visame bute tamsu.', 'Nuotėkis virtuvės lizdų grandinėje.', 'Automatus junk po vieną, kol relė iššoks. Kaltą grandinę palik išjungtą ir kviesk elektriką.', 'namai', [rask, palik, skambink('Kalta grandinė išjungta. Paskambink tam, kas ją pataisys.', 'Nuotėkis pavojingas žmogui, o jo vieta gali būti sienoje.', 'elektrikas')], (s) => { s.z.nuotekis = 1; s.z.kam = 'elektrikas'; s.n.rele = false; }),
   g('automatas', 'Neveikia kambario lizdai: 4 automatas iššoko.', 'Trumpasis jungimas šildytuve.', 'Ištrauk prietaisus ir automatą įjunk vieną kartą. Jei iššoka ir tuščia grandinė – kviesk elektriką.', 'butas', [atjunk], (s) => { s.z.trump = 3; s.n.a[3] = false; }),
