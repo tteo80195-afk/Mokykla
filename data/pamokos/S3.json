@@ -72,7 +72,7 @@
     {
       "nr": 2,
       "veiksmas": "Nubraižyk trasą nuo prietaiso iki stovo: trumpiausią, su kuo mažiau posūkių.",
-      "kodel": "Ilgas atvadas su daug alkūnių siurbia vandenį iš sifono ir kaupia nuosėdas.",
+      "kodel": "Ilgas atvadas su daug alkūnių siurbia vandenį iš sifono ir kaupia nuosėdas. STR leidžia kelias nuotakyno sistemas su skirtingomis ribomis; čia imtos griežtesnės III sistemos ribos.",
       "kaip_patikrinti": "Išmatuotas ilgis ir suskaičiuotos alkūnės neviršija ribų.",
       "skaiciai": [
         {
@@ -110,8 +110,8 @@
         {
           "reiksme": "110",
           "vienetas": "mm (WC atvadas)",
-          "saltinis": "STR 2.07.01:2003 (e-seimas spausdinimo versijos paieškos ištraukos)",
-          "punktas": "praktika ir projektų nuostata; punktas neperskaitytas",
+          "saltinis": "projektavimo praktika (norminis punktas neperskaitytas)",
+          "punktas": "-",
           "data": "2026-12-28",
           "patikrinta": "ne"
         }
@@ -134,8 +134,8 @@
         {
           "reiksme": "0,02",
           "vienetas": "m/m (WC atvado nuolydis, 2 cm metrui)",
-          "saltinis": "STR 2.07.01:2003 (e-seimas spausdinimo versijos paieškos ištraukos)",
-          "punktas": "projektavimo praktika; punktas neperskaitytas",
+          "saltinis": "projektavimo praktika (norminis punktas neperskaitytas)",
+          "punktas": "-",
           "data": "2026-12-28",
           "patikrinta": "ne"
         },
