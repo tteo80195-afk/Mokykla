@@ -203,6 +203,7 @@ export function atlikti(sena, v) {
     const n = tinklas(s), u = Math.abs((n.v[t] || 0) - (n.v[t2] || 0)), pora = [t, t2].map((w) => w.slice(1)).sort().join('–'); rodmuo('Indikatorius', `${Math.round(u)} V`, [t, t2]);
     if (u > 12) { info(`Tarp ${pora} yra įtampa! Dirbti negalima: automatas dar įjungtas arba išjungtas ne tas.`); return ok(); }
     if (s.automatas) { info(`Tarp ${pora} įtampos nėra, bet automatas „Šviesa“ dar įjungtas.`); return ok(); }
+    if (!s.uzraktas) { klaida('neuzrakinta', { rodmuo: 'Prietaisas rodo 0 V, bet automatas neužrakintas: kas nors gali jį pakelti, kol tavo rankos dėžutėje. Matavimas neįskaitytas.' }); return ok(); }
     if (!s.patikra.pries) { info('Rodo 0 V, bet tai dar nieko neįrodo: gal indikatorius sugedęs? Pirma patikrink jį ten, kur įtampa tikrai yra.'); return ok(); }
     s.patikra[{ 'L–N': 'LN', 'L–PE': 'LPE', 'N–PE': 'NPE' }[pora]] = true; info(`Tarp ${pora} įtampos nėra.`); return ok();
   }

@@ -27,7 +27,6 @@ const visiUzdaryta = (s) => s.dangtis && s.idetas && s.remelis && s.gaubtas;
 const ATSARGINIAI = ['jP', 'jgP', 'jgPE'];
 const izoliuota = (s) => ATSARGINIAI.every((k) => s.izol[k]);
 const matuota = (s) => s.matuota.LN && s.matuota.PE;
-const darbasBaigtas = (s) => visiUzdaryta(s) && matuota(s);
 const neraItampos = (s) => s.patikra.LN && s.patikra.LPE && s.patikra.NPE;
 const saugu = (s) => !s.automatas && s.uzraktas && s.patikra.pries && neraItampos(s) && s.patikra.po;
 
@@ -227,6 +226,7 @@ export function atlikti(sena, v) {
     const pora = [t, t2].map((w) => w.slice(1)).sort().join('–');
     if (u > 12) { info(`Tarp ${pora} yra įtampa! Dirbti negalima: išjungtas ne tas automatas arba jis dar įjungtas.`); return ok(); }
     if (s.automatas) { info(`Tarp ${pora} įtampos nėra, bet automatas įjungtas – šie du laidai vienas kito atžvilgiu ir turi rodyti 0 V.`); return ok(); }
+    if (!s.uzraktas) { klaida('neuzrakinta', { rodmuo: 'Prietaisas rodo 0 V, bet automatas neužrakintas: kas nors gali jį pakelti, kol tavo rankos dėžutėje. Matavimas neįskaitytas.' }); return ok(); }
     if (!s.patikra.pries) { info('Rodo 0 V, bet tai dar nieko neįrodo: gal indikatorius sugedęs? Pirma patikrink jį ten, kur įtampa tikrai yra, tada matuok iš naujo.'); return ok(); }
     s.patikra[{ 'L–N': 'LN', 'L–PE': 'LPE', 'N–PE': 'NPE' }[pora]] = true; info(`Tarp ${pora} įtampos nėra.`); return ok();
   }
@@ -346,13 +346,14 @@ const pasiek = (s, v) => {
 const gerasGalas = (s, k) => s.galai[k] >= SK.galasMin && s.galai[k] <= SK.galasMax;
 // Įtampa prie darbo vietos leistina tik tada, kai viskas sutaisyta, patikrinta ir uždaryta. Vien tai, kad kas nors
 // pakėlė automatą, saugos žingsnių neatstoja: kitaip užuomina vestų prie laidų su įtampa.
-const poDarbo = (s) => !!s.z.ijungta && ['valyti', 'dezute', 'jungiklis', 'sviestuvas', 'patempti', 'matuoti', 'uzdaryti'].every((k) => Z[k].atlikta(s));
+const viskasBaigta = (s) => ['valyti', 'dezute', 'jungiklis', 'sviestuvas', 'patempti', 'matuoti', 'uzdaryti'].every((k) => Z[k].atlikta(s));
+const poDarbo = (s) => !!s.z.ijungta && viskasBaigta(s);
 const Z = {
   atjungti: { id: 'atjungti', nr: [1], pav: 'Atjunk grandinę', zona: 'skydelis', ka: 'Rankomis nuleisk automato „Šviesa“ svirtelę.', kodel: 'Prie laidų dirbama tik be įtampos. Atjungi tą grandinę, prie kurios dirbsi, ir pasižiūri, kad svirtelė tikrai apačioje.', tikrinti: 'Svirtelė apačioje, langelis žalias.', atlikta: (s) => !s.automatas || poDarbo(s), kitas: () => V('rankos', 'autA') },
-  uzrakinti: { id: 'uzrakinti', nr: [2], pav: 'Užrakink ir pakabink kortelę', zona: 'skydelis', ka: 'Uždėk ant automato fiksatorių su spynele.', kodel: 'Kad niekas neįjungtų, kol tavo rankos dėžutėje. Raktą pasilieki sau.', tikrinti: 'Svirtelės pakelti nebeįmanoma, kortelė matoma.', atlikta: (s) => s.uzraktas || poDarbo(s) || darbasBaigtas(s), kitas: () => V('uzraktas', 'autA') },
-  indPries: { id: 'indPries', nr: [3], pav: 'Patikrink patį indikatorių', zona: 'skydelis', ka: 'Paliesk indikatoriumi lizdą, kuriame įtampa yra.', kodel: 'Sugedęs indikatorius visada rodo „0 V“. Pirma įsitikini, kad jis mato tikrą įtampą.', tikrinti: 'Rodo 230 V.', atlikta: (s) => s.patikra.pries || poDarbo(s) || darbasBaigtas(s), kitas: () => V('indikatorius', 'lizdas') },
-  nera: { id: 'nera', nr: [4], pav: 'Įsitikink, kad įtampos nėra', zona: 'dezute', ka: 'Dėžutėje išmatuok tris poras: L–N, L–PE ir N–PE.', kodel: 'Vieno matavimo neužtenka: jei nutrūkęs nulis, tarp L ir N rodytų 0 V, nors L turi pilną įtampą žemės atžvilgiu.', tikrinti: 'Visur 0 V.', atlikta: (s) => neraItampos(s) || poDarbo(s) || darbasBaigtas(s), kitas: (s) => (!s.patikra.LN ? V('indikatorius', 'tL', 'tN') : !s.patikra.LPE ? V('indikatorius', 'tL', 'tPE') : V('indikatorius', 'tN', 'tPE')) },
-  indPo: { id: 'indPo', nr: [5], pav: 'Dar kartą patikrink indikatorių', zona: 'skydelis', ka: 'Vėl paliesk tą patį lizdą.', kodel: 'Jei indikatorius būtų sugedęs matuojant, trys nuliai būtų melas. Dabar žinai, kad jie tikri – ir tik dabar galima liesti laidus.', tikrinti: 'Vėl rodo 230 V.', atlikta: (s) => s.patikra.po || poDarbo(s) || darbasBaigtas(s), kitas: () => V('indikatorius', 'lizdas') },
+  uzrakinti: { id: 'uzrakinti', nr: [2], pav: 'Užrakink ir pakabink kortelę', zona: 'skydelis', ka: 'Uždėk ant automato fiksatorių su spynele.', kodel: 'Kad niekas neįjungtų, kol tavo rankos dėžutėje. Raktą pasilieki sau.', tikrinti: 'Svirtelės pakelti nebeįmanoma, kortelė matoma.', atlikta: (s) => s.uzraktas || poDarbo(s) || viskasBaigta(s), kitas: () => V('uzraktas', 'autA') },
+  indPries: { id: 'indPries', nr: [3], pav: 'Patikrink patį indikatorių', zona: 'skydelis', ka: 'Paliesk indikatoriumi lizdą, kuriame įtampa yra.', kodel: 'Sugedęs indikatorius visada rodo „0 V“. Pirma įsitikini, kad jis mato tikrą įtampą.', tikrinti: 'Rodo 230 V.', atlikta: (s) => s.patikra.pries || poDarbo(s) || viskasBaigta(s), kitas: () => V('indikatorius', 'lizdas') },
+  nera: { id: 'nera', nr: [4], pav: 'Įsitikink, kad įtampos nėra', zona: 'dezute', ka: 'Dėžutėje išmatuok tris poras: L–N, L–PE ir N–PE.', kodel: 'Vieno matavimo neužtenka: jei nutrūkęs nulis, tarp L ir N rodytų 0 V, nors L turi pilną įtampą žemės atžvilgiu.', tikrinti: 'Visur 0 V.', atlikta: (s) => neraItampos(s) || poDarbo(s) || viskasBaigta(s), kitas: (s) => (!s.patikra.LN ? V('indikatorius', 'tL', 'tN') : !s.patikra.LPE ? V('indikatorius', 'tL', 'tPE') : V('indikatorius', 'tN', 'tPE')) },
+  indPo: { id: 'indPo', nr: [5], pav: 'Dar kartą patikrink indikatorių', zona: 'skydelis', ka: 'Vėl paliesk tą patį lizdą.', kodel: 'Jei indikatorius būtų sugedęs matuojant, trys nuliai būtų melas. Dabar žinai, kad jie tikri – ir tik dabar galima liesti laidus.', tikrinti: 'Vėl rodo 230 V.', atlikta: (s) => s.patikra.po || poDarbo(s) || viskasBaigta(s), kitas: () => V('indikatorius', 'lizdas') },
   valyti: { id: 'valyti', nr: [8], pav: 'Nuvalyk laidų galus', zona: 'dezute', ka: `Žnyplėmis nuvalyk po ${SK.galas} mm izoliacijos dėžutėje, prie jungiklio ir prie šviestuvo.`, kodel: 'Per trumpas galas neliečia kontakto, per ilgas palieka pliką varį. Žnyplės perpjauna tik izoliaciją – peiliu lengva įpjauti patį varį, ir laidas toje vietoje lūžta.', tikrinti: 'Įkišus į gnybtą vario iš lauko nesimato.', atlikta: (s) => ['dezute', 'jungiklis', 'sviestuvas'].every((k) => gerasGalas(s, k)), kitas: (s) => V('zniples', ['dezute', 'jungiklis', 'sviestuvas'].find((k) => !gerasGalas(s, k)), null, SK.galas) },
   dezute: { id: 'dezute', nr: [9, 10, 11, 12], pav: 'Sujunk laidus dėžutėje', zona: 'dezute', ka: 'Gnybtais sujunk: visus tris geltonai žalius (PE), abu mėlynus (N), tiekimo rudą (L) su rudu į jungiklį, juodą iš jungiklio su rudu į šviestuvą. Atsarginio pilko laido galą uždenk atskiru gnybtu.', kodel: 'Nulis ir apsauga eina tiesiai į šviestuvą. Fazė pirma nueina į jungiklį ir grįžta juodu laidu – todėl išjungus lempoje nelieka įtampos.', tikrinti: 'Keturios jungtys ir gnybtu uždengtas pilkas galas. Mėlyni tik su mėlynais, geltonai žali tik su geltonai žaliais.', atlikta: (s) => TEISINGOS.every((p) => s.jungtys.some((g) => g.length === p.length && p.every((w) => g.includes(w)))) && !!s.izol.jP,
     kitas: (s) => {

@@ -220,6 +220,7 @@ export function atlikti(sena, v) {
     const n = tinklas(s), u = Math.abs((n.v[t] || 0) - (n.v[t2] || 0)), pora = [t, t2].map((w) => w.slice(1)).sort().join('–'); rodmuo('Indikatorius', `${Math.round(u)} V`, [t, t2]);
     if (u > 12) { info(`Tarp ${pora} yra įtampa! Dirbti negalima: išjungtas ne tas automatas arba jis dar įjungtas.`); return ok(); }
     if (s.autB) { info(`Tarp ${pora} įtampos nėra, bet automatas „Lizdai“ dar įjungtas.`); return ok(); }
+    if (s.uzraktas !== 'B') { klaida('neuzrakinta', { rodmuo: 'Prietaisas rodo 0 V, bet automatas neužrakintas: kas nors gali jį pakelti, kol tavo rankos dėžutėje. Matavimas neįskaitytas.' }); return ok(); }
     if (!s.patikra.pries) { info('Rodo 0 V, bet tai dar nieko neįrodo: gal indikatorius sugedęs? Pirma patikrink jį ten, kur įtampa tikrai yra.'); return ok(); }
     s.patikra[{ 'L–N': 'LN', 'L–PE': 'LPE', 'N–PE': 'NPE' }[pora]] = true; info(`Tarp ${pora} įtampos nėra.`); return ok();
   }
@@ -329,6 +330,7 @@ const Z = {
   paruosti: { id: 'paruosti', nr: [6], pav: 'Paruošk laidų galus', zona: 'dezute', ka: `Peiliu nuimk apvalkalą, geltonai žalias gyslas palik ilgesnes. Žnyplėmis nuvalyk po ${SK.galas} mm izoliacijos.`, kodel: 'Netinkamas ilgis reiškia blogą kontaktą arba pliką varį už gnybto.', tikrinti: 'Varis be įpjovų, ilgis sutampa su žyma ant mechanizmo.', atlikta: (s) => s.apv && gerai(s), kitas: (s) => (!s.apv ? V('peilis', 'dezute', 'pe') : V('zniples', 'dezute', SK.galas)) },
   dezute: { id: 'dezute', nr: [9], pav: 'Sujunk laidus dėžutėje', zona: 'dezute', ka: 'Trimis gnybtais sujunk vienodų spalvų laidus: ateinantį, išeinantį ir trumpąjį į lizdą.', kodel: 'Grandinė eina toliau, todėl ji neturi priklausyti nuo šio lizdo. Išėmus lizdą, kiti lieka su apsauga.', tikrinti: 'Trys gnybtai po tris vienodos spalvos laidus.', atlikta: J, kitas: (s) => {
     if (s.liz.PE === 'oPE') return V('rankos', 'oPE');
+    if (s.liz.PE === 'pPE' && !grupeSu(s, 'pPE')) return V('rankos', 'gPE'); // įkišta per anksti: pirma dėžutė
     for (const g of s.jungtys) if (g.length > 1) { const k = sp(g.find((w) => TIEK.includes(w)) || g[0]), bl = atjungiami(g).find((w) => sp(w) !== k); if (bl) return V('rankos', bl); }
     for (const p of [TEISINGOS[2], TEISINGOS[1], TEISINGOS[0]]) { const g = s.jungtys.find((q) => p.some((w) => q.includes(w))) || [p[0]], t = p.find((w) => !g.includes(w)); if (t) return V('gnybtas', p.find((w) => g.includes(w)), undefined, t); } return V('rankos', 'patL'); } },
   lizdas: { id: 'lizdas', nr: [7, 8], pav: 'Prijunk lizdą', zona: 'lizdas', ka: 'Pirmą prijunk geltonai žalią prie ⏚, tada mėlyną prie N ir rudą prie L. Priveržk varžtus ir patempk laidus.', kodel: 'Apsauga jungiama pirmoji. Priveržtas gnybtas nekaista, o laisvas gali uždegti lizdą.', tikrinti: 'Spalvos atitinka ženklus, vario nesimato, laidai nejuda.', atlikta: (s) => s.mech === 'naujas' && !s.tilt && P.every((k) => s.liz[k] === 'p' + k) && s.sukta && (s.patempta || !!s.z.palikta), kitas: (s) => {
