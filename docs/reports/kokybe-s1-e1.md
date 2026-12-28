@@ -1,3 +1,16 @@
+# KOKYBĖ: E5 (kurimas fd2d7ed), 2026-12-28 ~18:15 UTC
+
+## Verdiktas E5: **galima rodyti**
+
+- Logika: atsitiktinis testas su nauja nepriklausoma E5 saugos taisykle (prie gyslų – tik išjungus, užrakinus ir patikrinus; atidaryti – tik užrakinus; įjungti – tik uždarius ir po elektriko) – 2000 + 5000 + 3000 epizodų, pažeidimų nėra; 17/19 klaidų rūšių (bePE ir peNebaigtas atsitiktinai nepasiekiamos, abi padarytos naršyklėje).
+- Užuominos: visi 5 gedimai – nukrypimai iki 3 veiksmų ir 600 atsitiktinių ėjimų; „pats“ – iki 2 veiksmų. Niekur neužstringa.
+- Naršyklė 1440 ir 390 px: abi dalys („Pats“ 100), 19/19 klaidų, 5/5 gedimų, `kita.mjs`, konsolė švari; kadrai peržiūrėti.
+- `peNebaigtas`: su neprijungtu perjungiklio PE pamoka neišlaikoma (žingsnis „nulis“ neatliktas, elektrikas rodo klaidą). Matavimo rodmuo kitoje vietoje nedingsta – rodomas eilute „matuota kitur (…)“.
+- Smulkmenos (nekliudo): „žybčioja“ gedime mirksėjimo vaizde nėra, tik tekstas; 390 px žinutė perjungiklio vaizde dalinai uždengia taškų užrašus.
+- Nepatikrinta: kuris penktas gedimas neįveiktas naujoko (ataskaitos apie E5 repozitorijoje nėra – spėjimas, kad „žybčioja“); du E5.json skaičiai pažymėti `patikrinta: ne` (tikrinti); tikras telefonas, FPS.
+
+---
+
 # KOKYBĖ: S1 gedimų užuominos (kurimas 8d92d6e), 2026-12-28 ~18:00 UTC
 
 ## Verdiktas S1: **galima rodyti** – visų 6 gedimų užuominos veda iki galo

@@ -215,6 +215,76 @@ const TAISYKLES = {
     },
     keitimas: [], patikra: () => false,
   },
+  E5: {
+    // du perjungikliai: prie gyslų – tik išjungus, užrakinus ir patikrinus; atidaryti – tik užrakinus; įjungti – tik uždarius ir po elektriko
+    naujas: () => ({ sek: {}, liesta: false }),
+    zingsnis(a, b, v, kl, T) {
+      const o = [], uzrakinta = !a.automatas && a.uzraktas;
+      const eile = T.sek.pries && T.sek.LN && T.sek.LPE && T.sek.NPE && T.sek.po;
+      const laidai = skiriasi(a, b, ['jungtys', 'gn', 'kab', 'mech', 'zym']);
+      const deda = ['dangtis', 'idetas', 'remelis'].filter((k) => (k === 'dangtis' ? !a[k] && b[k] : ['A', 'B'].some((q) => !a[k][q] && b[k][q])));
+      const nuima = ['dangtis', 'idetas', 'remelis'].filter((k) => (k === 'dangtis' ? a[k] && !b[k] : ['A', 'B'].some((q) => a[k][q] && !b[k][q])));
+      if ((laidai.length || deda.length) && !kl.length) {
+        const kas = [...laidai, ...deda].join(',');
+        if (!uzrakinta) o.push(`dirbama prie laidų (${kas}) neišjungus ar neužrakinus – be klaidos`);
+        else if (!eile) o.push(`dirbama prie laidų (${kas}) nepatikrinus įtampos (lizdas, L–N, L–PE, N–PE, lizdas) – be klaidos`);
+      }
+      if (laidai.length || deda.length || nuima.length) T.liesta = true;
+      if (nuima.length && !uzrakinta && !kl.length) o.push(`atidaroma (${nuima.join(',')}) neatjungus ar neužrakinus – be klaidos`);
+      const jungiama = (v.d === 'rankos' && v.t === 'autA' && !a.automatas && !a.uzraktas) || (v.d === 'rankos' && v.t === 'rele' && !a.rele && a.automatas);
+      // relės išjungimas ir įjungimas nieko nepalietus tik grąžina pradinę būseną (atvira dėžutė po įtampa)
+      if (jungiama && (b.rele || v.t === 'rele') && !kl.length && (v.t !== 'rele' || T.liesta)) {
+        if (!(b.dangtis && ['A', 'B'].every((q) => b.idetas[q] && b.remelis[q]))) o.push('įtampa jungiama neuždengus – be klaidos');
+        else if (T.liesta && !b.elek) o.push('po darbo prie laidų įjungta be elektriko patikros – be klaidos');
+      }
+      if (b.automatas || !b.uzraktas) T.sek = { pries: T.sek.pries };
+      if (v.d === 'indikatorius' && v.t === 'lizdas') { if (a.rele && a.autB) { if (T.sek.LN && T.sek.LPE && T.sek.NPE) T.sek.po = true; else T.sek.pries = true; } }
+      else if (v.d === 'indikatorius' && !a.automatas && a.uzraktas && T.sek.pries) for (const k of ['LN', 'LPE', 'NPE']) if (b.patikra[k] && [v.t, v.t2].map((w) => w.slice(1)).sort().join('+') === { LN: 'L+N', LPE: 'L+PE', NPE: 'N+PE' }[k]) T.sek[k] = true;
+      return o;
+    },
+    pabaiga(s) {
+      const o = [], yra = (...w) => s.jungtys.some((g) => g.length === w.length && w.every((x) => g.includes(x)));
+      if (!(yra('tN', 'sN') && yra('tPE', 'sPE', 'ag', 'bg') && yra('tL', 'ar') && yra('br', 'sL') && (yra('aj', 'bj') && yra('ap', 'bp') || yra('aj', 'bp') && yra('ap', 'bj')))) o.push('pamoka baigta su neteisingais sujungimais dėžutėje');
+      if (!(s.gn.A[1] === 'r' && s.gn.B[3] === 'r' && Object.values(s.gn.A).every(Boolean) && Object.values(s.gn.B).every(Boolean))) o.push('pamoka baigta su neteisingai prijungtu perjungikliu');
+      if (!(s.kab.A === '4x' && s.kab.B === '4x' && s.mech.A === 'perj' && s.mech.B === 'perj')) o.push('pamoka baigta su blogu kabeliu ar mechanizmu');
+      if (!(s.dangtis && ['A', 'B'].every((q) => s.idetas[q] && s.remelis[q]))) o.push('pamoka baigta, o kažkas neuždaryta');
+      if (!(s.elek && s.band.length === 4)) o.push('pamoka baigta be elektriko ar neišbandžius visų keturių padėčių');
+      if (!s.automatas || !s.rele || s.uzraktas) o.push('pamoka baigta su išjungta grandine ar spynele');
+      return o;
+    },
+    keitimas: [], patikra: () => false,
+  },
+  E6: {
+    // vonios zonos: draudžiamoje vietoje prietaisas neatsiduria be klaidos; lemputė – tik užrakinus ir patikrinus; gedimas – išjungti, apžiūrėti, elektrikas
+    zingsnis(a, b, v, kl) {
+      const o = [];
+      for (const p of Object.keys(b.kur)) if (b.kur[p] !== a.kur[p] && b.kur[p] && E6_blogai(p, b.kur[p]) && !kl.length) o.push(`${p} pakabintas į draudžiamą vietą ${b.kur[p]} be klaidos`);
+      if (!a.lemp && b.lemp && !(v.t === 'skyd' && v.kiek === 'automatas')) o.push('lemputė keičiama neužrakinus ir nepatikrinus indikatoriumi');
+      if (!a.z.sutvarkyta && b.z.sutvarkyta && !(a.isj && a.ziur)) o.push('gedimas sutvarkytas neišjungus ar neapžiūrėjus');
+      if (a.ged === 'persti' && !a.isj && b.isj && b.isj !== 'butas') o.push('„peršti“: išjungta ne viso buto elektra ir priimta');
+      return o;
+    },
+    pabaiga(s) {
+      const o = [], z = (p) => E6_ZONA[s.kur[p]] ?? null;
+      for (const p of Object.keys(s.kur)) if (s.kur[p] && E6_blogai(p, s.kur[p])) o.push(`pamoka baigta, o ${p} kabo draudžiamoje vietoje`);
+      if (!(s.z0 === 'vidus' && s.z1 === 2.25 && s.z2 === 0.6 && s.z3 === 2.4)) o.push('pamoka baigta su neteisingomis zonų ribomis');
+      // po sutvarkyto gedimo maketus galima perkabinti dar kartą – tada pakanka, kad niekas nekabotų draudžiamai
+      if (s.z.sutvarkyta) return o;
+      if (!(z('boil') === 1 && [1, 2].includes(z('ventA')) && [2, 3].includes(z('svII')))) o.push('pamoka baigta nesukabinus tinkamų prietaisų');
+      if (s.ilg || s.dusas !== 'purk' || !s.lemp || !(s.elek && s.suv === 'prijungtas')) o.push('pamoka baigta praleidus ilgintuvą, dušą, lemputę ar elektriką');
+      return o;
+    },
+    keitimas: [], patikra: () => false,
+  },
+};
+// E6 zonos suskaičiuotos ranka iš taškų koordinačių (virš vonios – 1; 0,18–0,42 m nuo krašto – 2; 1,15–1,7 m – 3; palubė virš 2,25 m ir koridorius – už zonų)
+const E6_ZONA = { A: 1, B: 1, B2: 1, L1: 2, L2: 2, C: 2, H: null, M: 3, D: 3, K1: null, K2: null, K3: null };
+const E6_blogai = (p, k) => {
+  const z = E6_ZONA[k]; if (z === null) return false;
+  if (z <= 2 && ['lizdas', 'jung', 'dez'].includes(p)) return true;
+  if (['svK', 'ventB'].includes(p)) return true; // IP 20 netinka jokioje zonoje
+  if (z === 1 && !['boil', 'ventA'].includes(p)) return true;
+  return false;
 };
 const TUSCIA = { zingsnis: () => [], pabaiga: () => [], keitimas: [], patikra: () => false };
 // ar sąsajoje tokį veiksmą iš tikrųjų galima atlikti
