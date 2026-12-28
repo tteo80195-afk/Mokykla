@@ -1,4 +1,4 @@
-# KOKYBĖ – būsena (2026-12-28, 21:35 UTC)
+# KOKYBĖ – būsena (2026-12-28, 22:20 UTC)
 **E4: galima rodyti** (0988d7f); E4-4 ištaisyta (8d92d6e).
 **S1: galima** – visų 6 gedimų užuominos veda iki galo iš tarpinių būsenų (logika: nukrypimai iki 4 veiksmų ir atsitiktiniai ėjimai; naršyklėje 2147 + 537 situacijos).
 **E5: galima rodyti** (fd2d7ed): testas, 19/19 klaidų, 5/5 gedimų, 1440/390, konsolė švari. Smulkmena: „žybčioja“ mirksėjimo vaizde nėra.
@@ -7,4 +7,5 @@
 **P1: ne** (7c8ea80) – gedime „plyšys“ „Užuomina“ lūžta (išrinkus visas eiles; `TypeError`, p1/logika.js:231) ir po blogo tarpo sukasi ratu „klok e3 – išrink e3“; `node tests/kokybe-radiniai.mjs` 20, 21. Visa kita gerai: 21/21 klaidų, 5/5 gedimų, 1440/390 ir 360×640 kortelės, konsolė švari.
 **L1: galima rodyti** (7c8ea80): testas (9000 epizodų), 19/19 klaidų, 5/5 gedimų, 1440/390 ir 360×640, konsolė švari. 2 L1.json skaičiai `patikrinta: ne` ir palangės nuolydis – tikrinti.
 **S5: galima rodyti** (e7b062a): 40/40 klaidų, 5/5 gedimų, abi dalys, 1440/390/360×640, konsolė švari. S5-1 (spręsti autoriui): elektriką galima kviesti tik prieš paleidžiant dušą – mišinys ir užpylimo bandymas su lizdu dušo zonoje be pasekmės, „Pats“ 100. 4 S5.json skaičiai `ne` – tikrinti.
-Eilė: S6 → rodomų pakeitimų peržiūra (E5 mirksėjimas, 360×640; E4-6 patikrinta – veikia).
+**S6: ne** (e7b062a, pataisa nedidelė) – S6-1: gedime „lėtai“ praustuvą perkėlus į vietą D „Užuomina“ be galo siūlo užrašyti tą patį nuolydį (`node tests/kokybe-radiniai.mjs` 22). Smulkmenos S6-2…4 – ataskaitoje. Visa kita gerai: 21/21 klaidų, 5/5 gedimų, abi dalys, 1440/390/360×640, konsolė švari.
+Eilė: rodomų pakeitimų peržiūra (E5 mirksėjimas, 360×640 pavojingų klaidų langas).

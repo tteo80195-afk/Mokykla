@@ -1,4 +1,4 @@
-// KOKYBĖ: nepriklausomas atsitiktinių veiksmų testas (be naršyklės). node tests/kokybe-atsitiktinis.mjs [S1|E1|S2|E2|S3|S4|S5|E3|E4|E5|E6|P1|L1] [epizodų] [sėkla]
+// KOKYBĖ: nepriklausomas atsitiktinių veiksmų testas (be naršyklės). node tests/kokybe-atsitiktinis.mjs [S1|E1|S2|E2|S3|S4|S5|S6|E3|E4|E5|E6|P1|L1] [epizodų] [sėkla]
 // Veiksmai – tik tie, kuriuos leidžia sąsaja (galimi / antri / parametras). Kritinė klaida atsukama, kaip sąsajoje.
 // (A) niekas nelūžta; (B) iš kiekvienos naujos būsenos „su pagalba“ kelias pasiekia pabaigą (rodomas žingsnis nėra nei „negalima“, nei klaida);
 // (C) klaidos kodas visada aprašytas; (D) „baigta be klaidų“ būsenoje nėra bukle() likučių; (E) saugos / pabaigos taisyklės;
@@ -370,6 +370,38 @@ const TAISYKLES = {
       return o;
     },
     keitimas: [], patikra: () => false,
+  },
+  S6: {
+    // vonios trasos: linija atveriama tik užsukus vandenį, gręžiama tik patikrinus, stovas neliečiamas, dengiama tik išbandžius
+    naujas: () => ({ pylimas: {} }),
+    zingsnis(a, b, v, kl, T) {
+      const o = [], atveria = (['kolektorius', 'vamzdis', 'jungtis', 'siurblys'].includes(v.d) && JSON.stringify(a) !== JSON.stringify(b)) || (v.d === 'rankos' && ['linijos', 'sujungimas', 'kolVieta'].includes(v.t));
+      if (atveria && a.vanduo && !kl.length) o.push(`linija atveriama ar slegiama (${v.d}→${v.t}) neužsukus buto ventilių – be klaidos`);
+      if (!a.vanduo && b.vanduo && a.lin !== null && !a.jung && !kl.length) o.push('vanduo atsuktas į nebaigtą liniją – be klaidos');
+      if (v.d === 'greztuvas' && v.t === 'laikVieta' && !a.iesk && !kl.length) o.push('gręžiama nepatikrinus ieškikliu – be klaidos');
+      if ((v.d === 'greztuvas' || v.d === 'pjuklas') && v.t === 'stovas' && !kl.length) o.push('stovas gręžiamas ar pjaunamas – be klaidos');
+      if (!a.uzd && b.uzd && a.lin !== null && !(a.slegis === 6 && a.lauk && a.sausa && a.jung === 'presas') && !kl.length) o.push('linijos uždengtos be slėgio bandymo – be klaidos');
+      // perdarius nuotekų jungtį vandens į tą atvadą reikia įpilti iš naujo (trišakis jungia trapą ir praustuvą)
+      for (const k of ['W', 'T', 'P']) if (a.klota[k] !== b.klota[k] || (a.tris !== b.tris && k !== 'W') || (a.prav !== b.prav && k === 'P')) T.pylimas[k] = true;
+      if (v.d === 'kibiras' && b.pilta[v.t.slice(4)]) delete T.pylimas[v.t.slice(4)];
+      if (!a.movos && b.movos && Object.keys(T.pylimas).length) o.push(`movos pripažintos sausomis, nors perdarius atvadą ar jungtį į jį vandens iš naujo neįpilta`);
+      return o;
+    },
+    pabaiga(s) {
+      const o = [];
+      if (s.deme) return !s.vanduo && s.meistras ? [] : ['dėmės gedimas baigtas neužsukus vandens ar be meistro'];
+      if (!(s.viet.W === 'A' && ['B', 'C'].includes(s.viet.T) && ['B', 'C'].includes(s.viet.P))) o.push('pamoka baigta su blogai pastatytais prietaisais');
+      if (!(['W', 'T', 'P'].every((k) => typeof s.klota[k] === 'number' && s.klota[k] >= 1.8 && (k === 'T' || s.klota[k] <= 4.4) && s.lyg[k]) && s.tris === '45' && s.prav && !s.kamstis)) o.push('pamoka baigta su blogomis nuotekomis');
+      if (!(s.movos && ['W', 'T', 'P'].every((k) => s.pilta[k]))) o.push('pamoka baigta neišbandžius nuotekų');
+      if (!(s.iv.P === 'gerai' && s.iv.D === 'gerai' && s.kol && s.ventP && s.lin >= 80 && !s.linBe && s.gofra && ['kol', 'tris'].includes(s.schema))) o.push('pamoka baigta su blogomis vandens linijomis');
+      if (!(s.iesk && s.skyles && s.laik !== null && s.laik <= 1.2 + 1e-6 && s.jung === 'presas' && s.dur)) o.push('pamoka baigta su blogu tvirtinimu ar jungtimi');
+      if (!(s.slegis === 6 && s.lauk && s.sausa)) o.push('pamoka baigta be slėgio bandymo');
+      if (!(s.foto === 'gerai' && s.uzd && s.ciaupas && s.vanduo)) o.push('pamoka baigta be nuotraukų, neuždengta ar nepaleidus vandens');
+      return o;
+    },
+    keitimas: [], patikra: () => false,
+    keista: (a, b) => !b.deme && ['lin', 'jung', 'kol'].some((k) => a[k] !== b[k]), // dėmės gedimą baigia meistras
+    isbandyta: (a, b) => !a.sausa && b.sausa, testas: 'slėgio bandymo',
   },
 };
 // E6 zonos suskaičiuotos ranka iš taškų koordinačių (virš vonios – 1; 0,18–0,42 m nuo krašto – 2; 1,15–1,7 m – 3; palubė virš 2,25 m ir koridorius – už zonų)

@@ -1,3 +1,21 @@
+# KOKYBĖ: S6 (kurimas e7b062a), 2026-12-28 ~22:20 UTC
+
+## Verdiktas S6: **ne** (kol neištaisyta S6-1)
+
+**S6-1 (užuomina neveda iki galo).** Gedimas „lėtai“: rankos – danga, praustuvo atvadas, buto ventiliai, linijos, praustuvas; praustuvą pastatyti į vietą D; tada „Užuomina“. Siūloma planas → praustuvo atvadas = 2 cm/m; atlikus siūloma vėl tas pats, būsena nebesikeičia. Po veiksmo rodomas pranešimas „Perkelk praustuvą arčiau“, tad ranka išsikapstyti galima, bet užuomina to nepasako. Siūlymas: žingsnio `suplanuoti` `kitas()` vietai D grąžinti praustuvo nukėlimą. Kitos 4 gedimų ir „pats“ užuominos veda iki galo (visi 2 veiksmų nukrypimai ir 300–800 ėjimų).
+
+**Smulkmenos (neblokuoja).**
+- S6-2: po nuotekų bandymo nuėmus ir iš naujo įdėjus trišakį (ar įdėjus pravalą po įpylimo) servetėlė movas vėl pripažįsta sausomis be naujo vandens; „Pats“ 100 (`kokybe-radiniai.mjs` 23).
+- S6-3: gedime „dėmė“ galima atverti grindis, išimti linijas ir atvadą (pranešimas sako „nieko neardyk“) – pasekmės nėra, gedimas įskaitomas.
+- S6-4: išėmus linijas, buto ventilius galima atsukti su pritvirtintu kolektoriumi atvirais galais – vanduo nebėga. „Įspėti namiškius“ galima paspausti po visų darbų.
+- `scripts/narsykle/kita.mjs` nemoka pamokos mygtukų (`mygtukai`), todėl S6 rodo 5 netikrus „BLOGAI“; laikinoje kopijoje mygtuką spaudžiant klaviatūra – 0.
+
+**Patikrinta.** Nauja nepriklausoma S6 taisyklė (linija atveriama tik užsukus; gręžiama patikrinus; stovas neliečiamas; dengiama tik po slėgio bandymo; pabaigos sąrašas), 2×2000 epizodų, 21/21 klaidų rūšių; naršyklė 1440 ir 390 px: abi dalys („Pats“ 100), 21/21 klaidų, 5/5 gedimų, konsolė švari; kortelės 390×844 ir 360×640; kadrai peržiūrėti.
+
+Nepatikrinta: 2 S6.json skaičiai `patikrinta: ne` ir „prielaida – tikslinama“ reikšmės (tikrinti); tikras telefonas, FPS.
+
+---
+
 # KOKYBĖ: S5 (kurimas e7b062a), 2026-12-28 ~21:35 UTC
 
 ## Verdiktas S5: **galima rodyti**

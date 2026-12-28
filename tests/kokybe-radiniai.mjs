@@ -1,5 +1,5 @@
 // KOKYBĖ: rasti gedimai kaip trumpi atkartojimai (KRENTA – dar nepataisyta; pataisius turi praeiti). node tests/kokybe-radiniai.mjs
-import { Eiga, kelias } from '../src/variklis/variklis.js';
+import { Eiga, kelias, baigtaBusena, klonas } from '../src/variklis/variklis.js';
 const S1 = (await import('../src/pamokos/s1/logika.js')).default, E1 = (await import('../src/pamokos/e1/logika.js')).default;
 let ok = 0, n = 0;
 const chk = (s, pav, kas = '') => { n++; if (s) ok++; console.log(`${s ? 'OK    ' : 'KRENTA'} ${pav}${!s && kas ? ' – ' + kas : ''}`); };
@@ -87,5 +87,18 @@ const p1 = () => { const e = new Eiga(P1, 'gedimas', { gedimas: P1.gedimai.find(
 { const e = p1(); eik(e, V('tarpikliai', 'sienaT', 16), V('pjuklas', 'kozl'), V('lenta', 'e1')); let k = '';
   try { const buvo = new Set(); for (let i = 0; i < 100; i++) { const z = e.zingsnis(); if (!z) break; const r = JSON.stringify(e.s); if (buvo.has(r)) { k = `ratas žingsnyje „${z.z.id}“`; break; } buvo.add(r); eik(e, z.v); } } catch (x) { k = x.message; }
   chk(!k, 'P1 gedimas „plysys“: po blogo tarpo užuominos veda iki galo', k); }
+// --- 2026-12-28 (kurimas e7b062a): S6 ---
+// 22 (S6): gedime „lėtai“ perkėlus praustuvą į vietą D užuomina be galo siūlo tą patį nuolydį
+const S6 = (await import('../src/pamokos/s6/logika.js')).default;
+{ const g = S6.gedimai.find((q) => q.id === 'letai'); let s = g.paruosti(klonas(baigtaBusena(S6)));
+  for (const v of [V('rankos', 'danga'), V('rankos', 'atvP'), V('rankos', 'ventiliai'), V('rankos', 'linijos'), V('rankos', 'v' + s.viet.P), V('praustuvas', 'vD')]) s = S6.atlikti(s, v).s;
+  let ratas = null; const buvo = new Set();
+  for (let i = 0; i < 80 && !ratas; i++) { const z = g.zingsniai.find((q) => !q.atlikta(s)); if (!z) break; const k = JSON.stringify(s); if (buvo.has(k)) { ratas = z.id; break; } buvo.add(k); s = S6.atlikti(s, z.kitas(s)).s; }
+  chk(!ratas, 'S6 gedimas „letai“: praustuvą perkėlus į D užuominos veda iki galo', `ratas žingsnyje „${ratas}“`); }
+// 23 (S6): perdarius trišakį movos pripažįstamos sausomis, vandens iš naujo neįpylus
+{ const e = new Eiga(S6, 'pats');
+  for (let i = 0; i < 100; i++) { const z = S6.zingsniai.find((q) => !q.atlikta(e.s)); if (!z || z.id === 'foto') break; e.daryk(z.kitas(e.s)); }
+  eik(e, V('rankos', 'sankirta'), V('trisakis', 'sankirta', '45'), V('servetele', 'movos'));
+  chk(!e.s.movos, 'S6: perdarius trišakį movų patikra be naujo vandens neįskaitoma', 'movos pripažintos sausomis'); }
 console.log(`KOKYBĖ radiniai: ${ok}/${n}`);
 process.exit(ok === n ? 0 : 1);
