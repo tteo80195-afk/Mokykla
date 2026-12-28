@@ -4,13 +4,16 @@ import { atidaryk } from './atidaryk.mjs'; const [, , kod, kur, dalis, kadr] = p
 const { b, p } = await atidaryk({ mob, greitai: !kadr, ramu: !process.env.JUDESYS }); p.setDefaultTimeout(8000); const sp = (s) => (mob ? p.tap(s) : p.click(s)); let n = 0; const foto = async (v) => { if (kadr) await p.screenshot({ path: `${K}-${v}.png` }); };
 const perpilda = async (kur) => { const r = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth); if (r > 0) console.log('PERPILDA', kur, r); };
 // vienas veiksmas per mygtukus
-async function veiksmas(v, t) {
+let priart = 0; async function veiksmas(v, t) {
+  if (await p.$('#v-' + v.t)) { await sp('#v-' + v.t); await p.waitForTimeout(80); return; } // veiksmas be vietos vaizde
   if (await p.evaluate(() => window.mokykla.ranka) !== v.d) await sp('#d-' + v.d);
   for (const q of [v.t, v.t2].filter(Boolean)) { const sel = `.tk[data-t="${q}"]`; const z = await p.evaluate((q) => mokykla.pam.logika.taikiniai[q][1], q); if (!(await p.$(sel)) || (z !== 'visas' && await p.evaluate(() => mokykla.zona) === 'visas')) { await sp(`[data-zona="${z}"]`); } await p.waitForTimeout(60); if (process.env.JUDESYS) await p.waitForFunction(() => !mokykla.sc.kamJud);
     const mat = await p.$eval(sel, (e) => { const r = document.querySelector('#scena').getBoundingClientRect(); return e.style.visibility !== 'hidden' && e.X > 8 && e.Y > 8 && e.X < r.width - 8 && e.Y < r.height - 8; }).catch(() => null);
     if (!mat) console.log('NEMATOMAS', t, q, mat, await p.evaluate(() => mokykla.zona)); const d = await p.$eval(sel, (e) => [e.X, e.Y]); const r = await (await p.$('#scena')).boundingBox();
     const virs = await p.evaluate(([x, y]) => { const e = document.elementFromPoint(x, y); return !!e?.closest('.tk'); }, [r.x + d[0], r.y + d[1]]); if (!virs) console.log('UŽDENGTAS', t, q, await p.evaluate(([x, y]) => document.elementFromPoint(x, y)?.outerHTML.slice(0, 120), [r.x + d[0], r.y + d[1]]));
-    if (mob) await p.touchscreen.tap(r.x + d[0], r.y + d[1]); else await p.mouse.click(r.x + d[0], r.y + d[1]); }
+    const spust = async ([x, y]) => (mob ? p.touchscreen.tap(r.x + x, r.y + y) : p.mouse.click(r.x + x, r.y + y)); await spust(d); await p.waitForTimeout(40);
+    // susigrūdus taškams pirmas palietimas tik priartina
+    if (await p.evaluate(() => mokykla.arti && !document.querySelector('#apacia .par'))) { if (process.env.JUDESYS) await p.waitForFunction(() => !mokykla.sc.kamJud); await p.waitForTimeout(80); priart++; await spust(await p.$eval(sel, (e) => [e.X, e.Y])); } }
   if (v.kiek !== undefined) { await p.waitForSelector('#apacia .par'); if (kadr && !veiksmas['m' + v.d]) { veiksmas['m' + v.d] = 1; await foto('par-' + v.d); }
     if (await p.$('#skale')) { for (let i = 0; i < 40; i++) { const x = +(await p.getAttribute('#skale', 'aria-valuenow')); if (Math.abs(x - v.kiek) < 0.01) break; await sp(x < v.kiek ? '#suk' : '#sukAtgal'); } await sp('#gerai'); } else if (await p.$('#slank')) { await p.$eval('#slank', (e, k) => { e.value = k; e.dispatchEvent(new Event('input')); }, v.kiek); await sp('#gerai'); } else await sp(`#apacia [data-v="${v.kiek}"]`); }
 }
@@ -19,4 +22,4 @@ await perpilda('pradžia'); await foto('pradzia'); await sp('#pam-' + kod); awai
 if (dalis === '1') { await sp('#pradeti'); await p.waitForTimeout(500); await foto('demo'); await sp('#demoKitas'); await sp('#demoKitas'); await p.waitForTimeout(300); await sp('#demoAtgal'); await perpilda('demo'); await sp('#demoBaigti'); await p.waitForTimeout(300);
 console.log('pagalba veiksmų', await eik(true)); await foto('pagalba-galas'); await perpilda('pagalba'); } else { await sp('[data-etapas=pats]'); await p.waitForTimeout(300); console.log('pats veiksmų', await eik()); await sp('#baigiau'); console.log(await p.textContent('#lenta')); await foto('ivertinimas');
 await sp('#toliau'); await p.waitForTimeout(300); await foto('gedimas'); console.log('gedimas', await p.evaluate(() => mokykla.eiga.gedimas.id), await eik()); await sp('#baigiau'); console.log((await p.textContent('#lenta')).slice(0, 300)); await sp('#toliau'); await perpilda('sąrašas');
-for (const c of await p.$$('.sar input')) await c.check(); console.log(await p.textContent('#sarBusena')); await foto('sarasas'); await sp('#namo'); console.log((await p.textContent('#pam-' + kod)).slice(-20)); } console.log('konsolė:', p.kl.join('\n') || 'švari'); await b.close();
+for (const c of await p.$$('.sar input')) await c.check(); console.log(await p.textContent('#sarBusena')); await foto('sarasas'); await sp('#namo'); if (priart) console.log('priartinta kartų', priart); console.log((await p.textContent('#pam-' + kod)).slice(-20)); } console.log('konsolė:', p.kl.join('\n') || 'švari'); await b.close();

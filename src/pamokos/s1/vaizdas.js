@@ -122,7 +122,6 @@ export function kurti(sc) {
       case 'voztGalas': return v3(0, 654, NZ + 18);
       case 'sifVerzle': return v3(0, 652 + dy, NZ + 26);
       case 'puodas': return v3(0, 654 + dy - 142, NZ + 34);
-      case 'palauk': return v3(86, 654 + dy - 60, NZ + 30);
       case 'svirtis': return v3(0, 975, MZ + 60);
       case 'purk': return v3(0, 895, MZ + 130);
       case 'kamstis': return v3(0, 732, NZ);

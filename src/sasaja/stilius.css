@@ -95,7 +95,7 @@ body.pradzia #lenta>p{max-width:46ch}
 .pam button:hover,.pam button.akt{background:var(--lapas)}.pam strong{font-size:21px;line-height:1.25}.pam span{color:var(--blanki);font-size:15px;grid-column:1}.pam em{font-style:normal;color:var(--akc);font-weight:650;grid-column:2;grid-row:1/4}
 @media(max-width:1100px){#etapai button{padding:6px 7px;font-size:14px}#kur{display:none}}
 @media(max-width:860px){
- #virsus{flex-wrap:wrap;padding:2px 12px;gap:0 12px;min-height:44px}#etapai{order:3;width:100%;margin:0;overflow-x:auto;scrollbar-width:none}#kur{display:block;margin-left:auto;font-size:15px}
+ #virsus{flex-wrap:wrap;padding:2px 12px;gap:0 12px;min-height:44px}#etapai{order:3;width:100%;margin:0;overflow-x:auto;scrollbar-width:none}#kur{display:block;font-size:15px}
  #turinys{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(300px,54%) minmax(0,1fr)}
  #lenta{border-left:0;border-top:1px solid var(--linija);padding:12px 14px 20px;gap:12px}
  .daiktai{display:flex;overflow-x:auto;gap:8px;margin:0 -14px;padding:14px 14px 4px;scrollbar-width:thin}.daiktai button{flex:0 0 88px}

@@ -100,7 +100,7 @@ export function skydelis(eile) {
   return g;
 }
 // Automato fiksatorius, spynelė ir įspėjamoji kortelė
-export function uzraktas() {
+export function uzraktas(grandine = 'apšvietimas') {
   const g = new THREE.Group(), R = std({ color: '#c8231c', roughness: 0.36 });
   g.add(tinkl(deze(15.4, 15, 15, 1.6), R, { z: 24, y: -2 }), tinkl(deze(10, 5, 9, 1), R, { z: 32, y: -9 }));
   g.add(tinkl(new THREE.TorusGeometry(9, 2, 14, 36, Math.PI), M.chromas, { y: -23, z: 33 }));
@@ -108,7 +108,7 @@ export function uzraktas() {
   g.add(tinkl(deze(28, 25, 13, 3), R, { y: -46, z: 33 }), tinkl(cil(3.6, 0.6, 24), M.zalvaris, { y: -50, z: 39.7, rx: T2 }));
   const k = grupe(tinkl(plokste(46, 74, 1, 4, [{ x: 0, y: 31, r: 3 }], 0.3), std({ color: '#fbfaf5', roughness: 0.6 })), padek(etikete(46, 74, (x) => {
     x.fillStyle = '#c8231c'; x.beginPath(); x.roundRect(0, 11, 46, 21, 0); x.fill(); x.fillStyle = '#fff'; x.textAlign = 'center'; x.font = '700 7.4px Arial'; x.fillText('NEJUNGTI', 23, 21); x.font = '700 4.6px Arial'; x.fillText('Dirba žmonės', 23, 28);
-    x.fillStyle = '#26292b'; x.textAlign = 'left'; x.font = '600 4px Arial'; ['Grandinė: apšvietimas', 'Kas: ______________', 'Data: _____________', 'Tel.: ______________'].forEach((t, i) => x.fillText(t, 3, 42 + i * 8.4));
+    x.fillStyle = '#26292b'; x.textAlign = 'left'; x.font = '600 4px Arial'; ['Grandinė: ' + grandine, 'Kas: ______________', 'Data: _____________', 'Tel.: ______________'].forEach((t, i) => x.fillText(t, 3, 42 + i * 8.4));
   }, { px: 14 }), 0, 0, 1.05));
   g.add(padek(k, 27, -84, 36, 0, -0.12, 0.14), tinkl(new THREE.TorusGeometry(7, 0.5, 8, 30), M.juodasPl, { x: 17, y: -52, z: 36, rz: 0.4 }));
   return g;
@@ -208,7 +208,8 @@ export function indikatorius() {
 export function multimetras() {
   const g = new THREE.Group(), d = std({ color: '#25282a', roughness: 0.55 });
   g.add(tinkl(deze(78, 150, 32, 9), M.geltona), tinkl(deze(66, 138, 34, 6), d));
-  const e = etikete(56, 34, (x) => { x.fillStyle = '#c6d2c4'; x.fillRect(0, 0, 56, 34); x.fillStyle = '#17191a'; x.font = '700 21px monospace'; x.textAlign = 'right'; x.fillText('0.L', 46, 25); x.font = '600 7px Arial'; x.fillText('Ω', 54, 10); }, { px: 6 }); e.position.set(0, 44, 17.2); g.add(e);
+  g.rodyk = (sk, vnt) => { if (g.ek) { g.remove(g.ek); g.ek.material.map?.dispose(); g.ek.material.dispose(); g.ek.geometry.dispose(); } const e = etikete(56, 34, (x) => { x.fillStyle = '#c6d2c4'; x.fillRect(0, 0, 56, 34); x.fillStyle = '#17191a'; x.font = '700 19px monospace'; x.textAlign = 'right'; x.fillText(sk, 47, 27); x.font = '600 7px Arial'; x.fillText(vnt, 54, 9); }, { px: 6 }); e.position.set(0, 44, 17.2); g.add(e); g.ek = e; };
+  g.rodyk('0.L', 'Ω');
   g.add(tinkl(verzleRantyta(20, 9, 0.1, 16, 1), M.juodasPl, { y: -8, z: 16, rx: T2 }), tinkl(deze(3, 18, 2, 0.6), M.plastikas, { y: 0, z: 25.5 }));
   for (const [x, m] of [[-18, M.juoda], [0, M.juoda], [18, M.raudona]]) g.add(tinkl(sukinys([[2.4, 0], [5.4, 0], [5.4, 2.4], [2.4, 2.4]], 24), m, { x, y: -52, z: 16.5, rx: T2 }), tinkl(cil(2.3, 0.4), M.juoda, { x, y: -52, z: 17, rx: T2 }));
   return g;
@@ -225,6 +226,53 @@ export function atsuktuvas() {
   const z = (y, R, k = 0) => (t) => { const q = R - k * (0.5 + 0.5 * Math.cos(t * Math.PI * 12)) ** 2; return [q * Math.cos(t * Math.PI * 2), y, -q * Math.sin(t * Math.PI * 2)]; };
   return grupe(tinkl(loftas([z(0, 0.01), z(0, 8), z(3, 11), z(12, 11, 1), z(22, 15, 2.4), z(70, 16, 2.8), z(88, 14, 2), z(96, 9), z(98, 0.01)], { seg: 96, luzis: 40 }), M.raudona), tinkl(lenktas([[0, 98], [8, 97], [15.4, 84, 4], [15.4, 78], [14.8, 78]].reverse(), 48), M.geltona, { y: 0.4 }),
     tinkl(cil(4, 74, 24), M.geltona, { y: -37 }), tinkl(cil(2.6, 16, 20), M.plienas, { y: -82 }), tinkl(sukinys([[0.01, -98], [1.2, -96], [2.6, -90]], 4), M.plienas));
+}
+// Kištukinio lizdo mechanizmas su varžtiniais gnybtais gale. Laidai įeina iš viršaus (+Y).
+const zemeZenklas = (d) => etikete(9, 9, (x) => { x.strokeStyle = '#17191a'; x.lineWidth = 0.8; x.beginPath(); x.arc(4.5, 4.5, 3.9, 0, 7); x.stroke(); x.beginPath(); x.moveTo(4.5, 1.6); x.lineTo(4.5, 4.4); x.moveTo(2, 4.4); x.lineTo(7, 4.4); x.moveTo(2.8, 5.7); x.lineTo(6.2, 5.7); x.moveTo(3.6, 7); x.lineTo(5.4, 7); x.stroke(); }, { px: d });
+export function lizdoMechanizmas() {
+  const g = new THREE.Group(), kt = std({ color: '#e4e4df', roughness: 0.45 }), pl = M.plastikas.clone();
+  const s = [-30, 30].map((x) => ({ x, y: 0, w: 3.6, h: 9 })).concat([-30, 30].map((y) => ({ x: 0, y, w: 9, h: 3.6 })));
+  g.add(tinkl(plokste(71, 71, 1.6, 9, [{ x: 0, y: 0, r: 22.5 }, ...s], 0.3), M.plienas));
+  g.add(tinkl(sukinys([[0.01, -12], [19.7, -12], [19.7, 8.2], [21.6, 8.8], [22.4, 8.2], [22.4, -14], [0.01, -14]], 72), pl, { rx: T2 }));
+  for (const x of [-9.5, 9.5]) g.add(tinkl(cil(2.7, 0.6, 24), M.juoda, { x, z: -11.7, rx: T2, seselis: false }));
+  for (const y of [-1, 1]) g.add(tinkl(deze(5, 2.2, 15, 0.6), M.plienas, { y: y * 18.6, z: -3 }));
+  g.add(varztas(2.6, 0, 0, -12));
+  // galas: korpusas, trys gnybtai, užrašai ir nuvalymo ilgio žyma
+  g.add(tinkl(deze(46, 42, 14, 2), kt, { z: -20 }));
+  g.vieta = {}; g.varztai = [];
+  for (const [k, x] of [['L', 14], ['PE', 0], ['N', -14]]) {
+    g.add(tinkl(deze(11.5, 17, 7, 1), std({ color: '#cfd2cf', roughness: 0.5 }), { x, y: 11, z: -28 }), tinkl(cil(2.3, 0.5, 20), M.juoda, { x, y: 19.6, z: -27.5, seselis: false }));
+    const vz = varztas(3.2, x, 12.5, -31.4); vz.rotation.y = Math.PI; g.add(vz); g.varztai.push(vz);
+    const e = k === 'PE' ? zemeZenklas(26) : rasyk(9, 9, [[k, 4.5, 4.7, 7.6, '#17191a', '700']], { px: 26 }); if (k === 'PE') e.scale.setScalar(0.86); e.rotation.y = Math.PI; e.position.set(x, -3, -27.15); g.add(e);
+    g.vieta[k] = v3(x, 19.8, -27.5);
+  }
+  const il = etikete(34, 9, (x) => { x.strokeStyle = '#17191a'; x.lineWidth = 0.5; x.strokeRect(1, 2.6, 11, 3.6); x.fillStyle = '#b9683c'; x.fillRect(1.3, 2.9, 10.4, 3); x.fillStyle = '#17191a'; x.font = '600 5.4px Arial'; x.textBaseline = 'middle'; x.fillText('11 mm', 14.4, 4.7); }, { px: 22 }); il.rotation.y = Math.PI; il.position.set(0, -13.5, -27.15); g.add(il);
+  for (const x of [-26, 26]) g.add(tinkl(deze(6, 12, 9, 1), M.chromasM, { x, y: 0, z: -8 }), varztas(2.8, x, 14, 1.4));
+  // perkaitimo žymės
+  const dg = grupe(tinkl(new THREE.RingGeometry(4, 19, 48), std({ color: '#4a2d17', roughness: 0.8, transparent: true, opacity: 0.72 }), { x: 0, z: -11.6, seselis: false }), tinkl(deze(12.2, 17.6, 7.2, 1), std({ color: '#5a3a22', roughness: 0.8 }), { x: 14, y: 11, z: -28.2 })); dg.visible = false; g.add(dg); g.degesiai = dg;
+  return g;
+}
+export function lizdoRemelis() {
+  return grupe(tinkl(plokste(82, 82, 9, 7, [{ x: 0, y: 0, r: 24.5 }], 2), M.plastikas), tinkl(sukinys([[22.6, 1], [22.6, 8.2], [24.6, 8.8], [24.6, 1]], 72), M.plastikas, { rx: T2 }));
+}
+// Apvalkalo peilis: apverstas kablys su mažu geležte viduje
+export function apvalkaloPeilis() {
+  const s = new THREE.Shape(); s.moveTo(-5, 0); s.lineTo(5, 0); s.lineTo(5, -26); s.absarc(-5, -34, 13, 0.9, -Math.PI * 0.9, true); s.lineTo(-12, -38); s.absarc(-5, -34, 7.4, -Math.PI * 0.85, 0.9, false); s.lineTo(-5, -22); s.closePath();
+  const e = new THREE.ExtrudeGeometry(s, { depth: 3, bevelEnabled: true, bevelSize: 0.5, bevelThickness: 0.5, bevelSegments: 2, curveSegments: 24 }); e.translate(0, 0, -1.5);
+  const r = grupe(tinkl(e, M.plienas)); const kot = atsuktuvas().children[0]; kot.material = M.geltona; r.add(kot); return r;
+}
+// Elektriko šalmas – ženklas, kad šį darbą atlieka kitas žmogus
+export function salmas() {
+  const m = std({ color: '#f0b90b', roughness: 0.32 });
+  const g = grupe(tinkl(lenktas([[108, 0], [108, 20, 10], [98, 70, 50], [50, 112, 50], [0, 118]], 64), m), tinkl(sukinys([[104, 0], [122, -3], [124, 0], [108, 6]], 64), m));
+  g.add(tinkl(deze(26, 14, 190, 6), m, { y: 108 }), tinkl(deze(120, 5, 62, 2), m, { y: 1, z: 118, rx: 0.16 }));
+  const e = etikete(60, 40, (x) => { x.fillStyle = '#17191a'; x.beginPath(); x.moveTo(36, 3); x.lineTo(20, 22); x.lineTo(29, 22); x.lineTo(24, 38); x.lineTo(41, 17); x.lineTo(31, 17); x.closePath(); x.fill(); }, { px: 5 }); e.position.set(0, 52, 107); e.rotation.x = -0.22; g.add(e); return g;
+}
+export function kabelioRite() {
+  const g = new THREE.Group(), t = []; for (let i = 0; i <= 130; i++) { const a = i * 0.26, r = 78 + 5 * Math.sin(i * 1.7); t.push(v3(r * Math.cos(a), r * Math.sin(a), 13 * Math.sin(i * 0.37))); }
+  const e = t[130], d = v3(-Math.sin(130 * 0.26), Math.cos(130 * 0.26), 0); t.push(e.clone().addScaledVector(d, 45)); g.add(tinkl(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(t), 420, 5.2, 12), M.apvalkalas));
+  const p = e.clone().addScaledVector(d, 45), n = v3(-d.y, d.x, 0); [['L', -1], ['PE', 0], ['N', 1]].forEach(([k, i]) => { const q = new Gysla(k, { r: 2, rv: 1 }); q.dek([p.clone(), p.clone().addScaledVector(d, 12).addScaledVector(n, i * 5), p.clone().addScaledVector(d, 44).addScaledVector(n, i * 13)], 12); g.add(q.g); });
+  return g;
 }
 // Kabelis (apvalkalas), einantis sienoje
 export const kabelis = (taskai, r = 4.3, m = M.apvalkalas) => tinkl(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(taskai, false, 'catmullrom', 0.05), 120, r, 12), m, { seselis: false });

@@ -135,7 +135,7 @@ export function plokste(w, h, d, r, skyles = [], fazka = 0.6) {
   const f = Math.min(fazka, d / 2.2);
   const g = new THREE.ExtrudeGeometry(s, { depth: d - 2 * f, bevelEnabled: f > 0, bevelThickness: f, bevelSize: f, bevelOffset: -f, bevelSegments: 3, curveSegments: 24 });
   g.translate(0, 0, f);
-  return toCreasedNormals(g, 0.35);
+  return toCreasedNormals(g, 0.2);
 }
 export function vamzdis(taskai, r, { seg = 60, rad = 14, uzdari = true, tensija = 0.5 } = {}) {
   const kr = taskai.isCurve ? taskai : new THREE.CatmullRomCurve3(taskai, false, 'centripetal', tensija);
