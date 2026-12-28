@@ -43,3 +43,10 @@ test('naujoko radiniai M48–M59: burbuliukas, žiedas, apkaba, pravala, vamzdis
   const l = t({ ...b, iv: true, nuol: 2 }, 'rankos', 'ciaupas'); assert.ok(ids(l).includes('mazasNuol')); assert.doesNotMatch(inf(l), /Vanduo nubėga/);
   for (const d of L.daiktai) if (!L.galimi(L.pradine(), d.id).length) assert.ok(L.kodelNe(L.pradine(), d.id), `kodelNe: ${d.id}`);
 });
+test('M75: matavimas gulsčiuku nesugadina įrengto nuolydžio', () => {
+  const s = iki('bandyti'), p = L.parametras(s, { d: 'gulsciukas', t: 'galasP' });
+  assert.ok(s.nuol > 0); assert.equal(p.pradzia, s.nuol, 'slankiklis prasideda nuo esamo nuolydžio');
+  const r = L.atlikti({ ...s, band: { ...s.band, vanduo: true } }, { d: 'gulsciukas', t: 'galasP', kiek: s.nuol });
+  assert.equal(r.s.nuol, s.nuol); assert.equal(r.s.band.vanduo, true, 'matavimas neanuliuoja bandymo');
+  assert.ok(r.ivykiai.some((i) => i.tipas === 'rodmuo'));
+});
