@@ -1,3 +1,14 @@
+# KOKYBĖ: pakartota po `app.js` keitimo (kurimas 9a6462d), 2026-12-28 ~11:48 UTC
+
+## S1 ir E1 galima skelbti. S2 ir E2 naršyklėje irgi pereina.
+
+- S1, E1, S2, E2: abi dalys tikrais mygtukais 1440 ir 390 px – perėjo, konsolė švari.
+- `klaidos.mjs`: S1 23/23, E1 18/18, S2 21/21, E2 22/22, blogų 0.
+- `npm test` 63/63, `kokybe-radiniai.mjs` 5/5.
+- Nepatikrinta: S3 ir E3 naršyklėje, paskelbto artefakto turinys, tikras telefonas, FPS, šaltinių atitiktis.
+
+---
+
 # KOKYBĖ: galutinė patikra po užšaldymo (kurimas f776dee), 2026-12-28 ~11:07 UTC
 
 ## S1 ir E1 galima skelbti.
