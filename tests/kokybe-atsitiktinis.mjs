@@ -189,7 +189,8 @@ const leidzia = (L, s, v) => {
 const pagalba = (L, pr, zs) => { let s = structuredClone(pr); const buvo = new Set();
   for (let i = 0; ; i++) { const z = zs.find((q) => !q.atlikta(s)); if (!z) return;
     const v = z.kitas(s); if (!leidzia(L, s, v)) { if (process.env.DUMP && !dumped.has(z.id + v.t)) { dumped.add(z.id + v.t); console.log('BŪSENA', z.id, JSON.stringify(v), JSON.stringify(s), '\n  galimi:', JSON.stringify(L.galimi(s, v.d)), 'antri:', JSON.stringify(L.antri?.(s, v.d, v.t))); } throw new Error(`Žingsnis ${z.id}: siūlomo veiksmo ${JSON.stringify(v)} sąsaja neleidžia`); }
-    const r = L.atlikti(s, v), bl = r.ivykiai.find((q) => q.tipas === 'negalima' || q.tipas === 'klaida');
+    // nekritinė klaida, kurios priežastis būsenoje jau yra (pvz. laša dėl anksčiau praleistos tarpinės), nėra pagalbos kaltė
+    const jau = L.bukle(s), r = L.atlikti(s, v), bl = r.ivykiai.find((q) => q.tipas === 'negalima' || (q.tipas === 'klaida' && (L.klaidos[q.id]?.kritine || !jau.includes(q.id))));
     if (bl) throw new Error(`Žingsnis ${z.id}: ${JSON.stringify(v)} → ${bl.id || bl.tekstas}`);
     const raktas = JSON.stringify(r.s); if (buvo.has(raktas) || i > 300) throw new Error('Užstrigta (ratas) žingsnyje ' + z.id); buvo.add(raktas); s = r.s; } };
 let krito = 0; const dumped = new Set();
