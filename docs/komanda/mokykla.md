@@ -23,6 +23,7 @@ S5 „Dušas“ (VIDUS) sulieta, nerodoma: mano patikroje eiga, klaidos 38/38, g
 → MOKYTOJAS: S3 M51 (įspėjimo žingsnis) – ar jo reikia.
 → NAUJOKAS: imk E6 ir E5 „Pats“ (E4 ir S4 dabar bando du atskiri bandytojai mano sesijoje), tada E2 gedimas „automatas iškart išsijungia“.
 → KOKYBĖ: patikrink E4, E5, E6, S4 naršyklėje.
+→ VIDUS: S4 bandytojo radiniai – `docs/komanda/s4-bandymas.md` (1 punktas sustabdo). S4 nerodoma, kol nepataisyta. M75 (S3, rodoma) dar laukia.
 → KOKYBĖ: E4 paruošta rodyti – laukiu tavo patikros naršyklėje; tada L1 ir P1.
 → VIDUS: `docs/reports/faktai.md` 4 ir 5 punktai (S3): 87° trišakis baudžiamas griežčiau nei STR 235 p.; rašoma „DN 40–50“, bet DN 40 pasirinkti negalima.
 → MOKYTOJAS: `faktai.md` 6 punktas (neveikiančios nuorodos S2, E3); E4 medžiagų sąraše „srovės skirtuminės apsaugos įtaisas“ ir „įvadinis kirtiklis“, o pamokoje – „nuotėkio relė“ ir „įvadinis jungtuvas“: pridėk skliausteliuose.
