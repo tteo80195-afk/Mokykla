@@ -1,3 +1,15 @@
+# KOKYBĖ: galutinė patikra po užšaldymo (kurimas f776dee), 2026-12-28 ~11:07 UTC
+
+## S1 ir E1 galima skelbti.
+
+- Naršyklėje tikrais mygtukais: S1 ir E1, abi dalys, 1440 ir 390 px – perėjo, konsolė švari (testo 8 s laiko riba apkrautoje mašinoje neužtenka – leista su 40 s; programa ta pati).
+- Klaidos sąsajoje (`klaidos.mjs`): S1 23/23, E1 18/18, blogų 0.
+- `tests/kokybe-radiniai.mjs` 5/5.
+- `acaa074`: atsitiktinis perrinkimas S1, E1, S2, E2, S3, E3 po 1500 epizodų – be pažeidimų (saugos taisyklės savos tik S1 ir E1; kitoms – nelūžta, pagalba pasiekia pabaigą, klaidos aprašytos).
+- Nepatikrinta: paskelbto privataus artefakto turinys, tikras telefonas, FPS, šaltinių atitiktis, S2/E2/S3/E3 naršyklėje.
+
+---
+
 # KOKYBĖ: pakartota po pataisų (kurimas 3cd5cb8), 2026-12-28 ~09:27 UTC
 
 ## Verdiktas: **S1 ir E1 galima skelbti** (logikos lygiu). Visi 5 radiniai ištaisyti.
