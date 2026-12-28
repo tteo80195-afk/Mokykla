@@ -255,7 +255,12 @@ function baigiau() {
 function sarasas() {
   const d = pam.duom, p = P.skaityk()[pam.kodas] || {}; eiga = null; vaizdas.atnaujink({ ...klonas(baigtaBusena(pam.logika)), on: true }, { anim: false }); iZona('visas', 0); zonuMygtukai();
   const paz = new Set(p.varneles || []), busena = h('p', { id: 'sarBusena', role: 'status' }); const rod = () => { const g = paz.size === d.kontrolinis_sarasas.length; if (g) P.irasyk(pam.kodas, { sarasas: true }); const t = issilaikyta(pam.kodas); busena.textContent = !g ? `Pažymėta ${paz.size} iš ${d.kontrolinis_sarasas.length}.` : t ? 'Pamoka išlaikyta.' : 'Sąrašas peržiūrėtas. Įskaitai dar reikia padaryti pačiam (nuo 80 balų) ir pašalinti bent vieną gedimą.'; etapuJuosta(); };
-  const kop = h('button', { type: 'button', id: 'kopijuoti', onclick: async () => { try { await navigator.clipboard.writeText(`${d.pavadinimas} – kontrolinis sąrašas\n` + d.kontrolinis_sarasas.map((x) => '[ ] ' + x).join('\n')); kop.textContent = 'Nukopijuota'; } catch { kop.textContent = 'Nepavyko nukopijuoti'; } setTimeout(() => { kop.textContent = 'Kopijuoti sąrašą'; }, 2500); } }, 'Kopijuoti sąrašą');
+  const kop = h('button', { type: 'button', id: 'kopijuoti', onclick: async () => {
+    const t = `${d.pavadinimas} – kontrolinis sąrašas\n` + d.kontrolinis_sarasas.map((x) => '[ ] ' + x).join('\n');
+    // pirma senasis būdas: jis veikia ir rėmelyje, kur Clipboard API uždrausta
+    const l = h('textarea', { 'aria-hidden': 'true', style: 'position:fixed;left:-9999px;top:0' }); l.value = t; document.body.append(l); l.select(); let ok = false; try { ok = document.execCommand('copy'); } catch { ok = false; } l.remove(); kop.focus();
+    if (!ok) try { await navigator.clipboard.writeText(t); ok = true; } catch { ok = false; }
+    kop.textContent = ok ? 'Nukopijuota' : 'Nepavyko nukopijuoti'; setTimeout(() => { kop.textContent = 'Kopijuoti sąrašą'; }, 2500); } }, 'Kopijuoti sąrašą');
   dek($('#lenta'), h('h2', {}, 'Kontrolinis sąrašas'), h('p', {}, 'Tokį pat sąrašą naudok ir tikrame darbe. Prie kiekvieno punkto prisimink, kodėl jis čia.'), pam.atsargiai && h('p.atsarg', {}, pam.atsargiai),
     h('ul.sar', {}, d.kontrolinis_sarasas.map((x, i) => h('li', {}, h('label', {}, h('input', { type: 'checkbox', id: 'sar' + i, checked: paz.has(i), onchange: (e) => { if (e.target.checked) paz.add(i); else paz.delete(i); P.irasyk(pam.kodas, { varneles: [...paz] }); rod(); } }), h('span', {}, x))))), busena, h('div.eilut', {}, kop, h('button', { type: 'button', onclick: pradzia }, 'Į pamokų sąrašą')),
     h('h3', {}, 'Kada kviesti meistrą'), h('ul.t', {}, d.kada_kviesti_meistra.map((x) => h('li', {}, x))), saltiniai(), h('p.meist', {}, 'Pamoką dar turi peržiūrėti meistras.')); rod();
