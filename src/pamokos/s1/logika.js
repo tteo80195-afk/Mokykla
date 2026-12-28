@@ -212,7 +212,7 @@ export function atlikti(sena, v) {
       if (!s.puodas) { klaida('beNuotekos', { efektas: 'potvynis', vieta: 'nuotakas' }); return ok(); }
       if (s.zv.K && s.zv.K.kur !== 'K') { klaida('sukeistos', { rodmuo: `Svirtis kairėje („karštas“) – iš čiaupo ${SK.tS} °C, dešinėje („šaltas“) – ${SK.tK} °C.` }); return ok(); }
       const q = srautas(s);
-      if (s.kamstis) { s.dubuo = SK.dubuo; info(`Praustuvas pripildytas: ${SK.dubuo} l per ${Math.round(W.pilnejimoLaikas(SK.dubuo, q))} s, maišytuvas uždarytas.`); const n = nuotekiai(s); if (n.vozt > 0) lasa(priezastis('vozt'), 'vozt', n.vozt); return ok(); }
+      if (s.kamstis) { s.dubuo = SK.dubuo; info(`Praustuvas pripildytas: ${SK.dubuo} l per ${Math.round(W.pilnejimoLaikas(SK.dubuo, q))} s, maišytuvas uždarytas.`); const n = nuotekiai(s); if (n.vozt > 0) { s.z.matyta = priezastis('vozt'); lasa(s.z.matyta, 'vozt', n.vozt); } return ok(); }
       s.svirtis = true; s.uztvara = SK.uztvara; if (s.purk === 'nuimtas') { s.z.nuplauta = true; if (s.nesvaru) s.nesvaru = 'purkstuke'; } else if (s.plauta.K && s.plauta.S && !s.z.nuplauta && !s.nesvaru) { klaida('purkstukas'); }
       if (!(s.plauta.K && s.plauta.S)) klaida('neplauta');
       if (s.purk === 'yra' && s.z.nuplauta) s.bandyta.srove = !s.nesvaru;
@@ -232,7 +232,7 @@ export function atlikti(sena, v) {
       s.kamstis = false; if (!s.dubuo) { info('Dugno vožtuvas atidarytas.'); return ok(); }
       if (!s.sif || !s.puodas) { klaida('beNuotekos', { efektas: 'potvynis', vieta: 'nuotakas' }); s.dubuo = 0; return ok(); }
       const n = nuotekiai(s, true); s.dubuo = 0; s.uztvara = s.sif.tiesus ? 0 : SK.uztvara;
-      for (const x of ['vozt', 'sifonas']) if (n[x] > 0) lasa(priezastis(x), x, n[x]);
+      for (const x of ['vozt', 'sifonas']) if (n[x] > 0) { if (x === 'vozt' && s.z.matyta === priezastis(x)) iv.push({ tipas: 'pasekme', efektas: 'lasa', vieta: x, tekstas: 'Kol praustuvas tuštėja, ta pati jungtis dar lašina. Vanduo išleistas – dabar ją galima ardyti.' }); else lasa(priezastis(x), x, n[x]); }
       if (s.uzkimsta) { info('Vanduo teka labai lėtai: sifono dugne pilna nuosėdų.'); return ok(); }
       s.bandyta.pilnas = true; info(`${SK.dubuo} l nubėgo per kelias sekundes – sifono jungtys gavo didžiausią apkrovą. Tikrink jas popieriumi.`); return ok();
     }

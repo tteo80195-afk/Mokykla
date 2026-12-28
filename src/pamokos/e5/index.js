@@ -5,6 +5,7 @@ export default {
   kodas: 'E5', sritis: 'Elektra', logika, kurti, duom,
   kam: 'Ilgame koridoriuje, ant laiptų ar miegamajame patogu šviesą įjungti vienoje vietoje, o išjungti kitoje. Tam reikia dviejų perjungiklių.',
   rezultatas: 'Šviestuvas, kurį įjungia ir išjungia bet kuris iš dviejų klavišų.',
+  baigta: 'schema nubraižyta, laidai sujungti, patempti ir uždaryti, elektrikas išmatavo, o šviesa išbandyta visose abiejų perjungiklių padėtyse.',
   paruosta: 'Skydelis veikia. Tiekimo ir šviestuvo kabeliai jau atvesti į dėžutę, šviestuvas prijungtas. Iki perjungiklių sienoje paruošti tušti vamzdeliai.',
   atsargiai: 'Simuliatorius nesuteikia teisės dirbti elektriku. Savo namų instaliacijos darbą turi atlikti ar patikrinti atestuotas elektrikas.',
   prielaidos: [

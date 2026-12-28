@@ -257,7 +257,7 @@ export function atlikti(sena, v) {
     if (pries !== null && pries === dega) { if (kas) klaida(kas, { rodmuo: `Paspaudei, bet šviesa ${dega ? 'dega toliau' : 'neužsidegė'}.` }); else pasek(`Paspaudei, bet šviesa ${dega ? 'dega toliau' : 'neužsidegė'}. Taip neturi būti.`); return ok(); }
     if (kas && pries !== null) { klaida(kas); return ok(); }
     if (pries !== null) info(dega ? 'Šviesa užsidegė.' : 'Šviesa užgeso.'); else info(dega ? 'Šviesa dega.' : 'Šviesa nedega.');
-    if (visiUzdaryta(s) && veikia(s)) { s.z.ijungta = true; const q = `${s.kl.A}${s.kl.B}`; if (!s.band.includes(q)) s.band.push(q); info(`Išbandyta padėčių: ${s.band.length} iš 4.`); } return ok();
+    if (!b.length && visiUzdaryta(s) && veikia(s)) { s.z.ijungta = true; const q = `${s.kl.A}${s.kl.B}`; if (!s.band.includes(q)) s.band.push(q); info(`Išbandyta padėčių: ${s.band.length} iš 4.`); } return ok();
   }
 }
 

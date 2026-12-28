@@ -3,5 +3,6 @@ import S1 from './s1/index.js';
 import E1 from './e1/index.js';
 import S2 from './s2/index.js';
 import E2 from './e2/index.js';
+import S3 from './s3/index.js';
 import E3 from './e3/index.js';
-export default [S1, E1, S2, E2, E3];
+export default [S1, E1, S2, E2, S3, E3];

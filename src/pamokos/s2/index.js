@@ -5,6 +5,7 @@ export default {
   kodas: 'S2', sritis: 'Santechnika', logika, kurti, duom,
   kam: 'Blogai supresuota jungtis dažnai nelaša iš karto. Ji prateka po kelių mėnesių, kai jau uždengta plytelėmis. Čia pratęsi vandens liniją: nupjausi, sulenksi ir paruoši vamzdį, padarysi presuojamą ir užveržiamą jungtį, o tada slėgiu įrodysi, kad jos laiko.',
   rezultatas: 'Pratęsta vandens linija su dviem patikrintomis jungtimis.',
+  baigta: 'vamzdis pritvirtintas laikikliais, slėgio bandymas išlaikytas, jungtys uždengtos paliekant prieigą, o vanduo vėl atsuktas.',
   paruosta: 'Šalto vandens linija užaklinta, naujas ventilis jau pritvirtintas prie sienos. Reikia juos sujungti vienu lenktu vamzdžiu.',
   atsargiai: 'Dujų vamzdžių šiais būdais nejunk ir neliesk: tai tik atestuoto specialisto darbas. Prieš gręždamas laikikliams įsitikink, kad sienoje nėra laidų ir vamzdžių.',
   prielaidos: [
