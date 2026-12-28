@@ -7,5 +7,6 @@ import E3 from './e3/index.js';
 import S4 from './s4/index.js';
 import E4 from './e4/index.js';
 import E5 from './e5/index.js';
-const dar = [S2, E2, S3, E3, S4, E4, E5];
+import E6 from './e6/index.js';
+const dar = [S2, E2, S3, E3, S4, E4, E5, E6];
 export default [...paskelbtos.filter((p) => !dar.includes(p)), ...dar];
