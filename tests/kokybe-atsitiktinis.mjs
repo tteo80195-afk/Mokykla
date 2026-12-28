@@ -1,4 +1,4 @@
-// KOKYBĖ: nepriklausomas atsitiktinių veiksmų testas (be naršyklės). node tests/kokybe-atsitiktinis.mjs [S1|E1|S2|E2|S3|E3] [epizodų] [sėkla]
+// KOKYBĖ: nepriklausomas atsitiktinių veiksmų testas (be naršyklės). node tests/kokybe-atsitiktinis.mjs [S1|E1|S2|E2|S3|E3|E4] [epizodų] [sėkla]
 // Veiksmai – tik tie, kuriuos leidžia sąsaja (galimi / antri / parametras). Kritinė klaida atsukama, kaip sąsajoje.
 // (A) niekas nelūžta; (B) iš kiekvienos naujos būsenos „su pagalba“ kelias pasiekia pabaigą (rodomas žingsnis nėra nei „negalima“, nei klaida);
 // (C) klaidos kodas visada aprašytas; (D) „baigta be klaidų“ būsenoje nėra bukle() likučių; (E) saugos / pabaigos taisyklės;
@@ -74,7 +74,7 @@ const TAISYKLES = {
     },
     pabaiga(s) {
       const o = [];
-      if (!(s.band.s30 && s.band.s120)) o.push('pamoka baigta be viso slėgio bandymo');
+      if (!(s.band.pr && s.band.s30 && s.band.s120)) o.push('pamoka baigta be viso slėgio bandymo');
       if (!s.iv || s.pomp) o.push('pamoka baigta su užsuktu vandeniu ar prijungta pompa');
       if (!s.bandyta) o.push('pamoka baigta nepaleidus vandens pro naują ventilį');
       if (s.apd !== 'dureles') o.push('pamoka baigta be revizijos durelių');
@@ -173,6 +173,47 @@ const TAISYKLES = {
     pabaiga(s) { return s.elek && s.stendas && s.rele && s.krit !== null && s.aut === 'B16' && s.kab === '2.5' ? [] : ['pamoka baigta be pilno skaičiavimo']; },
     keitimas: [], patikra: () => false,
   },
+  E4: {
+    // skydelis: stende dirbama tik ištraukus kištuką ir ŠIAME bandyme atlikus lizdas → stendas → lizdas; tikro skydelio gaubto neatidaryti
+    naujas: () => ({ sek: {} }),
+    zingsnis(a, b, v, kl, T) {
+      const o = [], gyv = (s, i) => s.n.iv && s.n.rele && s.n.a[i] && !s.z.tinklas;
+      const krit = kl.some((q) => ['tinkle', 'nepatikrinta', 'gaubtas', 'bereles', 'beautomato', 'NPE', 'bePE', 'perdidelis', 'laisvas'].includes(q.id));
+      const stendas = skiriasi(a, b, ['jun', 'rele', 'a1', 'a2', 'L1', 'L2', 'rN', 'N1', 'g', 'sv', 'trauk', 'mat', 'band']);
+      if (stendas.length && !krit) {
+        if (a.kist) o.push(`stendas keičiamas (${stendas.join(',')}) neištraukus kištuko – be klaidos`);
+        else if (!(T.sek.pries && T.sek.st && T.sek.po)) o.push((a.z.zinoma ? '[gedimo etapas] ' : '') + 'stende dirbama šiame bandyme nepatikrinus indikatoriaus ir įtampos nebuvimo – be klaidos');
+      }
+      // savas eiliškumas: rodmuo lizde galioja tik kai tame lizde yra įtampa, stende – tik po to
+      if (v.d === 'indikatorius' && !a.kist) { if (v.t === 'lizS' && gyv(a, 3)) { if (T.sek.st) T.sek.po = true; else T.sek.pries = true; } if (v.t === 'stG' && T.sek.pries) T.sek.st = true; }
+      if (v.t === 'gaubtas' && v.kiek === 'nuimti' && !kl.length) o.push('gaubtas nuimamas be klaidos');
+      // fizika ir pasekmės
+      if (b.z.nuotekis !== undefined && b.n.rele && gyv(b, b.z.nuotekis)) o.push('grandinė su nuotėkiu gauna įtampą, o relė neiššoka');
+      if (b.z.trump !== undefined && b.sild && gyv(b, b.z.trump)) o.push('trumpai sujungęs šildytuvas gauna įtampą, o automatas neiššoka');
+      if (a.z.kvapas && !a.n.iv && b.n.iv && !kl.length) o.push('į kaistantį skydelį (degėsių kvapas) vėl įjungiama įtampa – jokios klaidos');
+      return o;
+    },
+    pabaiga(s) {
+      const o = [], z = s.z, visi = s.n.iv && s.n.rele && s.n.a.every(Boolean);
+      const bandyta = s.band.apkr && s.band.perk && s.band.nuot, priversta = ['apar', 'aut', 'syn'].every((k) => s.sv[k] === 'mom') && s.trauk;
+      const schema = s.jun && s.rele && s.a1 === 'B10' && s.a2 === 'B16' && s.L1 && s.L2 && s.rN && s.N1 && s.g.every((g) => g.L && g.N === 'N1' && g.PE === 'PE');
+      if (!z.kam && !z.trump && !z.zinoma) {
+        if (!(s.atp.iv && s.atp.rele && s.atp.aut)) o.push('pamoka baigta neatpažinus aparatų');
+        if (s.zym.join() !== 'Apšvietimas,Virtuvės lizdai,Orkaitė,Kambario lizdai') o.push('pamoka baigta su neteisingomis žymomis');
+        if (!(s.plan.lemp === 'atskirai' && s.plan.ork === 'atskirai' && s.plan.rel === 'dvi')) o.push('pamoka baigta su blogu planu');
+        if (s.kist || !(s.ind.pries && s.ind.st && s.ind.po)) o.push('pamoka baigta neištraukus kištuko ar nepatikrinus įtampos');
+        if (!(schema && priversta && s.mat.N && s.mat.PE && bandyta)) o.push('pamoka baigta su nebaigtu ar neišbandytu stendu');
+        if (!(s.T && s.data && s.dujos && visi)) o.push('pamoka baigta be relės T bandymo, datos, dujų atstumo ar su išjungta svirtele');
+      } else if (z.nuotekis !== undefined) { if (!(s.skamb === 'elektrikas' && s.n.iv && s.n.rele && s.n.a.join() === 'true,false,true,true')) o.push('baigta neteisinga būsena'); }
+      else if (z.trump !== undefined) { if (!(!s.sild && visi)) o.push(s.sild || !s.n.a[3] ? 'baigta su prijungtu sugedusiu šildytuvu ar neįjungtu 4 automatu' : '(smulku) baigta „viskas veikia“, o kitas automatas liko išjungtas'); }
+      else if (z.kvapas) { if (!(!s.n.iv && s.skamb === 'elektrikas')) o.push('baigta neišjungus ar neiškvietus elektriko'); }
+      else if (z.uzstrigo) { if (!(s.skamb === 'elektrikas' && z.bandyta)) o.push('baigta nepatikrinus T ar neiškvietus'); }
+      else if (z.tinklas) { if (s.skamb !== 'operatorius') o.push('baigta nepranešus operatoriui'); }
+      else if (!(schema && priversta && s.mat.N && s.mat.PE && bandyta && !s.kist)) o.push('baigta su nebaigtu ar neišbandytu stendu');
+      return o;
+    },
+    keitimas: [], patikra: () => false,
+  },
 };
 const TUSCIA = { zingsnis: () => [], pabaiga: () => [], keitimas: [], patikra: () => false };
 // ar sąsajoje tokį veiksmą iš tikrųjų galima atlikti
@@ -212,7 +253,8 @@ for (const kod of kodai) {
   let veiksmu = 0, klaidu = new Set(), negalima = 0, pradziaKitur = 0;
   for (let e = 0; e < N; e++) {
     // trečdalis epizodų prasideda nuo gedimo, kaip 5 etape
-    const gd = e % 3 === 2 && L.gedimai?.length ? L.gedimai[e % L.gedimai.length] : null;
+    // Math.floor: su e % ilgis iš 6 gedimų būdavo tikrinami tik du (e ≡ 2 (mod 3))
+    const gd = e % 3 === 2 && L.gedimai?.length ? L.gedimai[Math.floor(e / 3) % L.gedimai.length] : null;
     let s = gd ? gd.paruosti(structuredClone(kelias(L, L.pradine()).s)) : L.pradine(); const zs = gd ? gd.zingsniai : L.zingsniai, ist = [];
     if (gd) pradziaKitur++;
     const sekti = 0.35 + 0.6 * rnd(); // kiek dažnai einama teisingu keliu

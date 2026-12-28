@@ -1,3 +1,57 @@
+# KOKYBĖ: E4 (kurimas 7e92371), 2026-12-28 ~16:54 UTC
+
+## Verdiktas E4: **ne** (dar nerodyti) – liko 2 saugos spragos gedimuose ir 1 fizikos klaida; pataisos mažos
+
+Pagrindinis kelias („Su pagalba“, „Pats“) geras. Visos trys kliūtys yra etape „Gedimas“.
+
+## E4 radiniai (visi patvirtinti tikrais mygtukais naršyklėje ir `node tests/kokybe-radiniai.mjs`)
+
+| # | Svarba | Radinys | Atkartojimas („Gedimas“) |
+|---|---|---|---|
+| E4-1 | **sauga** | Gedime „nulis“ stende perjungiami laidai šiame bandyme nė karto nepaėmus indikatoriaus: „Gedimas pašalintas, 100 iš 100“. Patikra paveldima iš paruoštos būsenos (`logika.js` `gedimai` → `nulis`: nėra žingsnio `kistukas`, `s.ind` lieka `true`). Prieštarauja pačios pamokos saugos sąrašui ir STANDARTAS „Privaloma eilė“. | Lizdų kabelis → N šyna po relės → mėlyna; dinamometrinis → šynos; patraukti; multimetras ×2; Apkrova, Perkrova, Nuotėkis; Baigiau |
+| E4-2 | **sauga** | Gedime „kvapas“ į rusenantį skydelį vėl įjungiama įtampa – jokios klaidos ir paaiškinimo, kiek nori kartų; 100 iš 100. Taip pat ir po skambučio („Iki tol to, kas išjungta, nejunk“). | įvadinis išj. → įj. → išj. → telefonas: elektrikas → Baigiau |
+| E4-3 | vidutinė, fizika | Gedime „automatas“ trumpai sujungęs šildytuvas gauna įtampą ir automatas neiššoka, jei ji paduodama įvadiniu jungtuvu ar rele (tikrinamas tik paties automato kėlimas; `jungti()` tikrina tik nuotėkį). Šildytuvas „veikia“. | įvadinis išj. → 4 automatas įj. → įvadinis įj. |
+
+Siūlymai: E4-1 – `nulis.paruosti` nustatyti `s.ind` į `false` ir pirmu žingsniu įdėti `Z.kistukas`. E4-2 – įjungimas, kai `z.kvapas`, yra klaida. E4-3 – `jungti()` tikrinti ir `z.trump`.
+
+## E4 smulkmenos (verdikto nekeičia)
+
+- Planas, 1440 ir 390 px: mygtukai „Šviesos linija“ ir „Orkaitės linija“ uždengia užrašus „Apšvietimas“ ir „Orkaitė“.
+- 390 px: aparatų užrašai 3D skydelyje (30 mA, B16, žymos) be priartinimo neįskaitomi, o 1 žingsnis liepia pagal juos atpažinti.
+- Gedime „automatas“: kartotinai kelti automatą į trumpąjį galima be paaiškinimo, kodėl negerai; pamoką galima baigti su kitu išjungtu automatu, o rašoma „Viskas padaryta ir veikia“.
+- Žymas galima atspėti neišjungus automato (lieka tik klausimas „Ar tikrai?“, balas nemažėja).
+- „Įrankiai ir medžiagos“: „kirtiklis“, „skirtuminės apsaugos įtaisas“, o pamokoje – „jungtuvas“, „nuotėkio relė“.
+- **Tikrinti** (šaltinių netikrinau): „Įjungus orkaitę ir virdulį automatas vis išsijungia“ (22 A per B16 – 1,36 In, atjungimas per valandą negarantuotas); perveržtas gnybtas „pataisomas“ paveržus iš naujo, nors tekstas sako, kad gysla įtrūkusi.
+
+## S1 (rodoma): nauja klaida, kurią anksčiau praleidau
+
+Gedimas „kvapas“ – užuomina sukasi ratu arba veda į klaidą (patvirtinta naršyklėje su `mokykla.html`; yra ir 951d52b, kuriai daviau „galima“):
+
+- uždarius dugno vožtuvą (1 veiksmas) „Užuomina“ be galo siūlo svirtį ir niekada – atidaryti vožtuvą;
+- nusukus sifoną (natūralu ieškant kvapo) siūlo svirtį → „vanduo paleistas, kai nuotakas neprijungtas“, ir taip vėl;
+- nuėmus maišytuvo dalis siūlo svirtį, kurios sąsaja nerodo; ventilių atvejais – į klaidą.
+
+Priežastis – `s1/logika.js` gedimo žingsnis `uzpildyti`: `kitas` visada `svirtis`. Išeitis mokiniui yra („Atgal“, „Iš naujo“, pačiam surinkti), todėl tai ne aklavietė, bet taisyti pirmiausia.
+
+**Kodėl praleista:** mano teste `e % 3 === 2` ir `gedimai[e % 6]` kartu parinkdavo tik 2 gedimus iš 6 (S1, E1, S2). Ištaisyta; perleista visoms rodomoms.
+
+## S1 du seni užuominų atvejai ir S2 naujas etapas
+
+- S1: abu ištaisyti (už gedimo „kvapas“ ribų pažeidimų 2×5000 nėra; „svirtis“ be maišytuvo lieka tik „kvapas“).
+- S2: 30 min. etapas su dviem slėgio atstatymais veikia (9,0 → 8,7 → 9,0; tada 30 min. ir 2 val.); atsitiktinis 2×5000 su privalomu nauju etapu – be pažeidimų. Slėgį atstato pati programa, mokinys tik tris kartus žiūri į manometrą.
+
+## Kas patikrinta
+
+- `npm test` 128/128; `kokybe-radiniai.mjs` 15/20 (5 nauji krenta: 3 E4, 2 S1).
+- Atsitiktinis, 5000 epizodų, sėklos 1 ir 7: E4 (savos saugos, pabaigos ir fizikos taisyklės) – 16/16 klaidų rūšių, nelūžta, pagalba visur pasiekia pabaigą; „Pats“ saugos eilės apeiti nepavyko; krenta tik E4-1, E4-2 ir smulkmena apie išjungtą automatą (E4-3 atsitiktinai nepasiekiamas – tikrintas tiksliniu testu). E1, E2, S2, S3, E3 – be pažeidimų.
+- Naršyklėje tikrais mygtukais, E4, 1440 ir 390 px: abi dalys (100 iš 100), `klaidos.mjs` 16/16, `gedimai.mjs` 6/6, `kita.mjs` (klaviatūra, tempimas, perkrovimas) – blogų 0, konsolė švari (8 s riba – laikinoje kopijoje 40 s).
+- `mokykla.html` (a0d65b1) sutapo su šaltiniais.
+- Repozitorijos tvarka: `kurimas` turi netyčia įkeltus `undefined/P1m-neivyko.png` ir `undefined/P1s-neivyko.png` (82a319b) – ištrinti.
+
+Nepatikrinta: kurimas po 7e92371 (86570f2: smulkūs `app.js`, `valdikliai.js` keitimai, S6, L1), tikras telefonas, FPS, ekrano skaitytuvai, šaltinių ir normų atitiktis, paskelbtas artefaktas.
+
+---
+
 # KOKYBĖ: galutinė pakartota patikra po pataisų (951d52b, su kurimas iki „E1, E2, E5: skydelis arčiau“), 2026-12-28 ~16:05 UTC
 
 ## Verdiktas: **S1, E1, S2, E2, S3, E3 galima rodyti**
