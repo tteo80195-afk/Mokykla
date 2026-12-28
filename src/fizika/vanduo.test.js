@@ -27,3 +27,13 @@ test('sifono užtvara', () => {
   assert.equal(V.uztvaraPoGaravimo(50, 60, 1), 0);
 });
 test('mišinys ir srautas', () => { arti(V.misinys(55, 10, 0.5), 32.5, 1e-9); arti(V.srautas(3), 6, 1e-9); assert.equal(V.srautas(0), 0); assert.equal(V.pilnejimoLaikas(6, 6), 60); });
+test('presuota mova ir slėgio bandymas', async () => {
+  const W = await import('./vanduo.js');
+  assert.equal(W.presuota({}).sandari, true);
+  for (const k of [{ kartai: 0 }, { istumta: 0.6 }, { profilis: false }, { kalibruota: false }, { kartai: 2 }, { sistema: false }]) assert.ok(W.presuota(k).plysys > 0, JSON.stringify(k));
+  const ger = W.bandymoSlegis({ bar: 9, minutes: 30 }); assert.ok(9 - ger < 0.6 && ger < 9);
+  assert.ok(ger - W.bandymoSlegis({ bar: ger, minutes: 120, nuo: 30 }) < 0.2);
+  assert.ok(9 - W.bandymoSlegis({ bar: 9, minutes: 30, oras: true }) > 0.6);
+  for (const plysys of [0.05, 0.6]) assert.ok(9 - W.bandymoSlegis({ bar: 9, minutes: 30, plysys }) > 0.6);
+  assert.ok(Math.abs(W.lankas(80) - 125.66) < 0.01);
+});

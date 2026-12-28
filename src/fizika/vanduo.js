@@ -48,3 +48,24 @@ export const srautas = (bar, atidaryta = 1, k = 6) => (bar <= 0 ? 0 : k * atidar
 export const pilnejimoLaikas = (litrai, lmin) => (lmin <= 0 ? Infinity : (litrai / lmin) * 60);
 // Mišinio temperatūra, kai karšto dalis d (0..1).
 export const misinys = (tKarsto, tSalto, d) => tKarsto * d + tSalto * (1 - d);
+
+// Presuota mova. istumta – dalis iki atramos (0..1), kartai – kiek kartų presuota įvorė.
+export function presuota({ istumta = 1, profilis = true, kalibruota = true, kartai = 1, sistema = true }) {
+  if (!kartai) return { sandari: false, plysys: 20, busena: 'nepresuota' };
+  if (istumta < 0.9) return { sandari: false, plysys: 0.6, busena: 'neįstumta' };
+  if (!profilis) return { sandari: false, plysys: 0.3, busena: 'netinkamas profilis' };
+  if (!kalibruota) return { sandari: false, plysys: 0.2, busena: 'sužalotas žiedas' };
+  if (kartai > 1) return { sandari: false, plysys: 0.12, busena: 'presuota pakartotinai' };
+  if (!sistema) return { sandari: false, plysys: 0.05, busena: 'skirtingos sistemos' };
+  return { sandari: true, plysys: 0, busena: 'sandari' };
+}
+// Slėgio bandymas: koks slėgis (bar) lieka po tiek minučių.
+// Nuotėkis – iš ištekėjimo formulės ir linijos tamprumo (ml vandens vienam bar); oras ir vamzdžio
+// plėtimasis – supaprastintos dalys, todėl pamoka jas nurodo kaip prielaidas.
+export function bandymoSlegis({ bar, minutes, plysys = 0, oras = false, nuo = 0, tamprumas = 0.4 }) {
+  const pletimasis = nuo < 30 ? 0.03 : 0.01, k = (0.6 * plysys * 1e-6 * Math.sqrt((2 * 1e5) / RO) * 6e7) / tamprumas; // √bar per min
+  const p0 = bar * (1 - pletimasis - (oras ? 0.12 : 0)), s = Math.sqrt(p0) - (k * minutes) / 2;
+  return s <= 0 ? 0 : s * s;
+}
+// Lenkto vamzdžio lanko ilgis, mm
+export const lankas = (spindulys, laipsniai = 90) => (Math.PI * spindulys * laipsniai) / 180;
