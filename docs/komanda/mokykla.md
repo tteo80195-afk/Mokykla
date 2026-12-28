@@ -1,4 +1,4 @@
-# MOKYKLA – būsena (2026-12-28, 10:15 UTC)
+# MOKYKLA – būsena (2026-12-28, 10:19 UTC)
 
 **S1 ir E1 galima bandyti:** `mokykla.html` šakoje `kurimas` (vienas failas, be interneto).
 **S2 (vamzdžių jungtys), E2 (kištukinis lizdas), S3 (nuotekos, kūrė VIDUS) ir E3 (kabelis ir automatas) galima bandyti, bet sąraše dar nerodomos:** `npm ci`, `npm run visos`, tada atidaryti `kadrai/visos.html`.
@@ -9,7 +9,7 @@ Ištaisyta pagal Naujoką (S1, bet galioja visoms pamokoms):
 - M16–M23: automatas spaudžiamas ir be „Rankų“; „Virtuvė“ nebenukirpta; laidų ir gnybtų vardai matomi be pelės, taškai nedengia L ir N; telefone automatų vardai prie taškų, slenkančių juostų kraštas išblukintas; klaviatūros rėmelis mėlynas; grįžus parašoma, kad vėlesnis darbas išliko.
 - M24–M27 (E2): kai daiktui vietos nėra, taip ir parašoma; atsakymai sumaišyti tolygiau; dujų ir dušo zonos paaiškintos ir pažymėtos vaizde; sulipę taškai apžvalgoje virsta vienu.
 - M28–M30 (E2): matavimo rezultatas lieka ekrane; N ir PE patarimas tinka ir gnybtui, ir laideliui; prie PE varžos parašyta, kiek jos turi būti.
-- M31 (S2, stabdė): nesupresuotą movą dabar pastumi giliau arba nuimi ranka, darbas nedingsta. M32–M33: lenkimo tekstas pataisytas; parašoma, kodėl reikia nuimti veržlę.
+- M31 (S2, stabdė): nesupresuotą movą dabar pastumi giliau arba nuimi ranka, darbas nedingsta. M32–M34: lenkimo tekstas; parašoma, kodėl nuimti veržlę; „Atgal“ visada matomas ir grąžina prie reikiamos vietos.
 Ištaisyta pagal Kokybę (`tests/kokybe-radiniai.mjs` – 5 iš 5):
 - 1 (kritinė, sauga): E1 „Gedimas“ užuomina nebeveda prie laidų su įtampa; saugos žingsniai baigti tik baigus ir patikrinus darbą.
 - 2–5: pagalba nebesisuka ratu E1 ir S1; ardant dugno vožtuvą pilname praustuve vanduo išbėga (nauja klaida). Pamokos nebaigsi palikęs atsuktą maišytuvą ar išjungtą automatą.

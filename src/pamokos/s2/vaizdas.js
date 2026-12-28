@@ -101,7 +101,7 @@ export function kurti(sc) {
       case 'ciaupas': return v3(TX, Y0 - 228, Z + 34);
       case 'senas': return v3(s.sen.pj === null ? MX + 20 : MX - 8, Y0, Z + 10);
       case 'jungMova': if (s.jung?.K) return v3(MX + ist(s.jung.K.ist), Y0, Z + 12); // falls through
-      case 'mova': return mov.o.position.clone().add(v3(0, 0, 12));
+      case 'mova': return v3(ST.x - 180, ST.y + 10.7, ST.z - 78);
       case 'stalas': return v3(ST.x - 40, ST.y + 6, ST.z + 10);
       case 'naujas': return pas(v3(n.pj === null ? ILGIS : 120, 0, 0), s).add(v3(0, 6, 0));
       case 'galasA': return G('A'); case 'galasB': return G('B');

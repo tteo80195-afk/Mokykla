@@ -128,7 +128,7 @@ function pieskLenta() {
   const veiksm = Object.entries(L.mygtukai || {}).filter(([t]) => L.galimi(eiga.s, 'rankos').includes(t)), imk = k && !eiga.stabdo && !L.mygtukai?.[k.v.t] ? k.v.d : null, gr = (det) => L.daiktai.filter((d) => !!d.detale === det && (det || true)).map((d) => daiktas(d, imk));
   const yraDet = L.daiktai.some((d) => d.detale);
   dek(el, h('div.zing', {}, virs), veiksm.map(([t, pav]) => h('button' + (k?.v.t === t ? '.pag' : ''), { type: 'button', id: 'v-' + t, onclick: () => daryk({ d: 'rankos', t }) }, pav)), h('div.irank.zing', {}, h('h3', {}, yraDet ? 'Įrankiai ir detalės' : 'Įrankiai'), h('div.daiktai', {}, gr(false), gr(true))),
-    h('div.eilut', {}, h('button', { type: 'button', id: 'atgal', disabled: !eiga.galimaAtgal(), onclick: atgal }, 'Atgal'), h('button', { type: 'button', id: 'isnaujo', onclick: isNaujo }, 'Iš naujo'), etapas !== 'pagalba' && h('button', { type: 'button', id: 'uzuomina', onclick: uzuomina }, `Užuomina (−${BALAI.uzuomina})`), etapas !== 'pagalba' && h('button.pag', { type: 'button', id: 'baigiau', onclick: baigiau }, 'Baigiau')),
+    h('div.eilut.valdikliai', {}, h('button', { type: 'button', id: 'atgal', disabled: !eiga.galimaAtgal(), onclick: atgal }, 'Atgal'), h('button', { type: 'button', id: 'isnaujo', onclick: isNaujo }, 'Iš naujo'), etapas !== 'pagalba' && h('button', { type: 'button', id: 'uzuomina', onclick: uzuomina }, `Užuomina (−${BALAI.uzuomina})`), etapas !== 'pagalba' && h('button.pag', { type: 'button', id: 'baigiau', onclick: baigiau }, 'Baigiau')),
     etapas === 'pagalba' && zg && skaiciai(zg.z), pam.sritis === 'Elektra' && h('p.meist', {}, 'Tikrą darbą turi atlikti ar patikrinti atestuotas elektrikas.'));
   const dj = el.querySelector('.daiktai'); if (dj) { dj.scrollLeft = slink; const sek = dj.querySelector('.sek'); if (sek && !ranka) { const a = sek.offsetLeft - dj.offsetLeft; if (a < dj.scrollLeft || a + sek.offsetWidth > dj.scrollLeft + dj.clientWidth) dj.scrollLeft = a - 40; } }
   const zz = zg?.z.id + etapas + !!uzuom; if (pieskLenta.z !== zz) { pieskLenta.z = zz; el.scrollTop = 0; }
@@ -299,7 +299,7 @@ function stabdyk(i) {
     h('div.eilut', {}, h('button.pag', { type: 'button', id: 'grizti', onclick: uz(atgal) }, 'Grįžti prieš klaidą'), h('button', { type: 'button', id: 'langoIsnaujo', onclick: uz(isNaujo) }, 'Pradėti iš naujo'))));
   d.oncancel = (e) => { e.preventDefault(); d.close(); atgal(); }; if (!d.open) d.showModal(); $('#grizti').focus();
 }
-function atgal() { if (!eiga || !eiga.atgal()) return; laukia = pirmas = uzuom = null; zinute = []; vaizdas.isvalyk(); vaizdas.atnaujink(eiga.s); issaugok(); piesk(); }
+function atgal() { if (!eiga || !eiga.atgal()) return; laukia = pirmas = uzuom = null; zinute = []; vaizdas.isvalyk(); vaizdas.atnaujink(eiga.s); issaugok(); const k = etapas === 'pagalba' && ranka ? kitas() : null, z = k && k.v.d === ranka && pam.logika.taikiniai[k.v.t][1]; if (z && z !== zona) iZona(z); piesk(); }
 function isNaujo() { eiga.isNaujo(); laukia = pirmas = uzuom = null; ranka = null; zinute = []; vaizdas.isvalyk(); vaizdas.atnaujink(eiga.s, { anim: false }); issaugok(); iZona(etapas === 'pagalba' ? pam.logika.taikiniai[eiga.zingsnis().v.t][1] : 'visas'); piesk(); }
 // Telefone juosta slenka į šoną: išblukintas kraštas rodo, kad yra daugiau
 function krastai() { for (const j of [$('#etapai'), $('#zonos')]) { j.classList.toggle('desD', j.scrollWidth - j.clientWidth - j.scrollLeft > 4); j.classList.toggle('kaiD', j.scrollLeft > 4); } }
