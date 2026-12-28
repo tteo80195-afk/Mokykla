@@ -1,4 +1,4 @@
-// KOKYBĖ: nepriklausomas atsitiktinių veiksmų testas (be naršyklės). node tests/kokybe-atsitiktinis.mjs [S1|E1|S2|E2|S3|E3|E4] [epizodų] [sėkla]
+// KOKYBĖ: nepriklausomas atsitiktinių veiksmų testas (be naršyklės). node tests/kokybe-atsitiktinis.mjs [S1|E1|S2|E2|S3|S4|E3|E4|E5|E6|P1|L1] [epizodų] [sėkla]
 // Veiksmai – tik tie, kuriuos leidžia sąsaja (galimi / antri / parametras). Kritinė klaida atsukama, kaip sąsajoje.
 // (A) niekas nelūžta; (B) iš kiekvienos naujos būsenos „su pagalba“ kelias pasiekia pabaigą (rodomas žingsnis nėra nei „negalima“, nei klaida);
 // (C) klaidos kodas visada aprašytas; (D) „baigta be klaidų“ būsenoje nėra bukle() likučių; (E) saugos / pabaigos taisyklės;
@@ -319,6 +319,27 @@ const TAISYKLES = {
       const pask = (1640 - e.e1?.pl) % 200 || 200;
       if (!(e.e1 && e.e1.pl >= 50 && pask >= 50)) o.push('pamoka baigta su per siaura kraštine eile');
       if (!(s.skyle >= 38 && s.stakta === 'trumpinta' && s.durys === 'profilis' && s.ieskota && s.juoste === 'siena' && s.pereita && s.metai)) o.push('pamoka baigta su bloga apdaila ar neišbandžius');
+      return o;
+    },
+    keitimas: [], patikra: () => false,
+  },
+  L1: {
+    // langas: kelti dviese be varčios į aptvertą zoną, gręžti su apsaugomis ir patikrinus, putos tik po sraigtų, iš lauko dirbti lauke
+    zingsnis(a, b, v, kl) {
+      const o = [];
+      if (!a.rem && b.rem && !(a.zona && a.varc !== 'ant' && v.kiek === 'dviese')) o.push('rėmas įkeltas su varčia, vienam ar neaptvėrus zonos');
+      if (v.d === 'graztuvas' && a.sraig !== b.sraig && !(a.aps && a.ieskota)) o.push('gręžta be apsaugų ar nepatikrinus sienos');
+      if (!a.put && b.put && !(a.sraig && a.verz > 0 && a.aps)) o.push('putos be sraigtų ar be apsaugų');
+      if (!a.uzL && b.uzL && !(a.zona && v.kiek === 'lauke')) o.push('išorinė juosta klijuota persisvėrus ar neaptvėrus zonos');
+      return o;
+    },
+    pabaiga(s) {
+      const o = [];
+      if (!(s.leid === 'rastu' && s.matas === 'trys' && s.uzs >= 10 && s.uzs <= 30)) o.push('pamoka baigta be sutikimo, matavimo ar su blogu užsakymu');
+      if (!(s.rem && s.kal && !s.byra && !s.dulkes && s.jv === 'remV' && s.jl === 'remL')) o.push('pamoka baigta su blogai paruošta anga ar rėmu');
+      if (!(s.sraig === 'schema' && s.verz >= 0.75 && s.verz <= 1 && Math.abs(s.kr) <= 1.5 && !s.pl)) o.push('pamoka baigta su blogai pritvirtintu, nelygiu rėmu ar pleištais');
+      if (!(s.put === 'dalimis' && s.kieta && !s.suire && s.nup && s.uzV && s.uzL)) o.push('pamoka baigta su neuždaryta ar blogai užpildyta siūle');
+      if (!(s.palL >= 5 && s.palV && s.varc === 'uzk' && s.reg && s.lap && s.var2 && s.vand && !s.plev && s.metai)) o.push('pamoka baigta be palangių, reguliavimo ar bandymo');
       return o;
     },
     keitimas: [], patikra: () => false,

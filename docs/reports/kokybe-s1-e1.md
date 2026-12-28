@@ -15,6 +15,10 @@ Gedimas „Tarp lentų atsivėrė plyšys“:
 1. Rankomis: apsaugos, grindjuostė, visos eilės (eL, e3, e2, e1) → „Užuomina“. Niekas neparodoma, balai nuskaičiuojami, konsolėje `TypeError: Cannot read properties of null (reading 'st')` (p1/logika.js:231). Patikrinta tikrais mygtukais 1440 ir 390 px. Priežastis: `taisyti` kviečia `Z.eiles.kitas`, kuris tikisi, kad pirma eilė jau paklota.
 2. Tas pats pradinis veiksmų sąrašas, tada tarpikliai 16 mm, supjauti, pakloti pirmą eilę → sekant užuominas be galo: paklok ir suspausk e3 (`taisyti`) → nuimk e3 (`pirma`, nes tarpas blogas) → vėl e3.
 
+Likusios patikros (kurimas e7b062a, 2026-12-28 ~20:40 UTC): naršyklėje 1440 ir 390 px abi dalys („Pats“ 100), 21/21 klaidų, 5/5 gedimų (teisingu keliu), `kita.mjs`, konsolė švari; klaidų kortelių mygtukai pasiekiami 390×844 ir 360×640; kadrai peržiūrėti. Po pataisymo reikės pakartoti tik „plyšį“.
+
+Smulkmenos: tarpiklių slankiklis be pastabos priima 12 ir 14 mm, nors instrukcija vaizde – 8–10 mm (tikrinti); tarpiklių klausimo metu „Prie sienos“ vaizdas rodo tik lygią sieną, tarpo dydžiui įsivaizduoti nėra atskaitos. Septyni P1.json skaičiai `patikrinta: ne` (tikrinti).
+
 Kiti 4 gedimai ir „pats“: užuominos niekur neužstringa (nukrypimai iki 2–3 veiksmų, atsitiktiniai ėjimai); atsitiktinis testas 2000 epizodų – saugos taisyklės laikosi.
 
 ---
