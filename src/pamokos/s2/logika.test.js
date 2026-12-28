@@ -29,3 +29,10 @@ test('atsitiktinai spaudžiant neužstringama: iš bet kur yra kelias iki galo',
   }
 });
 test('baigta būsena: vanduo įjungtas, uždengta su durelėmis', () => { const s = baigtaBusena(L); assert.ok(s.iv && s.apd === 'dureles'); });
+test('nesupresuota mova pastumiama ar nuimama ranka, darbas neprarandamas (Naujoko M31)', () => {
+  const e = new Eiga(L, 'pagalba', { pradine: iki('istumti') }), n = structuredClone(e.s.n); e.daryk({ d: 'rankos', t: 'mova', kiek: 40 });
+  assert.equal(e.zingsnis().z.id, 'istumti'); assert.deepEqual(e.zingsnis().v, { d: 'rankos', t: 'ivoreK', kiek: 100 }); assert.ok(e.zingsnis().z.dabar(e.s));
+  assert.equal(L.atlikti(e.s, { d: 'zirkles', t: 'jungMova' }).ivykiai[0].tipas, 'negalima');
+  const b = L.atlikti(e.s, { d: 'rankos', t: 'jungMova' }).s; assert.equal(b.jung, null); assert.deepEqual(b.n, n); assert.equal(b.sen.kal, true);
+  e.daryk(e.zingsnis().v); assert.deepEqual(e.zingsnis().v, { d: 'rankos', t: 'galasA', kiek: 100 }); assert.deepEqual(e.s.n, n);
+});

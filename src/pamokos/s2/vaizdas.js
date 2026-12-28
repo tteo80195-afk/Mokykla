@@ -100,12 +100,13 @@ export function kurti(sc) {
       case 'ivadas': return v3(LX + 20, Y0 + 4, Z + 34);
       case 'ciaupas': return v3(TX, Y0 - 228, Z + 34);
       case 'senas': return v3(s.sen.pj === null ? MX + 20 : MX - 8, Y0, Z + 10);
-      case 'mova': case 'jungMova': return mov.o.position.clone().add(v3(0, 0, 12));
+      case 'jungMova': if (s.jung?.K) return v3(MX + ist(s.jung.K.ist), Y0, Z + 12); // falls through
+      case 'mova': return mov.o.position.clone().add(v3(0, 0, 12));
       case 'stalas': return v3(ST.x - 40, ST.y + 6, ST.z + 10);
       case 'naujas': return pas(v3(n.pj === null ? ILGIS : 120, 0, 0), s).add(v3(0, 6, 0));
       case 'galasA': return G('A'); case 'galasB': return G('B');
       case 'lenkti': return pas(v3(ax.f(ax.L / 2)[0], ax.f(ax.L / 2)[1], 0), s).add(v3(0, 6, 0));
-      case 'ivoreK': return v3(MX - 24, Y0, Z + 10); case 'ivoreD': return v3(MX + 24, Y0, Z + 10);
+      case 'ivoreK': case 'ivoreD': return v3(MX + (s.jung?.K ? ist(s.jung.K.ist) : 0) + (t === 'ivoreK' ? -24 : 24), Y0, Z + 10);
       case 'trasa': return v3(KX, Y0 + 20, Z);
       case 'l1': return v3(-60, Y0, Z + 10); case 'l2': return v3(KX, Y0 + 130, Z + 10);
       case 'atvamzdis': return v3(KX, VY - 14, Z + 8); case 'verzleB': return v3(KX, VY - 3, Z + 14); case 'sriegis': return v3(KX, VY + 23, Z + 14);
