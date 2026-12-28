@@ -90,3 +90,15 @@ test('gedime kažką išardžius, „su pagalba“ kelias vis tiek pasiekia paba
     while (e.zingsnis()) { const v = e.zingsnis().v; assert.ok(L.galimi(e.s, v.d).includes(v.t), g.id + JSON.stringify(v)); e.daryk(v); assert.equal(e.stabdo, null, g.id + JSON.stringify(v)); assert.ok(++n < 80, g.id); }
   }
 });
+test('naujoko radiniai 1, 2, 3, 5, 6, 17: žinutės sako tiesą ir ko trūksta', () => {
+  const t = (s, d, taik, k) => L.atlikti(s, { d, t: taik, kiek: k }), inf = (r) => r.ivykiai.filter((i) => i.tipas === 'info').map((i) => i.tekstas).join(' ');
+  const p0 = { ...L.pradine(), viet: { W: 'A', T: 'B', P: 'C' }, nuol: { W: 2, T: 2, P: 2 } };
+  assert.match(t(p0, 'nuotakas', 'atvP').ivykiai.find((i) => i.id === 'beplano').rodmuo, /neišmatuotos rulete/);
+  const wc = { ...L.pradine(), viet: { W: 'D', T: null, P: null } }; assert.doesNotMatch(inf(t(wc, 'planas', 'atvW', 2)), /telpa į ribas/);
+  const b = iki('uzdengti'); assert.ok(b.prav);
+  const be = t(b, 'rankos', 'atvP'); assert.match(inf(be), /pravala/);
+  assert.doesNotMatch(inf(t({ ...b, prav: false }, 'apdaila', 'danga')), /dangtelis liko matomas/);
+  const sl = { ...b, slegis: 4, lauk: false, uzd: false }; assert.match(inf(t(sl, 'laikrodis', 'manometras')), /nieko neįrodo/); assert.match(inf(t({ ...sl, lauk: true }, 'servetele', 'sujungimas')), /nieko neįrodo/);
+  const l = { ...b, lin: null, iv: { P: null, D: null }, kol: true }; assert.equal(ids(t(l, 'vamzdis', 'linijos', 40))[0], 'sulenktas');
+  const a = t({ ...L.pradine(), viet: { W: 'A', T: 'D', P: 'B' }, nuol: { W: 2, T: 2, P: 2 } }, 'planas', 'aukstis', 'gerai'); assert.doesNotMatch(inf(a), /mažink nuolydį/);
+});

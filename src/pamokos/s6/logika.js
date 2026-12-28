@@ -231,7 +231,7 @@ export function atlikti(sena, v) {
   }
   if (d in RAIDE) {
     const x = RAIDE[d], q = t.slice(1); s.viet[x] = q; s.ciaupas = false;
-    info(`${didz(PRIET[x])}: ${VIETOS[q].pav.replace('Vieta', 'vieta')}. Atvadas iki stovo – ${sk(VIETOS[q].L)} m, alkūnių ${VIETOS[q].alk}.`);
+    info(`${didz(PRIET[x])}: ${VIETOS[q].pav.replace('Vieta', 'vieta')}. Atvadas iki stovo – ${sk(VIETOS[q].L)} m, alkūnių ${VIETOS[q].alk}.${x === 'W' && q !== 'A' ? ' WC statomas arčiausiai stovo: čia storam vamzdžiui atvadas per ilgas.' : ''}`);
     return ok();
   }
   if (d === 'planas') {
@@ -239,10 +239,11 @@ export function atlikti(sena, v) {
     if (t === 'aukstis') {
       if (kiek !== 'gerai') { s.aukstis = false; klaida('skaiciavimas', { rodmuo: kiek === 'beTrapo' ? 'Pamirštas trapo aukštis.' : 'Pamirštas vamzdžio nuolydis.' }); return ok(); }
       s.aukstis = reikia(s) <= SK.atsaka; rodmuo('Planas', `${reikia(s)} iš ${SK.atsaka} mm`, 'aukstis');
-      info(s.aukstis ? 'Telpa: trapo atvadas pasieks stovo atšaką.' : 'Netelpa: perkelk dušą arčiau stovo arba mažink nuolydį (ne žemiau mažiausio). Kitaip reikėtų padėklo.'); return ok();
+      info(s.aukstis ? 'Telpa: trapo atvadas pasieks stovo atšaką.' : Math.round(10 * VIETOS[s.viet.T].L * SK.nuolMin) + SK.trapas > SK.atsaka ? 'Netelpa net mažiausiu nuolydžiu: perkelk dušą arčiau stovo. Kitaip reikėtų padėklo.' : 'Netelpa: perkelk dušą arčiau stovo arba mažink nuolydį (ne žemiau mažiausio). Kitaip reikėtų padėklo.'); return ok();
     }
     const x = t.slice(3); s.nuol[x] = kiek; if (x === 'T') s.aukstis = false;
     const q = VIETOS[s.viet[x]], tinka = planasTinka(s, x);
+    if (x === 'W' && s.viet.W !== 'A') { info(`WC: ${sk(q.L)} m, ${sk(kiek)} cm metrui – užrašyta, bet WC per toli nuo stovo: perkelk jį į vietą šalia stovo.`); return ok(); }
     info(tinka ? `${didz(PRIET[x])}: ${sk(q.L)} m, ${sk(kiek)} cm metrui, alkūnių ${q.alk} – užrašyta, telpa į ribas.` : x === 'P' && (q.L > SK.ilgisMax || q.alk > SK.alkunesMax) ? `${sk(q.L)} m ir ${q.alk} alkūnės – netelpa į nevėdinamo atvado ribas (${sk(SK.ilgisMax)} m, ${SK.alkunesMax}). Perkelk praustuvą arčiau.` : `Užrašyta ${sk(kiek)} cm metrui – netelpa į ribas. Prieš klodamas vamzdį pataisyk.`);
     return ok();
   }
@@ -262,7 +263,8 @@ export function atlikti(sena, v) {
   }
   if (d === 'nuotakas') {
     const x = t.slice(3); nuotKeit(x); s.lyg[x] = false;
-    if (!s.mat.stovas || !s.mat.siena || s.nuol[x] === null) { s.klota[x] = 'be'; klaida('beplano', { rodmuo: 'Vamzdis netelpa ir kertasi su kitais: nei ilgio, nei nuolydžio plane nėra.' }); return ok(); }
+    const truksta = [!s.mat.siena && 'sienos neišmatuotos rulete', !s.mat.stovas && 'stovo atšakos aukštis neišmatuotas nivelyru', s.nuol[x] === null && 'šio atvado nuolydis neužrašytas plane'].filter(Boolean);
+    if (truksta.length) { s.klota[x] = 'be'; klaida('beplano', { rodmuo: `Vamzdis netelpa ir kertasi su kitais. Plane trūksta: ${truksta.join('; ')}. Papildęs planą, šį vamzdį išimk ir paklok iš naujo.` }); return ok(); }
     s.klota[x] = s.nuol[x]; info(`${didz(PRIET[x])}: vamzdis DN ${x === 'W' ? 110 : 50} paklotas, nuolydis ${sk(s.nuol[x])} cm metrui, kaip plane.`); return ok();
   }
   if (d === 'trisakis') { s.tris = kiek; s.movos = false; if (kiek === '87') klaida('status', { rodmuo: 'Trišakis stovi statmenai srovei.' }); else info('Atvadai sujungti 45° trišakiu ir 45° alkūne, srovės kryptimi.'); return ok(); }
@@ -274,8 +276,9 @@ export function atlikti(sena, v) {
   }
   if (d === 'vamzdis') {
     slegyje('kolVieta'); s.lin = kiek; s.linBe = !s.iv.P || !s.iv.D; vandensKeit();
+    if (kiek < SK.lankas) klaida('sulenktas', { rodmuo: 'Lankas suplokštėjo ir pabalo.' });
     if (s.linBe) klaida('beplano', { rodmuo: 'Įvadų vietos nepažymėtos: linijos baigiasi ne ten.' });
-    if (kiek < SK.lankas) klaida('sulenktas', { rodmuo: 'Lankas suplokštėjo ir pabalo.' }); else info(`Vandens linijos nutiestos tiesiomis atkarpomis, lankų spindulys ${kiek} mm.`); return ok();
+    if (kiek >= SK.lankas) info(`Vandens linijos nutiestos tiesiomis atkarpomis, lankų spindulys ${kiek} mm.`); return ok();
   }
   if (d === 'gofra') { s.gofra = true; vandensKeit(); info('Vamzdžiai grindyse įverti į gofruotą apsauginį vamzdį.'); return ok(); }
   if (d === 'laikikliai') { s.laik = kiek; s.foto = null; if (kiek > SK.laikikliai + 1e-6) klaida('laikikliai', { rodmuo: 'Vamzdis tarp laikiklių kyla ir slankioja.' }); else info(`Laikikliai pritvirtinti kas ${sk(kiek)} m.`); return ok(); }
@@ -289,6 +292,7 @@ export function atlikti(sena, v) {
   }
   if (d === 'laikrodis') {
     s.lauk = true; const krito = s.jung === 'presas' ? 0.2 : 1.8;
+    if (s.slegis !== SK.bandymo) { rodmuo('Manometras po 30 min', `${sk(Math.max(0, s.slegis - krito))} bar`, 'manometras'); info(`Bandyta ${s.slegis} bar, o reikia ${SK.bandymo} bar – toks bandymas nieko neįrodo. Pripumpuok iki ${SK.bandymo} bar ir palauk iš naujo.`); return ok(); }
     rodmuo('Manometras po 30 min', `${sk(Math.max(0, s.slegis - krito))} bar`, 'manometras');
     info(krito <= SK.kritimas ? `Kritimas ${sk(krito)} bar – neviršija ${sk(SK.kritimas)} bar. Dar patikrink jungtį servetėle.` : `Slėgis nukrito ${sk(krito)} bar – daugiau kaip ${sk(SK.kritimas)} bar. Kažkur nesandaru.`); return ok();
   }
@@ -300,6 +304,7 @@ export function atlikti(sena, v) {
     if (s.slegis === null) { info('Sausa, bet slėgio dar nėra – tai nieko neįrodo.'); return ok(); }
     if (s.jung !== 'presas') { s.rasta = true; iv.push({ tipas: 'info', tekstas: 'Servetėlė šlapia: nesandarus sujungimas. Jį reikia perdaryti.', efektas: 'lasa', vieta: 'sujungimas' }); return ok(); }
     if (!s.lauk) { info('Sausa, bet dar per anksti: palauk, kol praeis bandymo laikas.'); return ok(); }
+    if (s.slegis !== SK.bandymo) { info(`Sausa, bet bandyta ${s.slegis} bar, o reikia ${SK.bandymo} bar – tai nieko neįrodo.`); return ok(); }
     s.sausa = true; info('Sujungimas sausas, slėgis išsilaikė. Bandymo rodmenis užrašyk plane.'); return ok();
   }
   if (d === 'kibiras') {
@@ -314,7 +319,7 @@ export function atlikti(sena, v) {
   if (d === 'apdaila') {
     s.uzd = true; s.ciaupas = false;
     if (s.lin !== null && !slegisGerai(s)) klaida('beSlegio', { rodmuo: 'Vamzdžiai po betonu, o slėgio bandymas neatliktas.' });
-    else info('Grindys išlietos ir išklijuotos plytelėmis. Pravalos dangtelis liko matomas.'); return ok();
+    else info(`Grindys išlietos ir išklijuotos plytelėmis.${s.prav ? ' Pravalos dangtelis liko matomas.' : ''}`); return ok();
   }
   return ne('Šiuo daiktu šioje vietoje dirbti negalima.');
 }
@@ -340,8 +345,8 @@ function rankos(s, v, { iv, info, klaida, ok, rodmuo, vandensKeit, nuotKeit, sle
   if (t === 'sankirta') { s.tris = null; s.movos = false; info('Trišakis išimtas.'); return ok(); }
   if (t.startsWith('atv')) {
     const x = t.slice(3); s.klota[x] = null; s.lyg[x] = false; nuotKeit(x); if (x === 'P') s.kamstis = false;
-    if (s.klota.T === null && s.klota.P === null) s.tris = null; if (s.klota.P === null) s.prav = false;
-    info(`${didz(PRIET[x])}: atvadas išimtas.`); return ok();
+    const buvo = s.prav; if (s.klota.T === null && s.klota.P === null) s.tris = null; if (s.klota.P === null) s.prav = false;
+    info(`${didz(PRIET[x])}: atvadas išimtas.${buvo && !s.prav ? ' Kartu išimta ir pravala – paklojęs vamzdį įdėk ją iš naujo.' : ''}`); return ok();
   }
   const x = K.find((q) => s.viet[q] === t.slice(1));
   s.viet[x] = null; s.nuol[x] = null; s.ciaupas = false; if (x === 'T') { s.aukstis = false; s.iv.D = null; } if (x === 'P') s.iv.P = null;
