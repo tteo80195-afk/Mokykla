@@ -64,7 +64,7 @@ export function kurti(sc) {
     for (const k of Object.keys(PRIET)) { const v = VIETOS[s.kur[k]], p = v ? [v.x, v.y + (k === 'boil' ? -10 : 0), k === 'svK' || k === 'boil' ? 0 : 1] : GUL[k]; det[k].dek(true, p, v ? [0, 0, 0] : [k === 'boil' || k === 'svII' ? 0 : -0.12, 0, 0], o); }
     sild.visible = s.ilg; const nut = s.ged === 'persti' && !s.elek; laidas.prijungtas.visible = s.suv === 'prijungtas' && !nut; laidas.laisvas.visible = !laidas.prijungtas.visible;
     autR.dek(s.isj || (s.lemp && !s.elek) ? 0 : 1, { ...o, ms: 160 }); rel.padetis(s.ged === 'rele' ? 0 : 1);
-    mod.svII.rasa.visible = s.ged === 'rele'; mod.svII.vanduo.visible = s.ged === 'gaubte'; mod.svII.gaubtas.emissiveIntensity = s.isj || (s.lemp && !s.elek) || s.ged === 'rele' ? 0 : s.ged === 'gaubte' ? 0.1 : 0.35; deg.visible = s.ged === 'lizdas'; lasai.valyk(); const v = VIETOS[s.kur.svII]; if (s.ged === 'gaubte' && v) lasai.saltinis('gaubtas', v3(v.x, v.y - 118, 60), 1.4, { r: 3, dugnas: 4 }); sc.reikia(true);
+    mod.svII.rasa.visible = s.ged === 'rele'; mod.ventA.rasa.visible = s.ged === 'vent'; mod.svII.vanduo.visible = s.ged === 'gaubte'; mod.svII.gaubtas.emissiveIntensity = s.isj || (s.lemp && !s.elek) || s.ged === 'rele' ? 0 : s.ged === 'gaubte' ? 0.1 : 0.35; deg.visible = s.ged === 'lizdas'; lasai.valyk(); const v = VIETOS[s.kur.svII]; if (s.ged === 'gaubte' && v) lasai.saltinis('gaubtas', v3(v.x, v.y - 118, 60), 1.4, { r: 3, dugnas: 4 }); sc.reikia(true);
   }
   function taskas(t) {
     if (PRIET[t]) { const o = mod[t], v = bus && VIETOS[bus.kur[t]], p = v ? v3(v.x, v.y - (t === 'boil' ? 10 : 0), 0) : v3(...(GUL[t] || [0, 0, 0])); return p.add(o.zyme || v3(0, 0, t === 'dez' ? 50 : 14)); }

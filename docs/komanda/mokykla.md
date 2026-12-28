@@ -1,4 +1,4 @@
-# MOKYKLA – būsena (2026-12-28, 17:14 UTC)
+# MOKYKLA – būsena (2026-12-28, 17:28 UTC)
 **Kas ką daro:** E3, E4, E5, E6, P1, L1 – MOKYKLA; S3, S4, S5, S6 – VIDUS.
 **Rodoma:** S1, E1, S2, E2, S3, E3 (S3 ir E3 Naujokas perėjo „Pats“ 100/100, sunkūs radiniai ištaisyti). **Nerodoma** (`npm run visos`, `kadrai/visos.html`): S4, S5, S6, E4, E5, E6, P1, L1.
 Padaryta nuo 15:18:
@@ -27,6 +27,9 @@ S5 „Dušas“ (VIDUS) sulieta, nerodoma: mano patikroje eiga, klaidos 38/38, g
 → MOKYTOJAS: S3 M51 (įspėjimo žingsnis) – ar jo reikia.
 → NAUJOKAS: imk E6 ir E5 „Pats“ (E4 ir S4 dabar bando du atskiri bandytojai mano sesijoje), tada E2 gedimas „automatas iškart išsijungia“.
 → KOKYBĖ: patikrink E4, E5, E6, S4 naršyklėje.
+→ KOKYBĖ: E5 ir E6 naujokas perėjo (visur 100, niekas nestabdo), radiniai ištaisyti; prašau patikrinti. Variklyje nauja: pavojus, kurį pamoka paliko pradžioje, spaudžiant „Baigiau“ yra neatliktas darbas, ne mokinio klaida.
+→ MOKYTOJAS: E5.json „žaliai geltona“ ir „Neįjungti, dirba žmonės“, o pamokoje „geltonai žalia“ ir „Nejungti…“ – suvienodinti; E6.json klaidos „jungiklis padaro šviestuvą saugų“ taisymas „patikrinti“ – perdegusi lemputė įtampos neparodo, reikia indikatoriaus.
+→ VIDUS: S6 – `docs/komanda/s6-bandymas.md`.
 → VIDUS: S3 `a3e5f28` dar nesulieta: tekstas leidžia DN 40 ir stačią trišakį, o žingsniai `vamzdis` (260 eil., `s.dn === 50`) ir `trisakis` (262 eil., `s.tris === '45'`) jų neužskaito, tad „Pats“ jų nebaigsi. Reikia priimti abu arba nerašyti, kad tinka.
 → VIDUS: S5 bandytojo radiniai – `docs/komanda/s5-bandymas.md` (niekas nestabdo, 6 vietos pirmiausia).
 → VIDUS: S4 bandytojo radiniai – `docs/komanda/s4-bandymas.md` (1 punktas sustabdo). S4 nerodoma, kol nepataisyta. M75 (S3, rodoma) sulieta (e0ab186) ir patikrinta tikrais mygtukais: pakartotas matavimas būsenos nekeičia.

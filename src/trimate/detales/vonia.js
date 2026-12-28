@@ -48,7 +48,11 @@ export function ventiliatorius(ip) {
   const ger = ip === 'IP 44', pl = ger ? M.plastikas : std({ color: '#ded9cb', roughness: 0.6 }), g = grupe(tinkl(plokste(150, 150, 26, ger ? 14 : 4, [{ x: 0, y: 12, r: 50 }], 2), pl), tinkl(cil(50, 1, 64), M.juoda, { y: 12, z: 2, rx: T2, seselis: false })), m = new THREE.Group();
   for (let i = 0; i < 7; i++) { const b = tinkl(deze(15, 38, 1.6, 0.6), M.plastikasPilkas); b.position.y = 27; b.rotation.y = 0.7; const q = grupe(b); q.rotation.z = (i * Math.PI * 2) / 7; m.add(q); } m.add(tinkl(lenktas([[0, 0], [13, 0], [12, 9, 3], [0, 11]], 32), M.plastikasPilkas, { z: -4, rx: T2 })); g.add(padek(m, 0, 12, 11)); g.mentes = m;
   if (ger) for (let i = -4; i <= 4; i++) { const w = 2 * Math.sqrt(50 * 50 - (i * 11) ** 2); g.add(tinkl(deze(w, 2.4, 9, 0.8), pl, { y: 12 + i * 11, z: 24, rx: 0.5 })); } else for (const a of [0, T2]) for (let i = -2; i <= 2; i++) { const w = 2 * Math.sqrt(50 * 50 - (i * 18) ** 2); g.add(tinkl(deze(w, 3, 3, 0.8), pl, { x: a ? i * 18 : 0, y: 12 + (a ? 0 : i * 18), z: 24, rz: a })); }
-  g.add(padek(ipZyma(ip, 'ventiliatorius'), 0, -56, 26.4)); g.zyme = v3(0, -56, 30); return g;
+  g.add(padek(ipZyma(ip, 'ventiliatorius'), 0, -56, 26.4)); g.zyme = v3(0, -56, 30);
+  // kondensatas: lašai ant grotelių ir korpuso, etiketė lieka švari
+  g.rasa = new THREE.Group(); let r = 11; const at = () => (r = (r * 48271) % 2147483647) / 2147483647, las = std({ color: '#7fb4c8', roughness: 0.05, transparent: true, opacity: 0.85 });
+  for (let i = 0; i < 60; i++) { const x = -68 + 136 * at(), y = -36 + 106 * at(), d = 1.4 + 2.2 * at(), gr = Math.hypot(x, y - 12) < 51; g.rasa.add(tinkl(new THREE.SphereGeometry(d, 12, 8), las, { x, y: gr ? 12 + Math.round((y - 12) / 11) * 11 : y, z: gr ? 29 : 26.6, seselis: false })); }
+  g.add(g.rasa); g.rasa.visible = false; return g;
 }
 export function boileris() {
   const e = std({ color: '#f4f4f1', roughness: 0.22 }), g = grupe(tinkl(lenktas([[0, -270], [150, -262, 60], [186, -200, 40], [186, 200, 40], [150, 262, 60], [0, 270]], 96), e, { z: 205 }), tinkl(deze(90, 40, 24, 4), M.plastikasPilkas, { y: 150, z: 10 }), tinkl(deze(90, 40, 24, 4), M.plastikasPilkas, { y: -150, z: 10 }));
