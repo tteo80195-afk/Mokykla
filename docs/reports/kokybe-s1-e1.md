@@ -1,3 +1,14 @@
+# KOKYBĖ: L1 (kurimas e7b062a), 2026-12-28 ~21:10 UTC
+
+## Verdiktas L1: **galima rodyti**
+
+- Logika: nauja nepriklausoma L1 taisyklė (rėmas keliamas dviese be varčios į aptvertą zoną; gręžiama su apsaugomis ir patikrinus; putos tik po sraigtų; iš lauko dirbama nuo žemės; pabaigoje visi trys sluoksniai, tvirtinimas, palangės ir bandymai), 2×2000 ir 5000 epizodų – pažeidimų nėra, 18/19 klaidų rūšių (beApsaugu padaryta naršyklėje).
+- Užuominos: 5/5 gedimų (nukrypimai iki 2 veiksmų, 300 ėjimų) ir „pats“ (iki 3 veiksmų, 800 ėjimų) niekur neužstringa.
+- Naršyklė 1440 ir 390 px: abi dalys („Pats“ 100), 19/19 klaidų, 5/5 gedimų, `kita.mjs`, konsolė švari; kortelių mygtukai pasiekiami 390×844 ir 360×640; kadrai peržiūrėti.
+- Nepatikrinta: 2 L1.json skaičiai `patikrinta: ne` ir lauko palangės nuolydis 5–10 % (tikrinti), kitų normų šaltinių nemačiau; tikras telefonas, FPS.
+
+---
+
 # KOKYBĖ: S4 (kurimas 7e65acc) ir P1 pirmi radiniai, 2026-12-28 ~20:00 UTC
 
 ## Verdiktas S4: **galima rodyti**

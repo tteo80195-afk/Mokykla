@@ -1,4 +1,4 @@
-// KOKYBĖ: nepriklausomas atsitiktinių veiksmų testas (be naršyklės). node tests/kokybe-atsitiktinis.mjs [S1|E1|S2|E2|S3|S4|E3|E4|E5|E6|P1|L1] [epizodų] [sėkla]
+// KOKYBĖ: nepriklausomas atsitiktinių veiksmų testas (be naršyklės). node tests/kokybe-atsitiktinis.mjs [S1|E1|S2|E2|S3|S4|S5|E3|E4|E5|E6|P1|L1] [epizodų] [sėkla]
 // Veiksmai – tik tie, kuriuos leidžia sąsaja (galimi / antri / parametras). Kritinė klaida atsukama, kaip sąsajoje.
 // (A) niekas nelūžta; (B) iš kiekvienos naujos būsenos „su pagalba“ kelias pasiekia pabaigą (rodomas žingsnis nėra nei „negalima“, nei klaida);
 // (C) klaidos kodas visada aprašytas; (D) „baigta be klaidų“ būsenoje nėra bukle() likučių; (E) saugos / pabaigos taisyklės;
@@ -340,6 +340,33 @@ const TAISYKLES = {
       if (!(s.sraig === 'schema' && s.verz >= 0.75 && s.verz <= 1 && Math.abs(s.kr) <= 1.5 && !s.pl)) o.push('pamoka baigta su blogai pritvirtintu, nelygiu rėmu ar pleištais');
       if (!(s.put === 'dalimis' && s.kieta && !s.suire && s.nup && s.uzV && s.uzL)) o.push('pamoka baigta su neuždaryta ar blogai užpildyta siūle');
       if (!(s.palL >= 5 && s.palV && s.varc === 'uzk' && s.reg && s.lap && s.var2 && s.vand && !s.plev && s.metai)) o.push('pamoka baigta be palangių, reguliavimo ar bandymo');
+      return o;
+    },
+    keitimas: [], patikra: () => false,
+  },
+  S5: {
+    // dušas: slėgis prieš maišytuvą, ieškiklis prieš grąžtą, nuotakas išbandytas prieš mišinį, chemija – su apsaugomis, plytelės – tik ant išbandytos dangos
+    zingsnis(a, b, v, kl) {
+      const o = [];
+      if ((a.maisyt !== b.maisyt || (a.akles && !b.akles)) && !(!a.iv && a.isl) && !kl.length) o.push('maišytuvo jungtys ardomos ar montuojamos su slėgiu – be klaidos');
+      if (v.d === 'greztuvas' && !a.iesk && !kl.length) o.push('gręžiama nepatikrinus sienos – be klaidos');
+      if (!a.misinys && b.misinys && !(a.band.p && a.band.T && a.band.S) && !kl.length) o.push('mišinys liejamas neišbandžius nuotako – be klaidos');
+      if (['misinys', 'gruntas', 'teptukas', 'volelis', 'silikonas'].includes(v.d) && !(a.pirst && a.langas) && JSON.stringify(a) !== JSON.stringify(b) && !kl.length) o.push(`${v.d} be pirštinių ar vėdinimo – be klaidos`);
+      if (!a.plyt && b.plyt && !(a.hi >= 2 && a.testas && a.manz && a.aukst >= 200) && !kl.length) o.push('plytelės ant neišbandytos ar nebaigtos dangos – be klaidos');
+      if (a.lizdas && !a.teka && b.teka && !kl.length) o.push('dušas paleistas, kai jo zonoje lizdas – be klaidos');
+      if (a.lubos && a.plyt && !b.plyt && !kl.length) o.push('kaimyno lubų atveju plytelės plėšiamos – be klaidos');
+      return o;
+    },
+    pabaiga(s) {
+      const o = [];
+      if (s.lubos) return !s.iv && s.meistr && s.plyt ? [] : ['lubų gedimas baigtas neužsukus vandens ar be meistro'];
+      if (s.lizdas) o.push('pamoka baigta su lizdu dušo zonoje');
+      if (!(s.trapas === 'B' && s.tx === 0 && s.tz === 0 && s.idk && !s.atidar && !s.plauk)) o.push('pamoka baigta su netinkamu, kreivu, atviru ar užsikimšusiu trapu');
+      if (!(s.vamzd >= 2.7 && s.jT === 100 && s.jS === 100 && s.band.p && s.band.T && s.band.S)) o.push('pamoka baigta su blogu ar neišbandytu nuotaku');
+      if (!(s.misinys && s.nuol >= 5 && s.nuol <= 9)) o.push('pamoka baigta su blogu grindų nuolydžiu');
+      if (!(s.juosta >= 5 && s.manz === 'sava' && s.manzT && s.hi >= 2 && !s.kryptisBloga && s.aukst >= 200)) o.push('pamoka baigta su bloga hidroizoliacija');
+      if (!(s.plyt === 'gerai' && s.grot >= -2 && s.grot <= 0 && s.glaist && s.kampai === 'silikonas' && !s.minkstas && !s.slapia)) o.push('pamoka baigta su blogomis plytelėmis, grotelėmis ar siūlėmis');
+      if (!(s.maisyt && s.laik && s.hole && s.pertv === 'siena' && !s.akle && !s.vanduo && !s.teka && s.bandL && s.bandJ)) o.push('pamoka baigta be maišytuvo, laikiklio, pertvaros ar galutinio bandymo');
       return o;
     },
     keitimas: [], patikra: () => false,
