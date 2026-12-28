@@ -35,7 +35,7 @@ export function kurti(sc) {
   const KX = -140, fas = std({ color: '#e9ebe6', roughness: 0.45 }), ST = 900; g.add(tinkl(deze(1260, 38, 610, 4), mediena(2, 1), { x: KX, y: ST - 19, z: 305 }), tinkl(deze(1236, 100, 520, 2), M.juodasPl, { x: KX, y: 50, z: 262 }), tinkl(deze(1236, 760, 560, 2), std({ color: '#c9ccc6', roughness: 0.6 }), { x: KX, y: 480, z: 282 }));
   for (const x of [-466, 466]) g.add(tinkl(deze(296, 750, 18, 3), fas, { x: KX + x, y: 480, z: 572 }), tinkl(cil(5, 150, 20), M.chromasM, { x: KX + x - Math.sign(x) * 116, y: 740, z: 606 }));
   const ork = padek(B.orkaite(), KX, 182, 560); g.add(ork, tinkl(deze(594, 64, 18, 3), fas, { x: KX, y: 140, z: 572 }));
-  const LY = 1130, vir = padek(B.virdulys(), KX - 90, ST, 260), sil = padek(B.sildytuvas(), KX + 380, ST, 260); g.add(vir, sil, padek(D.lizdas({ sekli: true }), KX - 90, LY + 90, 0), padek(D.lizdas({ sekli: true }), KX + 250, LY + 90, 0));
+  const LY = 1130; g.add(padek(uzr(230, 34, 'Virtuvės lizdas', { d: 24 }), KX - 90, LY + 158, 1), padek(uzr(230, 34, 'Kambario lizdas', { d: 24 }), KX + 250, LY + 158, 1)); const vir = padek(B.virdulys(), KX - 90, ST, 260), sil = padek(B.sildytuvas(), KX + 380, ST, 260); g.add(vir, sil, padek(D.lizdas({ sekli: true }), KX - 90, LY + 90, 0), padek(D.lizdas({ sekli: true }), KX + 250, LY + 90, 0));
   const laid = (t) => tinkl(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(t), 70, 4, 12), M.juodasPl);
   g.add(padek(B.kistukas(), KX - 90, LY + 90, 0), laid([v3(KX - 90, LY + 60, 30), v3(KX - 88, LY - 60, 34), v3(KX - 70, ST + 60, 60), v3(KX - 30, ST + 7, 120), v3(KX - 60, ST + 12, 200)]));
   const sKi = grupe(padek(B.kistukas(), KX + 250, LY + 90, 0), laid([v3(KX + 250, LY + 60, 30), v3(KX + 252, LY - 60, 34), v3(KX + 280, ST + 50, 60), v3(KX + 320, ST + 7, 130), v3(KX + 360, ST + 20, 214)])), sGu = grupe(padek(B.kistukas(), KX + 190, ST + 20, 420, 0, Math.PI, 0), laid([v3(KX + 190, ST + 6, 390), v3(KX + 194, ST + 5, 310), v3(KX + 270, ST + 5, 190), v3(KX + 360, ST + 20, 214)])); g.add(sKi, sGu);
@@ -47,7 +47,7 @@ export function kurti(sc) {
   const kab = new THREE.Group(); kab.visible = false; g.add(kab); const lin = (...t) => kab.add(D.kabelis(t.map((p) => v3(...p, 6)), 5));
   lin([HN.x + VX.a[0], HN.y + 110], [HN.x + VX.a[0], LM.y], [LM.x - 150, LM.y]); lin([HN.x + VX.a[1], HN.y - 120], [HN.x + VX.a[1], 1330], [KX - 90, 1330], [KX - 90, LY + 130]); lin([HN.x + VX.a[2], HN.y - 120], [HN.x + VX.a[2], 1360], [KX + 80, 1360], [KX + 80, 910]); lin([HN.x + VX.a[3], HN.y - 120], [HN.x + VX.a[3], 1390], [KX + 250, 1390], [KX + 250, LY + 130]);
   // ruletės juosta tarp dujų vamzdžio ir skydelio
-  const rul = new Detale(sc, grupe(tinkl(deze(DUJOS - 11, 16, 0.8, 0.3), M.geltona), padek(uzr(90, 14, `${DUJOS} mm`, { d: 13, px: 8 }), 0, 0, 0.7), tinkl(deze(60, 58, 30, 10), M.geltona, { x: DUJOS / 2 - 40, y: 16, z: 2 })), { nuo: [0, 0, 200] }); g.add(rul.o);
+  const rul = new Detale(sc, grupe(tinkl(deze(DUJOS - 11, 34, 0.8, 0.3), std({ color: '#d9dcd8', roughness: 0.5 })), padek(uzr(150, 32, `${DUJOS} mm`, { d: 27, px: 6 }), 0, 0, 0.7), tinkl(deze(60, 58, 30, 10), M.geltona, { x: DUJOS / 2 - 40, y: 16, z: 2 })), { nuo: [0, 0, 200] }); g.add(rul.o);
 
   // --- planas
   g.add(tinkl(deze(430, 540, 3, 1), std({ color: '#fbfaf5', roughness: 0.9 }), { x: PL.x, y: PL.y, z: 3 }), tinkl(deze(120, 30, 16, 5), M.chromasM, { x: PL.x, y: PL.y + 268, z: 8 }));
@@ -173,7 +173,7 @@ export function kurti(sc) {
       butas: { is: [-400, 1500, 2800], i: [-450, 1180, 100], plotis: 1840, aukstis: 1420 },
       planas: { is: [PL.x, PL.y + 20, 1200], i: [PL.x, PL.y, 10], plotis: 460, aukstis: 580 },
       stendas: { is: [R.x + 20, R.y - 60, 900], i: [R.x - 24, R.y - 84, 40], plotis: 440, aukstis: 400 },
-      bandymas: { is: [R.x + 30, R.y - 250, 900], i: [R.x, R.y - 350, 30], plotis: 460, aukstis: 270 },
+      bandymas: { is: [R.x + 30, R.y - 250, 900], i: [R.x, R.y - 312, 30], plotis: 460, aukstis: 340 },
     },
   };
 }
