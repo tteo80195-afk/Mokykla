@@ -2,6 +2,7 @@
 import paskelbtos from './index.js';
 import S2 from './s2/index.js';
 import E2 from './e2/index.js';
+import S3 from './s3/index.js';
 import E3 from './e3/index.js';
-const dar = [S2, E2, E3];
+const dar = [S2, E2, S3, E3];
 export default [...paskelbtos.filter((p) => !dar.includes(p)), ...dar];

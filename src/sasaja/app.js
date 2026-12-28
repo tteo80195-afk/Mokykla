@@ -168,7 +168,7 @@ function kurSpausti() {
 }
 // Spaudžiama tiesiai į vaizdą: tuščios rankos ima tai, ką pasiekia; kitu atveju pasakoma, ko trūksta
 function spaustaScena(x, y) {
-  if (!eiga || eiga.stabdo || laukia || !['pagalba', 'pats', 'gedimas'].includes(etapas)) return;
+  if (!eiga || eiga.stabdo || laukia || !['pagalba', 'pats', 'gedimas'].includes(etapas)) return; if (etapas === 'pagalba' && !ranka && !eiga.zingsnis()) return; // baigta – netrukdom perskaityti rezultato
   const pav = (id) => pam.logika.daiktai.find((d) => d.id === id).pav;
   const spausk = (t) => { if (!priartinta(t)) paspausta(t); };
   if (ranka) { const t = artimiausias(x, y, 40); return t ? spausk(t) : sakyk(kurSpausti()); }
@@ -233,7 +233,8 @@ function vietos() {
 }
 function artimiausias(x, y, riba) { const r = $('#scena').getBoundingClientRect(); let g = null, m = riba; for (const e of $('#taikiniai').children) { if (e.style.visibility === 'hidden' || !e.dataset.t) continue; const s = Math.hypot(e.X - (x - r.left), e.Y - (y - r.top)); if (s < m) { m = s; g = e.dataset.t; } } return g; }
 // Apžvalgoje arti vienas kito esantys taškai pirma priartinami, kad nebūtų paspausta ne ten
-function sakyk(tekstas) { zinute = [...zinute.filter((z) => z.tipas === 'klaida'), { tipas: 'info', tekstas }]; rodykZinia(); }
+// Matavimo rezultatas lieka matomas: patarimas tik prirašomas po juo
+function sakyk(tekstas) { const mat = zinute.some((z) => z.tipas === 'rodmuo'); zinute = [...zinute.filter((z) => z.tipas === 'klaida' || (mat && !z.patarimas)), { tipas: 'info', tekstas, patarimas: true }]; rodykZinia(); }
 // Susigrūdus taškams pirmas palietimas tik priartina, antras – pasirenka: pirštu nepataikysi į kaimyninį automatą
 function priartinta(t) {
   if (zona === 'visas' && [...$('#taikiniai').children].some((e) => e.dataset.t === t && e.burys)) { iZona(pam.logika.taikiniai[t][1]); return true; }
@@ -280,10 +281,10 @@ function daryk(v) {
   clearTimeout(veluok); atitrauk();
   laukia = pirmas = null; vaizdas.isvalyk(); const { ivykiai } = eiga.daryk(v); uzuom = null; zinute = ivykiai;
   vaizdas.atnaujink(eiga.s); ivykiai.forEach((i) => vaizdas.efektas(i, eiga.s)); issaugok();
-  if (ranka !== 'rankos' && !pam.logika.galimi(eiga.s, ranka).length) ranka = null;
+  if ((ranka !== 'rankos' && !pam.logika.galimi(eiga.s, ranka).length) || (etapas === 'pagalba' && !eiga.stabdo && !eiga.zingsnis())) ranka = null;
   piesk(); if (document.activeElement === document.body) document.getElementById('d-' + v.d)?.focus({ preventScroll: true });
   if (eiga.stabdo) { const kl = eiga.stabdo; setTimeout(() => stabdyk(kl), kl.efektas === 'potvynis' || kl.efektas === 'lasa' ? 1100 : 350); }
-  if (etapas === 'pagalba' && !eiga.stabdo) { const z = eiga.zingsnis(); if (!z) iZona('visas', 1200); else if (ranka && z.v.d === ranka) { const kz = pam.logika.taikiniai[z.v.t][1]; if (kz !== zona) veluok = setTimeout(() => { if (etapas === 'pagalba' && eiga?.zingsnis() && ranka && !pirmas) iZona(kz); }, 900); } }
+  if (etapas === 'pagalba' && !eiga.stabdo) { const z = eiga.zingsnis(); if (!z) { if (!ivykiai.some((i) => i.tipas === 'rodmuo')) iZona('visas', 1200); } else if (ranka && z.v.d === ranka) { const kz = pam.logika.taikiniai[z.v.t][1]; if (kz !== zona) veluok = setTimeout(() => { if (etapas === 'pagalba' && eiga?.zingsnis() && ranka && !pirmas) iZona(kz); }, 900); } }
 }
 function rodykZinia() {
   const el = []; for (const i of zinute) {
