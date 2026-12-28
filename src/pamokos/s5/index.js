@@ -13,7 +13,7 @@ export default {
     `Siūlomų trapų aukščiai ir užtvaros (${Object.values(SK.trapai).map((t) => `${t.h} cm ir ${t.u} mm`).join('; ')}) – pavyzdiniai, ne konkretūs gaminiai.`,
     'Vandens kritimas užpylimo bandyme skaičiuojamas pagal sąlyginį plyšio plotą ir vandens stulpelį; tikras priklauso nuo nesandarumo ir garavimo.',
     'Piešinyje grindų nuolydis padidintas du kartus, kad matytųsi. Skaičiai rodomi tikri.',
-    'Mišinio, grunto ir hidroizoliacijos džiūvimo laikas priklauso nuo gaminio – imk iš jo aprašo. Laikai simuliatoriuje praleidžiami.',
+    'Mišinio, grunto ir hidroizoliacijos džiūvimo bei silikono kietėjimo laikas priklauso nuo gaminio – imk iš jo aprašo. Laikai simuliatoriuje praleidžiami.',
     'Grotelių aukštis (lygiai su plytele arba iki 2 mm žemiau) – modelio prielaida (tikslinama pagal trapo gamintoją).',
   ],
 };
