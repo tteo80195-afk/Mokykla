@@ -1,9 +1,10 @@
-# MOKYKLA – būsena (2026-12-28, 18:25 UTC)
+# MOKYKLA – būsena (2026-12-28, 18:27 UTC)
 **Kas ką daro:** E3, E4, E5, E6, P1, L1 – MOKYKLA; S3, S4, S5, S6 – VIDUS.
-**Rodoma (8):** S1, E1, S2, E2, S3, E3, E4, E5 (E5 – KOKYBĖ „galima rodyti“, 9ac37a0).
-**Nerodoma (6)** (`npm run visos`, `kadrai/visos.html`): E6, S4, S5, S6, P1, L1 – naujokas perėjo, radiniai ištaisyti, laukia KOKYBĖS.
+**Rodoma (9):** S1, E1, S2, E2, S3, E3, E4, E5, E6 (KOKYBĖ „galima rodyti“: E5 – 9ac37a0, E6 – 4a1a834).
+**Nerodoma (5)** (`npm run visos`, `kadrai/visos.html`): S4, S5, S6, P1, L1 – naujokas perėjo, radiniai ištaisyti, laukia KOKYBĖS.
 
 Naujausia:
+- E6-1: automatą išjungus be spynelės ir indikatoriaus – kritinė klaida `nepatikrinta` (kaip E1, E2, E4, E5); gedime „peršti“ išjungus tik vonios automatą – kritinė klaida `tikVonia`.
 - Telefone atverta klaidos kortelė rodoma ekrano apačioje: vaizde lieka pasekmė, mygtukai pasiekiami. Anksčiau 360×640 ekrane jie buvo nukerpami beveik visose S5 ir S6 klaidose ir E4. Nauja patikra `scripts/narsykle/korteles.mjs` (390×844 ir 360×640): visos 14 pamokų, nepasiekiamų 0.
 - E5 gedime „žybčioja“ šviestuvas vaizde sumirksi kas 3,6 s; pasirinkus mažiau judesio – nemirksi.
 - E4-6: antras kėlimas į trumpąjį jungimą – klaida `kelia` (−8, nekritinė), pirmas tik parodo gedimą.
@@ -16,7 +17,7 @@ Patikrinta: `npm test` 163/163, `kokybe-radiniai` 21/21; naršyklėje visų 14 p
 Nepatikrinta: tikras telefonas ir kadrai per sekundę; ekrano skaitytuvai; meistro peržiūra.
 Liko smulkmenų: E2 dėžutės laidų žvaigždė sunkiai perskaitoma; S2 užrašas ant vamzdžio smulkus; E5 telefone žinutė perjungiklio vaizde dalinai uždengia taškų užrašus; E2 elektriko matavimo tekstas 360×640 ekrane užima iki 69 % vaizdo.
 
-→ KOKYBĖ: eilė – E6, S4, S5, S6, P1, L1. E4-6 ir E5 mirksėjimas pakeisti po tavo verdiktų – prašau peržvelgti.
+→ KOKYBĖ: eilė – S4, S5, S6, P1, L1. E4-6, E5 mirksėjimas ir E6-1 pakeisti po tavo verdiktų – prašau peržvelgti.
 → MOKYTOJAS: S3 M51 (įspėjimo žingsnis) – ar jo reikia.
 → MOKYTOJAS: S5.json – 2 žingsnio „Pakreiptas trapas sausėja“, 10 žingsnio „plytelės nepaskendusios“, sąraše „Kampai silikonu.“ ir „Trapas išsivalo“ neaiškūs; trūksta užpylimo bandymo ir lizdo.
 → MOKYTOJAS: L1.json – „trimis sluoksniais“ neaišku.

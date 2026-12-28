@@ -31,7 +31,7 @@ test('pamokos paliktas pavojus – neatliktas darbas, o sugrąžintas – jau mo
   const f = new Eiga(L, 'pats'); while (f.zingsnis().z.id !== 'sukabinti') f.daryk(f.zingsnis().v); f.s = { ...f.s, ilg: true }; assert.equal(f.vertinti().kritine, 'ilgintuvas');
 });
 test('perdegusi lemputė įtampos neparodo; gedime pirma išjungiama', () => {
-  const s = iki('lempute'), r = L.atlikti(s, { d: 'rankos', t: 'skyd', kiek: 'akimis' }); assert.equal(r.ivykiai[0].tipas, 'negalima'); assert.ok(!r.s.lemp);
+  const s = iki('lempute'), r = L.atlikti(s, { d: 'rankos', t: 'skyd', kiek: 'akimis' }); assert.deepEqual(r.ivykiai.map((i) => i.id), ['nepatikrinta']); assert.equal(L.klaidos.nepatikrinta.kritine, true); assert.ok(!r.s.lemp);
   const g = new Eiga(L, 'gedimas', { gedimas: L.gedimai.find((x) => x.id === 'gaubte') }); g.daryk({ d: 'lupa', t: 'svII' }); assert.equal(g.s.ziur, false);
 });
 test('visi gedimai pataisomi be naujų klaidų', () => {

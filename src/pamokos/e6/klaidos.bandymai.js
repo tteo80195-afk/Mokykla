@@ -15,5 +15,7 @@ export default [
   ['dusas', 'dusas', [['juosta', 'pur', 'trapas']]],
   ['jungiklioUztenka', 'lempute', [['rankos', 'skyd', 'jungikliu']]],
   ['suvienodinimas', 'elektrikas', [['rankos', 'suv', 'palikti']]],
+  ['nepatikrinta', 'lempute', [['rankos', 'skyd', 'akimis']]],
+  ['tikVonia', 'elektrikas', [['rankos', 'skyd', 'vonia']], { ged: 'persti' }],
   ['pats', 'elektrikas', [['rankos', 'svII']], { ged: 'gaubte' }],
 ];
