@@ -91,7 +91,7 @@ export function skydelis(eile) {
   g.add(tinkl(new THREE.BoxGeometry(206, 100, 1), M.plastikasPilkas, { y: 12, z: -48 }), tinkl(deze(204, 35, 7, 1), M.chromasM, { y: 12, z: -44 }));
   let x = -plotis / 2 + 18; g.vietos = {};
   for (const e of eile) { x += e.w / 2; padek(e.o, x, 12, -2); g.add(e.o); g.vietos[e.id] = v3(x, 12, 0); x += e.w / 2;
-    const l = rasyk(e.w + 8, 14, e.uzr.map((t, i) => [t, (e.w + 8) / 2, 4 + i * 5, 3.9, '#2b2e30', '600']), { px: 14 }); l.position.set(x - e.w / 2, 12 - 33, 9.2); g.add(l); }
+    const l = rasyk(e.w, 14, e.uzr.map((t, i) => [t, e.w / 2, 4 + i * 5, 3.9, '#2b2e30', '600']), { px: 14 }); l.position.set(x - e.w / 2, 12 - 33, 9.2); g.add(l); }
   // aklės tuščioms vietoms
   const pild = (a, b) => { if (b - a > 1) g.add(tinkl(deze(b - a, 45, 6, 0.8), std({ color: '#e4e5e1', roughness: 0.5 }), { x: (a + b) / 2, y: 12, z: 5 })); };
   pild(-100, -plotis / 2 + 18); pild(x, 100);

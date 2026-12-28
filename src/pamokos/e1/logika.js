@@ -97,7 +97,7 @@ export const taikiniai = {
   rele: ['Nuotėkio relės svirtelė', 'skydelis'], releT: ['Nuotėkio relės mygtukas T', 'skydelis'], uzr: ['Spynelė', 'skydelis'], lizdas: ['Veikiantis lizdas (kita grandinė)', 'skydelis'],
   ...Object.fromEntries(Object.entries(LAIDAI).map(([k, v]) => [k, [v[0], 'dezute']])),
   dezute: ['Paskirstymo dėžutė', 'dezute'], patD: ['Patempti dėžutės laidus', 'dezute'],
-  akle: ['Tik užizoliuoti šį galą', 'dezute'], jgP: ['Jungiklio kabelio pilkas laidas', 'jungiklis'], jgPE: ['Jungiklio kabelio geltonai žalias laidas', 'jungiklis'], jgL: ['Jungiklio laidas – rudas', 'jungiklis'], jg1: ['Jungiklio laidas – juodas', 'jungiklis'], jungL: ['Jungiklio gnybtas L', 'jungiklis'], jung1: ['Jungiklio gnybtas 1 (↗)', 'jungiklis'],
+  akle: ['Uždengti gnybtu tik šį galą', 'dezute'], jgP: ['Jungiklio kabelio pilkas laidas', 'jungiklis'], jgPE: ['Jungiklio kabelio geltonai žalias laidas', 'jungiklis'], jgL: ['Jungiklio laidas – rudas', 'jungiklis'], jg1: ['Jungiklio laidas – juodas', 'jungiklis'], jungL: ['Jungiklio gnybtas L', 'jungiklis'], jung1: ['Jungiklio gnybtas 1 (↗)', 'jungiklis'],
   jungiklis: ['Jungiklis', 'jungiklis'], patJ: ['Patempti jungiklio laidus', 'jungiklis'], klavisas: ['Jungiklio klavišas', 'jungiklis'], remN: ['Nuimti rėmelį', 'jungiklis'],
   svL: ['Šviestuvo laidas – rudas', 'sviestuvas'], svN: ['Šviestuvo laidas – mėlynas', 'sviestuvas'], svPE: ['Šviestuvo laidas – geltonai žalias', 'sviestuvas'],
   svgL: ['Šviestuvo gnybtas L', 'sviestuvas'], svgN: ['Šviestuvo gnybtas N', 'sviestuvas'], svgPE: ['Šviestuvo gnybtas ⏚ (PE)', 'sviestuvas'],
@@ -116,7 +116,7 @@ export function galimi(s, d) {
   }
   if (d === 'uzraktas' && !s.uzraktas) t.push('autA', 'autB', 'autC');
   if (d === 'indikatorius' || d === 'multimetras') { if (d === 'indikatorius') t.push('lizdas'); else if (!s.gaubtas) t.push('korpusas'); if (!s.dangtis) t.push('tL', 'tN', 'tPE'); }
-  if (d === 'juosta') { if (!s.dangtis && s.galai.dezute) t.push('dezute'); }
+  if (d === 'juosta') { if (!s.dangtis && s.galai.dezute) t.push(...Object.keys(LAIDAI).filter((w) => !s.izol[w])); }
   if (d === 'zniples') { if (!s.dangtis) t.push('dezute'); if (!s.idetas) t.push('jungiklis'); if (!s.gaubtas) t.push('sviestuvas'); }
   if (d === 'gnybtas') { if (!s.dangtis) t.push(...Object.keys(LAIDAI).filter((w) => !s.izol[w])); if (!s.idetas) t.push(...['jgP', 'jgPE'].filter((w) => !s.izol[w])); }
   if (d === 'atsuktuvas') { if (s.dangtis) t.push('dezute'); if (!s.remelis) t.push('jungiklis'); if (!s.gaubtas) t.push('svVarztai'); }
@@ -126,6 +126,7 @@ export function galimi(s, d) {
   return t;
 }
 export function antri(s, d, t) {
+  if (d === 'juosta' && t !== 'jP') return Object.keys(LAIDAI).filter((w) => w !== t && w !== 'jP' && !s.izol[w] && !grupeSu(s, t)?.includes(w));
   if (d === 'gnybtas' && LAIDAI[t]) return [...Object.keys(LAIDAI).filter((w) => w !== t && !s.izol[w] && !grupeSu(s, t)?.includes(w)), ...(t === 'jP' && !grupeSu(s, t) ? ['akle'] : [])];
   if ((d === 'indikatorius' || d === 'multimetras') && TIEK.includes(t)) return TIEK.filter((w) => w !== t);
   if (d === 'rankos' && (t === 'jgL' || t === 'jg1') && !Object.values(s.jung).includes(t)) return ['jungL', 'jung1'].filter((g) => !s.jung[g.slice(4)]);
@@ -234,7 +235,12 @@ export function atlikti(sena, v) {
     else if (pora === 'L–N') { s.matuota.LN = true; info(`Trumpojo jungimo nėra. Rodoma tik lempos varža (tikros LED lempos elektronika gali rodyti ir „OL“).`); } else info(`Tarp ${pora} ryšio nėra – taip ir turi būti.`);
     return ok();
   }
-  if (d === 'juosta') { if (sargas()) return ok(); klaida('suJuosta'); return ok(); }
+  if (d === 'juosta') {
+    if (sargas()) return ok();
+    if (t === 'jP') return ne('Šiam galui paimk svirtinius gnybtus: atskiras gnybtas uždengia visą varį ir pats laikosi ant laido. Juosta gali atsiklijuoti.');
+    if (!t2) return ne('Pasirink antrą laidą. Bet pagalvok: juosta laidų nespaudžia, jiems sujungti skirti svirtiniai gnybtai.');
+    klaida('suJuosta'); return ok();
+  }
   if (d === 'zniples') {
     if (sargas()) return ok();
     const jau = { dezute: s.jungtys.some((g) => g.length > 1), jungiklis: s.jung.L || s.jung[1], sviestuvas: s.svies.L || s.svies.N || s.svies.PE }[t];
@@ -338,7 +344,7 @@ const Z = {
   nera: { id: 'nera', nr: [4], pav: 'Įsitikink, kad įtampos nėra', zona: 'dezute', ka: 'Dėžutėje išmatuok tris poras: L–N, L–PE ir N–PE.', kodel: 'Vieno matavimo neužtenka: jei nutrūkęs nulis, tarp L ir N rodytų 0 V, nors L turi pilną įtampą žemės atžvilgiu.', tikrinti: 'Visur 0 V.', atlikta: (s) => neraItampos(s) || poDarbo(s) || darbasBaigtas(s), kitas: (s) => (!s.patikra.LN ? V('indikatorius', 'tL', 'tN') : !s.patikra.LPE ? V('indikatorius', 'tL', 'tPE') : V('indikatorius', 'tN', 'tPE')) },
   indPo: { id: 'indPo', nr: [5], pav: 'Dar kartą patikrink indikatorių', zona: 'skydelis', ka: 'Vėl paliesk tą patį lizdą.', kodel: 'Jei indikatorius būtų sugedęs matuojant, trys nuliai būtų melas. Dabar žinai, kad jie tikri – ir tik dabar galima liesti laidus.', tikrinti: 'Vėl rodo 230 V.', atlikta: (s) => s.patikra.po || poDarbo(s) || darbasBaigtas(s), kitas: () => V('indikatorius', 'lizdas') },
   valyti: { id: 'valyti', nr: [8], pav: 'Nuvalyk laidų galus', zona: 'dezute', ka: `Žnyplėmis nuvalyk po ${SK.galas} mm izoliacijos dėžutėje, prie jungiklio ir prie šviestuvo.`, kodel: 'Per trumpas galas neliečia kontakto, per ilgas palieka pliką varį. Žnyplės perpjauna tik izoliaciją – peiliu lengva įpjauti patį varį, ir laidas toje vietoje lūžta.', tikrinti: 'Įkišus į gnybtą vario iš lauko nesimato.', atlikta: (s) => ['dezute', 'jungiklis', 'sviestuvas'].every((k) => gerasGalas(s, k)), kitas: (s) => V('zniples', ['dezute', 'jungiklis', 'sviestuvas'].find((k) => !gerasGalas(s, k)), null, SK.galas) },
-  dezute: { id: 'dezute', nr: [9, 10, 11, 12], pav: 'Sujunk laidus dėžutėje', zona: 'dezute', ka: 'Gnybtais sujunk: visus tris geltonai žalius (PE), abu mėlynus (N), tiekimo rudą (L) su rudu į jungiklį, juodą iš jungiklio su rudu į šviestuvą. Atsarginį pilką užizoliuok.', kodel: 'Nulis ir apsauga eina tiesiai į šviestuvą. Fazė pirma nueina į jungiklį ir grįžta juodu laidu – todėl išjungus lempoje nelieka įtampos.', tikrinti: 'Keturios jungtys ir užizoliuotas pilkas galas. Mėlyni tik su mėlynais, geltonai žali tik su geltonai žaliais.', atlikta: (s) => TEISINGOS.every((p) => s.jungtys.some((g) => g.length === p.length && p.every((w) => g.includes(w)))) && !!s.izol.jP,
+  dezute: { id: 'dezute', nr: [9, 10, 11, 12], pav: 'Sujunk laidus dėžutėje', zona: 'dezute', ka: 'Gnybtais sujunk: visus tris geltonai žalius (PE), abu mėlynus (N), tiekimo rudą (L) su rudu į jungiklį, juodą iš jungiklio su rudu į šviestuvą. Atsarginio pilko laido galą uždenk atskiru gnybtu.', kodel: 'Nulis ir apsauga eina tiesiai į šviestuvą. Fazė pirma nueina į jungiklį ir grįžta juodu laidu – todėl išjungus lempoje nelieka įtampos.', tikrinti: 'Keturios jungtys ir gnybtu uždengtas pilkas galas. Mėlyni tik su mėlynais, geltonai žali tik su geltonai žaliais.', atlikta: (s) => TEISINGOS.every((p) => s.jungtys.some((g) => g.length === p.length && p.every((w) => g.includes(w)))) && !!s.izol.jP,
     kitas: (s) => {
       for (const g of s.jungtys) if (g.length > 1) { const p = TEISINGOS.find((q) => q.includes(g.find((w) => TIEK.includes(w)) || g[0])), bl = atjungiami(g).find((w) => !(p || []).includes(w)); if (bl) return V('rankos', bl); }
       for (const p of TEISINGOS) { const g = s.jungtys.find((q) => p.some((w) => q.includes(w))) || [p[0]], t = p.find((w) => !g.includes(w)); if (t) return V('gnybtas', p.find((w) => g.includes(w)), t); }

@@ -45,7 +45,7 @@ function pradeti(p) {
 function etapuJuosta() {
   const p = P.skaityk()[pam.kodas] || {}, ok = { kam: p.kam, pamatai: p.pamatai, pagalba: p.pagalba, pats: p.pats?.iskaityta, gedimas: p.gedimai?.length, sarasas: p.sarasas };
   $('#etapai').replaceChildren(...ETAPAI.map(([id, pav]) => h('button' + (ok[id] ? '.ok' : ''), { type: 'button', 'data-etapas': id, 'aria-current': id === etapas ? 'step' : null, onclick: () => eik(id, { testi: true }) }, pav)));
-  $('#etapai [aria-current]')?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  $('#etapai [aria-current]')?.scrollIntoView({ block: 'nearest', inline: 'nearest' }); krastai();
 }
 function isvalytiSluoksnius() { $('#taikiniai').replaceChildren(); $('#zonos').replaceChildren(); $('#zinia').replaceChildren(); $('#apacia').replaceChildren(); if ($('#langas').open) $('#langas').close(); zinute = []; pirmas = laukia = uzuom = null; }
 function eik(id, { testi = false, gedimas = null } = {}) {
@@ -121,7 +121,7 @@ const kitas = () => (etapas === 'pagalba' ? eiga.zingsnis() : uzuom);
 function piesk() { pieskLenta(); zonuMygtukai(); taikiniai(); rodykZinia(); pieskApacia(); }
 function pieskLenta() {
   const L = pam.logika, el = $('#lenta'), slink = el.querySelector('.daiktai')?.scrollLeft || 0, k = kitas(), zg = eiga.zingsnis(), viso = eiga.zingsniai.length, virs = []; const aktyvus = document.activeElement?.id;
-  if (etapas === 'pagalba') { if (!zg) { P.irasyk(pam.kodas, { pagalba: true }); etapuJuosta(); virs.push(h('h2', {}, 'Viskas padaryta'), h('p', {}, 'Perėjai visą darbą. Dabar tas pats be užuominų – ten jau skaičiuojamas balas.'), h('button.pag', { type: 'button', id: 'toliau', onclick: () => eik('pats') }, 'Daryti pačiam')); } else virs.push(h('p.nr', {}, `${zg.nr + 1} žingsnis iš ${viso}`), h('div.juosta', {}, Object.assign(h('i'), { style: `width:${(100 * zg.nr) / viso}%` })), h('h2', {}, zg.z.pav), h('p', {}, zg.z.ka), h('p.kodel', {}, h('strong', {}, 'Kodėl. '), zg.z.kodel), h('p', {}, h('strong', {}, 'Kaip patikrinti. '), zg.z.tikrinti)); }
+  if (etapas === 'pagalba') { if (!zg) { P.irasyk(pam.kodas, { pagalba: true }); etapuJuosta(); virs.push(h('h2', {}, 'Viskas padaryta'), h('p', {}, 'Perėjai visą darbą. Dabar tas pats be užuominų – ten jau skaičiuojamas balas.'), h('button.pag', { type: 'button', id: 'toliau', onclick: () => eik('pats') }, 'Daryti pačiam')); } else virs.push(h('p.nr', {}, `${zg.nr + 1} žingsnis iš ${viso}`), eiga.zingsniai.slice(zg.nr + 1).some((z) => z.atlikta(eiga.s) && !z.atlikta(L.pradine())) && h('p.liko', {}, 'Čia reikia grįžti. Vėliau padarytas darbas išliko.'), h('div.juosta', {}, Object.assign(h('i'), { style: `width:${(100 * zg.nr) / viso}%` })), h('h2', {}, zg.z.pav), h('p', {}, zg.z.ka), h('p.kodel', {}, h('strong', {}, 'Kodėl. '), zg.z.kodel), h('p', {}, h('strong', {}, 'Kaip patikrinti. '), zg.z.tikrinti)); }
   if (etapas === 'pats') virs.push(h('h2', {}, 'Padaryk pats'), h('p', {}, `${pam.duom.tikslas} Kai manysi, kad viskas atlikta, spausk „Baigiau“.`));
   if (etapas === 'gedimas') virs.push(h('p.nr', {}, 'Rask gedimą'), h('h2', {}, eiga.gedimas.pozymis), h('p', {}, 'Rask priežastį, pataisyk ir išbandyk. Saugos eilė galioja ir čia.'));
   if (uzuom) virs.push(h('p.kodel', { id: 'uzuominosTekstas' }, h('strong', {}, `Užuomina: ${uzuom.z.pav.toLowerCase()}. `), uzuom.z.ka));
@@ -177,26 +177,42 @@ function iZona(z, ms = 850) { clearTimeout(veluok); zona = z; arti = false; sc.k
 function zonuMygtukai() {
   const L = pam.logika, yra = eiga && ranka ? new Set((pirmas ? L.antri(eiga.s, ranka, pirmas) : L.galimi(eiga.s, ranka)).map((t) => L.taikiniai[t][1])) : new Set();
   $('#zonos').replaceChildren(...[['visas', 'Visas vaizdas'], ...Object.entries(L.zonos)].map(([id, pav]) => h('button' + (yra.has(id) ? '.cia' : ''), { type: 'button', 'data-zona': id, 'aria-pressed': String(zona === id), onclick: () => { iZona(id); if (eiga) taikiniai(); } }, pav)), h('button.des', { type: 'button', id: 'rentgenas', 'aria-pressed': String(rent), onclick: () => { rent = !rent; vaizdas.rentgenas.f(rent); zonuMygtukai(); } }, vaizdas.rentgenas.pav));
-  const j = $('#zonos'), a = j.querySelector('[aria-pressed=true]'); zinutesVieta(); if (j.scrollWidth > j.clientWidth) j.scrollLeft = a.offsetLeft - (j.clientWidth - a.offsetWidth) / 2;
+  const j = $('#zonos'), a = j.querySelector('[aria-pressed=true]'); zinutesVieta(); requestAnimationFrame(krastai); if (j.scrollWidth > j.clientWidth) j.scrollLeft = a.offsetLeft - (j.clientWidth - a.offsetWidth) / 2;
 }
 function zinutesVieta() { const j = $('#zonos'); if (j.offsetHeight) $('#zinia').style.top = `${j.offsetTop + j.offsetHeight + 10}px`; }
 function taikiniai() {
   const L = pam.logika, d = $('#taikiniai'); if (!ranka || laukia || eiga.stabdo) { d.replaceChildren(); return; }
   const k = kitas(), sar = pirmas ? [pirmas, ...L.antri(eiga.s, ranka, pirmas)] : L.galimi(eiga.s, ranka), nor = k && k.v.d === ranka ? (pirmas ? (k.v.t === pirmas ? k.v.t2 : k.v.t2 === pirmas ? k.v.t : null) : k.v.t) : null;
-  const siuo = sar.filter((t) => zona === 'visas' || L.taikiniai[t][1] === zona), el = siuo.map((t) => { const p = vaizdas.taskas(t, eiga.s); if (!p) return null; const sek = t === nor, e = h('button.tk' + (sek ? '.sek.rod' : '') + (t === pirmas ? '.imtas.rod' : '') + ((siuo.length <= 4 || arti) && zona !== 'visas' ? '.rod' : ''), { type: 'button', 'data-t': t, 'aria-label': L.taikiniai[t][0], onclick: (q) => { const n = q.detail && q.clientX ? artimiausias(q.clientX, q.clientY, 40) || t : t; if (!q.detail || !priartinta(n)) paspausta(n, q.detail === 0); } }, h('span', {}, L.taikiniai[t][0])); e.p = p; return e; }).filter(Boolean);
+  const siuo = sar.filter((t) => zona === 'visas' || L.taikiniai[t][1] === zona), el = siuo.map((t) => { const p = vaizdas.taskas(t, eiga.s); if (!p) return null; const sek = t === nor, e = h('button.tk' + (sek ? '.sek.rod' : '') + (t === pirmas ? '.imtas.rod' : '') + ((siuo.length <= 12 || arti) && zona !== 'visas' ? '.rod' : ''), { type: 'button', 'data-t': t, 'aria-label': L.taikiniai[t][0], onclick: (q) => { const n = q.detail && q.clientX ? artimiausias(q.clientX, q.clientY, 40) || t : t; if (!q.detail || !priartinta(n)) paspausta(n, q.detail === 0); } }, h('span', {}, L.taikiniai[t][0])); e.p = p; return e; }).filter(Boolean);
   const buvo = document.activeElement?.dataset?.t; d.replaceChildren(...el); vietos(); if (buvo) d.querySelector(`[data-t="${buvo}"]`)?.focus();
 }
+const TRUMPI = { rele: 'Relė', releT: 'T', lizdas: 'Lizdas', veikia: 'Lizdas', zymos: 'Užrašai', svgL: 'L', svgN: 'N', svgPE: '⏚ (PE)', lL: 'L', lN: 'N', lPE: '⏚ (PE)' };
 function vietos() {
   sc.kamera.updateMatrixWorld(); const o = {}; for (const e of $('#taikiniai').children) { if (!e.p) continue; sc.ekrane(e.p, o); e.X = o.x; e.Y = o.y; e.style.transform = `translate(${o.x.toFixed(1)}px,${o.y.toFixed(1)}px)`; e.style.visibility = o.matosi ? '' : 'hidden'; }
   // Užrašai nesikerta: jei netelpa vienoje pusėje, verčiami į kitą, o jei ir ten užimta – slepiami
-  const uz = [], tk = [...$('#taikiniai').children].filter((e) => e.p && e.style.visibility !== 'hidden').sort((a, b) => b.classList.contains('sek') - a.classList.contains('sek') || a.Y - b.Y || a.X - b.X);
-  for (const e of tk) uz.push({ e, x: e.X - 13, y: e.Y - 13, w: 26, h: 26 });
-  for (const e of tk) {
-    e.W ??= e.firstChild.offsetWidth; const w = e.W, des = { e, x: e.X + 16, y: e.Y - 13, w, h: 26 }, kair = { e, x: e.X - 16 - w, y: e.Y - 13, w, h: 26 };
-    const laisva = (r) => r.x >= 2 && r.x + r.w <= sc.plotis - 2 && !uz.some((q) => q.e !== e && q.x < r.x + r.w && r.x < q.x + q.w && q.y < r.y + r.h && r.y < q.y + q.h);
-    const dk = laisva(des), r = dk || (!laisva(kair) && e.X < sc.plotis * 0.55) ? des : kair; e.classList.toggle('kair', r === kair); const slept = !dk && !laisva(kair) && !e.classList.contains('sek') && !e.classList.contains('imtas'); e.classList.toggle('sleptas', slept);
-    if (e.classList.contains('rod') && !slept) uz.push(r);
-  }
+  const tk = [...$('#taikiniai').children].filter((e) => e.p && e.style.visibility !== 'hidden').sort((a, b) => b.classList.contains('sek') - a.classList.contains('sek') || a.Y - b.Y || a.X - b.X);
+  const taskai = tk.map((e) => ({ e, x: e.X - 13, y: e.Y - 13, w: 26, h: 26 })), daug = tk.length > 4;
+  const juo = $('#apacia').firstElementChild?.getBoundingClientRect(), dug = juo?.height ? juo.top - $('#scena').getBoundingClientRect().top + 4 : sc.aukstis; // neužlįsti po apatine juosta
+  const vid = daug ? tk.reduce((a, e) => a + e.X, 0) / tk.length : -1; // daug taškų – užrašai į išorę
+  const svarbus = (e) => e.classList.contains('sek') || e.classList.contains('imtas');
+  for (const e of tk) if (!e.W) { const sp = e.firstChild; e.ilgas = sp.textContent; e.trumpas = e.ilgas.startsWith('Automatas') ? e.ilgas.match(/„(.+?)“/)[1] : TRUMPI[e.dataset.t] || e.ilgas.split(' – ')[0]; e.W = sp.offsetWidth; sp.textContent = e.trumpas; e.WT = sp.offsetWidth; sp.textContent = e.ilgas; }
+  const dek1 = (eile, visiTrumpi) => {
+    const uz = [...taskai], isd = []; let be = 0;
+    const laisva = (r) => r.x >= 2 && r.x + r.w <= sc.plotis - 2 && r.y >= 2 && r.y + r.h <= dug && !uz.some((q) => q.e !== r.e && q.x < r.x + r.w && r.x < q.x + q.w && q.y < r.y + r.h && r.y < q.y + q.h);
+    const vietosAt = (e, w) => { const de = { e, k: '', x: e.X + 16, y: e.Y - 13, w, h: 26 }, ka = { e, k: 'kair', x: e.X - 16 - w, y: e.Y - 13, w, h: 26 }, sm = [{ e, k: 'virs', x: e.X - w / 2, y: e.Y - 41, w, h: 26 }, { e, k: 'apac', x: e.X - w / 2, y: e.Y + 13, w, h: 25 }]; return [...(e.X < vid ? [ka, de] : [de, ka]), ...sm]; };
+    for (const e of eile) {
+      const sv = svarbus(e) && !visiTrumpi, ilgi = vietosAt(e, visiTrumpi ? e.WT : e.W); let r = ilgi.find(laisva), tr = !!visiTrumpi;
+      if (!r && !sv && e.WT < e.W) { r = vietosAt(e, e.WT).find(laisva); tr = !!r; }
+      const slept = !r && !sv; r ||= ilgi.find((q) => q.x >= 2 && q.x + q.w <= sc.plotis - 2) || ilgi[e.X < sc.plotis * 0.55 ? 0 : 1];
+      if (e.classList.contains('rod')) { if (slept) be++; else uz.push(r); }
+      isd.push({ e, k: r.k, tr, slept });
+    }
+    return { isd, be };
+  };
+  // Jei kuris vardas netelpa, bandoma dėlioti kita tvarka
+  const tvarkos = [(a, b) => a.Y - b.Y, (a, b) => b.Y - a.Y, (a, b) => a.X - b.X, (a, b) => b.X - a.X, (a, b) => Math.abs(b.X - vid) - Math.abs(a.X - vid), (a, b) => Math.abs(a.X - vid) - Math.abs(b.X - vid)];
+  let ger = dek1(tk); if (daug) for (const tr of [false, true]) for (const f of tvarkos) { if (!ger.be) break; const g = dek1([...tk].sort((a, b) => svarbus(b) - svarbus(a) || f(a, b)), tr); if (g.be < ger.be) ger = g; }
+  for (const { e, k, tr, slept } of ger.isd) { const sp = e.firstChild, tx = tr ? e.trumpas : e.ilgas; if (sp.textContent !== tx) sp.textContent = tx; for (const q of ['kair', 'virs', 'apac']) e.classList.toggle(q, q === k); e.classList.toggle('sleptas', slept); }
 }
 function artimiausias(x, y, riba) { const r = $('#scena').getBoundingClientRect(); let g = null, m = riba; for (const e of $('#taikiniai').children) { if (e.style.visibility === 'hidden' || !e.dataset.t) continue; const s = Math.hypot(e.X - (x - r.left), e.Y - (y - r.top)); if (s < m) { m = s; g = e.dataset.t; } } return g; }
 // Apžvalgoje arti vienas kito esantys taškai pirma priartinami, kad nebūtų paspausta ne ten
@@ -266,6 +282,9 @@ function stabdyk(i) {
 }
 function atgal() { if (!eiga || !eiga.atgal()) return; laukia = pirmas = uzuom = null; zinute = []; vaizdas.isvalyk(); vaizdas.atnaujink(eiga.s); issaugok(); piesk(); }
 function isNaujo() { eiga.isNaujo(); laukia = pirmas = uzuom = null; ranka = null; zinute = []; vaizdas.isvalyk(); vaizdas.atnaujink(eiga.s, { anim: false }); issaugok(); iZona(etapas === 'pagalba' ? pam.logika.taikiniai[eiga.zingsnis().v.t][1] : 'visas'); piesk(); }
+// Telefone juosta slenka į šoną: išblukintas kraštas rodo, kad yra daugiau
+function krastai() { for (const j of [$('#etapai'), $('#zonos')]) { j.classList.toggle('desD', j.scrollWidth - j.clientWidth - j.scrollLeft > 4); j.classList.toggle('kaiD', j.scrollLeft > 4); } }
+for (const j of [$('#etapai'), $('#zonos')]) j.addEventListener('scroll', krastai, { passive: true }); addEventListener('resize', krastai);
 function uzuomina() { uzuom = eiga.uzuomina(); if (!uzuom) { zinute = [{ tipas: 'info', tekstas: 'Viskas padaryta. Spausk „Baigiau“.' }]; piesk(); return; } laukia = pirmas = null; ranka = null; issaugok(); iZona(pam.logika.taikiniai[uzuom.v.t][1]); piesk(); $('#uzuominosTekstas')?.scrollIntoView({ block: 'nearest' }); }
 
 function baigiau() {

@@ -135,7 +135,7 @@ export function kurti(sc) {
       case 'jungiklis': return s.idetas ? v3(JUN.x, JUN.y, 14) : v3(JUN.x, JUN.y - 122, 74); case 'patJ': return v3(JUN.x, JUN.y - 34, 80);
       case 'klavisas': return v3(JUN.x, JUN.y + 6, 16); case 'remN': return v3(JUN.x + 38, JUN.y - 38, 12);
       case 'svL': case 'svN': case 'svPE': { const p = tsk[t], i = Object.values(s.svies).includes(t) ? 2 : p.length - 1; return lemT(p[i].x, p[i].y, p[i].z); }
-      case 'svgL': return lemT(-9, -44, 18); case 'svgN': return lemT(0, -44, 18); case 'svgPE': return lemT(9, -44, 18); case 'svVarztai': return lemT(0, -41, 18);
+      case 'svgL': return lemT(-12, -60, 18); case 'svgN': return lemT(0, -60, 18); case 'svgPE': return lemT(12, -60, 18); case 'svVarztai': return lemT(0, -41, 18);
       case 'patS': return lemT(0, -72, 24); case 'korpusas': return lemT(88, 30, 6); case 'sviestuvas': return s.gaubtas ? lemT(0, 0, 106) : lemT(-60, 40, 10);
       default: return null;
     }
