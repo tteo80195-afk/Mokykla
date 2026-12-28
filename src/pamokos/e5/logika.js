@@ -62,6 +62,7 @@ export function bukle(s) {
   }
   if (suN('ar') || suN('br') || (kartu(s, 'tN', 'sL') && !kartu(s, 'sL', 'sN'))) k.add((suN('br') && kartu(s, 'tL', 'ar')) || (suN('ar') && kartu(s, 'tL', 'br')) ? 'dvipole' : 'nulisPer');
   if (s.dangtis && !kartu(s, 'tPE', 'sPE')) k.add('bePE');
+  else if (s.dangtis && !kartu(s, 'tPE', 'ag', 'bg')) k.add('peNebaigtas');
   return [...k];
 }
 export const ispejimai = [];
@@ -95,7 +96,7 @@ export const daiktai = [
   { id: 'dangtis', pav: 'Dėžutės dangtelis', apie: '', detale: true },
 ];
 export const taikiniai = {
-  autA: ['Automatas „Šviesa“ B10', 'skydelis'], autB: ['Automatas „Lizdai“ B16', 'skydelis'], rele: ['Nuotėkio relės svirtelė', 'skydelis'], uzr: ['Spynelė', 'skydelis'], lizdas: ['Veikiantis kištukinis lizdas', 'veikia'], elektr: ['Pakviesti elektriką', 'veikia'],
+  autA: ['Automatas „Šviesa“ B10', 'skydelis'], autB: ['Automatas „Lizdai“ B16', 'skydelis'], rele: ['Nuotėkio relės svirtelė', 'skydelis'], uzr: ['Spynelė', 'skydelis'], lizdas: ['Kištukinis lizdas šalia skydelio', 'veikia'], elektr: ['Pakviesti elektriką', 'veikia'],
   planas: ['Schemos lapas', 'planas'],
   ...Object.fromEntries(Object.entries(LAIDAI).map(([k, v]) => [k, [v[0], 'dezute']])),
   dezute: ['Paskirstymo dėžutė', 'dezute'], patD: ['Patempti dėžutės gyslas', 'dezute'],
@@ -104,6 +105,8 @@ export const taikiniai = {
 };
 export const zonos = { skydelis: 'Skydelis', veikia: 'Šalia skydelio', planas: 'Schema', dezute: 'Dėžutė', A: 'Pirmas perjungiklis', B: 'Antras perjungiklis' };
 
+// Kai įtampa įjungta, klavišai spaudžiami bendrame vaizde: ten matosi ir lempa
+export const zona = (t, s) => (/^klav/.test(t) && s?.automatas && s.rele ? 'visas' : null);
 export function galimi(s, d) {
   const t = [], atv = K2.filter((k) => !s.idetas[k]);
   if (d === 'rankos') {
@@ -132,8 +135,9 @@ export function antri(s, d, t) {
   if (d === 'rankos' && /^[AB][rjp]$/.test(t) && !gnybte(s, t[0], t[1])) return ['1', '2', '3'].filter((x) => !s.gn[t[0]][x]).map((x) => 'g' + t[0] + x);
   return null;
 }
-export function kodelNe(s, d) {
+export function kodelNe(s, d, zona) {
   const saugu = s.uzraktas && !s.automatas ? '' : ' Pirma atjunk ir užrakink automatą.', uzd = `Viskas uždaryta, prie gyslų neprieisi.${saugu}`;
+  if (d === 'indikatorius') return zona === 'dezute' && s.dangtis ? 'Dėžutė uždengta. Pirma atsuk dangtelį.' : null;
   switch (d) {
     case 'uzraktas': return 'Spynelė jau uždėta.';
     case 'multimetras': return K2.every((k) => s.idetas[k]) ? uzd : 'Matuoti dar nėra ko: pirma pasirink jungiklių mechanizmus.';
@@ -173,7 +177,7 @@ export function atlikti(sena, v) {
       if (s.uzraktas) return ne('Automatas užrakintas – svirtelės pakelti negalima. Kol dirbi, niekas neįjungs. Pirma nuimk spynelę.');
       if (!visiUzdaryta(s)) { klaida('atvira'); return ok(); }
       if (!s.elek && !s.z.palikta) { klaida('beElektriko'); return ok(); }
-      s.automatas = true; info('Automatas „Šviesa“ įjungtas.'); if (!s.rele) { info('Bet nuotėkio relė išjungta, todėl įtampos dar nėra.'); return ok(); } return paleisti(null);
+      s.automatas = true; info('Automato „Šviesa“ svirtelė pakelta.'); if (!s.rele) { info('Bet nuotėkio relė išjungta, todėl įtampos dar nėra.'); return ok(); } return paleisti(null);
     }
     if (t === 'autB') { s.autB = !s.autB; info(`Automatas „Lizdai“ ${s.autB ? 'įjungtas' : 'išjungtas'}.${s.autB ? '' : ' Bet tu dirbsi prie šviesos grandinės – ji maitinama iš automato „Šviesa“.'}`); return ok(); }
     if (t === 'rele') { s.rele = !s.rele; info(s.rele ? 'Nuotėkio relė įjungta.' : 'Nuotėkio relė išjungta. Ji atjungia visą butą, bet užrakinti reikia tos grandinės automatą, prie kurios dirbi.'); if (s.rele && s.automatas) return paleisti(null); return ok(); }
@@ -181,7 +185,7 @@ export function atlikti(sena, v) {
     if (/^klav/.test(t)) { const pries = tinklas(s).sviesa > 0.5; s.kl[k] = 1 - s.kl[k]; if (!s.automatas || !s.rele) { info('Klavišas perjungtas, bet įtampos grandinėje nėra. Tai dar nereiškia, kad gyslas galima liesti.'); return ok(); } return paleisti(pries); }
     if (/^rem/.test(t)) { if (sargas(true)) return ok(); s.remelis[k] = false; keista(); info('Rėmelis nuimtas. Mechanizmą dėžutėje laiko varžtai.'); return ok(); }
     if (/^pat/.test(t)) {
-      if (sargas()) return ok(); s.pat[t === 'patD' ? 'D' : k] = true; info('Visos gyslos laikosi.'); return ok();
+      if (sargas()) return ok(); s.pat[t === 'patD' ? 'D' : k] = true; const lais = t === 'patD' ? Object.keys(LAIDAI).filter((w) => yraLaidas(s, w) && !(grupeSu(s, w)?.length > 1)) : []; info(lais.length ? `Sujungtos gyslos laikosi. Bet dar neprijungta: ${lais.map(maza).join('; ')}.` : 'Visos gyslos laikosi.'); return ok();
     }
     if (LAIDAI[t]) {
       if (sargas()) return ok(); s.jungtys = s.jungtys.map((g) => g.filter((w) => w !== t)).filter((g) => g.length > 1 || TIEK.includes(g[0])); if (TIEK.includes(t)) s.jungtys.push([t]); keista('D'); info('Svirtelė pakelta, gysla ištraukta.'); return ok();
@@ -196,7 +200,7 @@ export function atlikti(sena, v) {
   if (d === 'uzraktas') { if (t !== 'autA') return ne('Užrakinti reikia tos grandinės automatą, prie kurios dirbsi, – „Šviesa“.'); if (s.automatas) return ne('Fiksatorius dedamas tik ant nuleistos (išjungtos) svirtelės. Pirma išjunk automatą.'); s.uzraktas = true; info('Automatas užrakintas, ant jo – kortelė „Nejungti, dirba žmonės“.'); return ok(); }
   if (d === 'indikatorius') {
     if (t === 'lizdas') {
-      const yra = s.rele && s.autB; rodmuo('Indikatorius', yra ? '230 V' : '0 V', ['lizdas']); if (!yra) { info('Šis lizdas dabar be įtampos, todėl nežinia, ar indikatorius veikia. Įjunk nuotėkio relę ir automatą „Lizdai“.'); return ok(); }
+      const yra = s.rele && s.autB; rodmuo('Indikatorius', yra ? '230 V' : '0 V', ['lizdas']); if (!yra) { info('Lizde dabar nėra įtampos, todėl nežinia, ar indikatorius veikia. Įjunk nuotėkio relę ir automatą „Lizdai“.'); return ok(); }
       if (neraItampos(s)) { s.patikra.po = true; info('Indikatorius tebeveikia – vadinasi, 0 V dėžutėje buvo tikri.'); } else { s.patikra.pries = true; info('Indikatorius veikia: rodo žinomą įtampą.'); } return ok();
     }
     if (!t2) return ne('Dviejų polių indikatoriui reikia dviejų taškų.');
@@ -218,12 +222,12 @@ export function atlikti(sena, v) {
   }
   if (d === 'multimetras') {
     const x = t[1], a = t[2], b = t2?.[2]; if (!t2) return ne('Ryšys matuojamas tarp dviejų gnybtų.'); if (kiekIdeta(s, x)) { if (sargas()) return ok(); return ne('Prie gnybtų jau prijungtos gyslos, todėl matytum ir jų grandinę. Pirma gyslas ištrauk.'); }
-    const r = [0, 1].map((p) => { const q = kelioGn(s, x, p); return !!q && q.includes(a) && q.includes(b); }); rodmuo('Multimetras', r.map((y) => (y ? '0,1 Ω' : 'OL')).join(' / '), [t, t2]);
+    const vad = `${kuris[x][0].toUpperCase() + kuris[x].slice(1)} perjungiklio`, r = [0, 1].map((p) => { const q = kelioGn(s, x, p); return !!q && q.includes(a) && q.includes(b); }); rodmuo('Multimetras', r.map((y) => (y ? '0,1 Ω' : 'OL')).join(' / '), [t, t2]);
     if (s.mech[x] === 'paprastas') { info('Ryšys tik įjungus klavišą. Trečio gnybto nėra – tai ne perjungiklis.'); return ok(); }
     const pora = [a, b].sort().join(''); if (!s.mat[x].includes(pora)) s.mat[x].push(pora); const trec = ['1', '2', '3'].find((y) => !pora.includes(y));
-    if (!r[0] && !r[1]) { s.rasta[x] = true; info(`Tarp ${a} ir ${b} ryšio nėra nė vienoje klavišo padėtyje: abu tarpiniai. Vadinasi, bendrasis – gnybtas ${trec}.`); return ok(); }
-    if (s.mat[x].length >= 2) { s.rasta[x] = true; info(`Gnybtas ${BEN[x]} perjungiant klavišą susijungia tai su vienu, tai su kitu. Jis – bendrasis.`); return ok(); }
-    info(`Ryšys tik vienoje klavišo padėtyje (antrasis skaičius – klavišą perjungus). Vienas iš jų bendrasis. Pamatuok dar su gnybtu ${trec}.`); return ok();
+    if (!r[0] && !r[1]) { s.rasta[x] = true; info(`Tarp ${a} ir ${b} ryšio nėra nė vienoje klavišo padėtyje: abu tarpiniai (OL – ryšio nėra). ${vad} bendrasis – gnybtas ${trec}.`); return ok(); }
+    if (s.mat[x].length >= 2) { s.rasta[x] = true; info(`Gnybtas ${BEN[x]} perjungiant klavišą susijungia tai su vienu, tai su kitu. ${vad} bendrasis – gnybtas ${BEN[x]}.`); return ok(); }
+    info(`Ryšys tik vienoje klavišo padėtyje: 0,1 Ω – ryšys yra, OL – nėra (antras rodmuo – klavišą perjungus). Vienas iš jų bendrasis. Pamatuok dar su gnybtu ${trec}.`); return ok();
   }
   if (d === 'etiketes') { if (sargas()) return ok(); if (s.zym[k]) return ne('Gyslos jau pažymėtos.'); s.zym[k] = true; info('Abiejuose galuose užklijuota: ruda – „bendrasis“, juoda – „tarpinė 1“, pilka – „tarpinė 2“.'); return ok(); }
   if (d === 'juosta') { if (sargas()) return ok(); if (!t2) return ne('Pasirink antrą gyslą. Bet pagalvok: juosta gyslų nespaudžia.'); klaida('suJuosta'); return ok(); }
@@ -245,7 +249,7 @@ export function atlikti(sena, v) {
     const b = bukle(s), n = PADETYS.filter(([A, B]) => tinklas(s, { ijungta: true, kl: { A, B } }).sviesa > 0.5).length; if (b.length) { for (const id of b) klaida(id, id === 'lempute' ? {} : { rodmuo: `Elektrikas patikrino visas keturias padėtis: šviesa degtų ${n} iš jų.` }); return ok(); }
     if (blogas(s) && veikia(s)) { info('Elektrikas rado, kad jungtys neatitinka schemos lapo. Kitas žmogus pagal lapą jų nesuprastų. Atidaryk dėžutę ir sutvarkyk.'); return ok(); }
     if (!veikia(s)) { info(`Elektrikas patikrino visas keturias padėtis: šviesa degtų tik ${n === 1 ? 'vienoje' : n + ' iš jų'}. Kažkuri gysla neprijungta – atidaryk ir patikrink.`); s.z.truksta = true; return ok(); }
-    s.elek = true; info('Elektrikas patikrino jungtis ir išmatavo: izoliacijos varža didesnė už 0,5 MΩ, apsauginis laidas vientisas. Galima įjungti.'); return ok();
+    s.elek = true; info('Elektrikas atidarė dėžutę ir perjungiklius, apžiūrėjo jungtis, išmatavo ir vėl uždarė: izoliacijos varža didesnė už 0,5 MΩ, apsauginis laidas vientisas. Galima įjungti.'); return ok();
   }
   return ne('Su šiuo daiktu čia nieko nepadarysi.');
 
@@ -253,18 +257,18 @@ export function atlikti(sena, v) {
     const n = tinklas(s), b = bukle(s), dega = n.sviesa > 0.5;
     if (n.aut.tikrai && n.aut.laikas <= 0.1) { s.automatas = false; if (b.includes('trumpas')) klaida('trumpas', { efektas: 'automatas' }); else if (b.includes('dvipole')) klaida('dvipole', { efektas: 'automatas' }); else if (b.includes('peSuDarbiniu')) klaida('peSuDarbiniu', { efektas: 'automatas' }); else pasek('Automatas „Šviesa“ iššoko.', 'automatas'); return ok(); }
     if (n.rel.tikrai) { s.rele = false; if (b.includes('peSuDarbiniu')) klaida('peSuDarbiniu', { efektas: 'rele' }); else pasek('Iššoko nuotėkio relė.', 'rele'); return ok(); }
-    const kas = b.find((x) => x !== 'bePE');
+    const kas = b.find((x) => x !== 'bePE' && x !== 'peNebaigtas');
     if (pries !== null && pries === dega) { if (kas) klaida(kas, { rodmuo: `Paspaudei, bet šviesa ${dega ? 'dega toliau' : 'neužsidegė'}.` }); else pasek(`Paspaudei, bet šviesa ${dega ? 'dega toliau' : 'neužsidegė'}. Taip neturi būti.`); return ok(); }
-    if (kas && pries !== null) { klaida(kas); return ok(); }
+    if (kas && pries !== null) { klaida(kas, { rodmuo: dega ? 'Šį kartą šviesa užsidegė.' : 'Šį kartą šviesa užgeso.' }); return ok(); }
     if (pries !== null) info(dega ? 'Šviesa užsidegė.' : 'Šviesa užgeso.'); else info(dega ? 'Šviesa dega.' : 'Šviesa nedega.');
     if (!b.length && visiUzdaryta(s) && veikia(s)) { s.z.ijungta = true; const q = `${s.kl.A}${s.kl.B}`; if (!s.band.includes(q)) s.band.push(q); info(`Išbandyta padėčių: ${s.band.length} iš 4.`); } return ok();
   }
 }
 
 export const klaidos = {
-  neatjungta: { pav: 'Dirbama neatjungus automato', kritine: true, pasekme: 'Viena iš gyslų visada turi 230 V, nors šviesa nedega. Prisilietus – elektros smūgis.', kodel: 'Klavišai tik permeta fazę iš vienos gyslos į kitą. Jie jos neatjungia.', taisyti: 'Skydelyje nuleisk automato „Šviesa“ svirtelę, užrakink ir patikrink indikatoriumi.' },
+  neatjungta: { pav: 'Dirbama neatjungus automato', kritine: true, pasekme: 'Viena iš gyslų visada turi 230 V, nors šviesa nedega. Prisilietus – elektros smūgis.', kodel: 'Kol automatas įjungtas, į dėžutę ateina fazė. Klavišai ją tik permeta iš vienos gyslos į kitą, bet neatjungia.', taisyti: 'Skydelyje nuleisk automato „Šviesa“ svirtelę, užrakink ir patikrink indikatoriumi.' },
   neuzrakinta: { pav: 'Automatas neapsaugotas nuo įjungimo', kritine: true, pasekme: 'Kas nors pakelia svirtelę, kol tavo rankos dėžutėje.', kodel: 'Kiti namuose nežino, kad dirbi.', taisyti: 'Uždėk spynelę su kortele, raktą pasilik sau.' },
-  nepatikrinta: { pav: 'Nepatikrinta, ar tikrai nėra įtampos', kritine: true, pasekme: 'Jei išjungtas ne tas automatas, gyslose liktų 230 V.', kodel: 'Sugedęs indikatorius visada rodo „0 V“, todėl jis tikrinamas prieš matuojant ir po to.', taisyti: 'Lizdas → L–N, L–PE ir N–PE dėžutėje → vėl lizdas.' },
+  nepatikrinta: { pav: 'Nepatikrinta, ar tikrai nėra įtampos', kritine: true, pasekme: 'Jei išjungtas ne tas automatas, gyslose liktų 230 V.', kodel: 'Sugedęs indikatorius visada rodo „0 V“, todėl jis tikrinamas prieš matuojant ir po to.', taisyti: 'Lizdas → L–N, L–PE ir N–PE dėžutėje → vėl lizdas. Praleidus bent vieną matavimą arba nuėmus spynelę viskas matuojama iš naujo.' },
   atvira: { pav: 'Įjungiama neuždengus', kritine: true, pasekme: 'Atviruose gnybtuose – 230 V. Kas nors gali prisiliesti.', kodel: 'Įtampa jungiama tik tada, kai nė vienos gyslos negalima paliesti.', taisyti: 'Uždėk dėžutės dangtelį ir abu rėmelius.' },
   beElektriko: { pav: 'Įjungta be elektriko patikros', kritine: true, pasekme: 'Paslėpta klaida pasirodytų tik tada, kai įtampa jau įjungta.', kodel: 'Savo namų instaliacijos darbą turi atlikti ar patikrinti atestuotas elektrikas.', taisyti: 'Prieš įjungdamas pakviesk elektriką: jis patikrina ir išmatuoja.' },
   nulisPer: { pav: 'Per perjungiklius eina nulis, o ne fazė', kritine: true, pasekme: 'Išjungus šviesą, šviestuve lieka 230 V. Keičiant lemputę galima gauti smūgį.', kodel: 'Klavišas turi atjungti fazę. Nutraukus nulį, lempa negauna srovės, bet fazė joje lieka.', taisyti: 'Fazę vesk per abu perjungiklius, o nulį – tiesiai į šviestuvą.' },
@@ -272,12 +276,13 @@ export const klaidos = {
   melyna: { pav: 'Mėlyna gysla panaudota kaip tarpinė', kritine: true, pasekme: 'Kitas meistras palaikys ją nuliu ir gaus smūgį.', kodel: 'Mėlyna spalva skirta tik nuliui.', taisyti: 'Trauk kabelį, kuriame užtenka rudos, juodos ir pilkos gyslų.' },
   zalia: { pav: 'Geltonai žalia gysla panaudota kaip tarpinė', kritine: true, pasekme: 'Apsaugos nebelieka, o ten, kur visi tikisi apsauginio laido, atsiranda 230 V.', kodel: 'Geltonai žalia skirta tik apsauginiam laidui.', taisyti: 'Trauk kabelį su pakankamai gyslų: 4 × 1,5 mm².' },
   paprastas: { pav: 'Paprastas jungiklis vietoj perjungiklio', pasekme: 'Iš dviejų vietų šviesos nevaldysi: vienas jungiklis užblokuoja kitą.', kodel: 'Paprastas jungiklis tik nutraukia grandinę. Perjungiklis fazę permeta į kitą gyslą.', taisyti: 'Imk mechanizmą su trimis gnybtais.' },
-  lempute: { pav: 'Perjungiklis su lempute prie LED šviestuvo', pasekme: 'Išjungta šviesa žybčioja.', kodel: 'Pro mažą lemputę teka silpna srovė, o LED šviestuvui jos pakanka sumirksėti.', taisyti: 'Imk perjungiklį be lemputės. Jei jos reikia, tinkamą mechanizmą parenka elektrikas.' },
+  lempute: { pav: 'Perjungiklis su lempute prie LED šviestuvo', pasekme: 'LED šviestuvas žybčioja, kai šviesa išjungta.', kodel: 'Pro mažą lemputę teka silpna srovė, o LED šviestuvui jos pakanka sumirksėti.', taisyti: 'Imk perjungiklį be lemputės. Jei jos reikia, tinkamą mechanizmą parenka elektrikas.' },
   fazeTarpiniam: { pav: 'Fazė prijungta prie tarpinio gnybto', pasekme: 'Šviesa valdoma tik kai kuriose padėtyse: vienas klavišas lyg ir neveikia.', kodel: 'Nuolatinė fazė turi ateiti į gnybtą, kuris susijungia su abiem tarpiniais.', taisyti: 'Multimetru rask bendrąjį gnybtą ir į jį perkelk rudą gyslą.' },
   lempaTarpiniam: { pav: 'Šviestuvo gysla prijungta prie tarpinio gnybto', pasekme: 'Iš keturių padėčių dalis nieko nekeičia.', kodel: 'Į šviestuvą fazė turi išeiti iš bendrojo gnybto – tik jis pasiekia abi tarpines gyslas.', taisyti: 'Antrame perjungiklyje rudą gyslą perkelk į bendrąjį gnybtą.' },
   trumpas: { pav: 'Fazės gysla sujungta su nuliu', kritine: true, pasekme: 'Vienoje klavišo padėtyje – trumpasis jungimas, ir automatas iššoka.', kodel: 'Perjungus klavišą, fazė šia gysla eina tiesiai į nulį.', taisyti: 'Mėlynas junk tik su mėlynomis, tarpines – tik su tarpinėmis. Apdegusį perjungiklį keisk.' },
   peSuDarbiniu: { pav: 'Geltonai žalia sujungta su kita gysla', kritine: true, pasekme: 'Metalinis šviestuvo korpusas gali turėti 230 V.', kodel: 'Apsauginis laidas sujungtas su korpusu, todėl srovės juo tekėti neturi.', taisyti: 'Geltonai žalias junk tik su geltonai žaliomis.' },
   bePE: { pav: 'Šviestuvas be apsauginio laido', kritine: true, pasekme: 'Sugedus šviestuvui jo korpuse liktų 230 V, ir niekas neišjungtų.', kodel: 'PE nuveda gedimo srovę, ir apsauga suveikia dar prieš žmogui prisiliečiant.', taisyti: 'Dėžutėje sujunk visas geltonai žalias gyslas.' },
+  peNebaigtas: { pav: 'Neprijungtas perjungiklio kabelio apsauginis laidas', pasekme: 'Dėžutėje lieka laisvas plikas galas. Vėliau pakeitus perjungiklį metaliniu, apsaugos jam nebūtų.', kodel: 'Apsauginis laidas vedamas iki kiekvienos vietos ir niekur nenutraukiamas, net jei perjungikliui jo dar nereikia.', taisyti: 'Dėžutėje į vieną gnybtą sujunk visas keturias geltonai žalias gyslas.' },
   apeita: { pav: 'Fazė aplenkia perjungiklius', pasekme: 'Šviesa dega nuolat, klavišai nieko nekeičia.', kodel: 'Tiekimo ruda sujungta tiesiai su ruda į šviestuvą.', taisyti: 'Tiekimo rudą junk su pirmo perjungiklio ruda, šviestuvo rudą – su antro.' },
   suJuosta: { pav: 'Gyslos susuktos ir apvyniotos juosta', kritine: true, pasekme: 'Susukta vieta kaista, juosta apdega, gali kilti gaisras.', kodel: 'Juosta tik dengia. Varį turi spausti gnybtas.', taisyti: 'Junk svirtiniais gnybtais.' },
 };
@@ -301,11 +306,11 @@ const tarp = (s) => { for (const a of ['aj', 'ap']) { const g = grupeSu(s, a); i
 const poDarbo = (s) => !!s.z.ijungta && s.automatas && s.rele;
 const Z = {
   atjungti: { id: 'atjungti', nr: [1], pav: 'Atjunk ir užrakink', zona: 'skydelis', ka: 'Rankomis nuleisk automato „Šviesa“ svirtelę ir uždėk spynelę su kortele.', kodel: 'Klavišai neparodo, ar dėžutėje yra įtampa: viena iš gyslų ją turi visada.', tikrinti: 'Svirtelė apačioje, jos pakelti nebegalima.', atlikta: (s) => (!s.automatas && s.uzraktas) || poDarbo(s) || (visiUzdaryta(s) && s.elek), kitas: (s) => (s.automatas ? V('rankos', 'autA') : V('uzraktas', 'autA')) },
-  patikrinti: { id: 'patikrinti', nr: [2], pav: 'Įsitikink, kad įtampos nėra', zona: 'dezute', ka: 'Patikrink indikatorių veikiančiame lizde. Dėžutėje išmatuok L–N, L–PE ir N–PE. Tada vėl patikrink indikatorių.', kodel: 'Dėžutėje gali būti ir kitos grandinės laidų, o sugedęs indikatorius visada rodo „0 V“.', tikrinti: 'Lizde 230 V, dėžutėje tris kartus 0 V, lizde vėl 230 V.', atlikta: (s) => (s.patikra.pries && neraItampos(s) && s.patikra.po) || poDarbo(s) || (visiUzdaryta(s) && s.elek), kitas: (s) => (!s.patikra.pries || neraItampos(s) ? V('indikatorius', 'lizdas') : !s.patikra.LN ? V('indikatorius', 'tL', 'tN') : !s.patikra.LPE ? V('indikatorius', 'tL', 'tPE') : V('indikatorius', 'tN', 'tPE')) },
+  patikrinti: { id: 'patikrinti', nr: [2], pav: 'Įsitikink, kad įtampos nėra', zona: 'dezute', ka: 'Patikrink indikatorių veikiančiame lizde. Dėžutėje išmatuok tarp fazės ir nulio (L–N), fazės ir apsauginio laido (L–PE), nulio ir apsauginio laido (N–PE). Tada vėl patikrink indikatorių.', kodel: 'Dėžutėje gali būti ir kitos grandinės laidų, o sugedęs indikatorius visada rodo „0 V“.', tikrinti: 'Lizde 230 V, dėžutėje tris kartus 0 V, lizde vėl 230 V.', atlikta: (s) => (s.patikra.pries && neraItampos(s) && s.patikra.po) || poDarbo(s) || (visiUzdaryta(s) && s.elek), kitas: (s) => (!s.patikra.pries || neraItampos(s) ? V('indikatorius', 'lizdas') : !s.patikra.LN ? V('indikatorius', 'tL', 'tN') : !s.patikra.LPE ? V('indikatorius', 'tL', 'tPE') : V('indikatorius', 'tN', 'tPE')) },
   planas: { id: 'planas', nr: [3], pav: 'Nubraižyk schemą', zona: 'planas', ka: 'Pieštuku lape nubraižyk, kaip srovė eis iki šviestuvo.', kodel: 'Daugiausia klaidų atsiranda, kai jungiama be schemos.', tikrinti: 'Fazė eina per abu perjungiklius, nulis – tiesiai.', atlikta: (s) => s.plan === 'fazeper', kitas: () => V('piestukas', 'planas', null, 'fazeper') },
   detales: { id: 'detales', nr: [], pav: 'Parink kabelius ir mechanizmus', zona: 'A', ka: 'Iki kiekvienos vietos įtrauk kabelį su keturiomis gyslomis ir paimk po mechanizmą su trimis gnybtais.', kodel: 'Perjungikliui reikia trijų gyslų ir dar apsauginės. Mėlynos ir geltonai žalios tam naudoti negalima.', tikrinti: 'Prie abiejų vietų – ruda, juoda, pilka ir geltonai žalia gyslos.', atlikta: (s) => K2.every((k) => s.kab[k] && s.mech[k] === 'perj'),
     kitas: (s) => { const k = K2.find((x) => !s.kab[x]); if (k) return V('kabelis', 'k' + k, null, '4x'); const q = K2.find((x) => s.mech[x] !== 'perj'), u = Object.values(s.gn[q]).find(Boolean); return u ? V('rankos', q + u) : V('mechanizmas', 'm' + q, null, 'perj'); } },
-  bendrasis: { id: 'bendrasis', nr: [4], pav: 'Rask bendrąjį gnybtą', zona: 'A', ka: 'Multimetru matuok ryšį tarp gnybtų abiejose klavišo padėtyse. Tą patį padaryk su antru perjungikliu.', kodel: 'Gamintojai bendrąjį gnybtą išdėsto skirtingai, todėl spėti neverta.', tikrinti: 'Bendrasis susijungia tai su vienu, tai su kitu tarpiniu. Tarp tarpinių ryšio nebūna niekada.', atlikta: (s) => K2.every((k) => s.rasta[k] || gnybte(s, k, 'r') === BEN[k]),
+  bendrasis: { id: 'bendrasis', nr: [4], pav: 'Rask bendrąjį gnybtą', zona: 'A', ka: 'Multimetru matuok ryšį tarp dviejų gnybtų. Kiekviena pora čia iš karto išmatuojama abiejose klavišo padėtyse. Tą patį padaryk su antru perjungikliu.', kodel: 'Gamintojai bendrąjį gnybtą išdėsto skirtingai, todėl spėti neverta.', tikrinti: 'Bendrasis susijungia tai su vienu, tai su kitu tarpiniu. Tarp tarpinių ryšio nebūna niekada.', atlikta: (s) => K2.every((k) => s.rasta[k] || gnybte(s, k, 'r') === BEN[k]),
     kitas: (s) => { const k = K2.find((x) => !s.rasta[x] && gnybte(s, x, 'r') !== BEN[x]), u = Object.values(s.gn[k]).find(Boolean), [a, b] = kitiGn(k); return u ? V('rankos', k + u) : V('multimetras', 'g' + k + a, 'g' + k + b); } },
   zymeti: { id: 'zymeti', nr: [5], pav: 'Pažymėk gyslas', zona: 'A', ka: 'Prie abiejų perjungiklių užklijuok etiketes: ruda – bendrasis, juoda ir pilka – tarpinės. Tos pačios žymos klijuojamos ir dėžutėje.', kodel: 'Dvi panašios gyslų trijulės dėžutėje lengvai susimaišo.', tikrinti: 'Abu kiekvienos gyslos galai turi tą pačią žymą.', atlikta: (s) => K2.every((k) => s.zym[k]), kitas: (s) => V('etiketes', 'et' + K2.find((k) => !s.zym[k])) },
   nulis: { id: 'nulis', nr: [6], pav: 'Sujunk nulį ir apsaugą', zona: 'dezute', ka: 'Gnybtais sujunk abi mėlynas ir visas keturias geltonai žalias gyslas.', kodel: 'Nulis per perjungiklius neina, o apsauginis laidas niekur nenutraukiamas.', tikrinti: 'Mėlynos vienoje jungtyje, geltonai žalios – kitoje.', atlikta: (s) => visi(s, TIKSLAI[0]) && visi(s, TIKSLAI[1]), kitas: (s) => jungti(s, !visi(s, TIKSLAI[0]) ? TIKSLAI[0] : TIKSLAI[1]) },
@@ -319,17 +324,31 @@ const Z = {
   bandyti: { id: 'bandyti', nr: [11], pav: 'Įjunk ir išbandyk visas padėtis', zona: 'visas', ka: 'Nuimk spynelę, įjunk automatą. Spausk tai vieną, tai kitą klavišą, kol išbandysi visas keturias padėtis.', kodel: 'Šviesa turi keistis nuo bet kurio klavišo, kad ir kaip stovėtų kitas.', tikrinti: 'Kiekvienas paspaudimas pakeičia šviesą.', atlikta: (s) => s.band.length === 4 && s.automatas && s.rele,
     kitas: (s) => { if (s.uzraktas) return V('rankos', 'uzr'); if (!s.rele) return V('rankos', 'rele'); if (!s.automatas) return V('rankos', 'autA'); return V('rankos', !s.band.includes(`${1 - s.kl.A}${s.kl.B}`) || s.band.includes(`${s.kl.A}${1 - s.kl.B}`) ? 'klavA' : 'klavB'); } },
 };
-for (const z of Object.values(Z)) { const q = z.kitas; z.kitas = (s) => pasiek(s, q(s)); }
+// Kai pirma reikia ką nors atidaryti, ištraukti ar pakeisti, žingsnio tekstas pasako būtent tai
+const dabar = (s, z) => {
+  const v = z.kitas(s), k = v?.t.match(/[AB]/)?.[0]; if (!v) return null;
+  if (v.d === 'rankos' && LAIDAI[v.t]) return `Rankomis iš gnybto ištrauk gyslą: ${maza(v.t)}. Čia ji prijungta ne ten.`;
+  if (v.d === 'rankos' && /^[AB][rjp]$/.test(v.t) && !v.t2) return `Rankomis iš ${kuris[k]} perjungiklio gnybto ištrauk gyslą: ${GYS[v.t[1]]}.`;
+  if (v.d === 'rankos' && v.t.startsWith('rem')) return `Rankomis nuimk ${kuris[k]} perjungiklio rėmelį: po juo varžtai.`;
+  if (v.d === 'atsuktuvas' && v.t === 'dezute') return 'Atsuktuvu atsuk dėžutės dangtelį.';
+  if (v.d === 'atsuktuvas' && s.idetas[k]) return `Atsuktuvu ištrauk ${kuris[k]} perjungiklio mechanizmą iš sienos.`;
+  if (v.d === 'mechanizmas' && s.mech[k]) return `Pakeisk ${kuris[k]} perjungiklio mechanizmą: reikia trijų gnybtų ir be lemputės.`;
+  if (z === Z.atjungti && !s.automatas) return 'Automatas jau nuleistas. Uždėk ant jo spynelę su kortele.';
+  if (z === Z.patikrinti && s.patikra.pries && v.t !== 'lizdas') return 'Dėžutėje išmatuok tarp fazės ir nulio (L–N), fazės ir apsauginio laido (L–PE), nulio ir apsauginio laido (N–PE).';
+  if (z === Z.patikrinti && neraItampos(s) && v.t === 'lizdas') return 'Dėžutėje 0 V. Dar kartą patikrink indikatorių lizde: ar jis tebeveikia?';
+  return null;
+};
+for (const z of Object.values(Z)) { const q = z.kitas; z.kitas = (s) => pasiek(s, q(s)); z.dabar = (s) => dabar(s, z); }
 export const zingsniai = Object.values(Z);
 
 const nustatyti = Object.values(Z), g = (id, pozymis, priezastis, taisymas, kur, keisti) => ({ id, pozymis, priezastis, taisymas, kur, zingsniai: nustatyti,
   paruosti: (s) => { s.patikra = {}; s.elek = false; s.band = []; s.z = { palikta: true }; s.uzraktas = false; s.automatas = true; s.rele = true; keisti(s); return s; } });
 const be = (s, ...w) => { s.jungtys = s.jungtys.map((q) => q.filter((x) => !w.includes(x))).filter((q) => q.length > 1 || TIEK.includes(q[0])); };
 export const gedimai = [
-  g('vienaVieta', 'Šviesą valdo tik pirmas klavišas, ir tai ne visada: antras kartais nieko nekeičia.', 'Antrame perjungiklyje sukeisti bendrasis ir tarpinis gnybtai.', 'Atjungus įtampą multimetru rasti bendrąjį gnybtą ir į jį perkelti rudą gyslą.', 'B', (s) => { s.gn.B = { 1: 'r', 2: s.gn.B[2], 3: s.gn.B[1] }; s.rasta.B = false; s.mat.B = []; }),
+  g('vienaVieta', 'Pakeitus antrą perjungiklį, šviesa dega tik vienoje iš keturių klavišų padėčių.', 'Antrame perjungiklyje sukeisti bendrasis ir tarpinis gnybtai.', 'Atjungus įtampą multimetru rasti bendrąjį gnybtą ir į jį perkelti rudą gyslą.', 'B', (s) => { s.gn.B = { 1: 'r', 2: s.gn.B[2], 3: s.gn.B[1] }; s.rasta.B = false; s.mat.B = []; }),
   g('niekada', 'Šviesa neužsidega nė vienoje klavišų padėtyje.', 'Dėžutėje mėlyna gysla į šviestuvą ištrūkusi iš gnybto.', 'Atjungus įtampą mėlynas gyslas vėl sujungti ir patempti.', 'dezute', (s) => { be(s, 'sN'); s.pat.D = false; }),
   g('kaiKada', 'Šviesa dega tik vienoje iš keturių klavišų padėčių.', 'Dėžutėje neprispausta viena tarpinė gysla.', 'Atjungus įtampą patikrinti abi tarpinių gyslų jungtis ir ištrūkusią sujungti.', 'dezute', (s) => { be(s, 'ap', 'bp'); s.pat.D = false; }),
-  g('ismusa', 'Vienoje pirmo klavišo padėtyje iššoka automatas.', 'Tarpinės gyslos sujungtos su mėlynomis.', 'Daugiau nejungti. Atjungus tarpines gyslas atskirti nuo mėlynų ir sujungti tarpusavyje.', 'dezute', (s) => { be(s, 'aj', 'bj'); s.jungtys.find((q) => q.includes('tN')).push('aj'); s.kl = { A: kitiGn('A').indexOf(gnybte(s, 'A', 'j')), B: 0 }; s.automatas = false; s.pat.D = false; }),
+  g('ismusa', 'Vienoje pirmo klavišo padėtyje iššoka automatas.', 'Pirmo perjungiklio tarpinė gysla sujungta su mėlynomis.', 'Automato daugiau nekelti. Užrakinus tarpinę gyslą atskirti nuo mėlynų ir sujungti su kito perjungiklio tarpine.', 'dezute', (s) => { be(s, 'aj', 'bj'); s.jungtys.find((q) => q.includes('tN')).push('aj'); s.kl = { A: kitiGn('A').indexOf(gnybte(s, 'A', 'j')), B: 0 }; s.automatas = false; s.pat.D = false; }),
   g('zybcioja', 'Išjungta šviesa kas kelias sekundes sumirksi.', 'Antro perjungiklio klaviše yra maža lemputė: pro ją teka silpna srovė.', 'Atjungus įtampą įdėti perjungiklį be lemputės. Tikrame bute mechanizmą parenka elektrikas.', 'B', (s) => { s.mech.B = 'lempute'; }),
 ];
-export default { kodas: 'E5', pradine, daiktai, taikiniai, zonos, galimi, kodelNe, antri, parametras, veiksmazodis, atlikti, bukle, ispejimai, klaidos, zingsniai, gedimai, tinklas };
+export default { kodas: 'E5', pradine, daiktai, taikiniai, zonos, zona, galimi, kodelNe, antri, parametras, veiksmazodis, atlikti, bukle, ispejimai, klaidos, zingsniai, gedimai, tinklas };

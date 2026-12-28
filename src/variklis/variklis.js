@@ -49,7 +49,7 @@ export class Eiga {
   galimaAtgal() { return this.istorija.length > 0; }
   atgal() { if (!this.istorija.length) return false; this.s = this.istorija.pop(); this.stabdo = null; return true; }
   tesk() { this.stabdo = null; } // savarankiškai: taisyti neatsukant
-  uzuomina() { this.uzuominos++; return this.zingsnis(); }
+  uzuomina() { if (this.uzuomBus !== this.s) this.uzuominos++; this.uzuomBus = this.s; return this.zingsnis(); }
   balas() { return Math.max(0, 100 - BALAI.klaida * this.klaidos.size - BALAI.uzuomina * this.uzuominos); }
   // „Baigiau“: kas dar neatlikta ir kokios paslėptos klaidos liko
   vertinti() {
