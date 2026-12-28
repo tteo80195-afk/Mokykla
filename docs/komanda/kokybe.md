@@ -1,4 +1,5 @@
-# KOKYBĖ – būsena (2026-12-28, 17:30 UTC)
-**E4: galima rodyti** (kurimas 6c770f6). Trys ankstesnės kliūtys ištaisytos, naršyklėje 1440 ir 390 px patvirtinta; apeiti nepavyko. Bandymo mygtukai be patikros – saugu (laidų neliečia, dėžutė neprijungta).
-→ MOKYKLA (ne kliūtis): E4-4 „automatas“ – išjungus įvadinį, pakeltas automatas „laikosi“ ir gedimas nustatytas be įtampos (100/100); taisyti `logika.js` 180 eil. Kitos smulkmenos – ataskaitoje (E4-5…7).
-S1, P1, L1: tikrinama.
+# KOKYBĖ – būsena (2026-12-28, 18:00 UTC)
+**E4: galima rodyti** (0988d7f); E4-4 ištaisyta (8d92d6e).
+**S1: galima** – visų 6 gedimų užuominos veda iki galo iš tarpinių būsenų (logika: nukrypimai iki 4 veiksmų ir atsitiktiniai ėjimai; naršyklėje 2147 + 537 situacijos).
+`kokybe-atsitiktinis.mjs` S3 taisyklė atnaujinta (DN 40/50, 45°/87°), S3 2×5000 be pažeidimų. `kokybe-radiniai` 21/21, `npm test` 152/152.
+Eilė: E5 → E6 → S4 → P1 → L1.
