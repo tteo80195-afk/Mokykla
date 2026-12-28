@@ -329,6 +329,8 @@ export function atlikti(sena, v) {
 function rankos(s, v, { iv, info, klaida, ok, rodmuo, vandensKeit, nuotKeit, slegyje }) {
   const { t } = v;
   if (s.deme && /^(danga$|linijos$|sujungimas$|kolVieta$|sankirta$|atv)/.test(t)) klaida('ardymas', { rodmuo: 'Ardoma spėjant: kur nuotėkis, nežinia. Užsuk vandenį, kviesk meistrą ir nieko neardyk.' });
+  // įspėti prasminga prieš užsukant; avarijoje („dėmė“) vanduo stabdomas iš karto
+  if (t === 'ventiliai' && s.vanduo && !s.ispeta && !s.deme) klaida('neispeta', { rodmuo: 'Užsukai neįspėjęs: kažkas namuose staiga liko be vandens.' });
   if (t === 'ventiliai') { s.vanduo = !s.vanduo; s.ciaupas = false; if (s.vanduo && s.lin !== null && !s.jung) { klaida('neuzsukta', { rodmuo: 'Atsukta, kol linijos sujungimas nebaigtas: vanduo veržiasi grindyse.', efektas: 'potvynis', vieta: 'sujungimas' }); return ok(); } if (s.vanduo && s.kol && s.lin === null) { klaida('neuzsukta', { rodmuo: 'Atsukta, kai prie paskirstymo nėra linijų: vanduo bėga pro atvirus galus.', efektas: 'potvynis', vieta: 'kolVieta' }); return ok(); } info(s.vanduo ? 'Buto šalto ir karšto vandens ventiliai atsukti.' : 'Buto šalto ir karšto vandens ventiliai užsukti. Stovo ventilių ir skaitiklių plombų neliesk.'); return ok(); }
   if (t === 'ispeti') { s.ispeta = true; info('Namiškiai įspėti: kurį laiką vandens nebus.'); return ok(); }
   if (t === 'meistras') { s.meistras = true; info(s.vanduo ? 'Meistras iškviestas. Iki jo atvykimo užsuk buto ventilius ir nieko neardyk.' : 'Meistras iškviestas. Iki jo atvykimo vandens neatsuk ir nieko neardyk.'); return ok(); }
@@ -377,6 +379,7 @@ export const klaidos = {
   beSlegio: { pav: 'Uždengta be slėgio bandymo', kritine: true, pasekme: 'Paslėptas nuotėkis ir užlieti kaimynai.', kodel: 'Po plytelėmis nuotėkį randa tik vanduo pas kaimynus.', taisyti: 'Atverk dangą, pripumpuok, palauk, patikrink ir tik tada dengk.' },
   beNuoteku: { pav: 'Uždengta neišbandžius nuotekų', pasekme: 'Nesandari mova ilgai lieka nepastebėta.', kodel: 'Nuotekų nesandarumas pridaro daugiausia žalos.', taisyti: 'Atverk dangą, įpilk į kiekvieną atvadą ir apžiūrėk movas.' },
   bePravalos: { pav: 'Atvade nėra pravalos', pasekme: 'Užsikimšus teks ardyti grindis.', kodel: 'Kai atvade 3 ir daugiau prietaisų ar posūkių, jo pradžioje dedama pravala.', taisyti: 'Atverk dangą ir įdėk pravalą atvado pradžioje.' },
+  neispeta: { pav: 'Vanduo užsuktas neįspėjus namiškių', pasekme: 'Kažkas staiga lieka be vandens duše ar virtuvėje.', kodel: 'Apie vandens atjungimą pranešama iš anksto.', taisyti: 'Pirma paspausk „Įspėti namiškius“, tada užsuk buto ventilius.' },
   ardymas: { pav: 'Ardoma aklai dėl paslėpto nuotėkio', pasekme: 'Išardyta, o nuotėkio vieta nerasta: žala ir išlaidos didėja.', kodel: 'Paslėpto nuotėkio vietą randa meistras su įranga.', taisyti: 'Užsuk buto ventilius, kviesk meistrą ir nieko neardyk.' },
   foto: { pav: 'Trasos tinkamai nenufotografuotos', pasekme: 'Vėliau pragręžiamas vamzdis.', kodel: 'Po metų niekas neatsimins, kur galima gręžti.', taisyti: 'Prieš uždengdamas fotografuok su rulete kadre ir išsaugok planą.' },
 };
@@ -386,7 +389,7 @@ const perdarytos = (s) => { s.movos = false; s.pilta.T = false; s.pilta.P = fals
 const V = (d, t, kiek) => ({ d, t, ...(kiek !== undefined && { kiek }) });
 const rk = (t) => V('rankos', t);
 const atverti = (s) => (s.uzd ? rk('danga') : null);
-const uzsukti = (s) => (s.vanduo ? rk('ventiliai') : null);
+const uzsukti = (s) => (s.vanduo ? rk(s.ispeta || s.deme ? 'ventiliai' : 'ispeti') : null);
 const beLiniju = (s) => (s.lin === null ? null : uzsukti(s) || rk('linijos'));
 // prietaisui perkelti reikia išimti linijas, jo atvadą ir jį patį
 const nukelti = (s, x) => atverti(s) || beLiniju(s) || (s.klota[x] !== null ? rk('atv' + x) : rk('v' + s.viet[x]));

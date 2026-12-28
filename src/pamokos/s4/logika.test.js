@@ -153,3 +153,10 @@ test('vamzdį jungiant neišleidus slėgio – klaida; užuomina pirma išleidž
   assert.ok(ids(L.atlikti(uzsukta, { d: 'vamzdis', t: 'jungtisV', kiek: 'instr' })).includes('neuzsukta'));
   assert.deepEqual(ids(L.atlikti({ ...s, iv: false, isl: true }, { d: 'vamzdis', t: 'jungtisV', kiek: 'instr' })), []);
 });
+
+test('vamzdį atjungiant neišleidus slėgio – klaida; užuomina pirma išleidžia', () => {
+  const s = { ...iki('nuimti'), iv: false, isl: false, vamzd: 'ranka' };
+  assert.deepEqual(L.zingsniai.find((q) => q.id === 'vanduo').kitas({ ...s, plokstele: 0, puodas: false, plokste: null }), { d: 'rankos', t: 'ciaupas' });
+  assert.ok(ids(L.atlikti(s, { d: 'rankos', t: 'jungtisV' })).includes('neuzsukta'));
+  assert.deepEqual(ids(L.atlikti({ ...s, isl: true }, { d: 'rankos', t: 'jungtisV' })), []);
+});

@@ -13,6 +13,9 @@ Nepatikrinta: tikras telefonas, kadrų dažnis, klaviatūra.
 - S6-1…S6-4 (edadb9b): „lėtai“ užuomina nebesisuka ratu; movos po perdarymo tikrinamos iš naujo; „dėmėje“ aklas ardymas – klaida;
   atsukus su linijų neturinčiu kolektoriumi – klaida. S4-1: neišleistas slėgis – klaida. S5-1: šlapi darbai su lizdu – klaida iškart.
 
+- S4-2 (vamzdžio atjungimas neišleidus slėgio – klaida, užuomina pirma prie čiaupo) ir S6 smulkmena (užsukus neįspėjus – klaida
+  „neispeta“, išskyrus avariją): `npm test` 166/166, `kokybe-radiniai` 26/26, naršyklėje S4 24/24, S6 23/23.
+
 **Ankstesni bandytojų radiniai** (S3–S6) sutvarkyti (703ca0c … 865845c). Mano klaida fcfd6c1 (S6 surinkimas krito) ištaisyta 865845c.
 - Liko: S5 „Sienos“ telefone – visas kambarys, silikono būsenos panašios; S6 „Planas“ mažai skiriasi nuo „Viso vaizdo“.
 - → KOKYBĖ: `kokybe-atsitiktinis` S3 145 ir 147 eil. tebereikalauja DN 50 ir 45° (su 40 ir 87 – OK).
