@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import L, { tinklas, LAIDAI } from './logika.js';
+import bandymai from './klaidos.bandymai.js';
 import { kelias, Eiga, baigtaBusena } from '../../variklis/variklis.js';
 
 const ids = (r) => r.ivykiai.filter((i) => i.tipas === 'klaida').map((i) => i.id);
@@ -66,6 +67,11 @@ test('įjungus klaidą atlieka fizika', () => {
   let q = f({ jungtys: [['tL', 'jL'], ['tPE', 'sPE', 'jPE'], ['tN', 'sN', 'j1']] }, ['rankos', 'klavisas']); assert.deepEqual(q.id, ['fazeSuNuliu']); assert.equal(q.e.s.automatas, false);
   q = f({ svies: { L: 'svL', N: 'svPE', PE: 'svN' } }, ['rankos', 'klavisas']); assert.equal(q.e.s.rele, false);
   q = f({ jungtys: [['tN', 'sN'], ['tPE', 'sPE'], ['tL', 'jL', 'sL']] }); assert.deepEqual(q.id, ['apeitasJungiklis']);
+});
+test('kiekvienos klaidos pasekmė parodoma', () => {
+  const rasta = new Set();
+  for (const [id, z, v, pat] of bandymai) { const e = new Eiga(L, 'pats', { pradine: { ...iki(z), ...pat } }), m = []; for (const [d, t, kiek, t2] of v) { m.push(...ids(e.daryk({ d, t, t2, kiek }))); if (e.stabdo) break; } assert.ok(m.includes(id), id + ' ' + JSON.stringify(m)); rasta.add(id); }
+  assert.deepEqual(Object.keys(L.klaidos).filter((k) => !rasta.has(k)), []);
 });
 test('visi gedimai: požymis tikras ir pataisoma', () => {
   assert.ok(L.gedimai.length >= 4);

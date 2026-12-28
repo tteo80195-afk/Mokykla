@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import L, { nuotekiai, SK } from './logika.js';
+import bandymai from './klaidos.bandymai.js';
 import { kelias, Eiga, baigtaBusena } from '../../variklis/variklis.js';
 const ids = (r) => r.ivykiai.filter((i) => i.tipas === 'klaida').map((i) => i.id);
 const iki = (id) => kelias(L, L.pradine(), L.zingsniai.slice(0, L.zingsniai.findIndex((q) => q.id === id))).s;
@@ -15,28 +16,7 @@ test('teisingas kelias: išlaikyta 100, jokio nuotėkio', () => {
 });
 test('kiekviena klaida pasiekiama ir turi pasekmę', () => {
   const rasta = new Set(), tik = (id, r) => { assert.ok(r.id.includes(id) || L.bukle(r.e.s).includes(id), id + ' ' + JSON.stringify(r.id) + JSON.stringify(L.bukle(r.e.s))); rasta.add(id); };
-  tik('neuzsuktas', daryk(L.pradine(), ['raktas', 'ventK']));
-  tik('beKibiro', daryk(iki('slegis'), ['raktas', 'ventK']));
-  tik('atviras', daryk(iki('zarneles'), ['rankos', 'ventK', 'letai']));
-  tik('zarneleReplemis', daryk(iki('maisytuvas'), ['raktas', 'mlK']));
-  tik('zarneleLaisva', daryk(iki('zarneles'), ['zarnele', 'mlK', -0.5]));
-  tik('bePado', daryk(iki('maisytuvas'), ['maisytuvas', 'anga']));
-  tik('maisytuvasSukiojasi', daryk(iki('tvirtinti'), ['tvirtinimas', 'smeige'], ['vraktas', 'smeige', 0.125]));
-  tik('keramika', daryk(iki('tvirtinti'), ['tvirtinimas', 'smeige'], ['vraktas', 'smeige', 1.5]));
-  tik('sukeistos', daryk(iki('ventiliai'), ['tarpine', 'galasK'], ['rankos', 'galasK', 'prilaiko', 'ventS']));
-  tik('susukta', daryk(iki('ventiliai'), ['tarpine', 'galasK'], ['rankos', 'galasK', 'sukasi', 'ventK']));
-  tik('beTarpines', daryk(iki('ventiliai'), ['rankos', 'galasK', 'prilaiko', 'ventK']));
-  tik('neuzverzta', daryk(iki('voztuvas'), ['vtarpine', 'skyle'], ['voztuvas', 'skyle'], ['vtarpine', 'skyleAp'], ['vverzle', 'skyleAp', 0]));
-  tik('perverzta', daryk(po('ventiliai'), ['raktas', 'jK', 1]));
-  tik('beVoztTarpines', daryk(iki('voztuvas'), ['voztuvas', 'skyle']));
-  tik('beKugines', daryk(iki('sifonas'), ['sifonas', 'voztGalas', 4]));
-  tik('kugineAtvirksciai', daryk(iki('sifonas'), ['kugine', 'sifGalas', 'atvirksciai']));
-  tik('priesnuolydis', daryk(iki('sifonas'), ['kugine', 'sifGalas', 'gerai'], ['sifonas', 'voztGalas', -3]));
-  tik('beSifono', daryk(iki('sifonas'), ['tiesus', 'voztGalas']));
-  tik('beNuotekos', daryk(iki('sifonas'), ['rankos', 'ventS', 'letai'], ['rankos', 'svirtis']));
-  tik('staigiai', daryk(iki('slegisBand'), ['rankos', 'ventS', 'staigiai']));
-  tik('purkstukas', daryk(iki('purkstukas'), ['rankos', 'svirtis']));
-  const np = iki('slegisBand'); np.plauta = { K: false, S: false }; tik('neplauta', daryk(np));
+  for (const [id, z, v, pat] of bandymai) tik(id, daryk({ ...iki(z), ...pat }, ...v));
   assert.deepEqual(Object.keys(L.klaidos).filter((k) => !rasta.has(k)), []);
 });
 test('neužveržta jungtis varva, popierius tai parodo, priveržus – sausa', () => {

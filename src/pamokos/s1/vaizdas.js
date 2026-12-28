@@ -140,7 +140,7 @@ export function kurti(sc) {
     rodymas: { saule: [650, 2300, 2300], taikinys: [150, 620, 200], aprep: 980 },
     rentgenas: { pav: 'Sifono pjūvis', f: (v) => { rent = v; if (pask) atnaujink(pask, { anim: false }); } },
     zonos: {
-      visas: { is: [760, 1290, 2100], i: [180, 640, 180], plotis: 1150, aukstis: 900 },
+      visas: { is: [860, 1290, 2100], i: [330, 610, 180], plotis: 1420, aukstis: 940 },
       ventiliai: { is: [0, 680, 900], i: [0, 555, 70], plotis: 300, aukstis: 270 },
       stalas: { is: [ST.x + 60, ST.y + 480, ST.z + 720], i: [ST.x + 30, ST.y + 70, ST.z + 20], plotis: 480, aukstis: 340 },
       virsus: { is: [230, 1290, 950], i: [0, 850, 170], plotis: 600, aukstis: 400 },
