@@ -1,6 +1,6 @@
 // Visa pamoka per tikrus mygtukus: node scripts/narsykle/eiga.mjs S1 stalas|mobilus 1|2 [kadrų aplankas]
 // 1 dalis – pradžia, parodymas, su pagalba; 2 dalis – pats, gedimas, pasitikrinimas
-import { atidaryk } from './atidaryk.mjs'; const [, , kod, kur, dalis, kadr] = process.argv, mob = kur === 'mobilus', K = `${kadr}/${kod}${mob ? 'm' : 's'}`;
+import { atidaryk } from './atidaryk.mjs'; const [, , kod, kur, dalis, kadr] = process.argv, mob = kur === 'mobilus', K = `${kadr || 'kadrai'}/${kod}${mob ? 'm' : 's'}`;
 const { b, p } = await atidaryk({ mob, greitai: !kadr, ramu: !process.env.JUDESYS }); p.setDefaultTimeout(8000); const sp = (s) => (mob ? p.tap(s) : p.click(s)); let n = 0; const foto = async (v) => { if (kadr) await p.screenshot({ path: `${K}-${v}.png` }); };
 const perpilda = async (kur) => { const r = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth); if (r > 0) console.log('PERPILDA', kur, r); };
 // vienas veiksmas per mygtukus

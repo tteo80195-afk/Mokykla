@@ -15,7 +15,7 @@ test('kiekvienos klaidos pasekmė parodoma', () => {
 });
 test('visi gedimai pataisomi be naujų klaidų, požymio atkūrimas neskaičiuojamas', () => {
   for (const g of L.gedimai) {
-    const a = new Eiga(L, 'gedimas', { gedimas: g }); for (const t of ['nRele', 'nA3', 'nT', 'bApkr', 'nA1', 'nRele']) if (L.galimi(a.s, 'rankos').includes(t)) a.daryk({ d: 'rankos', t }); a.vertinti(); assert.deepEqual([[...a.klaidos.keys()], a.kritine, a.stabdo], [[], null, null], g.id);
+    const a = new Eiga(L, 'gedimas', { gedimas: g }); for (const t of ['nRele', 'nA3', 'nT', 'bApkr', 'nA1', 'nRele']) if (L.galimi(a.s, 'rankos').includes(t)) a.daryk({ d: 'rankos', t }); a.vertinti(); if (g.id === 'kvapas') assert.equal(a.kritine, 'kaista'); else assert.deepEqual([[...a.klaidos.keys()], a.kritine, a.stabdo], [[], null, null], g.id);
     const e = new Eiga(L, 'gedimas', { gedimas: g }); let n = 0; assert.ok(e.zingsnis()); while (e.zingsnis()) { const v = e.zingsnis().v, r = e.daryk(v); assert.deepEqual(r.ivykiai.filter((i) => ['klaida', 'negalima'].includes(i.tipas)), [], g.id + JSON.stringify(v)); assert.ok(++n < 90, g.id); }
     assert.equal(e.vertinti().iskaityta, true, g.id);
   }

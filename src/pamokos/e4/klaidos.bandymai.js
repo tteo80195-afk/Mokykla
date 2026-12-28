@@ -16,5 +16,6 @@ export default [
   ['bePE', 'grupes', [['kab1', 'G1', 'L'], ['kab1', 'N1', 'N'], ['kab2', 'G2', 'L'], ['kab2', 'N1', 'N'], ['kab2', 'PE', 'PE'], ...ap]],
   ['laisvas', 'verzti', [['dinam', 'vApar', 'mom'], ['dinam', 'vAut', 'ranka'], ['dinam', 'vSyn', 'mom'], ['rankos', 'laidai']]],
   ['perverzta', 'verzti', [['dinam', 'vAut', 'per']]],
+  ['kaista', 'zymos', [['rankos', 'nIv'], ['rankos', 'nIv']], { z: { kvapas: true } }],
   ['nebandyta', 'bandyti', [['piestukas', 'data']]],
 ];
