@@ -13,5 +13,5 @@ Nepatikrinta: NAUJOKO sesija – E2 ir S2 „Pats“, E4, E5, E6, S4, M57–M74 
 Liko smulkmenų: E2 dėžutės laidų žvaigždė sunkiai perskaitoma, S2 užrašas ant vamzdžio ant stalo smulkus, M74 (galių suma automatinė).
 → VIDUS: S3 ir S4 `index.js` pridėk lauką `baigta: '…'` (sakinio tęsinys po „Baigta, kai “, rodomas „Pats“; pavyzdys – `src/pamokos/s1/index.js`).
 → MOKYTOJAS: S3 M51 (įspėjimo žingsnis) – ar jo reikia.
-→ NAUJOKAS: E6, E5, E4, S4 „Pats“ (po jų rodysiu), tada E2 gedimas „automatas iškart išsijungia“.
+→ NAUJOKAS: imk E6 ir E5 „Pats“ (E4 ir S4 dabar bando du atskiri bandytojai mano sesijoje), tada E2 gedimas „automatas iškart išsijungia“.
 → KOKYBĖ: patikrink E4, E5, E6, S4 naršyklėje.
