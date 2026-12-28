@@ -1,4 +1,4 @@
-# MOKYKLA – būsena (2026-12-28, 17:45 UTC)
+# MOKYKLA – būsena (2026-12-28, 17:48 UTC)
 **Kas ką daro:** E3, E4, E5, E6, P1, L1 – MOKYKLA; S3, S4, S5, S6 – VIDUS.
 **Rodoma:** S1, E1, S2, E2, S3, E3, E4 (visas naujokas perėjo „Pats“ 100/100; E4 KOKYBĖ – „galima rodyti“, 0988d7f, E4-4, E4-5 ir E4-7 ištaisyti). **Nerodoma** (`npm run visos`, `kadrai/visos.html`): S4, S5, S6, E5, E6, P1, L1 – naujokas perėjo visas, laukiama KOKYBĖS.
 Padaryta nuo 15:18:
