@@ -41,3 +41,9 @@ test('stende: be kištuko ištraukimo ir trijų matavimų dirbti neleidžiama', 
   assert.deepEqual(kl(jun), ['tinkle']); d('indikatorius', 'stG'); assert.equal(s.ind.st, false); d('rankos', 'kist'); assert.deepEqual(kl(jun), ['nepatikrinta']);
   d('indikatorius', 'stG'); assert.equal(s.ind.st, false); d('indikatorius', 'lizS'); d('indikatorius', 'stG'); assert.deepEqual(kl(jun), ['nepatikrinta']); d('indikatorius', 'lizS'); assert.deepEqual(kl(jun), []);
 });
+test('gedimas „automatas“: kelti į trumpąjį antrą kartą – klaida, ištraukus šildytuvą – ne', () => {
+  const g = L.gedimai.find((x) => x.id === 'automatas'), kl = (r) => r.ivykiai.filter((i) => i.tipas === 'klaida').map((i) => i.id), k = { d: 'rankos', t: 'nA3' }, sild = { d: 'rankos', t: 'prSild' };
+  const a = new Eiga(L, 'gedimas', { gedimas: g }); assert.deepEqual(kl(a.daryk(k)), []); assert.equal(a.s.n.a[3], false); assert.deepEqual(kl(a.daryk(k)), ['kelia']); assert.equal(a.s.n.a[3], false);
+  a.daryk(sild); assert.deepEqual(kl(a.daryk(k)), []); assert.equal(a.s.n.a[3], true); assert.equal(a.s.z.rasta, true);
+  const b = new Eiga(L, 'gedimas', { gedimas: g }); b.daryk(k); b.daryk(sild); assert.deepEqual(kl(b.daryk(k)), []); while (b.zingsnis()) b.daryk(b.zingsnis().v); assert.equal(b.vertinti().balas, 100);
+});

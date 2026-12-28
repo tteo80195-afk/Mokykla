@@ -176,7 +176,7 @@ export function atlikti(sena, v) {
     if (/^nA/.test(t)) {
       const i = +t[2]; s.n.a[i] = !s.n.a[i];
       if (!s.n.a[i]) { if (s.n.iv && s.n.rele && !s.z.tinklas) { s.z.matyta = { ...s.z.matyta, [i]: true }; const gedes = i === 3 && !s.sild; pasek(`${i + 1} automatas išjungtas. ${gedes ? 'Šildytuvas ir taip ištrauktas.' : `Nustojo veikti: ${VEIKIA[i]}.${i === 3 ? ' Jis įjungtas į lizdą su užrašu „Kambario lizdas“.' : ''}`}`); } else info(`${i + 1} automatas išjungtas.`); return ok(); }
-      if (s.z.trump === i && s.sild && gyva(s, i)) { s.n.a[i] = false; s.z.kelta = (s.z.kelta || 0) + 1; pasek(s.z.kelta > 1 ? 'Automatas vėl iššoko. Daugiau nebekelk: kiekvienas trumpasis jungimas kaitina laidus. Pirma ištrauk prietaisus.' : 'Automatas iššoko tą pačią akimirką.', 'nA' + i); return ok(); }
+      if (s.z.trump === i && s.sild && gyva(s, i)) { s.n.a[i] = false; trumpai('Automatas iššoko tą pačią akimirką.', i); return ok(); }
       if (!s.n.iv || !s.n.rele) { info(`${i + 1} automatas pakeltas, bet srovės jame nėra: išjungt${s.n.iv ? 'a nuotėkio relė' : 'as įvadinis jungtuvas'}. Ar grandinė sveika, dar nežinia.`); return ok(); }
       jungti(`${i + 1} automatas įjungtas ir laikosi.`, i); return ok();
     }
@@ -265,10 +265,15 @@ export function atlikti(sena, v) {
   }
   return ne('Su šiuo daiktu čia nieko nepadarysi.');
 
+  // Svirtelė pakelta į trumpąjį jungimą: pirmas kartas parodo gedimą, antras – jau klaida
+  function trumpai(tekstas, i) {
+    s.z.kelta = (s.z.kelta || 0) + 1;
+    pasek(s.z.kelta > 1 ? 'Automatas vėl iššoko.' : tekstas + ' Nebekelk: pirma ištrauk prietaisus.', 'nA' + i); if (s.z.kelta > 1) klaida('kelia');
+  }
   // Po svirtelės pakėlimo: ar relė laikosi
   function jungti(tekstas, i) {
     if (s.z.kvapas && s.n.iv) { klaida('kaista'); return; }
-    if (s.z.trump !== undefined && s.sild && gyva(s, s.z.trump)) { s.n.a[s.z.trump] = false; info(tekstas); pasek(`Tą pačią akimirką iššoko ${s.z.trump + 1} automatas: jo grandinėje trumpasis jungimas.`, 'nA' + s.z.trump); return; }
+    if (s.z.trump !== undefined && s.sild && gyva(s, s.z.trump)) { s.n.a[s.z.trump] = false; info(tekstas); trumpai(`Tą pačią akimirką iššoko ${s.z.trump + 1} automatas: jo grandinėje trumpasis jungimas.`, s.z.trump); return; }
     const q = s.z.nuotekis;
     if (q !== undefined && gyva(s, q)) { s.n.rele = false; if (i === q) s.z.rasta = true; pasek(i === q ? `Vos įjungus ${q + 1} automatą, iššoko nuotėkio relė. Nuotėkis – šioje grandinėje.` : 'Nuotėkio relė vėl iššoko. Kuri grandinė kalta? Išjunk visus automatus ir junk po vieną.', 'nRele'); return; }
     info(tekstas);
@@ -321,6 +326,7 @@ export const klaidos = {
   bendra: { pav: 'Orkaitė neturi savo linijos', pasekme: 'Įjungus orkaitę ir virdulį kartu kabelis ir automatas perkraunami: automatas po kurio laiko gali išsijungti.', kodel: `Kartu jie ima apie ${Math.round((GALIA.virdulys + GALIA.orkaite) / F.U_TINKLO)} A, o automatas B16 skirtas 16 A.`, taisyti: 'Galingam prietaisui plane nubraižyk atskirą liniją su savu automatu.' },
   sviesa: { pav: 'Šviesa toje pačioje grupėje kaip lizdai', pasekme: 'Sugedus prietaisui lizde, dingsta ir šviesa – skydelio ieškai tamsoje.', kodel: 'Automatas išjungia visą savo grupę.', taisyti: 'Šviesai plane nubraižyk atskirą grupę.' },
   vienarele: { pav: 'Per daug grupių už vienos relės', pasekme: 'Relė gali išsijungti be jokio gedimo, ir tada užgęsta visas butas.', kodel: `Mažyčiai grandinių nuotėkiai susideda: čia ${NUOT.reduce((a, b) => a + b)} mA, o 30 mA relei leistina iki ${IDN / 3} mA.`, taisyti: 'Grupes padalyk dviem relėms.' },
+  kelia: { pav: 'Iššokęs automatas keliamas vėl ir vėl', pasekme: 'Kiekvienas trumpasis jungimas kaitina laidus ir automato kontaktus.', kodel: 'Automatas iššoko dėl gedimo. Kol gedimas prijungtas, jis iššoks kiekvieną kartą.', taisyti: 'Nebekelk. Ištrauk iš tos grandinės lizdų visus prietaisus, tada svirtelę pakelk vieną kartą.' },
   nebandyta: { pav: 'Data užrašyta, o relė neišbandyta', pasekme: 'Užstrigusi relė neišjungs, kai žmogų nutrenks.', kodel: 'Ilgai nejudintas mechanizmas gali užstrigti. Iš išorės to nematyti.', taisyti: 'Paspausk mygtuką T. Relė turi iššokti iš karto. Tada ją įjunk ir užrašyk datą.' },
 };
 
