@@ -343,8 +343,8 @@
     },
     {
       "pozymis": "Šviesa neįsijungia nė vienoje padėtyje",
-      "priezastis": "Nutrūkusi tarpinė gysla, nulis neprijungtas ar perdegusi lemputė",
-      "taisymas": "Patikrinti lemputę, tada be įtampos – gyslų vientisumą"
+      "priezastis": "Nutrūkusi maitinimo ar šviestuvo fazės gysla (arba abi tarpinės), neprijungtas nulis ar perdegusi lemputė",
+      "taisymas": "Patikrinti lemputę, tada be įtampos – fazės, nulio ir tarpinių gyslų vientisumą"
     },
     {
       "pozymis": "Šviesa dega tik kai kuriose padėtyse",
