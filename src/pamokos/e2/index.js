@@ -5,6 +5,7 @@ export default {
   kodas: 'E2', sritis: 'Elektra', logika, kurti, duom,
   kam: 'Lizdas gali veikti ir tada, kai jo apsauga nutrūkusi. Čia nuo saugaus atjungimo iki elektriko matavimų pakeisi lizdą taip, kad apsauga liktų vientisa ir jam, ir tolimesniems lizdams.',
   rezultatas: 'Kištukinis lizdas su nenutrūkstančia apsauga ir kabeliu į kitą lizdą.',
+  baigta: 'skydelio užrašuose pasirinkta grandinė, lizdas prijungtas ir uždarytas, elektrikas viską išmatavo, automatas įjungtas ir nuotėkio relė išbandyta.',
   paruosta: 'Mokomojoje sienoje įmontuotos trys dėžutės, vienoje jų – ateinantis kabelis. Laidų galai laikinai uždaryti gnybtais. Tau reikia rasti tinkamą vietą.',
   atsargiai: 'Simuliatorius nesuteikia teisės dirbti elektriku. Tikrą darbą turi atlikti ar patikrinti atestuotas elektrikas.',
   prielaidos: [

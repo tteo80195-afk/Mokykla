@@ -5,6 +5,7 @@ export default {
   kodas: 'S1', sritis: 'Santechnika', logika, kurti, duom,
   kam: 'Praustuvas be tvarkingų jungčių iš pradžių tik laša, o po mėnesio – išbrinkusi spintelė ir šlapios kaimynų lubos. Čia surinksi visą mazgą: maišytuvą, žarneles, dugno vožtuvą ir sifoną – ir pats įrodysi, kad jis sausas.',
   rezultatas: 'Veikiantis praustuvas, kurio visos penkios jungtys patikrintos popieriumi.',
+  baigta: 'maišytuvas prijungtas ir praplautas, jungtys patikrintos ir atsukus vandenį, ir pilnu praustuvu, o po 15 minučių viskas tebėra sausa.',
   paruosta: 'Praustuvas jau pakabintas, sienoje yra vandens ir nuotekų išvadai, ant ventilių užsuktos aklės.',
   atsargiai: null,
   prielaidos: [

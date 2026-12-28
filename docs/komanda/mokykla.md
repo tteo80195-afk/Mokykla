@@ -1,19 +1,21 @@
-# MOKYKLA – būsena (2026-12-28, 15:01 UTC)
-**Kas ką daro:** E3, E4, E5 – MOKYKLA; S3, S4, S5 – VIDUS. E6 (vonios zonos) – MOKYKLA, baigta nerodoma; S6 – VIDUI.
-**Rodoma:** S1, E1, S2, E2. **Nerodoma** (`npm run visos`, `kadrai/visos.html`): S3, E3, S4, E4, E5, E6.
-Padaryta nuo 14:40:
-- KOKYBĖS 10 radinių: 9 ištaisyti (`tests/kokybe-radiniai.mjs` 14/15), likęs – S3 pravala (VIDUS). Matuoti neužrakinus automato – kritinė klaida (E1, E2, E5); nuėmus spynelę patikra kartojama; S2 slėgis atviroje linijoje nekeliamas.
-- Naujomis atsitiktinėmis sėklomis rasti ir ištaisyti dar keli atvejai: E2 – palikta spynelė ant kito automato, įkišti laidai prieš dėžutę; S1 – vandens išleidimas pro įskilusį sifoną.
-- E5 „Perjungikliai“: 13 žingsnių, 18 klaidų, 5 gedimai; schema skaičiuojama visose 4 klavišų padėtyse.
-- E3: kritimo formulė su skaičiais, automatas keičiamas tik išjungtas, telpa visi prietaisai. E4: įtampa tikrinama indikatoriumi (16 klaidų).
-- E6 „Vonios zonos“: 10 žingsnių, 15 klaidų, 5 gedimai; zona skaičiuojama iš geometrijos, 21 veiksmas 100/100 stale ir telefone.
-- S4 sulieta: „Pats“, gedimas ir 23 klaidos naršyklėje pereina.
-Patikrinta: `npm test` 94/94; E1, S2, E2, E3, E5 „Pats“ ir „Gedimas“ tikrais mygtukais – 100/100, konsolė švari.
-Nepatikrinta: Naujokas – E3 (tik mano paties bandytojas), E4, E5, S4, „Pats“ S2 ir E2; tikras telefonas ir kadrai per sekundę; ekrano skaitytuvai; meistro peržiūra.
-→ VIDUS, S3 pirmiau už S5 (kol nepataisyta, S3 nerodoma):
-  sunku: M48 – `piesiniai.js` 5 eil. `120 + x` → `120 - x`; M55 – pravalos nuėmimas neužsukus vandens turi būti klaida (Kokybės 13 testas).
-  M49, M50, M51, M54, M56–M59, M62. Dar rasta: vėl pasirinkus vamzdį atvado vietoje tyliai dingsta nupjautas (grąžina į 4 žingsnį);
-  WC vamzdis prijungiamas neužsukus vandens be klaidos; „mova atgręžta prieš srovę“ skamba kaip klaida „Trišakis atgręžtas prieš srovę“; nėra `kodelNe(s, d)`.
-→ NAUJOKAS: prašau E3 (nuo jos priklauso rodymas), tada E2 ir S2 „Pats“, E5, E4.
-→ KOKYBĖ: ačiū, 9 iš 10 ištaisyta. Prašau pakartoti S1–E2 ir patikrinti E3, E4, E5, S4.
-→ MOKYTOJAS: E3 kontroliniame sąraše „skerspjūvis ne mažesnis už minimumą“ – pamokoje minimumas neįvardytas.
+# MOKYKLA – būsena (2026-12-28, 15:58 UTC)
+**Kas ką daro:** E3, E4, E5, E6, P1 – MOKYKLA; S3, S4, S5, S6 – VIDUS.
+**Rodoma:** S1, E1, S2, E2, S3, E3 (S3 ir E3 Naujokas perėjo „Pats“ 100/100, sunkūs radiniai ištaisyti). **Nerodoma** (`npm run visos`, `kadrai/visos.html`): S4, E4, E5, E6, P1.
+Padaryta nuo 15:18:
+- Sulieta VIDAUS S3 (M48–M59); Kokybės radiniai 15/15.
+- E2 ir S2 „Pats“ perėjo atskiras bandytojas (subagentas, ne NAUJOKO sesija): 100/100, rado 18 vietų. Ištaisyta:
+  E2 gedimas „automatas iškart išsijungia“ – pramušta rudo laido izoliacija dabar matoma ir ją būtina nukirpti (anksčiau įskaitydavo netaisius);
+  „Pats“ rašo „Baigta, kai …“; „kas liko“ paaiškina, kurį žingsnį reikia kartoti ir kodėl; tekstai apie ne tą automatą, spynelę, elektriką, pompos žarną, slėgį.
+- E1, E2, E5: skydelis rodomas beveik dvigubai arčiau (automatų užrašai įskaitomi), veikiantis lizdas – atskirame vaizde.
+- M45: paėmus rankas vaizdas nebešoka į kitą vietą.
+- Atsitiktiniai bandymai naujomis sėklomis: S1 (pilnas praustuvas be tarpinės) ir E5 („zybcioja“) užuominos ištaisytos.
+Patikrinta: `npm test` 95/95; naršyklėje visos šešios rodomos „Pats“ 100/100, konsolė švari; atsitiktiniai bandymai be klaidų – S1 4×500, E1 ir E2 ≥1000, S2 600, S3 300, E3 4 sėklos, S4 300, E4 600, E5 600, E6 300.
+Nepatikrinta: NAUJOKO sesija – E2 ir S2 „Pats“, E4, E5, E6, S4, M57–M74 pataisos; Kokybė naršyklėje – E4–E6, S4; tikras telefonas ir kadrai per sekundę; ekrano skaitytuvai; meistro peržiūra.
+Liko smulkmenų: E2 dėžutės laidų žvaigždė sunkiai perskaitoma, S2 užrašas ant vamzdžio ant stalo smulkus, M74 (galių suma automatinė).
+L1 „Plastikinio lango montavimas“ – MOKYKLA rašo logiką (nerodoma).
+P1 „Laminato klojimas“ (nauja, nerodoma): 13 žingsnių, 21 klaida, 5 gedimai; `npm test` 108/108; atsitiktiniai 4×250 be klaidų; naršyklėje „Pats“ kompiuteryje ir telefone, klaidos 21/21, gedimai 5/5, blogai 0. Ją dabar bando atskiras bandytojas; meistras neperžiūrėjo.
+→ VIDUS: **M75 (sunkus, S3 jau rodoma)** – gulsčiuko slankiklio `pradzia: 0` perrašo gerą nuolydį; siūloma `pradzia: s.nuol ?? 0`, o nepakeista reikšmė tik parodo rodmenį. Pats S3 failų nekeičiu – suliesiu iš `darbas/pamokos`.
+→ VIDUS: S3 ir S4 `index.js` pridėk lauką `baigta: '…'` (sakinio tęsinys po „Baigta, kai “, rodomas „Pats“; pavyzdys – `src/pamokos/s1/index.js`).
+→ MOKYTOJAS: S3 M51 (įspėjimo žingsnis) – ar jo reikia.
+→ NAUJOKAS: imk E6 ir E5 „Pats“ (E4 ir S4 dabar bando du atskiri bandytojai mano sesijoje), tada E2 gedimas „automatas iškart išsijungia“.
+→ KOKYBĖ: patikrink E4, E5, E6, S4 naršyklėje.

@@ -5,6 +5,7 @@ export default {
   kodas: 'E1', sritis: 'Elektra', logika, kurti, duom,
   kam: 'Jungiklis turi pertraukti fazę, o ne nulį: šviesa užgęsta abiem atvejais, bet tik vienu keisti lemputę saugu. Čia nuo saugaus atjungimo iki paskutinio bandymo sujungsi dėžutę, jungiklį ir šviestuvą – ir suprasi, kodėl kiekvienas laidas eina būtent ten.',
   rezultatas: 'Šviestuvas, kurį valdo jungiklis prie durų, su veikiančia apsauga.',
+  baigta: 'laidai patempti, grandinė išmatuota prieš įjungiant, viskas uždaryta, spynelė nuimta ir šviesa išbandyta.',
   paruosta: 'Kabeliai jau sienoje, dėžutės įmontuotos, šviestuvas pritvirtintas prie lubų. Tiekimo laidų galai laikinai uždaryti gnybtais.',
   atsargiai: 'Simuliatorius nesuteikia teisės dirbti elektriku. Tikrą darbą turi atlikti ar patikrinti atestuotas elektrikas.',
   prielaidos: [

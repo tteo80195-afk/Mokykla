@@ -52,6 +52,7 @@ Parduotuvių ir elektrikų svetainės teigia, kad pats gali pakeisti lemputę, l
 
 - **S6 (trasavimas):** WC atvado skersmuo (110 mm) – projektavimo praktika; trapo nevėdinamo atvado nuolydis 0,018 imtas iš STR 2.07.01 lentelės paieškos ištraukos. Kiti skaičiai – tie patys, kaip S1–S4.
 - **E6 (vonios zonos):** 1-52 taisyklės skaitytos temidy.lt kopijoje per santrauką gaunantį įrankį, ne pačiam perskaičius visą tekstą. Ar tai galiojanti redakcija, nepatikrinta. Paslėptų laidų gylio (129 p.) pamokoje nerašiau: perskaityta formuluotė kelia abejonių. Dušo be padėklo atstumai (5 priedo paveikslas) neperskaityti.
+- **S3 (greitis):** 0,7 m/s valumo greitis (ir nuolydis bent 1:DN) rastas STR 2.07.01 paieškos ištraukoje; punkto numeris ir ar tai galioja pastato vidaus atvadui – nenustatyta. Pamokos riba lieka 1,8–4,4 cm metrui.
 
 ## Skaičiai pagal pamokas
 
@@ -185,6 +186,7 @@ Lentelės sudarytos iš `data/pamokos/*.json`.
 | 4 | 0,018-0,044 | m/m (praustuvo nevėdinamo atvado nuolydis, 1,8-4,4 cm metrui) | STR 2.07.01:2003 „Vandentiekis ir nuotekų šalintuvas“ | priedo lentelė „III sistemos nevėdinamų nuotakų įrengimo apribojimai“ | taip |
 | 4 | 0,02 | m/m (WC atvado nuolydis, 2 cm metrui) | projektavimo praktika | - | ne |
 | 4 | 0,02 | m/m (mažiausias nuolydis grunte ar po rūsio grindimis) | STR 2.07.01:2003 | punkto numeris nenustatytas | ne |
+| 4 | 0,7 | m/s (tekėjimo greitis, kuriam esant mažo skersmens nuotakas išsiplauna; ar taikoma pastato atvadui, nepatikrinta) | STR 2.07.01:2003 | punkto numeris nenustatytas | ne |
 | 5 | statmenai, su nuožula | galo paruošimas | gamintojo montavimo rekomendacijos | - | ne |
 | 6 | apie 10 | mm (atitraukimas plėtimuisi) | gamintojo montavimo rekomendacijos | - | ne |
 | 7 | 45 | ° (prietaisų atšakų trišakiai ir alkūnės) | Kauno butų ūkio įmonės vandentiekio ir nuotekų sistemų įrengimo tvarka | 38 pav. pastaba | ne |

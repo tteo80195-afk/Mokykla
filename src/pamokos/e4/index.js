@@ -5,6 +5,7 @@ export default {
   kodas: 'E4', sritis: 'Elektra', logika, kurti, duom,
   kam: 'Kai dingsta šviesa arba išmuša automatas, pirmiausia einama prie skydelio. Čia išmoksi jį skaityti ir saugiai naudoti uždarytą, o stende be įtampos pats surinksi jo schemą.',
   rezultatas: 'Sužymėtas buto skydelis, grupių planas ir stende surinkta relė su dviem grupėmis.',
+  baigta: 'aparatai atpažinti, automatai sužymėti, grandinės paskirstytos relėms, stendas surinktas ir patikrintas, išbandyta buto relė ir pamatuotas atstumas iki dujų.',
   paruosta: 'Buto skydelis veikia, jo gaubtas uždarytas. Mokomasis stendas – ant sienos dešinėje. Jo kištukas dar lizde.',
   atsargiai: 'Simuliatorius nesuteikia teisės dirbti elektriku. Tikro skydelio gaubto neatidaryk: tokį darbą turi atlikti ar patikrinti atestuotas elektrikas.',
   prielaidos: [

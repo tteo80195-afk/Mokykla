@@ -51,6 +51,7 @@ export function kurti(sc) {
   zona(DUJ - 1000 * SK.dujos, DUJ + 1000 * SK.dujos, LUB, ['Prie dujų', '0,5 m į šonus']); zona(DUS - 1000 * SK.dusas, DUS, 2250, ['Dušo 2 zona', '0,6 m į šoną']); g.add(kab); kab.visible = false;
   // laidai: t – ateinantis, o – išeinantis, p ir g – du trumpo laido galai
   const w = {}, naujas = (id, k) => { w[id] = new D.Gysla(k); g.add(w[id].g); w[id].g.visible = false; }; for (const [id, [, k]] of Object.entries(LAIDAI)) naujas(id, k); for (const k of P) naujas('g' + k, k); naujas('tilt', '1');
+  const zaizda = grupe(tinkl(cil(1.62, 7, 20), std({ color: '#1d1512', roughness: 0.95 })), tinkl(cil(1.68, 3.2, 20), M.varis)); zaizda.visible = false; g.add(zaizda); // rėmo pramušta izoliacija
   const gn = Array.from({ length: 6 }, () => { const o = { 1: D.gnybtas(1), 2: D.gnybtas(2), 3: D.gnybtas(3) }, q = new THREE.Group(); Object.values(o).forEach((x) => q.add(x)); q.o = o; g.add(q); q.visible = false; return q; });
   // prietaisai
   const ind = D.indikatorius(), zA = ind.A, zB = ind.B, juM = std({ color: '#26292b', roughness: 0.5 }), viela = tinkl(new THREE.BufferGeometry(), juM);
@@ -94,6 +95,7 @@ export function kurti(sc) {
       dek(id, t, plikas(id), at && (id[0] === 't' || s.apv), anim);
       if (pt) { const x = { L: -1, PE: 0, N: 1 }[k], kur = P.find((q) => s.liz[q] === id); dek('g' + k, kur ? iPorta(M0, kur, x * 3) : [M0, B.clone().add(v3(x * 26, -26, 66 + ilg * 10)), B.clone().add(v3(x * 44, -42, 82 + ilg * 8)), B.clone().add(v3(x * 58, -56 - ilg * 10, 96))], n, at && s.apv, anim); }
     }
+    { const q = tsk.gL, i = P.some((k) => s.liz[k] === 'pL') ? 1 : 2, d = q[i + 1].clone().sub(q[i - 1]).normalize(); zaizda.visible = !!s.pazeista && at && s.apv; zaizda.position.copy(q[i]); zaizda.quaternion.setFromUnitVectors(v3(0, 1, 0), d); }
     { const a = portas('N'), b = portas('PE'); dek('tilt', [a.clone().addScaledVector(aukstyn, -4), a.clone().addScaledVector(aukstyn, 7).add(v3(-1, 0, 5)), a.clone().lerp(b, 0.5).addScaledVector(aukstyn, 13).add(v3(0, 0, 8)), b.clone().addScaledVector(aukstyn, 7).add(v3(1, 0, 5)), b.clone().addScaledVector(aukstyn, -4)], 5, s.tilt && at, false); }
     isvalyk(); sc.reikia(true);
   }
@@ -128,7 +130,8 @@ export function kurti(sc) {
     rentgenas: { pav: 'Sienoje ir draudžiama', f: (v) => { rent = v; kab.visible = v; siena.material.transparent = v; siena.material.opacity = v ? 0.35 : 1; siena.material.needsUpdate = true; sc.reikia(true); void rent; } },
     zonos: {
       visas: { is: [500, 1250, 5400], i: [410, 1000, 0], plotis: 4560, aukstis: 2350 },
-      skydelis: { is: [SKY.x + 180, SKY.y + 70, 600], i: [SKY.x + 118, SKY.y - 16, 0], plotis: 430, aukstis: 270 },
+      skydelis: { is: [SKY.x + 60, SKY.y + 50, 420], i: [SKY.x + 14, SKY.y - 52, 0], plotis: 240, aukstis: 200 },
+      veikia: { is: [LIZ.x + 70, LIZ.y + 60, 460], i: [LIZ.x, LIZ.y, 0], plotis: 220, aukstis: 170 },
       dezute: { is: [B.x + 30, B.y + 90, 560], i: [B.x, B.y + 6, 20], plotis: 270, aukstis: 225 },
       lizdas: { is: [B.x + 30, B.y + 60, 560], i: [B.x, B.y - 62, 20], plotis: 250, aukstis: 250 },
     },

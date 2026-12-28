@@ -1,0 +1,22 @@
+// Kaip padaryti kiekvieną klaidą: [klaida, iki kurio žingsnio atlikta, veiksmai [daiktas, taikinys, kiek], būsenos pataisa]
+export default [
+  ['beLeidimo', 'leidimas', [['rankos', 'sutik', 'be']]],
+  ['vienasMatas', 'matuoti', [['rulete', 'anga', 'viena'], ['piestukas', 'lapas', 15]]],
+  ['beTarpo', 'uzsakyti', [['piestukas', 'lapas', 5]]],
+  ['neaptverta', 'sauga', [['rankos', 'vyriai'], ['rankos', 'nesti', 'dviese']]],
+  ['neparuosta', 'anga', [['rankos', 'vyriai'], ['juostaV', 'remV'], ['juostaL', 'remL'], ['rankos', 'nesti', 'dviese']]],
+  ['juostos', 'remas', [['juostaV', 'remL']]],
+  ['suVarciomis', 'remas', [['rankos', 'nesti', 'dviese']]],
+  ['beKaladeliu', 'statyti', [['rankos', 'nesti', 'dviese'], ['pleistai', 'sonai'], ['gulsciukas', 'sonas', 0], ['ieskiklis', 'sienaI'], ['graztuvas', 'taskai', 'schema']]],
+  ['kreivas', 'statyti', [['kaladeles', 'apacia'], ['rankos', 'nesti', 'dviese'], ['pleistai', 'sonai'], ['ieskiklis', 'sienaI'], ['graztuvas', 'taskai', 'schema']]],
+  ['greztaAklai', 'tvirtinti', [['graztuvas', 'taskai', 'schema']]],
+  ['beApsaugu', 'tvirtinti', [['ieskiklis', 'sienaI'], ['graztuvas', 'taskai', 'schema']], { aps: false }],
+  ['mazaiTvirtinimu', 'tvirtinti', [['ieskiklis', 'sienaI'], ['graztuvas', 'taskai', 'keturi'], ['suktuvas', 'sraigtai', 1]]],
+  ['perverzta', 'tvirtinti', [['ieskiklis', 'sienaI'], ['graztuvas', 'taskai', 'schema'], ['suktuvas', 'sraigtai', 1.5]]],
+  ['vienPutos', 'tvirtinti', [['purkstuvas', 'siule'], ['putos', 'siule', 'dalimis']]],
+  ['pleistaiPalikti', 'varstyti', [['purkstuvas', 'siule'], ['putos', 'siule', 'dalimis']]],
+  ['perdaugPutu', 'putos', [['purkstuvas', 'siule'], ['putos', 'siule', 'perdaug']]],
+  ['pasvires', 'siule', [['peilis', 'siule'], ['rankos', 'siuleL', 'pasvires']]],
+  ['putosSauleje', 'siule', [['peilis', 'siule'], ['palangeL', 'palL', 8]]],
+  ['palange', 'palanges', [['palangeL', 'palL', 0]]],
+];
