@@ -139,6 +139,8 @@ export function kurti(sc) {
     saknis: g, atnaujink, efektas, isvalyk, taskas, miniatiura: (id) => mini[id]?.(),
     rodymas: { saule: [650, 2300, 2300], taikinys: [150, 620, 200], aprep: 980 },
     rentgenas: { pav: 'Sifono pjūvis', f: (v) => { rent = v; if (pask) atnaujink(pask, { anim: false }); } },
+    // sukant žarnelę žiūrima iš šono: matyti tarpas ir juodas žiedas
+    arti: { mlK: [-420, 330, 150], mlS: [420, 330, 150] },
     zonos: {
       visas: { is: [860, 1290, 2100], i: [330, 610, 180], plotis: 1420, aukstis: 940 },
       ventiliai: { is: [0, 680, 900], i: [0, 555, 70], plotis: 300, aukstis: 270 },

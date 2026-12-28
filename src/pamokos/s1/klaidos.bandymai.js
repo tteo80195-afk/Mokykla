@@ -22,4 +22,5 @@ export default [
   ['staigiai', 'slegisBand', [['rankos', 'ventS', 'staigiai']]],
   ['purkstukas', 'purkstukas', [['rankos', 'svirtis']]],
   ['neplauta', 'slegisBand', [['rankos', 'ventS', 'letai']], { plauta: { K: false, S: false } }],
+  ['pilnasArdomas', 'pilnas', [['rankos', 'svirtis'], ['rankos', 'kamstis'], ['rankos', 'svirtis'], ['rankos', 'sifVerzle'], ['rankos', 'skyleAp']]],
 ];

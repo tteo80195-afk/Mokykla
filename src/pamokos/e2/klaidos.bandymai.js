@@ -1,0 +1,26 @@
+// Kaip padaryti kiekvieną klaidą: [klaida, iki kurio žingsnio atlikta, veiksmai [daiktas, taikinys, kiek, antras taikinys], būsenos pataisa]
+const el = [['elektrikas', 'priekis']], J = [['tL', 'oL', 'pL'], ['tN', 'oN', 'pN'], ['tPE', 'oPE', 'pPE']], liz = (o) => ({ liz: { L: 'pL', N: 'pN', PE: 'pPE', ...o } });
+export default [
+  ['beReles', 'grandine', [['rankos', 'zymos', 'S']]],
+  ['neatjungta', 'atjungti', [['rankos', 'vb']]],
+  ['neuzrakinta', 'atjungti', [['rankos', 'autB'], ['rankos', 'vb']]],
+  ['prieDuju', 'vieta', [['rankos', 'va']]],
+  ['vonia', 'vieta', [['rankos', 'vc']]],
+  ['nepatikrinta', 'patikrinti', [['kabelis', 'dezute', '3x']]],
+  ['plonas', 'kabelis', [['kabelis', 'dezute', '075']]],
+  ['dvigyslis', 'kabelis', [['kabelis', 'dezute', '2x']]],
+  ['peTrumpa', 'paruosti', [['peilis', 'dezute', 'lygios']]],
+  ['perTrumpai', 'lizdas', [['rankos', 'gPE', undefined, 'lPE'], ['atsuktuvas', 'varztai'], ['rankos', 'patL']], { galai: 6 }],
+  ['perIlgai', 'paruosti', [['peilis', 'dezute', 'pe'], ['zniples', 'dezute', 18]]],
+  ['trumpasis', 'elektrikas', el, { jungtys: [['tL', 'oL', 'pN'], ['tN', 'oN', 'pL'], J[2]] }],
+  ['bePE', 'elektrikas', el, { jungtys: [J[0], J[1], ['tPE', 'oPE']] }],
+  ['peFaze', 'elektrikas', el, liz({ L: 'pPE', PE: 'pL' })],
+  ['tiltelis', 'lizdas', [['laidelis', 'lPE']]],
+  ['pePerLizda', 'elektrikas', el, { ...liz({ PE: 'oPE' }), jungtys: [J[0], J[1], ['tPE', 'pPE']] }],
+  ['sukeista', 'lizdas', [['rankos', 'gPE', undefined, 'lPE'], ['rankos', 'gL', undefined, 'lN']]],
+  ['neuzverzta', 'elektrikas', el, { sukta: false }],
+  ['nepatempta', 'elektrikas', el, { patempta: false }],
+  ['prispausta', 'elektrikas', el, { sudeta: 'prispausta' }],
+  ['atviri', 'istatyti', [['rankos', 'uzr'], ['rankos', 'autB']]],
+  ['beElektriko', 'elektrikas', [['rankos', 'uzr'], ['rankos', 'autB']]],
+];
