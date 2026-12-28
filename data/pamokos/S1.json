@@ -186,9 +186,17 @@
       "skaiciai": [
         {
           "reiksme": "50",
-          "vienetas": "mm (mažiausias hidraulinės užtvaros aukštis)",
+          "vienetas": "mm (bendras mažiausias hidraulinės užtvaros aukštis, gamintojo duomenys)",
           "saltinis": "Viega „Techninis pritaikymas“, II tomas (sifonai ir hidraulinė užtvara)",
           "punktas": "skyrius apie hidraulinės užtvaros aukštį",
+          "data": "2026-12-28",
+          "patikrinta": "taip"
+        },
+        {
+          "reiksme": "75",
+          "vienetas": "mm (tik III sistemos nevėdinamam atvadui – tada reikia gilesnės užtvaros)",
+          "saltinis": "STR 2.07.01:2003 „Vandentiekis ir nuotekų šalintuvas“ (aplinkos ministro 2003-07-21 įsak. Nr. 390), suvestinė redakcija",
+          "punktas": "priedo lentelė „III sistemos nevėdinamų nuotakų įrengimo apribojimai“",
           "data": "2026-12-28",
           "patikrinta": "taip"
         },
@@ -370,7 +378,7 @@
     },
     {
       "pozymis": "Kvapas iš praustuvo",
-      "priezastis": "Sifone nėra vandens: išdžiūvo, sifonas nuotekia arba vanduo išsiurbiamas dėl nuotakyno vėdinimo.",
+      "priezastis": "Sifone nėra vandens: išdžiūvo, sifonas nesandarus arba vanduo išsiurbiamas dėl blogo nuotakyno vėdinimo.",
       "taisymas": "Pripilti vandens, patikrinti sandarumą; jei vanduo vis dingsta ir gurguliuoja, kviesti santechniką."
     },
     {

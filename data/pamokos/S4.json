@@ -1,0 +1,393 @@
+{
+  "kodas": "S4",
+  "pavadinimas": "WC su potinkiniu rėmu",
+  "tikslas": "Sumontuoti potinkinį WC rėmą: pritvirtinti gulsčiai ir tinkamame aukštyje, prijungti vandenį ir nuotekas, patikrinti sandarumą prieš uždarant sieną ir pakabinti puodą.",
+  "trukme_min": 60,
+  "irankiai": [
+    "gulsčiukas",
+    "ruletė ir žymeklis",
+    "laidų ir vamzdžių sienoje ieškiklis",
+    "gręžtuvas su grąžtais sienai",
+    "veržliaraktis 13 mm ir reguliuojamas raktas",
+    "kryžminis atsuktuvas",
+    "kibiras ir servetėlės"
+  ],
+  "medziagos": [
+    {
+      "pavadinimas": "potinkinis WC rėmas su bakeliu ir tvirtinimais",
+      "matmenys": "112 cm",
+      "kiekis": 1
+    },
+    {
+      "pavadinimas": "nuotekų alkūnė ir perėjimas",
+      "matmenys": "Ø90 ir Ø90/110",
+      "kiekis": 1
+    },
+    {
+      "pavadinimas": "pakabinamas WC puodas",
+      "matmenys": "išsikišimas pagal rėmo instrukciją",
+      "kiekis": 1
+    },
+    {
+      "pavadinimas": "vandens vamzdis su jungtimi",
+      "matmenys": "R 1/2\"",
+      "kiekis": 1
+    },
+    {
+      "pavadinimas": "drėgmei atsparios gipso kartono plokštės",
+      "matmenys": "pagal rėmo gamintoją",
+      "kiekis": "2 sluoksniai"
+    },
+    {
+      "pavadinimas": "nuleidimo mygtukų plokštelė",
+      "matmenys": "tinkanti bakeliui",
+      "kiekis": 1
+    },
+    {
+      "pavadinimas": "garsą izoliuojanti tarpinė",
+      "matmenys": "pagal puodą",
+      "kiekis": 1
+    }
+  ],
+  "sauga": [
+    "Užsukti vandenį ir išleisti slėgį prieš jungiant.",
+    "Prieš gręžiant ieškikliu patikrinti, ar sienoje ir grindyse nėra laidų ir vamzdžių; šalia įtampingų laidų negręžti.",
+    "Daugiabučio stovo ir laikančiųjų konstrukcijų nepjauti.",
+    "Mūvėti pirštines ir apsauginius akinius; puodą kelti atsargiai, geriausia dviese.",
+    "Sienos neuždaryti, kol neatliktas sandarumo bandymas."
+  ],
+  "zingsniai": [
+    {
+      "nr": 1,
+      "veiksmas": "Perskaityk konkretaus rėmo instrukciją ir patikrink, ar pakuotėje visos detalės.",
+      "kodel": "Skirtingų modelių matmenys ir tvirtinimas skiriasi.",
+      "kaip_patikrinti": "Modelio numeris ant rėmo sutampa su instrukcijos.",
+      "skaiciai": [
+        {
+          "reiksme": "112",
+          "vienetas": "cm (šio rėmo montažinis aukštis)",
+          "saltinis": "Geberit katalogas: Duofix elementas pakabinamam WC, 112 cm, su Sigma 12 cm bakeliu (gamintojas)",
+          "punktas": "gaminio aprašas",
+          "data": "2026-12-28",
+          "patikrinta": "taip"
+        },
+        {
+          "reiksme": "62",
+          "vienetas": "cm (didžiausias puodo išsikišimas)",
+          "saltinis": "Geberit 111.300.00.5 duomenų lapas (tiekėjo kopija)",
+          "punktas": "duomenų lapas",
+          "data": "2026-12-28",
+          "patikrinta": "taip"
+        }
+      ]
+    },
+    {
+      "nr": 2,
+      "veiksmas": "Patikrink, ar puodo tvirtinimo skylių atstumas atitinka rėmą.",
+      "kodel": "Netinkamo puodo negalima užmauti ant smeigių.",
+      "kaip_patikrinti": "Išmatuotas atstumas tarp puodo skylių centrų.",
+      "skaiciai": [
+        {
+          "reiksme": "180 arba 230",
+          "vienetas": "mm (tvirtinimo smeigių atstumas)",
+          "saltinis": "Geberit Duofix montavimo instrukcijos brėžiniai (gamintojas, pardavėjo saugoma kopija)",
+          "punktas": "montavimo brėžiniai (modelis pagal instrukcijos numerį)",
+          "data": "2026-12-28",
+          "patikrinta": "taip"
+        }
+      ]
+    },
+    {
+      "nr": 3,
+      "veiksmas": "Pažymėk ant sienos ir grindų ašį bei švarių grindų lygį.",
+      "kodel": "Visi aukščiai skaičiuojami nuo užbaigtų grindų, ne nuo juodų.",
+      "kaip_patikrinti": "Yra aiški gatavų grindų žyma.",
+      "skaiciai": [
+        {
+          "reiksme": "0-20",
+          "vienetas": "cm (grindų konstrukcijos aukštis, kurį leidžia reguliuoti kojos)",
+          "saltinis": "Geberit 111.300.00.5 duomenų lapas (tiekėjo kopija)",
+          "punktas": "duomenų lapas",
+          "data": "2026-12-28",
+          "patikrinta": "taip"
+        }
+      ]
+    },
+    {
+      "nr": 4,
+      "veiksmas": "Sureguliuok kojas ir rėmo aukštį pagal gamintojo žymą, atsižvelgdamas į norimą puodo viršaus aukštį.",
+      "kodel": "Vėliau, uždarius sieną, aukščio pakeisti nebegalima.",
+      "kaip_patikrinti": "Rėmo žyma sutampa su gatavų grindų linija.",
+      "skaiciai": [
+        {
+          "reiksme": "0,40",
+          "vienetas": "m (įprastas suaugusiųjų klozeto viršaus aukštis)",
+          "saltinis": "STR 2.07.01:2003 „Vandentiekis ir nuotekų šalintuvas“ (aplinkos ministro 2003-07-21 įsak. Nr. 390), suvestinė redakcija",
+          "punktas": "227 p. aplinka; punktas tikrintinas",
+          "data": "2026-12-28",
+          "patikrinta": "ne"
+        }
+      ]
+    },
+    {
+      "nr": 5,
+      "veiksmas": "Pritvirtink rėmą prie tvirtų grindų ir sienos, patikrinęs gulsčiuku vertikaliai ir horizontaliai.",
+      "kodel": "Kreivas rėmas reiškia kreivą puodą ir nesandarias jungtis; grindys ir siena perima svorį.",
+      "kaip_patikrinti": "Gulsčiuko burbuliukas viduryje, rėmas nejuda stumiant.",
+      "skaiciai": [
+        {
+          "reiksme": "400",
+          "vienetas": "kg (apkrova, kurią, gamintojo teigimu, rėmas išbandytas atlaikyti)",
+          "saltinis": "Geberit Duofix rėmų katalogo ištrauka (gamintojas, anglų k.)",
+          "punktas": "katalogo ištrauka apie rėmų apkrovą",
+          "data": "2026-12-28",
+          "patikrinta": "taip"
+        }
+      ]
+    },
+    {
+      "nr": 6,
+      "veiksmas": "Prijunk nuotekų alkūnę ir perėjimą: galus nusklembk, žiedus patepk, išlaikyk nuolydį stovo link.",
+      "kodel": "Po apdaila prie šios jungties prieiti sunku arba neįmanoma.",
+      "kaip_patikrinti": "Alkūnė užfiksuota laikiklyje, jungtys įstumtos iki galo.",
+      "skaiciai": [
+        {
+          "reiksme": "90",
+          "vienetas": "mm (rėmo komplekto alkūnės skersmuo)",
+          "saltinis": "Geberit katalogas: Duofix elementas pakabinamam WC, 112 cm, su Sigma 12 cm bakeliu (gamintojas)",
+          "punktas": "komplektacija",
+          "data": "2026-12-28",
+          "patikrinta": "taip"
+        },
+        {
+          "reiksme": "90/110",
+          "vienetas": "mm (perėjimas į atvadą)",
+          "saltinis": "Geberit katalogas: Duofix elementas pakabinamam WC, 112 cm, su Sigma 12 cm bakeliu (gamintojas)",
+          "punktas": "komplektacija",
+          "data": "2026-12-28",
+          "patikrinta": "taip"
+        }
+      ]
+    },
+    {
+      "nr": 7,
+      "veiksmas": "Prijunk vandenį prie bakelio kampinio ventilio, sandarindamas tik taip, kaip nurodyta instrukcijoje.",
+      "kodel": "Per stipriai užveržus suskyla jungtis, per silpnai – laša sienos viduje.",
+      "kaip_patikrinti": "Ventilis pasiekiamas pro aptarnavimo angą.",
+      "skaiciai": [
+        {
+          "reiksme": "1/2",
+          "vienetas": "colio (R 1/2\" vandens pajungimas)",
+          "saltinis": "Geberit Duofix montavimo instrukcijos brėžiniai (gamintojas, pardavėjo saugoma kopija)",
+          "punktas": "montavimo brėžiniai (modelis pagal instrukcijos numerį)",
+          "data": "2026-12-28",
+          "patikrinta": "taip"
+        },
+        {
+          "reiksme": "0,1-10",
+          "vienetas": "bar (bakelio pripildymo vožtuvo darbinis slėgis)",
+          "saltinis": "Geberit Duofix montavimo vadovo (anglų k.) kopija su bakelio duomenimis",
+          "punktas": "techniniai duomenys",
+          "data": "2026-12-28",
+          "patikrinta": "taip"
+        }
+      ]
+    },
+    {
+      "nr": 8,
+      "veiksmas": "Atsuk ventilį, pripildyk bakelį, kelis kartus nuleisk vandenį ir apžiūrėk visas jungtis.",
+      "kodel": "Tai paskutinė proga rasti nesandarumą be ardymo.",
+      "kaip_patikrinti": "Servetėlės prie jungčių sausos po 15 minučių; vanduo bakelyje sustoja ties žyma.",
+      "skaiciai": [
+        {
+          "reiksme": "6/3",
+          "vienetas": "l (gamyklinis didysis ir mažasis nuleidimas)",
+          "saltinis": "Geberit katalogas: Duofix elementas pakabinamam WC, 112 cm, su Sigma 12 cm bakeliu (gamintojas)",
+          "punktas": "gaminio aprašas",
+          "data": "2026-12-28",
+          "patikrinta": "taip"
+        },
+        {
+          "reiksme": "15",
+          "vienetas": "min (stebėjimo trukmė mokymui)",
+          "saltinis": "mokymo praktika, ne norma",
+          "punktas": "-",
+          "data": "2026-12-28",
+          "patikrinta": "ne"
+        }
+      ]
+    },
+    {
+      "nr": 9,
+      "veiksmas": "Įstatyk apsauginius dangtelius ir aptarnavimo angos dėžutę, tada uždaryk sieną drėgmei atspariomis plokštėmis.",
+      "kodel": "Dangteliai saugo nuo dulkių ir skiedinio; pro angą vėliau taisomas bakelis.",
+      "kaip_patikrinti": "Smeigės ir vamzdžiai uždengti, anga švari.",
+      "skaiciai": [
+        {
+          "reiksme": "2 x 12,5",
+          "vienetas": "mm (įprasta dvigubos apkalos storių sudėtis)",
+          "saltinis": "montavimo praktika, gamintojo punktas neperskaitytas",
+          "punktas": "-",
+          "data": "2026-12-28",
+          "patikrinta": "ne"
+        }
+      ]
+    },
+    {
+      "nr": 10,
+      "veiksmas": "Po apdailos ir sandariklio išdžiūvimo uždėk tarpinę, pakabink puodą ir tolygiai priveržk veržles.",
+      "kodel": "Tarpinė saugo keramiką nuo skilimo ir slopina garsą.",
+      "kaip_patikrinti": "Puodas gulsčias, nejuda, veržlės priveržtos be perveržimo.",
+      "skaiciai": []
+    },
+    {
+      "nr": 11,
+      "veiksmas": "Sumontuok mygtukų plokštelę ir dar kartą patikrink nuleidimą bei sandarumą.",
+      "kodel": "Netinkamai nustatyti strypeliai laiko vožtuvą atvirą.",
+      "kaip_patikrinti": "Vanduo po nuleidimo į puodą nebėga, po puodu sausa.",
+      "skaiciai": []
+    }
+  ],
+  "klaidos": [
+    {
+      "klaida": "Rėmas pritvirtintas nuo juodų grindų aukščio",
+      "pasekme": "Puodas lieka per žemas, ištaisyti galima tik ardant sieną.",
+      "kaip_atpazinti": "Gatavų grindų linija nesutampa su rėmo žyma.",
+      "kaip_taisyti": "Iki apdailos perreguliuoti kojas.",
+      "kritine": false
+    },
+    {
+      "klaida": "Rėmas neišlygintas",
+      "pasekme": "Puodas kreivas, tarpas prie sienos, įtempta keramika.",
+      "kaip_atpazinti": "Gulsčiuko burbuliukas ne viduryje.",
+      "kaip_taisyti": "Atlaisvinti tvirtinimus ir išlyginti.",
+      "kritine": false
+    },
+    {
+      "klaida": "Rėmas pritvirtintas tik prie gipso kartono",
+      "pasekme": "Puodas su žmogumi gali išlūžti iš sienos.",
+      "kaip_atpazinti": "Rėmas juda stumiant, nėra tvirtinimo į grindis.",
+      "kaip_taisyti": "Tvirtinti prie laikančio pagrindo pagal instrukciją.",
+      "kritine": true
+    },
+    {
+      "klaida": "Gręžta nepatikrinus, kas sienoje",
+      "pasekme": "Pragręžtas laidas gali nutrenkti, pragręžtas vamzdis – užlieti.",
+      "kaip_atpazinti": "Ieškiklis nenaudotas.",
+      "kaip_taisyti": "Sustoti; dėl laido kviesti elektriką, dėl vamzdžio užsukti vandenį.",
+      "kritine": true
+    },
+    {
+      "klaida": "Siena uždaryta be sandarumo bandymo",
+      "pasekme": "Lašėjimas pastebimas tik pabrinkus sienai ar kaimynams skambinant.",
+      "kaip_atpazinti": "Nėra bandymo žymos kontroliniame sąraše.",
+      "kaip_taisyti": "Atidaryti aptarnavimo angą ar apdailą ir patikrinti.",
+      "kritine": true
+    },
+    {
+      "klaida": "Aptarnavimo anga užmūryta ar per daug sumažinta",
+      "pasekme": "Sugedus vožtuvui tenka daužyti plyteles.",
+      "kaip_atpazinti": "Pro angą nematyti ventilio.",
+      "kaip_taisyti": "Atkurti angą pagal instrukciją.",
+      "kritine": false
+    },
+    {
+      "klaida": "Puodas priveržtas be tarpinės ar perveržtas",
+      "pasekme": "Keramika skyla, gali sužeisti.",
+      "kaip_atpazinti": "Puodas liečia plytelę kietai, matyti įtrūkimas.",
+      "kaip_taisyti": "Įdėti tarpinę, veržti tolygiai; suskilusį keisti.",
+      "kritine": true
+    },
+    {
+      "klaida": "Nuotekų alkūnė neįstumta iki galo arba be tepalo pasisukęs žiedas",
+      "pasekme": "Nuotekos teka sienos viduje.",
+      "kaip_atpazinti": "Drėgmė ir kvapas už apdailos.",
+      "kaip_taisyti": "Išardyti, pakeisti žiedą, surinkti iki galo.",
+      "kritine": true
+    },
+    {
+      "klaida": "Ventilis paliktas pusiau užsuktas",
+      "pasekme": "Bakelis pildosi labai lėtai.",
+      "kaip_atpazinti": "Po nuleidimo ilgai šnypščia.",
+      "kaip_taisyti": "Atsukti ventilį iki galo.",
+      "kritine": false
+    }
+  ],
+  "gedimai": [
+    {
+      "pozymis": "Vanduo nuolat bėga į puodą",
+      "priezastis": "Neužsidaro nuleidimo vožtuvas arba per aukštas lygis bakelyje.",
+      "taisymas": "Pro angą patikrinti mygtuko strypelius, vožtuvo tarpinę ir lygio nustatymą."
+    },
+    {
+      "pozymis": "Bakelis nesipildo arba pildosi lėtai",
+      "priezastis": "Užsuktas ventilis ar užsinešęs pripildymo vožtuvo filtras.",
+      "taisymas": "Atsukti ventilį, užsukus vandenį išplauti filtrą."
+    },
+    {
+      "pozymis": "Šlapios grindys po puodu",
+      "priezastis": "Nesandari puodo jungtis su atvamzdžiais.",
+      "taisymas": "Nukabinti puodą, patikrinti tarpines ir atvamzdžių ilgį."
+    },
+    {
+      "pozymis": "Puodas juda",
+      "priezastis": "Atsilaisvino veržlės arba rėmo tvirtinimas.",
+      "taisymas": "Priveržti veržles; jei juda rėmas, atidaryti apdailą."
+    },
+    {
+      "pozymis": "Mygtukas stringa arba nuleidžia ne iki galo",
+      "priezastis": "Blogai sureguliuoti plokštelės strypeliai.",
+      "taisymas": "Nuimti plokštelę ir nustatyti pagal instrukciją."
+    }
+  ],
+  "kada_kviesti_meistra": [
+    "Reikia keisti ar perkelti daugiabučio stovą.",
+    "Siena ar grindys netvirtos, neaišku, ar laikys tvirtinimus.",
+    "Gręžimo vietoje aptikti laidai ar vamzdžiai.",
+    "Nuotekų atvado nuolydžio sudaryti nepavyksta.",
+    "Po uždarymo atsiranda drėgmė."
+  ],
+  "kontrolinis_sarasas": [
+    "Instrukcija atitinka rėmo modelį.",
+    "Puodo skylių atstumas tinka.",
+    "Aukštis nustatytas nuo gatavų grindų.",
+    "Rėmas gulsčias ir pritvirtintas prie tvirto pagrindo.",
+    "Nuotekos įstumtos ir su nuolydžiu.",
+    "Sandarumo bandymas atliktas prieš uždarant sieną.",
+    "Aptarnavimo anga prieinama.",
+    "Puodas su tarpine, nejuda.",
+    "Po nuleidimo vanduo nebėga ir po puodu sausa."
+  ],
+  "saltiniai": [
+    {
+      "pavadinimas": "STR 2.07.01:2003 „Vandentiekis ir nuotekų šalintuvas“ (aplinkos ministro 2003-07-21 įsak. Nr. 390), suvestinė redakcija",
+      "url": "https://e-seimas.lrs.lt/rs/actualedition/TAIS.216857/RRhjoAPTEP/",
+      "data": "2026-12-28"
+    },
+    {
+      "pavadinimas": "Geberit katalogas: Duofix elementas pakabinamam WC, 112 cm, su Sigma 12 cm bakeliu (gamintojas)",
+      "url": "https://catalog.geberit.lt/lt-LT/product/PRO_3933392",
+      "data": "2026-12-28"
+    },
+    {
+      "pavadinimas": "Geberit Duofix montavimo instrukcijos brėžiniai (gamintojas, pardavėjo saugoma kopija)",
+      "url": "https://media-prod-eu-1.mirakl.net/SOURCE/ab52b9a1fffd4cfbb119f424544cf509",
+      "data": "2026-12-28"
+    },
+    {
+      "pavadinimas": "Geberit 111.300.00.5 duomenų lapas (tiekėjo kopija)",
+      "url": "https://www.dahlgera.lt/wp-content/uploads/geberit-wc-modulis-111300005-duomenu-l.-1.pdf",
+      "data": "2026-12-28"
+    },
+    {
+      "pavadinimas": "Geberit Duofix rėmų katalogo ištrauka (gamintojas, anglų k.)",
+      "url": "https://pdf.archiexpo.com/pdf/geberit/geberit-duofix-frames/132-207381.html",
+      "data": "2026-12-28"
+    },
+    {
+      "pavadinimas": "Geberit Duofix montavimo vadovo (anglų k.) kopija su bakelio duomenimis",
+      "url": "https://tooaleta.co.uk/fileuploader/download/download/?d=0&file=custom%2Fupload%2FGeberit_Duofix_Technical_information-1456581960.pdf",
+      "data": "2026-12-28"
+    }
+  ]
+}

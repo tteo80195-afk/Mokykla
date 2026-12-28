@@ -1,0 +1,389 @@
+{
+  "kodas": "E4",
+  "pavadinimas": "Skydelis: automatai, srovės nuotėkio relė, grupės",
+  "tikslas": "Suprasti, kas yra buto skydelyje, suskirstyti grandines į grupes, mokomajame stende be įtampos surinkti schemą ir saugiai naudotis uždarytu skydeliu namuose.",
+  "trukme_min": 50,
+  "irankiai": [
+    "mokomasis skydelio stendas, neprijungtas prie tinklo",
+    "dinamometrinis atsuktuvas",
+    "laido izoliacijos nuėmiklis",
+    "multimetras grandinės vientisumui stende",
+    "lipdukai grandinėms žymėti",
+    "popierius vienlinijinei schemai"
+  ],
+  "medziagos": [
+    {
+      "pavadinimas": "įvadinis kirtiklis (stendo)",
+      "matmenys": "2 polių",
+      "kiekis": 1
+    },
+    {
+      "pavadinimas": "srovės skirtuminės apsaugos įtaisas",
+      "matmenys": "30 mA, A tipo",
+      "kiekis": 1
+    },
+    {
+      "pavadinimas": "automatiniai jungikliai",
+      "matmenys": "B10, B16",
+      "kiekis": 4
+    },
+    {
+      "pavadinimas": "N ir PE gnybtų šynos",
+      "matmenys": "atskiros",
+      "kiekis": 2
+    },
+    {
+      "pavadinimas": "montažinis DIN bėgelis ir laidai",
+      "matmenys": "pagal stendą",
+      "kiekis": 1
+    }
+  ],
+  "sauga": [
+    "Simuliatorius nesuteikia teisės dirbti elektriku.",
+    "Tikro skydelio gaubto neatidaryk: net išjungus įvadinį jungtuvą, jo įėjimo gnybtuose lieka įtampa.",
+    "Skydelio montavimo ir keitimo darbus turi atlikti ar patikrinti atestuotas elektrikas.",
+    "Surinkimo pratimas daromas tik stende, kurio kištukas fiziškai neprijungtas ir matomas.",
+    "Įvado, skaitiklio ir plombų neliesti.",
+    "Uždarytame skydelyje naudotojas gali tik įjungti ar išjungti rankenėles ir paspausti bandymo mygtuką."
+  ],
+  "zingsniai": [
+    {
+      "nr": 1,
+      "veiksmas": "Uždarytame namų skydelyje atpažink įvadinį jungtuvą, nuotėkio relę ir automatus.",
+      "kodel": "Avarijos metu reikia žinoti, ką išjungti.",
+      "kaip_patikrinti": "Gali parodyti kiekvieną aparatą; relė turi bandymo mygtuką ir nurodytą mA reikšmę.",
+      "skaiciai": [
+        {
+          "reiksme": "30",
+          "vienetas": "mA (didžiausia vardinė skirtuminė srovė apsaugant kištukinių lizdų grupes)",
+          "saltinis": "Specialiųjų patalpų ir technologinių procesų elektros įrenginių įrengimo taisyklės (energetikos ministro 2013-03-05 įsak. Nr. 1-52); skaityta temidy.lt kopija",
+          "punktas": "57 p.",
+          "data": "2026-12-28",
+          "patikrinta": "taip"
+        }
+      ]
+    },
+    {
+      "nr": 2,
+      "veiksmas": "Surašyk, ką išjungia kiekvienas automatas, ir užklijuok žymas ant gaubto.",
+      "kodel": "Be žymų gedimo metu spėliojama ir išjungiama ne ta grandinė.",
+      "kaip_patikrinti": "Išjungus automatą, nustoja veikti būtent tai, kas užrašyta.",
+      "skaiciai": []
+    },
+    {
+      "nr": 3,
+      "veiksmas": "Nubraižyk grupių planą: apšvietimas, kištukiniai lizdai, atskiri galingi prietaisai.",
+      "kodel": "Sutrikus vienai grupei kitos lieka veikti, o kabeliai neperkraunami.",
+      "kaip_patikrinti": "Kiekvienas galingas prietaisas turi savo liniją.",
+      "skaiciai": [
+        {
+          "reiksme": "16",
+          "vienetas": "A (virš šios srovės prietaisui – atskira linija)",
+          "saltinis": "Elektros linijų ir instaliacijos įrengimo taisyklės (energetikos ministro 2011-12-20 įsak. Nr. 1-309); skaityta suvestinės nuo 2022-05-13 kopija",
+          "punktas": "53 p.",
+          "data": "2026-12-28",
+          "patikrinta": "taip"
+        },
+        {
+          "reiksme": "1,5",
+          "vienetas": "mm² (mažiausias varinis skerspjūvis buto grupinei linijai)",
+          "saltinis": "Specialiųjų patalpų ir technologinių procesų elektros įrenginių įrengimo taisyklės (energetikos ministro 2013-03-05 įsak. Nr. 1-52); skaityta temidy.lt kopija",
+          "punktas": "25 p.",
+          "data": "2026-12-28",
+          "patikrinta": "taip"
+        }
+      ]
+    },
+    {
+      "nr": 4,
+      "veiksmas": "Suprask nuotėkio relės ir automato skirtumą.",
+      "kodel": "Relė mato į žemę nutekančią srovę ir saugo žmogų; automatas saugo kabelį nuo per didelės srovės. Vienas kito nepakeičia.",
+      "kaip_patikrinti": "Gali paaiškinti, kas suveiktų perkrovos ir kas – nuotėkio atveju.",
+      "skaiciai": [
+        {
+          "reiksme": "A tipas: kintamoji ir pulsuojanti nuolatinė nuotėkio srovė; AC tipas: tik kintamoji",
+          "vienetas": "relės tipai",
+          "saltinis": "ETI automatinių jungiklių ir skirtuminės srovės įtaisų katalogas (gamintojas, nurodo EN 60898)",
+          "punktas": "relių tipų aprašas",
+          "data": "2026-12-28",
+          "patikrinta": "taip"
+        }
+      ]
+    },
+    {
+      "nr": 5,
+      "veiksmas": "Paskirstyk grupes už relių ir įvertink nuolatinį nuotėkį.",
+      "kodel": "Kai visos grupės po viena rele, vienas gedimas išjungia viską, o susisumavęs nuotėkis relę suveikdina be gedimo.",
+      "kaip_patikrinti": "Normalus grandinių nuotėkis mažesnis už trečdalį relės vardinės srovės.",
+      "skaiciai": [
+        {
+          "reiksme": "1/3",
+          "vienetas": "relės vardinės skirtuminės srovės (didžiausias leistinas normalus nuotėkis; 30 mA relei – 10 mA)",
+          "saltinis": "Specialiųjų patalpų ir technologinių procesų elektros įrenginių įrengimo taisyklės (energetikos ministro 2013-03-05 įsak. Nr. 1-52); skaityta temidy.lt kopija",
+          "punktas": "61 p.",
+          "data": "2026-12-28",
+          "patikrinta": "taip"
+        },
+        {
+          "reiksme": "kelios grupės su atskirais automatais",
+          "vienetas": "gali būti jungiamos prie vienos relės",
+          "saltinis": "Specialiųjų patalpų ir technologinių procesų elektros įrenginių įrengimo taisyklės (energetikos ministro 2013-03-05 įsak. Nr. 1-52); skaityta temidy.lt kopija",
+          "punktas": "57 p.",
+          "data": "2026-12-28",
+          "patikrinta": "taip"
+        },
+        {
+          "reiksme": "butų skydeliuose (leidžiama ir aukštų skydeliuose)",
+          "vienetas": "relių įrengimo vieta",
+          "saltinis": "Specialiųjų patalpų ir technologinių procesų elektros įrenginių įrengimo taisyklės (energetikos ministro 2013-03-05 įsak. Nr. 1-52); skaityta temidy.lt kopija",
+          "punktas": "58 p.",
+          "data": "2026-12-28",
+          "patikrinta": "taip"
+        }
+      ]
+    },
+    {
+      "nr": 6,
+      "veiksmas": "Stende, neprijungtame prie tinklo, pritvirtink aparatus ant bėgelio eile: jungtuvas, relė, automatai.",
+      "kodel": "Aiški tvarka mažina klaidų tikimybę ir palengvina patikrą.",
+      "kaip_patikrinti": "Stendo kištukas guli matomoje vietoje, neįjungtas.",
+      "skaiciai": []
+    },
+    {
+      "nr": 7,
+      "veiksmas": "Stende sujunk fazę: jungtuvas, relė, automatai. Nulį – per relę į jos N šyną.",
+      "kodel": "Jei grupės nulis aplenkia savo relę, relė suveikia vos įjungus prietaisą.",
+      "kaip_patikrinti": "Vientisumo matavimu kiekvienos grupės N randamas tik tos relės šynoje.",
+      "skaiciai": [
+        {
+          "reiksme": "mėlyna",
+          "vienetas": "N gyslos spalva",
+          "saltinis": "Elektros įrenginių įrengimo bendrosios taisyklės (energetikos ministro 2012-02-03 įsak. Nr. 1-22); skaityta temidy.lt kopija, redakcija nuo 2025-12-24",
+          "punktas": "240 p.",
+          "data": "2026-12-28",
+          "patikrinta": "taip"
+        }
+      ]
+    },
+    {
+      "nr": 8,
+      "veiksmas": "PE laidus junk į atskirą PE šyną, po vieną gnybtui, be jokių jungtuvų.",
+      "kodel": "Apsauginis laidas niekada negali būti nutrauktas; po vienu gnybtu su N jis jungti draudžiama.",
+      "kaip_patikrinti": "PE šyna atskira, kiekvienas laidas atskirame gnybte.",
+      "skaiciai": [
+        {
+          "reiksme": "atskiri gnybtai N ir PE",
+          "vienetas": "grupinės linijos neturi bendrų N ir PE",
+          "saltinis": "Specialiųjų patalpų ir technologinių procesų elektros įrenginių įrengimo taisyklės (energetikos ministro 2013-03-05 įsak. Nr. 1-52); skaityta temidy.lt kopija",
+          "punktas": "27 p.",
+          "data": "2026-12-28",
+          "patikrinta": "taip"
+        },
+        {
+          "reiksme": "žalia-geltona",
+          "vienetas": "PE gyslos spalva",
+          "saltinis": "Elektros įrenginių įrengimo bendrosios taisyklės (energetikos ministro 2012-02-03 įsak. Nr. 1-22); skaityta temidy.lt kopija, redakcija nuo 2025-12-24",
+          "punktas": "240 p.",
+          "data": "2026-12-28",
+          "patikrinta": "taip"
+        }
+      ]
+    },
+    {
+      "nr": 9,
+      "veiksmas": "Priveržk gnybtus dinamometriniu atsuktuvu pagal aparato duomenis ir švelniai patrauk kiekvieną laidą.",
+      "kodel": "Laisvas gnybtas kaista ir sukelia gaisrą, perveržtas pažeidžia gyslą.",
+      "kaip_patikrinti": "Laidas nejuda, izoliacija nepakliuvusi į gnybtą.",
+      "skaiciai": [
+        {
+          "reiksme": "3",
+          "vienetas": "Nm (didžiausias momentas ETIMAT 6/10 automatams iki 63 A; kitiems aparatams – pagal jų duomenis)",
+          "saltinis": "ETI automatinių jungiklių ir skirtuminės srovės įtaisų katalogas (gamintojas, nurodo EN 60898)",
+          "punktas": "techninių duomenų lentelė",
+          "data": "2026-12-28",
+          "patikrinta": "taip"
+        }
+      ]
+    },
+    {
+      "nr": 10,
+      "veiksmas": "Namuose, neatidarydamas gaubto, reguliariai (dažnai patariama kas mėnesį) paspausk relės bandymo mygtuką ir vėl ją įjunk.",
+      "kodel": "Taip sužinai, ar mechanizmas dar atjungia.",
+      "kaip_patikrinti": "Paspaudus relė iškart atsijungia; jei ne – kviesti elektriką.",
+      "skaiciai": [
+        {
+          "reiksme": "1",
+          "vienetas": "mėnuo (dažnai gamintojų rekomenduojamas bandymo periodas; žiūrėk savo relės instrukciją)",
+          "saltinis": "antriniai šaltiniai, gamintojo instrukcija neperskaityta",
+          "punktas": "-",
+          "data": "2026-12-28",
+          "patikrinta": "ne"
+        }
+      ]
+    },
+    {
+      "nr": 11,
+      "veiksmas": "Prie dujų vamzdžių įsitikink, kad elektros aparatai nutolę pakankamai.",
+      "kodel": "Kibirkštis aparate šalia dujų nuotėkio gali sukelti sprogimą.",
+      "kaip_patikrinti": "Išmatuotas atstumas nuo dujų vamzdžio.",
+      "skaiciai": [
+        {
+          "reiksme": "0,5",
+          "vienetas": "m (mažiausias atstumas nuo dujų vamzdžių iki jungiklių, lizdų ir elektros įrenginių elementų)",
+          "saltinis": "Specialiųjų patalpų ir technologinių procesų elektros įrenginių įrengimo taisyklės (energetikos ministro 2013-03-05 įsak. Nr. 1-52); skaityta temidy.lt kopija",
+          "punktas": "38 p.",
+          "data": "2026-12-28",
+          "patikrinta": "taip"
+        }
+      ]
+    }
+  ],
+  "klaidos": [
+    {
+      "klaida": "Atidarytas tikro skydelio gaubtas ir liečiami gnybtai",
+      "pasekme": "Mirtinas elektros smūgis: įvado pusė lieka su įtampa.",
+      "kaip_atpazinti": "Nuimtas gaubtas, matyti šynos.",
+      "kaip_taisyti": "Nieko neliesti, atsitraukti, kviesti elektriką.",
+      "kritine": true
+    },
+    {
+      "klaida": "Vietoj nuotėkio relės tik automatas",
+      "pasekme": "Palietus gedusį prietaisą automatas neišsijungia.",
+      "kaip_atpazinti": "Skydelyje nėra aparato su bandymo mygtuku ir mA žyma.",
+      "kaip_taisyti": "Elektrikas įrengia 30 mA apsaugą.",
+      "kritine": true
+    },
+    {
+      "klaida": "Vietoj automato tik nuotėkio relė",
+      "pasekme": "Relė be viršsrovių apsaugos nesaugo kabelio, galimas gaisras.",
+      "kaip_atpazinti": "Linija už relės neturi automato.",
+      "kaip_taisyti": "Kiekvienai linijai įrengti automatą.",
+      "kritine": true
+    },
+    {
+      "klaida": "Grupių nuliai sumaišyti tarp relių",
+      "pasekme": "Relė suveikia be gedimo, tikro gedimo vietos nerasti.",
+      "kaip_atpazinti": "Įjungus vienos grupės prietaisą atsijungia relė.",
+      "kaip_taisyti": "Kiekvienos relės nulius laikyti atskiroje šynoje.",
+      "kritine": false
+    },
+    {
+      "klaida": "N ir PE sujungti po vienu gnybtu ar šynoje po relės",
+      "pasekme": "Relė suveikia, o ant prietaisų korpusų gali atsirasti įtampa.",
+      "kaip_atpazinti": "Mėlyni ir žaliai geltoni laidai toje pačioje šynoje.",
+      "kaip_taisyti": "Elektrikas atskiria N ir PE.",
+      "kritine": true
+    },
+    {
+      "klaida": "PE laidas per jungtuvą ar praleistas",
+      "pasekme": "Gedimo atveju korpusas lieka su įtampa.",
+      "kaip_atpazinti": "PE šynoje trūksta laido.",
+      "kaip_taisyti": "Prijungti PE tiesiai į PE šyną.",
+      "kritine": true
+    },
+    {
+      "klaida": "Automatas didesnis už kabelio leistiną srovę",
+      "pasekme": "Kabelis perkaista ir užsidega.",
+      "kaip_atpazinti": "B25 ant 1,5 mm² linijos.",
+      "kaip_taisyti": "Pakeisti mažesniu automatu (elektrikas).",
+      "kritine": true
+    },
+    {
+      "klaida": "Nepriveržtas gnybtas",
+      "pasekme": "Kaitimas, apdegusi izoliacija, gaisras.",
+      "kaip_atpazinti": "Laidas juda, skydelyje degėsių kvapas.",
+      "kaip_taisyti": "Išjungti ir kviesti elektriką.",
+      "kritine": true
+    },
+    {
+      "klaida": "Grandinės nepažymėtos",
+      "pasekme": "Gedimo metu gaištamas laikas, išjungiama ne ta linija.",
+      "kaip_atpazinti": "Ant gaubto nėra užrašų.",
+      "kaip_taisyti": "Sužymėti ir nubraižyti schemą.",
+      "kritine": false
+    },
+    {
+      "klaida": "Bandymo mygtukas niekada nespaudžiamas",
+      "pasekme": "Užstrigusi relė neatsijungs, kai reikės.",
+      "kaip_atpazinti": "Niekas neprisimena paskutinio bandymo.",
+      "kaip_taisyti": "Bandyti reguliariai ir užsirašyti datą.",
+      "kritine": false
+    }
+  ],
+  "gedimai": [
+    {
+      "pozymis": "Išsijungia nuotėkio relė",
+      "priezastis": "Nuotėkis kuriame nors prietaise ar linijoje, drėgmė.",
+      "taisymas": "Išjungti visus po relės esančius automatus, įjungti relę, jungti po vieną; kaltą grandinę palikti išjungtą ir kviesti elektriką."
+    },
+    {
+      "pozymis": "Išsijungia vienas automatas",
+      "priezastis": "Perkrova arba trumpasis jungimas toje grandinėje.",
+      "taisymas": "Atjungti prietaisus; jei vėl išsijungia tuščia grandinė, kviesti elektriką."
+    },
+    {
+      "pozymis": "Relė neatsijungia paspaudus bandymo mygtuką",
+      "priezastis": "Sugedusi relė arba nėra įtampos.",
+      "taisymas": "Patikrinti, ar grandinėse yra įtampa (ar dega šviesa); jei yra, kviesti elektriką relei keisti."
+    },
+    {
+      "pozymis": "Iš skydelio sklinda traškesys ar degėsių kvapas",
+      "priezastis": "Laisvas kontaktas ar perkaitęs aparatas.",
+      "taisymas": "Jei saugu, išjungti įvadinį jungtuvą neatidarant gaubto ir kviesti elektriką; esant dūmams skambinti 112."
+    },
+    {
+      "pozymis": "Nėra elektros visame bute, automatai įjungti",
+      "priezastis": "Sutrikimas įvade ar tinkle.",
+      "taisymas": "Įvado neliesti; pranešti tinklų operatoriui ar namo prižiūrėtojui."
+    }
+  ],
+  "kada_kviesti_meistra": [
+    "Bet koks darbas, kuriam reikia nuimti skydelio gaubtą.",
+    "Aparatų keitimas, naujos linijos ar relės įrengimas.",
+    "Relė ar automatas išsijungia pakartotinai.",
+    "Kvapas, traškėjimas, apsilydymas, vanduo skydelyje.",
+    "Skydelyje nėra nuotėkio apsaugos."
+  ],
+  "kontrolinis_sarasas": [
+    "Žinau, kur įvadinis jungtuvas.",
+    "Visos grandinės pažymėtos.",
+    "Lizdų grupės turi 30 mA apsaugą.",
+    "Kiekviena linija turi automatą.",
+    "Stende N ir PE šynos atskiros, spalvos teisingos.",
+    "Stende gnybtai priveržti ir patikrinti patraukiant.",
+    "Relės bandymo data užrašyta.",
+    "Tikro skydelio gaubto neatidariau."
+  ],
+  "saltiniai": [
+    {
+      "pavadinimas": "Lietuvos Respublikos energetikos įstatymas, 2 ir 22 str. (infolex.lt)",
+      "url": "https://www.infolex.lt/ta/78701:str22",
+      "data": "2026-12-28"
+    },
+    {
+      "pavadinimas": "Saugos eksploatuojant elektros įrenginius taisyklės (energetikos ministro 2010-03-30 įsak. Nr. 1-100); skaityta suvestinės nuo 2021-07-20 kopija",
+      "url": "https://suvirinimopasaulis.lt/wp-content/uploads/2022/04/SAUGOS-EKSPLOATUOJANT-ELEKTROS-IRENGINIUS-TAISYKLES2021-07-20.pdf",
+      "data": "2026-12-28"
+    },
+    {
+      "pavadinimas": "Specialiųjų patalpų ir technologinių procesų elektros įrenginių įrengimo taisyklės (energetikos ministro 2013-03-05 įsak. Nr. 1-52); skaityta temidy.lt kopija",
+      "url": "https://www.temidy.lt/teises-aktas/331801",
+      "data": "2026-12-28"
+    },
+    {
+      "pavadinimas": "Elektros linijų ir instaliacijos įrengimo taisyklės (energetikos ministro 2011-12-20 įsak. Nr. 1-309); skaityta suvestinės nuo 2022-05-13 kopija",
+      "url": "https://suvirinimopasaulis.lt/wp-content/uploads/2022/05/ELEKTROS-LINIJU-IR-INSTALIACIJOS-IRENGIMO-TAISYKLES.pdf",
+      "data": "2026-12-28"
+    },
+    {
+      "pavadinimas": "Elektros įrenginių įrengimo bendrosios taisyklės (energetikos ministro 2012-02-03 įsak. Nr. 1-22); skaityta temidy.lt kopija, redakcija nuo 2025-12-24",
+      "url": "https://www.temidy.lt/teises-aktas/315996",
+      "data": "2026-12-28"
+    },
+    {
+      "pavadinimas": "ETI automatinių jungiklių ir skirtuminės srovės įtaisų katalogas (gamintojas, nurodo EN 60898)",
+      "url": "https://www.etibaltus.lt/images/userfiles/lt-LT/documents/Catalog/asti.pdf",
+      "data": "2026-12-28"
+    }
+  ]
+}

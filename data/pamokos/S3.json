@@ -1,0 +1,459 @@
+{
+  "kodas": "S3",
+  "pavadinimas": "Nuotekos: nuolydis, trišakiai, alsuoklis",
+  "tikslas": "Nutiesti praustuvo ir WC atvadus iki stovo su teisingu nuolydžiu ir jungtimis, suprasti, kodėl reikia vėdinimo, ir patikrinti sandarumą.",
+  "trukme_min": 45,
+  "irankiai": [
+    "ruletė ir žymeklis",
+    "gulsčiukas (geriausia su nuolydžio žyma)",
+    "smulkiadantis pjūklas ir pjovimo dėžutė",
+    "peilis ar dildė nuožulai",
+    "kibiras vandens",
+    "sausa popierinė servetėlė"
+  ],
+  "medziagos": [
+    {
+      "pavadinimas": "vidaus nuotekų vamzdis (PP) praustuvo atvadui",
+      "matmenys": "DN 40 arba 50",
+      "kiekis": "iki 3 m"
+    },
+    {
+      "pavadinimas": "vidaus nuotekų vamzdis WC atvadui",
+      "matmenys": "DN 110",
+      "kiekis": "1 m"
+    },
+    {
+      "pavadinimas": "trišakis 45°",
+      "matmenys": "110/50",
+      "kiekis": 1
+    },
+    {
+      "pavadinimas": "alkūnės 45°",
+      "matmenys": "50 ir 110",
+      "kiekis": 4
+    },
+    {
+      "pavadinimas": "pravala su dangteliu",
+      "matmenys": "DN 50",
+      "kiekis": 1
+    },
+    {
+      "pavadinimas": "oro įleidimo vožtuvas (alsuoklis)",
+      "matmenys": "pagal vamzdį",
+      "kiekis": 1
+    },
+    {
+      "pavadinimas": "vamzdžių apkabos",
+      "matmenys": "pagal vamzdį",
+      "kiekis": 5
+    },
+    {
+      "pavadinimas": "sandarinimo žiedų tepalas",
+      "matmenys": "-",
+      "kiekis": 1
+    }
+  ],
+  "sauga": [
+    "Pirmas žingsnis: užsukti vandenį prietaisams, iš kurių bėga į šį vamzdį, ir įspėti kitus, kad jais nesinaudotų.",
+    "Nuotekos yra užkratas: mūvėti pirštines, po darbo plautis rankas.",
+    "Daugiabučio stovas yra bendra nuosavybė: jo nepjauti be namo administratoriaus ir specialisto.",
+    "Ant stogo šioje pamokoje nelipama.",
+    "Ventiliacijos kanalų ir kaminų nuotakyno vėdinimui nenaudoti.",
+    "Pabaigoje privalomas sandarumo bandymas vandeniu."
+  ],
+  "zingsniai": [
+    {
+      "nr": 1,
+      "veiksmas": "Užsuk vandenį į prietaisus ir pasiruošk kibirą likučiui iš sifono.",
+      "kodel": "Kol dirbi, niekas neturi leisti vandens į atvirą vamzdį.",
+      "kaip_patikrinti": "Čiaupai nebeduoda vandens, namiškiai įspėti.",
+      "skaiciai": []
+    },
+    {
+      "nr": 2,
+      "veiksmas": "Nubraižyk trasą nuo prietaiso iki stovo: trumpiausią, su kuo mažiau posūkių.",
+      "kodel": "Ilgas atvadas su daug alkūnių siurbia vandenį iš sifono ir kaupia nuosėdas. STR leidžia kelias nuotakyno sistemas su skirtingomis ribomis; čia imtos griežtesnės III sistemos ribos.",
+      "kaip_patikrinti": "Išmatuotas ilgis ir suskaičiuotos alkūnės neviršija ribų. Šios ribos galioja tik su ne seklesne kaip 75 mm užtvara; seklesnio sifono atvadą reikia vėdinti arba tikrinti pagal namo projekto sistemą.",
+      "skaiciai": [
+        {
+          "reiksme": "75",
+          "vienetas": "mm (mažiausia sifono užtvara, kuriai taikomos šios III sistemos ribos)",
+          "saltinis": "STR 2.07.01:2003 „Vandentiekis ir nuotekų šalintuvas“ (aplinkos ministro 2003-07-21 įsak. Nr. 390), suvestinė redakcija",
+          "punktas": "priedo lentelė „III sistemos nevėdinamų nuotakų įrengimo apribojimai“",
+          "data": "2026-12-28",
+          "patikrinta": "taip"
+        },
+        {
+          "reiksme": "3,0",
+          "vienetas": "m (didžiausias nevėdinamo praustuvo atvado ilgis, III sistema)",
+          "saltinis": "STR 2.07.01:2003 „Vandentiekis ir nuotekų šalintuvas“ (aplinkos ministro 2003-07-21 įsak. Nr. 390), suvestinė redakcija",
+          "punktas": "priedo lentelė „III sistemos nevėdinamų nuotakų įrengimo apribojimai“",
+          "data": "2026-12-28",
+          "patikrinta": "taip"
+        },
+        {
+          "reiksme": "2",
+          "vienetas": "alkūnės (didžiausias skaičius tame pačiame atvade)",
+          "saltinis": "STR 2.07.01:2003 „Vandentiekis ir nuotekų šalintuvas“ (aplinkos ministro 2003-07-21 įsak. Nr. 390), suvestinė redakcija",
+          "punktas": "priedo lentelė „III sistemos nevėdinamų nuotakų įrengimo apribojimai“",
+          "data": "2026-12-28",
+          "patikrinta": "taip"
+        }
+      ]
+    },
+    {
+      "nr": 3,
+      "veiksmas": "Parink skersmenį: praustuvui DN 40–50, WC – DN 110. Vamzdis pasrovės kryptimi niekada nesiaurėja.",
+      "kodel": "Susiaurėjimas sustabdo kietas daleles ir užkemša.",
+      "kaip_patikrinti": "Skersmuo perskaitytas ant vamzdžio; nuo prietaiso iki stovo jis didėja arba lieka toks pat.",
+      "skaiciai": [
+        {
+          "reiksme": "40",
+          "vienetas": "mm DN (praustuvo atvadas)",
+          "saltinis": "STR 2.07.01:2003 „Vandentiekis ir nuotekų šalintuvas“ (aplinkos ministro 2003-07-21 įsak. Nr. 390), suvestinė redakcija",
+          "punktas": "priedo lentelė „III sistemos nevėdinamų nuotakų įrengimo apribojimai“",
+          "data": "2026-12-28",
+          "patikrinta": "taip"
+        },
+        {
+          "reiksme": "110",
+          "vienetas": "mm (WC atvadas)",
+          "saltinis": "projektavimo praktika (norminis punktas neperskaitytas)",
+          "punktas": "-",
+          "data": "2026-12-28",
+          "patikrinta": "ne"
+        }
+      ]
+    },
+    {
+      "nr": 4,
+      "veiksmas": "Apskaičiuok ir pažymėk nuolydį stovo link.",
+      "kodel": "Per mažas nuolydis palieka nuosėdas, per didelis – vanduo nubėga, o kietos dalys lieka.",
+      "kaip_patikrinti": "Gulsčiuko burbuliukas pasislinkęs į vieną pusę; aukščių skirtumas galuose atitinka skaičiavimą.",
+      "skaiciai": [
+        {
+          "reiksme": "0,018-0,044",
+          "vienetas": "m/m (praustuvo nevėdinamo atvado nuolydis, 1,8-4,4 cm metrui)",
+          "saltinis": "STR 2.07.01:2003 „Vandentiekis ir nuotekų šalintuvas“ (aplinkos ministro 2003-07-21 įsak. Nr. 390), suvestinė redakcija",
+          "punktas": "priedo lentelė „III sistemos nevėdinamų nuotakų įrengimo apribojimai“",
+          "data": "2026-12-28",
+          "patikrinta": "taip"
+        },
+        {
+          "reiksme": "0,02",
+          "vienetas": "m/m (WC atvado nuolydis, 2 cm metrui)",
+          "saltinis": "projektavimo praktika (norminis punktas neperskaitytas)",
+          "punktas": "-",
+          "data": "2026-12-28",
+          "patikrinta": "ne"
+        },
+        {
+          "reiksme": "0,02",
+          "vienetas": "m/m (mažiausias nuolydis grunte ar po rūsio grindimis)",
+          "saltinis": "STR 2.07.01:2003 (e-seimas spausdinimo versijos paieškos ištraukos)",
+          "punktas": "punkto numeris nenustatytas",
+          "data": "2026-12-28",
+          "patikrinta": "ne"
+        }
+      ]
+    },
+    {
+      "nr": 5,
+      "veiksmas": "Nupjauk vamzdį stačiu kampu, nusklembk nuožulą ir nuvalyk atplaišas.",
+      "kodel": "Aštri briauna nuplėšia ar išstumia sandarinimo žiedą.",
+      "kaip_patikrinti": "Galas lygus, briauna nusklembta aplink visą apskritimą.",
+      "skaiciai": [
+        {
+          "reiksme": "statmenai, su nuožula",
+          "vienetas": "galo paruošimas",
+          "saltinis": "gamintojo montavimo rekomendacijos",
+          "punktas": "-",
+          "data": "2026-12-28",
+          "patikrinta": "ne"
+        }
+      ]
+    },
+    {
+      "nr": 6,
+      "veiksmas": "Patikrink, ar movoje yra žiedas, patepk jį ir įstumk vamzdį iki galo, tada šiek tiek atitrauk. Movos žiojėja prieš srovę.",
+      "kodel": "Tarpelis leidžia vamzdžiui plėstis nuo karšto vandens; atvirkščiai sumontuota mova gaudo nešvarumus.",
+      "kaip_patikrinti": "Žyma ant vamzdžio rodo atitraukimą; visos movos atgręžtos į prietaisų pusę.",
+      "skaiciai": [
+        {
+          "reiksme": "apie 10",
+          "vienetas": "mm (atitraukimas plėtimuisi)",
+          "saltinis": "gamintojo montavimo rekomendacijos",
+          "punktas": "-",
+          "data": "2026-12-28",
+          "patikrinta": "ne"
+        }
+      ]
+    },
+    {
+      "nr": 7,
+      "veiksmas": "Įjunk atvadą į stovą pasvirusiu trišakiu (45°) su alkūne, srovės kryptimi.",
+      "kodel": "Stačias įjungimas gulsčiame vamzdyje sukelia sūkurį ir nuosėdas, o srovė gali grįžti į atšaką.",
+      "kaip_patikrinti": "Trišakio atšaka nukreipta pasrovui.",
+      "skaiciai": [
+        {
+          "reiksme": "45",
+          "vienetas": "° (prietaisų atšakų trišakiai ir alkūnės)",
+          "saltinis": "Kauno butų ūkio įmonės vandentiekio ir nuotekų sistemų įrengimo tvarka (įmonės dokumentas, remiasi STR 2.07.01)",
+          "punktas": "38 pav. pastaba",
+          "data": "2026-12-28",
+          "patikrinta": "ne"
+        },
+        {
+          "reiksme": "87",
+          "vienetas": "° (dažnas WC trišakis vertikaliame stove)",
+          "saltinis": "Kauno butų ūkio įmonės vandentiekio ir nuotekų sistemų įrengimo tvarka (įmonės dokumentas, remiasi STR 2.07.01)",
+          "punktas": "38 pav. pastaba",
+          "data": "2026-12-28",
+          "patikrinta": "ne"
+        }
+      ]
+    },
+    {
+      "nr": 8,
+      "veiksmas": "Ilgesnio ar posūkių turinčio atvado pradžioje įstatyk pravalą ir palik ją pasiekiamą.",
+      "kodel": "Užsikimšus nereikės ardyti sienos ar pjauti vamzdžio.",
+      "kaip_patikrinti": "Dangtelį galima atsukti nenuėmus apdailos.",
+      "skaiciai": [
+        {
+          "reiksme": "3",
+          "vienetas": "prietaisai ar daugiau, arba posūkiai (tada atvado pradžioje – pravala)",
+          "saltinis": "STR 2.07.01:2003 (e-seimas spausdinimo versijos paieškos ištraukos)",
+          "punktas": "punkto numeris nenustatytas",
+          "data": "2026-12-28",
+          "patikrinta": "ne"
+        },
+        {
+          "reiksme": "pasiekiama apžiūrai ir remontui",
+          "vienetas": "vamzdžių montavimo sąlyga",
+          "saltinis": "Straipsnis apie alsuoklius su nuorodomis į STR 2.07.01 punktus (antrinis šaltinis)",
+          "punktas": "STR 218 p. pagal antrinį šaltinį",
+          "data": "2026-12-28",
+          "patikrinta": "ne"
+        }
+      ]
+    },
+    {
+      "nr": 9,
+      "veiksmas": "Sutvarkyk vėdinimą: stovas išvedamas virš stogo, o nevėdinamam stovui ar atskiram atvadui dedamas oro įleidimo vožtuvas aukščiausiame taške.",
+      "kodel": "Krentantis vanduo sudaro išretėjimą ir ištraukia vandenį iš sifonų; vožtuvas įleidžia orą, bet neišleidžia dujų.",
+      "kaip_patikrinti": "Vožtuvas stovi vertikaliai, prieinamoje vėdinamoje vietoje, aukščiau prijungimų.",
+      "skaiciai": [
+        {
+          "reiksme": "0,3-0,5",
+          "vienetas": "m (stovo vėdinamosios dalies aukštis virš stogo)",
+          "saltinis": "STR 2.07.01:2003 „Vandentiekis ir nuotekų šalintuvas“ (aplinkos ministro 2003-07-21 įsak. Nr. 390), suvestinė redakcija",
+          "punktas": "246 p. (punktas pagal antrinį šaltinį, reikšmė – iš STR ištraukos)",
+          "data": "2026-12-28",
+          "patikrinta": "taip"
+        },
+        {
+          "reiksme": "3,0",
+          "vienetas": "m (virš eksploatuojamo plokščio stogo, ne mažiau)",
+          "saltinis": "STR 2.07.01:2003 „Vandentiekis ir nuotekų šalintuvas“ (aplinkos ministro 2003-07-21 įsak. Nr. 390), suvestinė redakcija",
+          "punktas": "246 p. (punktas pagal antrinį šaltinį, reikšmė – iš STR ištraukos)",
+          "data": "2026-12-28",
+          "patikrinta": "taip"
+        },
+        {
+          "reiksme": "4,0",
+          "vienetas": "m (ne arčiau balkonų, durų ir atidaromų langų)",
+          "saltinis": "Straipsnis apie alsuoklius su nuorodomis į STR 2.07.01 punktus (antrinis šaltinis)",
+          "punktas": "STR 246 p. pagal antrinį šaltinį",
+          "data": "2026-12-28",
+          "patikrinta": "ne"
+        },
+        {
+          "reiksme": "bent vienas stovas su vėdinamąja dalimi kiekviename išvade",
+          "vienetas": "vožtuvas jo nepakeičia",
+          "saltinis": "Straipsnis apie alsuoklius su nuorodomis į STR 2.07.01 punktus (antrinis šaltinis)",
+          "punktas": "STR 245 p. pagal antrinį šaltinį",
+          "data": "2026-12-28",
+          "patikrinta": "ne"
+        }
+      ]
+    },
+    {
+      "nr": 10,
+      "veiksmas": "Pritvirtink vamzdį apkabomis: viena tvirta prie movos, kitos slankios.",
+      "kodel": "Be atramų vamzdis išlinksta ir susidaro vandens kišenė.",
+      "kaip_patikrinti": "Nuolydis visame ilgyje vienodas, niekur nėra įlinkio.",
+      "skaiciai": [
+        {
+          "reiksme": "pagal gamintoją",
+          "vienetas": "m (atstumas tarp apkabų)",
+          "saltinis": "vamzdžių gamintojo instrukcija",
+          "punktas": "-",
+          "data": "2026-12-28",
+          "patikrinta": "ne"
+        }
+      ]
+    },
+    {
+      "nr": 11,
+      "veiksmas": "Sandarumo bandymas: atsuk vandenį, leisk jį per visus prijungtus prietaisus vienu metu ir apžiūrėk kiekvieną movą sausa servetėle.",
+      "kodel": "Didelis srautas parodo nesandarias movas ir sifonų išsiurbimą.",
+      "kaip_patikrinti": "Servetėlės sausos, sifonuose liko vandens, negirdėti gurguliavimo.",
+      "skaiciai": [
+        {
+          "reiksme": "75",
+          "vienetas": "% atsuktų čiaupų vienu metu (daugiabučio nuotakyno bandymas pagal įmonės tvarką)",
+          "saltinis": "Kauno butų ūkio įmonės vandentiekio ir nuotekų sistemų įrengimo tvarka (įmonės dokumentas, remiasi STR 2.07.01)",
+          "punktas": "36.1 p.",
+          "data": "2026-12-28",
+          "patikrinta": "ne"
+        }
+      ]
+    }
+  ],
+  "klaidos": [
+    {
+      "klaida": "Atvirkščias nuolydis",
+      "pasekme": "Nuotekos stovi vamzdyje ir grįžta į prietaisą.",
+      "kaip_atpazinti": "Burbuliukas rodo kritimą nuo stovo link prietaiso.",
+      "kaip_taisyti": "Perkelti apkabas ir atstatyti nuolydį stovo link.",
+      "kritine": false
+    },
+    {
+      "klaida": "Per mažas nuolydis",
+      "pasekme": "Kaupiasi riebalai ir plaukai, vamzdis užsikemša.",
+      "kaip_atpazinti": "Aukščių skirtumas mažesnis už apskaičiuotą.",
+      "kaip_taisyti": "Pakelti prietaiso pusę arba keisti trasą.",
+      "kritine": false
+    },
+    {
+      "klaida": "Per didelis nuolydis",
+      "pasekme": "Vanduo nubėga greičiau už nešmenis, ištraukiamas sifono vanduo.",
+      "kaip_atpazinti": "Staigiai krentantis vamzdis be specialaus sprendimo.",
+      "kaip_taisyti": "Sumažinti nuolydį, aukščių skirtumą spręsti dviem 45° alkūnėmis ir vėdinimu.",
+      "kritine": false
+    },
+    {
+      "klaida": "Vamzdis pasrovėje siaurėja",
+      "pasekme": "Nuolatiniai kamščiai.",
+      "kaip_atpazinti": "Po didesnio skersmens prijungtas mažesnis.",
+      "kaip_taisyti": "Pakeisti atkarpą tinkamo skersmens vamzdžiu.",
+      "kritine": false
+    },
+    {
+      "klaida": "Sumontuota be sandarinimo žiedo ar žiedas pasisukęs",
+      "pasekme": "Nuotekos teka į perdangą, kvapas patalpoje.",
+      "kaip_atpazinti": "Vamzdis lenda per lengvai arba iš movos kyšo guma.",
+      "kaip_taisyti": "Išardyti, įstatyti žiedą, patepti, surinkti.",
+      "kritine": true
+    },
+    {
+      "klaida": "Stačias 90° įjungimas gulsčiame vamzdyje",
+      "pasekme": "Sūkurys, nuosėdos, grįžtamoji srovė.",
+      "kaip_atpazinti": "Trišakio atšaka statmena srautui.",
+      "kaip_taisyti": "Pakeisti 45° trišakiu ir alkūne.",
+      "kritine": false
+    },
+    {
+      "klaida": "Nėra vėdinimo ar vožtuvo",
+      "pasekme": "Sifonai išsiurbiami, į kambarį eina nuotekų dujos.",
+      "kaip_atpazinti": "Gurguliavimas nuleidus vandenį, kvapas.",
+      "kaip_taisyti": "Įrengti oro įleidimo vožtuvą ar vėdinimo vamzdį.",
+      "kritine": true
+    },
+    {
+      "klaida": "Vožtuvas uždengtas sandariai arba paguldytas",
+      "pasekme": "Negauna oro arba nebeužsidaro ir praleidžia kvapą.",
+      "kaip_atpazinti": "Vožtuvas už aklinos apdailos ar horizontalus.",
+      "kaip_taisyti": "Pastatyti vertikaliai, palikti oro groteles.",
+      "kritine": false
+    },
+    {
+      "klaida": "Nuotakyno vėdinimas prijungtas prie ventiliacijos kanalo",
+      "pasekme": "Nuotekų dujos patenka į visus kambarius ir butus.",
+      "kaip_atpazinti": "Vamzdis įvestas į vėdinimo angą.",
+      "kaip_taisyti": "Atjungti ir išvesti atskirai virš stogo arba dėti vožtuvą.",
+      "kritine": true
+    },
+    {
+      "klaida": "Nepalikta prieiga prie pravalos",
+      "pasekme": "Užsikimšus tenka ardyti sieną.",
+      "kaip_atpazinti": "Pravala užtinkuota.",
+      "kaip_taisyti": "Įrengti revizines dureles.",
+      "kritine": false
+    },
+    {
+      "klaida": "Sifonas išdžiūvęs ar jo nėra",
+      "pasekme": "Dujos laisvai eina į patalpą.",
+      "kaip_atpazinti": "Kvapas iš nenaudojamo prietaiso ar trapo.",
+      "kaip_taisyti": "Įrengti sifoną, reguliariai pripildyti.",
+      "kritine": true
+    }
+  ],
+  "gedimai": [
+    {
+      "pozymis": "Gurguliuoja praustuvas nuleidus WC",
+      "priezastis": "Trūksta oro: nėra vėdinimo arba užsikimšęs vožtuvas.",
+      "taisymas": "Patikrinti ir pakeisti vožtuvą, įsitikinti, kad stovas vėdinamas."
+    },
+    {
+      "pozymis": "Kvapas vonioje",
+      "priezastis": "Tuščias sifonas, nesandari mova arba praleidžiantis vožtuvas.",
+      "taisymas": "Pripilti vandens, apžiūrėti movas su servetėle, keisti vožtuvą."
+    },
+    {
+      "pozymis": "Vanduo nuteka lėtai",
+      "priezastis": "Nuosėdos dėl mažo nuolydžio ar įlinkio.",
+      "taisymas": "Išvalyti per pravalą, ištaisyti nuolydį ir pridėti apkabą."
+    },
+    {
+      "pozymis": "Šlapia po mova",
+      "priezastis": "Žiedas pažeistas arba vamzdis neįstumtas.",
+      "taisymas": "Išardyti, pakeisti žiedą, nusklembti galą, surinkti."
+    },
+    {
+      "pozymis": "Vanduo kyla prietaise, kai leidžiama kitur",
+      "priezastis": "Kamštis bendrame atvade ar stove.",
+      "taisymas": "Nebeleisti vandens, valyti per pravalą; stovą – kviesti specialistą."
+    }
+  ],
+  "kada_kviesti_meistra": [
+    "Reikia pjauti ar keisti daugiabučio stovą.",
+    "Reikia išvesti stovą per stogą.",
+    "Nuotekos kyla iš trapų ar žemiausio prietaiso.",
+    "Vamzdžiai po rūsio grindimis, grunte ar lauke.",
+    "Reikia siurblio, nes nuolydžio sudaryti neįmanoma."
+  ],
+  "kontrolinis_sarasas": [
+    "Vandens niekas neleidžia, kol vamzdis atviras.",
+    "Atvado ilgis ir alkūnių skaičius neviršija ribų.",
+    "Skersmuo pasrovėje nesiaurėja.",
+    "Nuolydis stovo link ir vienodas per visą ilgį.",
+    "Galai nusklembti, žiedai vietoje, movos atgręžtos prieš srovę.",
+    "Atšakos įjungtos 45° srovės kryptimi.",
+    "Pravala pasiekiama.",
+    "Vėdinimas arba oro vožtuvas įrengtas.",
+    "Sandarumo bandymas atliktas, sifonuose liko vandens."
+  ],
+  "saltiniai": [
+    {
+      "pavadinimas": "STR 2.07.01:2003 „Vandentiekis ir nuotekų šalintuvas“ (aplinkos ministro 2003-07-21 įsak. Nr. 390), suvestinė redakcija",
+      "url": "https://e-seimas.lrs.lt/rs/actualedition/TAIS.216857/RRhjoAPTEP/",
+      "data": "2026-12-28"
+    },
+    {
+      "pavadinimas": "STR 2.07.01:2003 (e-seimas spausdinimo versijos paieškos ištraukos)",
+      "url": "https://e-seimas.lrs.lt/portal/legalActPrint/lt?jfwid=32wf948v&documentId=TAIS.216857&category=TAD",
+      "data": "2026-12-28"
+    },
+    {
+      "pavadinimas": "Straipsnis apie alsuoklius su nuorodomis į STR 2.07.01 punktus (antrinis šaltinis)",
+      "url": "https://rasksantechnika.lt/patarimai/kanalizacijos-alsuoklis/",
+      "data": "2026-12-28"
+    },
+    {
+      "pavadinimas": "Kauno butų ūkio įmonės vandentiekio ir nuotekų sistemų įrengimo tvarka (įmonės dokumentas, remiasi STR 2.07.01)",
+      "url": "https://kbu.lt/wp-content/uploads/2018/08/Statinio-vandentiekio-ir-nuoteku-salinimo-sistemu-irengimas_v01_130514-1.pdf",
+      "data": "2026-12-28"
+    }
+  ]
+}

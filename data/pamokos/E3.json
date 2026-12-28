@@ -1,0 +1,386 @@
+{
+  "kodas": "E3",
+  "pavadinimas": "Kabelis ir automatas: skerspjūvis, apkrova, ilgis",
+  "tikslas": "Iš prietaisų galios apskaičiuoti srovę ir pagal ją bei linijos ilgį parinkti kabelį ir automatą taip, kad automatas saugotų kabelį.",
+  "trukme_min": 40,
+  "irankiai": [
+    "skaičiuotuvas",
+    "ruletė trasos ilgiui",
+    "prietaisų duomenų lentelės (galia)",
+    "dviejų polių įtampos indikatorius (tik apžiūrai atjungus)"
+  ],
+  "medziagos": [
+    {
+      "pavadinimas": "varinio kabelio pavyzdžiai",
+      "matmenys": "3 x 1,5; 3 x 2,5; 3 x 4 mm²",
+      "kiekis": "po 1"
+    },
+    {
+      "pavadinimas": "automatinių jungiklių pavyzdžiai",
+      "matmenys": "B10, B16, C16, B20",
+      "kiekis": "po 1"
+    },
+    {
+      "pavadinimas": "mokomasis stendas, neprijungtas prie tinklo",
+      "matmenys": "-",
+      "kiekis": 1
+    }
+  ],
+  "sauga": [
+    "Simuliatorius nesuteikia teisės dirbti elektriku.",
+    "Savo namų instaliacijos darbą turi atlikti ar patikrinti atestuotas elektrikas. Aiškios teisės nuostatos, leidžiančios neatestuotam žmogui tai daryti savo namuose, neradome.",
+    "Ši pamoka yra skaičiavimas ir mokomasis stendas be įtampos.",
+    "Jei apžiūri tikrą instaliaciją: atjungti, apsaugoti nuo įjungimo, patikrinti indikatorių, patikrinti, ar nėra įtampos, dar kartą patikrinti indikatorių.",
+    "Didesnio automato vietoj išmušančio niekada nedėti.",
+    "Įvado, skaitiklio ir plombuotų dalių neliesti."
+  ],
+  "zingsniai": [
+    {
+      "nr": 1,
+      "veiksmas": "Surašyk, kokie prietaisai bus jungiami į grandinę, ir sudėk jų galias.",
+      "kodel": "Be apkrovos neįmanoma parinkti nei kabelio, nei automato.",
+      "kaip_patikrinti": "Galios nurašytos nuo prietaisų lentelių, ne spėtos.",
+      "skaiciai": []
+    },
+    {
+      "nr": 2,
+      "veiksmas": "Apskaičiuok srovę: galią vatais padalyk iš 230 V (šildymo prietaisams).",
+      "kodel": "Srovė, ne galia, kaitina kabelį.",
+      "kaip_patikrinti": "Pvz., 2300 W / 230 V = 10 A.",
+      "skaiciai": [
+        {
+          "reiksme": "230",
+          "vienetas": "V (vienfazio tinklo įtampa)",
+          "saltinis": "bendra žinia, atskirai netikrinta",
+          "punktas": "-",
+          "data": "2026-12-28",
+          "patikrinta": "ne"
+        }
+      ]
+    },
+    {
+      "nr": 3,
+      "veiksmas": "Pasirink automatą, ne mažesnį už apkrovos srovę.",
+      "kodel": "Per mažas automatas išsijunginės, per didelis neapsaugos kabelio.",
+      "kaip_patikrinti": "Automato vardinė srovė ≥ skaičiuotinė srovė.",
+      "skaiciai": [
+        {
+          "reiksme": "Ib ≤ In ≤ Iz",
+          "vienetas": "A (apkrova, automatas, kabelio leistina srovė)",
+          "saltinis": "IEC 60364-4-43 (standartas neskaitytas)",
+          "punktas": "-",
+          "data": "2026-12-28",
+          "patikrinta": "ne"
+        }
+      ]
+    },
+    {
+      "nr": 4,
+      "veiksmas": "Patikrink, kiek srovės kabelis atlaiko tokiu klojimo būdu, koks bus sienoje.",
+      "kodel": "Tas pats kabelis šiltinamoje sienoje aušta blogiau nei po tinku ar ore.",
+      "kaip_patikrinti": "Kabelio leistina srovė ≥ automato vardinė srovė.",
+      "skaiciai": [
+        {
+          "reiksme": "19,5",
+          "vienetas": "A (1,5 mm², būdas C, dvi apkrautos gyslos)",
+          "saltinis": "Elektros įrenginių įrengimo bendrosios taisyklės, leistinųjų srovių lentelė (e-seimas TAIS.418124 paieškos ištrauka)",
+          "punktas": "lentelė, PVC izoliacija; stulpelių antraštės ištraukoje nematytos",
+          "data": "2026-12-28",
+          "patikrinta": "ne"
+        },
+        {
+          "reiksme": "27",
+          "vienetas": "A (2,5 mm², būdas C, dvi apkrautos gyslos)",
+          "saltinis": "Elektros įrenginių įrengimo bendrosios taisyklės, leistinųjų srovių lentelė (e-seimas TAIS.418124 paieškos ištrauka)",
+          "punktas": "lentelė, PVC izoliacija; stulpelių antraštės ištraukoje nematytos",
+          "data": "2026-12-28",
+          "patikrinta": "ne"
+        },
+        {
+          "reiksme": "14",
+          "vienetas": "A (1,5 mm², būdas A2 – kabelis vamzdyje šiltinamoje sienoje)",
+          "saltinis": "Elektros įrenginių įrengimo bendrosios taisyklės, leistinųjų srovių lentelė (e-seimas TAIS.418124 paieškos ištrauka)",
+          "punktas": "lentelė, PVC izoliacija; stulpelių antraštės ištraukoje nematytos",
+          "data": "2026-12-28",
+          "patikrinta": "ne"
+        },
+        {
+          "reiksme": "18,5",
+          "vienetas": "A (2,5 mm², būdas A2)",
+          "saltinis": "Elektros įrenginių įrengimo bendrosios taisyklės, leistinųjų srovių lentelė (e-seimas TAIS.418124 paieškos ištrauka)",
+          "punktas": "lentelė, PVC izoliacija; stulpelių antraštės ištraukoje nematytos",
+          "data": "2026-12-28",
+          "patikrinta": "ne"
+        }
+      ]
+    },
+    {
+      "nr": 5,
+      "veiksmas": "Neimk plonesnio kabelio, nei leidžia mažiausio skerspjūvio reikalavimas.",
+      "kodel": "Plonos gyslos lūžta gnybtuose ir per daug krenta įtampa.",
+      "kaip_patikrinti": "Parinktas skerspjūvis ne mažesnis už minimumą.",
+      "skaiciai": [
+        {
+          "reiksme": "1,5",
+          "vienetas": "mm² (mažiausias varinis skerspjūvis buto grupinei linijai)",
+          "saltinis": "Specialiųjų patalpų ir technologinių procesų elektros įrenginių įrengimo taisyklės (energetikos ministro 2013-03-05 įsak. Nr. 1-52); skaityta temidy.lt kopija",
+          "punktas": "25 p.",
+          "data": "2026-12-28",
+          "patikrinta": "taip"
+        },
+        {
+          "reiksme": "1,5",
+          "vienetas": "mm² (stacionarios instaliacijos jėgos ir apšvietimo grandinės, varis)",
+          "saltinis": "Elektros linijų ir instaliacijos įrengimo taisyklės (Nr. 1-309), 1 priedo 1 lentelė",
+          "punktas": "5 p. ir 1 priedo 1 lentelė",
+          "data": "2026-12-28",
+          "patikrinta": "taip"
+        },
+        {
+          "reiksme": "16",
+          "vienetas": "A (virš šios srovės prietaisui – atskira linija iš skydelio)",
+          "saltinis": "Elektros linijų ir instaliacijos įrengimo taisyklės (energetikos ministro 2011-12-20 įsak. Nr. 1-309); skaityta suvestinės nuo 2022-05-13 kopija",
+          "punktas": "53 p.",
+          "data": "2026-12-28",
+          "patikrinta": "taip"
+        }
+      ]
+    },
+    {
+      "nr": 6,
+      "veiksmas": "Išmatuok linijos ilgį ir apskaičiuok įtampos kritimą: 2 × srovė × gyslos varža (Ω/km) × ilgis (km).",
+      "kodel": "Ilgoje linijoje prietaisas gauna mažesnę įtampą, o kabelis bereikalingai šyla.",
+      "kaip_patikrinti": "Pvz., 10 A, 2,5 mm², 20 m: 2 × 10 × 7,41 × 0,02 ≈ 3 V, tai apie 1,3 %. Jei rekomendacija viršijama, imamas storesnis kabelis.",
+      "skaiciai": [
+        {
+          "reiksme": "12,1",
+          "vienetas": "Ω/km (1,5 mm² vienvielė varinė gysla, 20 °C)",
+          "saltinis": "IEC 60228 (standartas neskaitytas)",
+          "punktas": "-",
+          "data": "2026-12-28",
+          "patikrinta": "ne"
+        },
+        {
+          "reiksme": "7,41",
+          "vienetas": "Ω/km (2,5 mm² vienvielė varinė gysla, 20 °C)",
+          "saltinis": "IEC 60228 (standartas neskaitytas)",
+          "punktas": "-",
+          "data": "2026-12-28",
+          "patikrinta": "ne"
+        },
+        {
+          "reiksme": "3",
+          "vienetas": "% (rekomenduojama riba apšvietimui)",
+          "saltinis": "Elektrikų puslapis apie įtampos kritimo rekomendacijas pagal LST HD 60364-5-52 (antrinis šaltinis)",
+          "punktas": "LST HD 60364-5-52 G priedas pagal antrinį šaltinį",
+          "data": "2026-12-28",
+          "patikrinta": "ne"
+        },
+        {
+          "reiksme": "5",
+          "vienetas": "% (rekomenduojama riba kitiems imtuvams)",
+          "saltinis": "Elektrikų puslapis apie įtampos kritimo rekomendacijas pagal LST HD 60364-5-52 (antrinis šaltinis)",
+          "punktas": "LST HD 60364-5-52 G priedas pagal antrinį šaltinį",
+          "data": "2026-12-28",
+          "patikrinta": "ne"
+        }
+      ]
+    },
+    {
+      "nr": 7,
+      "veiksmas": "Pasirink automato charakteristiką: buities lizdams ir apšvietimui dažniausiai B, didesnės paleidimo srovės prietaisams C.",
+      "kodel": "Charakteristika lemia, nuo kokios trumpos srovės automatas išjungia akimirksniu.",
+      "kaip_patikrinti": "Ant automato korpuso perskaityta raidė ir skaičius, pvz., B16.",
+      "skaiciai": [
+        {
+          "reiksme": "3-5",
+          "vienetas": "kartai In (B charakteristikos momentinis atjungimas)",
+          "saltinis": "ETI automatinių jungiklių ir skirtuminės srovės įtaisų katalogas (gamintojas, nurodo EN 60898)",
+          "punktas": "atjungimo charakteristikų lentelė",
+          "data": "2026-12-28",
+          "patikrinta": "taip"
+        },
+        {
+          "reiksme": "5-10",
+          "vienetas": "kartų In (C charakteristikos momentinis atjungimas)",
+          "saltinis": "ETI automatinių jungiklių ir skirtuminės srovės įtaisų katalogas (gamintojas, nurodo EN 60898)",
+          "punktas": "atjungimo charakteristikų lentelė",
+          "data": "2026-12-28",
+          "patikrinta": "taip"
+        }
+      ]
+    },
+    {
+      "nr": 8,
+      "veiksmas": "Suprask, kad automatas neišsijungia iškart vos viršijus vardinę srovę.",
+      "kodel": "Todėl kabelis turi turėti atsargą: kurį laiką juo teka daugiau nei In.",
+      "kaip_patikrinti": "Pvz., B16: apie 18 A gali tekėti valandą ir ilgiau.",
+      "skaiciai": [
+        {
+          "reiksme": "1,13",
+          "vienetas": "karto In (neatjungia bent 1 valandą)",
+          "saltinis": "ETI automatinių jungiklių ir skirtuminės srovės įtaisų katalogas (gamintojas, nurodo EN 60898)",
+          "punktas": "atjungimo charakteristikų lentelė",
+          "data": "2026-12-28",
+          "patikrinta": "taip"
+        },
+        {
+          "reiksme": "1,45",
+          "vienetas": "karto In (atjungia greičiau kaip per 1 valandą)",
+          "saltinis": "ETI automatinių jungiklių ir skirtuminės srovės įtaisų katalogas (gamintojas, nurodo EN 60898)",
+          "punktas": "atjungimo charakteristikų lentelė",
+          "data": "2026-12-28",
+          "patikrinta": "taip"
+        }
+      ]
+    },
+    {
+      "nr": 9,
+      "veiksmas": "Surašyk rezultatą: apkrova, automatas, kabelis, ilgis, kritimas. Duok elektrikui patikrinti.",
+      "kodel": "Elektrikas įvertina klojimo būdą, grupavimą, temperatūrą ir trumpojo jungimo srovę.",
+      "kaip_patikrinti": "Yra užrašytas skaičiavimas ir elektriko pritarimas.",
+      "skaiciai": []
+    }
+  ],
+  "klaidos": [
+    {
+      "klaida": "Automatas didesnis už kabelio leistiną srovę",
+      "pasekme": "Kabelis perkaista, lydosi izoliacija, gaisras.",
+      "kaip_atpazinti": "Pvz., B25 ant 1,5 mm² kabelio.",
+      "kaip_taisyti": "Sumažinti automatą arba kloti storesnį kabelį.",
+      "kritine": true
+    },
+    {
+      "klaida": "Vietoj dažnai išmušančio įdėtas didesnis automatas",
+      "pasekme": "Perkrova nebeatjungiama.",
+      "kaip_atpazinti": "Automatas pakeistas, o kabelis liko tas pats.",
+      "kaip_taisyti": "Grąžinti ankstesnį, sumažinti apkrovą ar tiesti naują liniją.",
+      "kritine": true
+    },
+    {
+      "klaida": "Kabelis per plonas apkrovai",
+      "pasekme": "Šyla jungtys ir kabelis.",
+      "kaip_atpazinti": "Apskaičiuota srovė viršija kabelio leistiną.",
+      "kaip_taisyti": "Parinkti didesnį skerspjūvį.",
+      "kritine": true
+    },
+    {
+      "klaida": "Neįvertintas klojimo būdas šiltinamoje sienoje",
+      "pasekme": "Kabelis perkaista nors lentelė ore atrodė tinkama.",
+      "kaip_atpazinti": "Imta būdo C reikšmė, o kabelis vatoje.",
+      "kaip_taisyti": "Imti to būdo reikšmę, mažinti automatą ar storinti kabelį.",
+      "kritine": true
+    },
+    {
+      "klaida": "Neįvertintas ilgis",
+      "pasekme": "Didelis įtampos kritimas, prietaisai dirba blogai, automatas trumpojo jungimo metu gali suveikti per lėtai.",
+      "kaip_atpazinti": "Ilga linija į ūkinį pastatą plonu kabeliu.",
+      "kaip_taisyti": "Skaičiuoti kritimą ir storinti kabelį.",
+      "kritine": false
+    },
+    {
+      "klaida": "Srovė skaičiuota tik vienam prietaisui",
+      "pasekme": "Įjungus kelis, grandinė perkraunama.",
+      "kaip_atpazinti": "Ta pati linija maitina virdulį ir šildytuvą.",
+      "kaip_taisyti": "Sudėti vienu metu naudojamas galias, dalyti grandines.",
+      "kritine": false
+    },
+    {
+      "klaida": "Manoma, kad automatas apsaugos žmogų, todėl nuotėkio relės nėra",
+      "pasekme": "Žmogų nutrenkus automatas neišsijungia.",
+      "kaip_atpazinti": "Skydelyje nėra 30 mA relės.",
+      "kaip_taisyti": "Elektrikas įrengia srovės nuotėkio apsaugą.",
+      "kritine": true
+    },
+    {
+      "klaida": "Aliuminio gysla palaikyta varine",
+      "pasekme": "Mažesnis laidumas, kontaktai atsilaisvina, kaista.",
+      "kaip_atpazinti": "Šviesi gyslos spalva pjūvyje.",
+      "kaip_taisyti": "Aliuminį jungti tik tam skirtais gnybtais; kviesti elektriką.",
+      "kritine": true
+    },
+    {
+      "klaida": "Pasirinkta C charakteristika ten, kur reikia B",
+      "pasekme": "Ilgoje linijoje trumpojo jungimo srovės gali nepakakti greitai atjungti.",
+      "kaip_atpazinti": "C automatas ant ilgos plonos linijos.",
+      "kaip_taisyti": "Elektrikas matuoja kilpos varžą ir parenka charakteristiką.",
+      "kritine": false
+    }
+  ],
+  "gedimai": [
+    {
+      "pozymis": "Automatas išsijungia po kelių minučių",
+      "priezastis": "Perkrova.",
+      "taisymas": "Sumažinti vienu metu naudojamų prietaisų galią, dalyti grandines."
+    },
+    {
+      "pozymis": "Automatas išsijungia tą pačią akimirką",
+      "priezastis": "Trumpasis jungimas arba per didelė paleidimo srovė.",
+      "taisymas": "Atjungti prietaisus ir įjungti vieną kartą; jei kartojasi, kviesti elektriką."
+    },
+    {
+      "pozymis": "Lemputės prigęsta įjungus galingą prietaisą",
+      "priezastis": "Ilga ar plona linija, blogas kontaktas.",
+      "taisymas": "Elektrikas matuoja įtampos kritimą ir tikrina jungtis."
+    },
+    {
+      "pozymis": "Šiltas kabelis ar skydelyje kvepia degėsiais",
+      "priezastis": "Per didelė srovė ar laisvas gnybtas.",
+      "taisymas": "Išjungti automatą ir kviesti elektriką."
+    }
+  ],
+  "kada_kviesti_meistra": [
+    "Visada prieš tiesiant naują ar keičiant esamą liniją.",
+    "Viryklė, orkaitė, šildymas, elektromobilio įkrovimas.",
+    "Aliumininė ar sena instaliacija.",
+    "Neaišku, kokio skerspjūvio kabelis sienoje.",
+    "Reikia didinti leistinąją namo galią."
+  ],
+  "kontrolinis_sarasas": [
+    "Sudėtos vienu metu veikiančių prietaisų galios.",
+    "Apskaičiuota srovė.",
+    "Automatas ne mažesnis už srovę ir ne didesnis už kabelio leistiną.",
+    "Įvertintas klojimo būdas.",
+    "Skerspjūvis ne mažesnis už minimumą.",
+    "Apskaičiuotas įtampos kritimas.",
+    "Parinkta charakteristika ir numatyta 30 mA apsauga lizdams.",
+    "Elektrikas patikrino."
+  ],
+  "saltiniai": [
+    {
+      "pavadinimas": "Lietuvos Respublikos energetikos įstatymas, 2 ir 22 str. (infolex.lt)",
+      "url": "https://www.infolex.lt/ta/78701:str22",
+      "data": "2026-12-28"
+    },
+    {
+      "pavadinimas": "Specialiųjų patalpų ir technologinių procesų elektros įrenginių įrengimo taisyklės (energetikos ministro 2013-03-05 įsak. Nr. 1-52); skaityta temidy.lt kopija",
+      "url": "https://www.temidy.lt/teises-aktas/331801",
+      "data": "2026-12-28"
+    },
+    {
+      "pavadinimas": "Elektros linijų ir instaliacijos įrengimo taisyklės (energetikos ministro 2011-12-20 įsak. Nr. 1-309); skaityta suvestinės nuo 2022-05-13 kopija",
+      "url": "https://suvirinimopasaulis.lt/wp-content/uploads/2022/05/ELEKTROS-LINIJU-IR-INSTALIACIJOS-IRENGIMO-TAISYKLES.pdf",
+      "data": "2026-12-28"
+    },
+    {
+      "pavadinimas": "Elektros linijų ir instaliacijos įrengimo taisyklės (Nr. 1-309), 1 priedo 1 lentelė",
+      "url": "https://e-seimas.lrs.lt/rs/legalact/TAD/TAIS.416425/",
+      "data": "2026-12-28"
+    },
+    {
+      "pavadinimas": "Elektros įrenginių įrengimo bendrosios taisyklės, leistinųjų srovių lentelė (e-seimas TAIS.418124 paieškos ištrauka)",
+      "url": "https://e-seimas.lrs.lt/rs/legalact/TAD/TAIS.418124/",
+      "data": "2026-12-28"
+    },
+    {
+      "pavadinimas": "ETI automatinių jungiklių ir skirtuminės srovės įtaisų katalogas (gamintojas, nurodo EN 60898)",
+      "url": "https://www.etibaltus.lt/images/userfiles/lt-LT/documents/Catalog/asti.pdf",
+      "data": "2026-12-28"
+    },
+    {
+      "pavadinimas": "Elektrikų puslapis apie įtampos kritimo rekomendacijas pagal LST HD 60364-5-52 (antrinis šaltinis)",
+      "url": "https://uir.lt/elektros-instaliacija-kabeliai-skerspjuviai-apsauga/",
+      "data": "2026-12-28"
+    }
+  ]
+}
