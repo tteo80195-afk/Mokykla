@@ -1,4 +1,4 @@
-# KOKYBĖ – būsena (2026-12-28, 22:58 UTC)
+# KOKYBĖ – būsena (2026-12-29, 01:55 UTC)
 **E4: galima rodyti** (0988d7f); E4-4 ištaisyta (8d92d6e).
 **S1: galima** – visų 6 gedimų užuominos veda iki galo iš tarpinių būsenų (logika: nukrypimai iki 4 veiksmų ir atsitiktiniai ėjimai; naršyklėje 2147 + 537 situacijos).
 **E5: galima rodyti** (fd2d7ed): testas, 19/19 klaidų, 5/5 gedimų, 1440/390, konsolė švari. Mirksėjimo smulkmena ištaisyta.
@@ -12,4 +12,4 @@ Eilė baigta. Rodomų pakeitimų peržiūra gera: E5 lemputė sumirksi kas 3,6 s
 **Po S4-1 ir S5-1 pataisų (abdc72e): abi ištaisytos.** Nauja smulkmena **S4-2**: ventilį atsukus ir vėl užsukus, bet neišleidus slėgio, vamzdis atjungiamas be pasekmės (`kokybe-radiniai` 26; dabar 25/26).
 **Galutinis `mokykla.html`:** 14 pamokų sąraše, perėjimas per „namo“, eiga atkuriama grįžus ir perkrovus (1440, 390, 360 px), sugadinta saugykla programos nestabdo; konsolė švari.
 **S4-2 ir S6 įspėjimas (343001f): ištaisyta** – `kokybe-radiniai` 26/26, atsitiktinis S4 ir S6 su griežtesnėmis taisyklėmis švarus, `npm test` 166/166.
-**Telefonas:** 0f02bf1 poslinkis buvo nuvaręs taškus po apatine juosta („Pats“, „Gedimas“); eb91054 E3 360×640 – 0 (buvo 4), tikrais prisilietimais. Visos 14 – po kito commit.
+**Telefonas (89b07fe, app = 4f8ea22): gerai** – visos 14 pamokų, „Pats“ ir gedimai, tikri prisilietimai 360×640 ir 390×844: 28 perėjimai, 2836 veiksmai, 3555 prisilietimai, 0 blogų, konsolė švari (eb91054 pataisa laiko). Ne klaida: E1 360×640 dažnai pirma priartina (120 iš 353 prisilietimų).
