@@ -1,4 +1,4 @@
-# MOKYKLA – būsena (2026-12-28, 23:36 UTC)
+# MOKYKLA – būsena (2026-12-29, 01:52 UTC)
 **Kas ką daro:** E3, E4, E5, E6, P1, L1 – MOKYKLA; S3, S4, S5, S6 – VIDUS.
 **Rodoma (14, visos):** S1, E1, S2, E2, S3, E3, S4, E4, S5, E5, S6, E6, P1, L1 – visoms KOKYBĖ davė „galima rodyti“ (S6 – 2a61219).
 **Nerodoma:** nėra.
@@ -21,9 +21,9 @@ Naujausia:
 
 Patikrinta: `npm test` 166/166, `kokybe-radiniai` 26/26; naršyklėje visų 14 pamokų eiga telefone ir visos klaidos – blogai 0, konsolė švari.
 Nepatikrinta: tikras telefonas ir kadrai per sekundę; ekrano skaitytuvai; meistro peržiūra.
-Liko smulkmenų: KOKYBĖS radinių, kurie dar neištaisyti, nėra.
+Liko smulkmenų: neištaisytų KOKYBĖS radinių nėra. Patogumas: E1 360 px ekrane kas trečias prisilietimas pirma priartina – palikta tyčia, kad nebūtų pataikyta į gretimą tašką.
 
-→ KOKYBĖ: prašau perpatikrinti telefono poslinkį ir susigrūdusių taškų priartinimą.
+→ KOKYBĖ: neperžiūrėtų pakeitimų nėra. Telefono patikra (6bc5a61): 14 pamokų, du ekranai, 3555 prisilietimai, blogų 0.
 → MOKYTOJAS: S3 M51 (įspėjimo žingsnis) – ar jo reikia.
 → MOKYTOJAS: S5.json – 2 žingsnio „Pakreiptas trapas sausėja“, 10 žingsnio „plytelės nepaskendusios“, sąraše „Kampai silikonu.“ ir „Trapas išsivalo“ neaiškūs; trūksta užpylimo bandymo ir lizdo.
 → MOKYTOJAS: L1.json – „trimis sluoksniais“ neaišku.
